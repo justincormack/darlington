@@ -111,3 +111,74 @@ has little whole-pipeline effect. Prefer a packed producer when efficient word
 access is available. Allocation, locality and instruction changes co-vary,
 so the ratios do not isolate destruction alone. Next test a contiguous
 reduction over these bytes before imposing an alignment requirement.
+
+## 3. Does alignment justify changing a producer?
+
+We expected a possible gain in a vector reduction and an upfront cost to
+copying. Run `python3 alignment.py && python3 reuse.py` here. The first
+script also supports `--analyse`. Inspect Alignment.ir, Alignment.c, O3.ll
+and rowsO3-{general,aligned,checked}.asm under `../../.lake/primitives`.
+See [proofs](Slices.lean), [producer](Alignment.lean), [driver](rows.c),
+[reduction](reduce.c), [builds](data/alignment-build.csv), [samples](data/alignment.csv)
+and [ratios](data/alignment-summary.csv).
+
+Use four rows of 32, 31 or 32,771 little-endian UInt64s. The consumer sums
+modulo 2⁶⁴ so the backend can vectorise. This differs from the previous
+order-sensitive digest. Lean computes the expected sum during generation.
+Timing starts with an existing ByteArray and includes any new allocation,
+copy, padding, tails, traversal and free. Each repeat invokes a separate
+translation unit. Every batch checks all words through the sum. The scalar
+and vector loops use memcpy so the general path is legal at byte offset 1.
+
+**Guarantee.** Lean passes a borrowed object to one synchronous call. Its
+payload via lean_sarray_cptr measured 8 modulo 16 here. Neither the object's
+address nor an observed residue guarantees future payload alignment after
+a copy or growth. Checked access tests each actual row pointer once before
+reuse. The native control allocates a separate 16-aligned base via
+posix_memalign. Rounding the stride up to a multiple of 16 costs eight bytes
+per odd row, including the last. Only that unshifted padded layout uses the
+unconditional assumption. Fresh allocations establish the base anew and no
+pointer survives free. The proofs cover offsets, nested slices and the
+even-word rule, plus a separate length bound. C limits n before multiplying,
+checks the source length and reserves four full strides plus any prefix.
+Offsets 1 and 8 lose alignment on every padded row. The Lean proofs do not
+certify the allocator or C implementation.
+
+**Lowering.** Slices took 170 ms to check including startup. Lean IR and C
+pass a ByteArray without a payload alignment annotation. The native assumption
+becomes llvm.assume and changes O3 vector loads from align 1 to align 16.
+Generic x86-64 uses movdqu followed by paddq versus memory operands to paddq.
+The check masks four low bits and branches to one of two loops. Both O1
+loops use scalar adds. For long padded rows, established/general O1 loop
+ratios were 0.994 and 1.004 at one and eight passes.
+
+| Four rows of 32,771 at O3 | Aligned rows | One pass total µs | Eight passes total µs |
+| --- | ---: | ---: | ---: |
+| Borrowed general | 2 | 13.53 | 107.41 |
+| Borrowed checked | 2 | 10.70 | 84.14 |
+| Tight copy checked | 2 | 29.15 | 100.37 |
+| Padded general | 4 | 31.60 | 125.07 |
+| Padded checked | 4 | 26.69 | 74.55 |
+| Padded known | 4 | 26.66 | 74.54 |
+| Offset 1 checked | 0 | 31.66 | 125.38 |
+| Offset 8 checked | 0 | 31.60 | 127.02 |
+
+At identical padded layout the O3 known/general loop ratios were 0.633
+[0.630, 0.638] and 0.528 [0.513, 0.531]. The ~18 µs construction cost
+changes the decision. Checking the borrowed input won at one pass. Three
+[fresh runs](data/reuse.csv) put padded known at 2.50–2.52 times borrowed
+checked for one pass and 0.915–0.920 for eight ([paired results](data/reuse-summary.csv)).
+These are endpoints, not a measured crossover. For 32 words the original
+buffer had no aligned rows and checking had negligible effect. For 31 words
+checking the original broke even at one pass and saved about 8% at eight.
+Keep a general path for arbitrary slices. Reconsider padding when the
+producer can supply it or when reuse is known.
+
+## What to carry forward
+
+Use fixed-width rotation, count and saturation idioms with targeted checks.
+Keep the packed layout conditional on producer cost and word access.
+Carry alignment through slices only while the base guarantee holds. The
+remaining questions concern combinations in a real pipeline, particularly
+whether a direct producer can avoid the repacking cost and whether maintenance
+of range and slice proofs stays cheap as requirements change.

@@ -1,5 +1,7 @@
 # Experiment 04 — Efficient primitives, storage and alignment
 
+[Results and reproduction](experiments/04-efficient-primitives/report.md)
+
 ## Aim
 
 Which ordinary Lean expressions and representations reliably produce efficient native operations? When does a stronger guarantee justify the cost of constructing, proving and maintaining it?
