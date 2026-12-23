@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Complete Experiment 06 in five separately committed pieces. Review the baseline results before deciding which parts of Experiments 07–09 to pursue. Keep significant intermediate findings and negative results in the record.
+Experiments 06–09 are complete. Continue with the [Experiment 10 plan](experiment-10-rust-compiler-optimisations.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -142,6 +142,23 @@ The [detailed plan](experiment-09-rust-compilation-and-evolution.md) separates t
 
 Report the compiler findings and the application revision separately. Identify which checks predicted a meaningful regression and which earlier work actually reduced the cost of implementing or validating the change.
 
+### After Experiment 09
+
+Keep the ordered-report, acceptance and cell observations together when changing producers. Reuse the existing proofs where the logical wire contract survives. Check buffer ownership and reconstruction separately. For the next application comparison, record delivery sizes and audit obligations, and include a placement control when identical loops have different timings. Keep the measured compilation target and per-caller costs visible before investing in compiler extensions or a selector.
+
+## Experiment 10 — Reconstructing compiler optimisations in Rust
+
+The [detailed plan](experiment-10-rust-compiler-optimisations.md) asks whether keeping optimisation decisions in Rust limits the quality of the resulting grid implementation. Start with the recycled receiver from 09. Distinguish decisions observed in compiler output from new optimisations suggested by inspection.
+
+1. **10.1 — Compiler evidence.** Compare MIR, LLVM IR and linked code at O0, O1, O2, O3 and Os. Identify each decision and a control that can reveal whether the compiler still has to discover it.
+2. **10.2 — Wrapping reductions.** Reconstruct the accumulator structure of rectangle queries and check the modular arithmetic and remainder paths.
+3. **10.3 — Borrowed traversal.** Compare chained and separate fragment loops. Observe the order actually consumed by validation and updates.
+4. **10.4 — Validated bounds.** Test whether Rust can communicate the facts established by validation while preserving atomic rejection and once-only updates.
+5. **10.5 — Scheduled scans and size.** Investigate stride-one specialisation and pursue a size optimisation if Os reveals a useful example.
+6. **10.6 — Robustness.** Challenge promising reconstructions with equivalent edits and reserved workloads. Compare runtime, code size and maintenance effort with the original.
+
+Report source expressibility and lowering reliability separately. Require a demonstrably better implementation under comparable conditions before concluding that Rust lacks a necessary mechanism. Record when the original source remains the best choice.
+
 ## Common measurement and reporting requirements
 
 Continue the strongest aspects of Experiments 01–05:
@@ -161,7 +178,3 @@ Continue the strongest aspects of Experiments 01–05:
 Success is understanding which improvements already come naturally from Rust, which require explicit engineering, and which common Darlington mechanisms are worth building. In particular, look for a small set of transferable properties, explicit implementation choices, reusable semantic knowledge, trustworthy measurement conventions and inexpensive validation.
 
 The result should remain an ordinary Rust application, with useful optimisation and verification artefacts that accumulate during development. Performance relative to Lean is informative, but this is not a language benchmark competition.
-
-## After Experiment 09
-
-Keep the ordered-report, acceptance and cell observations together when changing producers. Reuse the existing proofs where the logical wire contract survives. Check buffer ownership and reconstruction separately. For the next application comparison, record delivery sizes and audit obligations, and include a placement control when identical loops have different timings. Keep the measured compilation target and per-caller costs visible before investing in compiler extensions or a selector.
