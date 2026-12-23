@@ -1,0 +1,4 @@
+note: <crate>/src/idiomatic.rs:27:5 loop-vectorize (missed): loop not vectorized: only vectorizing loops that explicitly request it
+note: <crate>/src/idiomatic.rs:18:18 loop-vectorize (missed): loop not vectorized: only vectorizing loops that explicitly request it
+note: <crate>/src/matched.rs:9:29 loop-vectorize (missed): loop not vectorized: only vectorizing loops that explicitly request it
+note: <crate>/src/reduction.rs:3:27 loop-vectorize (missed): loop not vectorized: only vectorizing loops that explicitly request it

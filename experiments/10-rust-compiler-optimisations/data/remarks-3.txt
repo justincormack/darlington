@@ -1,0 +1,39 @@
+note: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:28:9 loop-vectorize (success): vectorized loop (vectorization width: 2, interleaved count: 2)
+note: <crate>/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop
+note: <crate>/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified
+note: <crate>/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: Cannot vectorize early exit loop
+note: <crate>/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations
+note: <crate>/src/idiomatic.rs:27:5 loop-vectorize (missed): loop not vectorized
+note: <crate>/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop
+note: <crate>/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified
+note: <crate>/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: Cannot vectorize uncountable loop
+note: <crate>/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations
+note: <crate>/src/idiomatic.rs:18:18 loop-vectorize (missed): loop not vectorized
+note: <crate>/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator
+note: <crate>/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:77:5 loop-vectorize (analysis): loop not vectorized: Early exit loop contains operations that cannot be speculatively executed
+note: <crate>/src/lib.rs:77:5 loop-vectorize (missed): loop not vectorized
+note: <crate>/src/lib.rs:77:5 loop-vectorize (missed): the cost-model indicates that vectorization is not beneficial
+note: <crate>/src/lib.rs:77:5 loop-vectorize (missed): the cost-model indicates that interleaving is not beneficial
+note: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:279:24 loop-vectorize (success): vectorized loop (vectorization width: 2, interleaved count: 2)
+note: <crate>/src/main.rs:30:21 loop-vectorize (analysis): loop not vectorized: call instruction cannot be vectorized
+note: <crate>/src/main.rs:31:17 loop-vectorize (analysis): loop not vectorized: call instruction cannot be vectorized
+note: <crate>/src/main.rs:32:27 loop-vectorize (analysis): loop not vectorized: call instruction cannot be vectorized
+note: <crate>/src/main.rs:30:21 loop-vectorize (analysis): loop not vectorized: instruction cannot be vectorized
+note: <crate>/src/lib.rs:143:17 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator
+note: <crate>/src/lib.rs:0:0 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop
+note: <crate>/src/lib.rs:119:10 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop
+note: <crate>/src/lib.rs:143:17 loop-vectorize (analysis): loop not vectorized: instruction cannot be vectorized
+note: <crate>/src/lib.rs:190:17 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator
+note: <crate>/src/lib.rs:190:17 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:215:17 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:217:17 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:219:17 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:232:17 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:233:27 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:234:27 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:234:37 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:235:27 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:190:17 loop-vectorize (analysis): loop not vectorized: instruction cannot be vectorized
+note: <crate>/src/lib.rs:244:13 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator
+note: <crate>/src/lib.rs:244:13 loop-vectorize (analysis): loop not vectorized: instruction cannot be vectorized
