@@ -144,3 +144,75 @@ We kept defaults and have no direct evidence of a particular syscall.
 [binaries](data/matched-binaries.csv) and [Lean builds](data/matched-lean-build.csv).
 [Cargo](data/matched-cargo.csv) took 413 ms clean, 12 ms unchanged and
 380 ms for the equivalent reduction edit. This includes linking the CLI.
+
+## 06.4 — How much does ordinary Rust already provide?
+
+[Owned](src/idiomatic.rs) takes a Vec directly, clones it for an explicitly
+requested old grid, and handles external packets by checking bounds then
+incrementing only the first occurrence of each ID. The seen array is a
+byte per cell per accepted nonempty interval. This algorithm enforces
+once-only updates directly. Experiment 05's validator instead used a
+bitmap to decide whether to fall back to snapshot.
+
+Two [controls](src/matched.rs) separate changes. **Native** keeps Rc and
+snapshot but accepts an owned vector checkpoint. **Seen** also switches
+to first-occurrence updates while keeping Rc. Moving from Seen to Owned
+changes which grid is copied. Required Owned clones the old state before
+every report, including rejected and empty intervals. Rc shares the old
+state and copies the destination only on a write. All Rust choices share
+the same decoder and consumers and are selected before the timed loop.
+
+Run `python3 builds.py idiomatic`, `python3 bench.py idiomatic`,
+`python3 allocations.py` and `python3 ownership.py`. Rebuilding with all
+variants moved the Rust row loop from 0x1b930 to 0x23cc0. Use the new
+within-build comparisons. [Traces](data/idiomatic-traces.csv) passed all
+136 cases. Pointer changes count replacements of the working vector.
+An eager clone of an archive leaves this pointer unchanged.
+
+| Development stream µs | Lean | Matched | Native | Seen | Owned |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Direct early scan | 279 | 68 | 68 | 68 | 68 |
+| Direct required scan | 329 | 145 | 145 | 145 | 97 |
+| Direct audited scan | 288 | 79 | 79 | 79 | 79 |
+| Direct early external | 384 | 222 | 224 | 159 | 153 |
+| Direct required external | 503 | 276 | 278 | 277 | 278 |
+| Direct audited external | 226 | 203 | 202 | 166 | 162 |
+| Checkpoint early scan | 380 | 455 | 68 | 68 | 68 |
+
+The last row changes the producer contract at Native. All variants still
+produce the input inside timing. Native takes ownership of an already
+compatible vector. At width 4095, stride 16, eight queries, this took
+14 allocation requests versus 32,775 for the boxed checkpoint.
+On direct early external, Seen/Native was 0.713 [0.701, 0.722].
+With a required original it was 1.001 [0.994, 1.013]. At the same shape
+for mixed reports, early peak requested live bytes fell from 606,216 to
+376,856. Required peak instead rose to 638,976 with Seen.
+
+[Allocation measurements](data/allocations.csv) use a separate
+[counting allocator](counters.rs) around one ordinary service invocation,
+including deallocation. Reallocations count their new size. These are
+requested bytes, excluding the wire, allocator metadata and system page
+effects. The [probe](allocations.py) checks zero remaining tracked bytes
+and the digest. It supplies no timing data.
+
+**The ownership ranking depends on the allocator.** The two required
+scan implementations requested about 1.84 MB each at that shape. A
+[paired control](data/ownership.csv) in the same binary gave the following
+[Owned/Seen totals](data/ownership-summary.csv).
+
+| glibc setting | Ratio | Interval |
+| --- | ---: | ---: |
+| Default | 0.608 | 0.595–0.626 |
+| mmap threshold 2 MiB | 1.174 | 1.156–1.251 |
+| trim threshold 2 MiB | 0.988 | 0.967–0.999 |
+
+This rules out a general claim that eager cloning is faster here.
+Keep defaults for the reserved cases. The owned vector remains the
+simplest starting point.
+
+[Samples](data/idiomatic.csv), [phases](data/idiomatic-cells.csv),
+[mixes](data/idiomatic-mix.csv), [pairs](data/idiomatic-pairs.csv),
+[host load](data/idiomatic-cpu.csv), [identities](data/idiomatic-binaries.csv)
+and [builds](data/idiomatic-cargo.csv). The four-variant executable took
+670 ms clean, 12 ms cached and 631 ms after the reduction edit. It includes
+all controls, so this is not an isolated cost for Owned.

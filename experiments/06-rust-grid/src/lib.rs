@@ -1,3 +1,4 @@
+pub mod idiomatic;
 pub mod matched;
 pub mod reduction;
 

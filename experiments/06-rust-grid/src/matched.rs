@@ -1,3 +1,4 @@
+use super::idiomatic::{once, produce, scan};
 use super::{Grid, Report, initial};
 use std::rc::Rc;
 
@@ -9,15 +10,19 @@ fn checkpoint(n: usize) -> Vec<Box<u64>> {
 }
 
 #[derive(Clone)]
-pub struct Matched(Rc<Vec<u64>>);
+pub struct Shared<const NATIVE: bool, const SEEN: bool>(Rc<Vec<u64>>);
 
-impl Grid for Matched {
+pub type Matched = Shared<false, false>;
+pub type Native = Shared<true, false>;
+pub type Seen = Shared<true, true>;
+
+impl<const NATIVE: bool, const SEEN: bool> Grid for Shared<NATIVE, SEEN> {
     fn prepare(n: usize, convert: bool) -> Self {
-        let values = if convert {
+        let values = if convert && !NATIVE {
             let boxes = checkpoint(n);
             boxes.iter().map(|v| **v).collect()
         } else {
-            (0..n).map(initial).collect()
+            produce(n, convert)
         };
         Self(Rc::new(values))
     }
@@ -28,18 +33,17 @@ impl Grid for Matched {
     fn apply(&mut self, width: usize, msg: &Report) -> bool {
         match msg {
             Report::Scan(0) => (),
-            Report::Scan(s) => {
-                for row in Rc::make_mut(&mut self.0).chunks_exact_mut(width) {
-                    for x in row.iter_mut().step_by(*s as usize) {
-                        *x = x.saturating_add(1);
-                    }
-                }
-            }
+            Report::Scan(s) => scan(Rc::make_mut(&mut self.0).as_mut_slice(), width, *s),
             Report::External(ids) => {
                 if !ids.iter().all(|&i| i < self.0.len()) {
                     return false;
                 }
-                if !ids.is_empty() {
+                if ids.is_empty() {
+                    return true;
+                }
+                if SEEN {
+                    once(Rc::make_mut(&mut self.0).as_mut_slice(), ids);
+                } else {
                     let original = Rc::clone(&self.0);
                     let out = Rc::make_mut(&mut self.0);
                     for &i in ids {

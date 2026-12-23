@@ -140,20 +140,27 @@ def analyse(stage,variants):
                           *run.ratio(d[k,v,'total'][5:],d[k,'lean','total'][5:])])
     run.save(stage+'-cells',KEY+' variant '+' '.join(SCOPES)+' vs_lean lo hi',cells)
     mix=[]
+    comparisons=[]
     for group,cases in sorted(groups.items()):
         def times(v):
             return [mean(a) for a in zip(*(d[k,v,'total'][5:] for k in cases),strict=True)]
+        if 'idiomatic' in variants:
+            for a,b in [('native','matched'),('seen','native'),('idiomatic','seen'),
+                        ('idiomatic','native'),('idiomatic','matched')]:
+                comparisons.append([*group,a,b,*run.ratio(times(a),times(b))])
         for v in ['lean',*variants]:
             values=[mean(median(d[k,v,a][5:]) for k in cases) for a in SCOPES]
             mix.append([*group,v,len(cases),*values,*run.ratio(times(v),times('lean')),
                         *run.ratio(times(v),times('matched'))])
+    if comparisons:
+        run.save(stage+'-pairs','source caller reports a b ratio lo hi',comparisons)
     run.save(stage+'-mix','source caller reports variant cases '+' '.join(SCOPES)+
              ' vs_lean lo hi vs_matched lower upper',mix)
 
 
 if __name__=='__main__':
     stage=sys.argv[1]
-    variants={'matched':['matched']}[stage]
+    variants={'matched':['matched'],'idiomatic':['matched','native','seen','idiomatic']}[stage]
     if '--analyse' not in sys.argv:
         sample(stage,variants)
     analyse(stage,variants)

@@ -1,4 +1,9 @@
-use activity_grid::{Caller, Config, Grid, matched::Matched, service};
+use activity_grid::{
+    Caller, Config, Grid,
+    idiomatic::Owned,
+    matched::{Matched, Native, Seen},
+    service,
+};
 use std::hint::black_box;
 use std::io::{self, BufRead};
 use std::time::{Duration, Instant};
@@ -68,6 +73,9 @@ fn main() -> Result<(), String> {
         );
     }
     match kind.as_str() {
+        "native" => bench::<Native>(c, &wire, reps),
+        "seen" => bench::<Seen>(c, &wire, reps),
+        "idiomatic" => bench::<Owned>(c, &wire, reps),
         "matched" => bench::<Matched>(c, &wire, reps),
         _ => Err("variant".into()),
     }

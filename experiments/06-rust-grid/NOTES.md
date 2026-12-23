@@ -22,3 +22,13 @@ Use the existing paired method. Discard five screening rounds, use nine
 fresh rounds and report the median paired time ratio with its second and
 eighth order statistics. Treat a contrast entirely within 0.95–1.05 as
 small, one entirely beyond this band as material, and others as unresolved.
+
+## Before opening the reserved cases
+
+Keep the original triples and default allocator. Evaluate Owned as a
+single fixed idiomatic choice, with no per-shape tuning. Compare direct
+production with packed Lean. Use Native, Seen and Owned to assess Rust
+choices on the same owned checkpoint contract. Expect little difference
+between these three on scheduled scans, and first-occurrence processing
+to help mixed external early but less under audit. Inspect the cost of
+individual phases before proposing any further optimisation.
