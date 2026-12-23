@@ -12,6 +12,7 @@ python3 scripts/specialise.py          # regenerate into .lake/experiment/Expres
 cmp .lake/experiment/Expression/D.lean Benchmarks/Expression/D.lean
 cmp .lake/experiment/Expression/Expression.lean Proofs/Expression.lean
 python3 scripts/suite.py run Expression
+python3 scripts/edits.py               # Lake edit follow-up in .lake/experiment/Edits
 python3 scripts/incremental.py          # after run Fusion
 python3 scripts/analyse.py              # regenerate summaries from retained data
 python3 scripts/verify.py               # independently recompute retained checksums

@@ -114,3 +114,19 @@ Medians in microseconds per list. See [ratios and frontiers](Expression/results.
 Dz was the cheapest confirmed candidate across the six workloads at 165.12 ms, narrowly ahead of D1 at 165.18 ms. The qualifying reference cost 193.33–196.81 ms. For the 4096 shared case the paired ratios were 0.754 [0.747, 0.756] for C, 0.840 [0.821, 0.844] for the candidate and 0.942 [0.935, 0.947] for the clean build. The latter fell from 611.05 to 575.63 ms.
 
 **Conclusion.** With this whole-module boundary, avoiding interpretation reduced both runtime and recurrent compilation. At the 4096 shared candidate medians it takes about five recompilations to recover the 151 ms generation step alone, ignoring runtime benefits, validation, development and maintenance. The reference pays for compiling the interpreter and its type definitions on every forced rebuild. An application may already have these cached. Test that boundary before extrapolating this result to development builds.
+
+## 05. Does the interpreter build saving survive caching?
+
+**Aim.** The strongest clean build result charged R for repeatedly compiling a generic interpreter. Measure a more typical development task, changing one literal with the interpreter already built.
+
+**Method.** [The edit runner](../../scripts/edits.py) makes three private Lake projects from the expression sources. The cached variant moves Expr and eval into Candidate.Interpreter and imports it. Each round changes 7 to the same new literal (8 through 21) in the whole, cached and already specialised sources. We time `lake build` with its normal release flags in shuffled order, exclude generation and proof, verify reuse of the interpreter object and compare output checksums on 13 lists of length 4096 after every edit. These are edit costs only. The cached layout was not part of the runtime matrix.
+
+**Results.** All 42 builds returned matching results within their round. The last nine rounds gave the following medians. [Raw edit data](raw/edits.csv) includes the first five screening rounds and Lake job times, which can overlap.
+
+| Layout | Wall ms | CPU ms | Paired specialised / layout wall ratio |
+| --- | ---: | ---: | --- |
+| Whole interpreter | 640.24 | 541.91 | 0.838 [0.835, 0.844] |
+| Cached interpreter | 538.57 | 507.81 | 0.997 [0.992, 1.001] |
+| Specialised | 536.76 | 508.86 | 1 |
+
+**Conclusion.** Separating the stable interpreter removed nearly all of the measured rebuild difference. Against the cached reference, the CPU ratio of 1.004 [0.992, 1.014] also crossed parity. Even before charging for regenerating or rechecking a changed program, we found no clear incremental compilation saving. The five-recompilation estimate above applies only when the whole interpreter really is recompiled. Future comparisons should establish the ordinary cached reference first.

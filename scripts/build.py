@@ -65,8 +65,9 @@ class Release:
         assert [a for a in args if a.startswith('-O')] == ['-O3']
         self.flags = [a for a in args if a != '-O3']
         rsp = shlex.split(self.exe.with_suffix('.rsp').read_text())
-        assert rsp[:2] == [str(self.main), str(self.ir / 'Candidate.c.o.export')]
-        self.libs = rsp[2:]
+        candidate = str(self.ir / 'Candidate.c.o.export')
+        assert rsp[0] == str(self.main) and rsp.count(candidate) == 1
+        self.libs = [arg for arg in rsp[1:] if arg != candidate]
         assert not any('lto' in a.lower() for a in args + self.libs)
         c = (self.ir / 'Main.c').read_text()
         assert re.search(r'= lean_io_mono_nanos_now\(\);\s+\w+ = darlington_kernel\(\w+\);\s+\w+ = lean_io_mono_nanos_now\(\);', c)
