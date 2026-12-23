@@ -11,6 +11,9 @@ placements['size']=('3',['base','share'],['rect','words'])
 placements['bounds']=('3',['equal','checked','assume'],['apply','helper'])
 placements['release']=('release',['base','split'],['apply','once'])
 jobs['release']=jobs['split']
+jobs['ordinary']=jobs['fresh']
+placements['fresh']=('3',['base','joined'],['rect','scan','apply','once','validate'])
+placements['ordinary']=('release',['base','joined'],['rect','scan','apply','once'])
 
 
 def snapshot(label,parts):
@@ -24,12 +27,12 @@ def snapshot(label,parts):
             yield name,start,[norm(l) for l in a.splitlines()]
 
 
-def layout(stage,generate):
+def layout(stage,generate,mode=None):
     p,vs,parts=placements[stage]
     tag=stage+'-layout'
     jobs[tag]=jobs[stage]
     groups[tag]={p+'-'+str(n):vs for n in [4,20,36,52]}
-    if generate:
+    if generate and mode!="--sample":
         builds,spots=[],[]
         for v in vs:
             ref={k:ops for k,_,ops in snapshot(v+'-'+p,parts)}
@@ -43,9 +46,12 @@ def layout(stage,generate):
                     spots.append([row[0],part(k),hex(start),start%64,int(ops==ref[k])])
         bench.run.save(tag+'-build','label source binary text',builds)
         bench.run.save(tag+'-sites','label part address mod64 same_ops',spots)
+        if mode=="--prepare":
+            return
+    if generate:
         sample(tag)
     analyse(tag)
 
 
 if __name__=='__main__':
-    layout(sys.argv[1],'--analyse' not in sys.argv)
+    layout(sys.argv[1],'--analyse' not in sys.argv,sys.argv[2] if len(sys.argv)>2 else None)

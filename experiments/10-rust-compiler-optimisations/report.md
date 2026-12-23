@@ -309,3 +309,85 @@ with unchanged instructions within each. The Os ratio was 1.002.
 without SIMD. The size decision is recoverable with a hint. Keep the
 hint as an edit test for sharing. Its modest size benefit and volatile
 timings give no reason to require that boundary in the application.
+
+## 10.6 — Robustness and architectural conclusions
+
+**Aim.** Test the cost of keeping source decisions through a revision.
+Then score frozen versions on 27 reserved streams. The combined candidate
+`joined` uses equal for external reports and dense for scheduled ones.
+Both are safe. The existing message match selects the path. No new
+selector or change to the wire, receiver, snapshots or archive contract
+is required.
+
+### Equivalent edit
+
+The [revision](variants.py) changes all three iterator idioms in one
+application edit. Fold references directly, including the tail of lanes.
+Map copied words through the little-endian conversion. Use for_each
+for the scheduled loops. Apply the same revision to the control and
+each retained implementation. Interpret this as a robustness test.
+Multiple changes and code placement preclude attribution to any
+individual edit.
+
+[Linked results](data/edit-signals.csv) illustrate the difference
+between preserving a decision and freezing the generated implementation.
+In explicit O3 the fold still has four rectangle paddq sites, lanes 44,
+and share four in sum_words. Split and equal retain four ID load sites
+and apply sizes of 576 and 503 bytes. The scan in the original shrinks
+from 275 to 216 bytes but now calls a 144-byte StepBy::spec_fold at
+1ff60. Joined has a 529-byte scan plus the same-sized helper, versus
+588 bytes before. The guard remains. A test confined to scan would
+have lost the fallback saturation operations. [Review checks](review.py)
+therefore follow both possible reduction locations and examine the
+out-of-line interval helpers.
+
+### Cost of keeping the evidence
+
+The investigation required one additional Lean lemma and its local
+arithmetic helper, a disposable traversal observer and fault, and
+separate builds for compiler diagnostics and executable comparisons.
+The SLP control and the size study arose from inspection. The unplanned
+counter repair and StepBy helper lookup were also discovery work.
+No new parser, permanent assembly or compiler extension was required.
+These are counts of artefacts and repairs. We did not independently
+time human discovery or proof development.
+
+For recurring checks, use Rust tests and the full service traces, plus
+the observer when traversal changes. The Lean oracle and its definitions
+carry over unchanged. Maintaining split requires keeping two conversion
+sites in step with positions. Equal adds a single slice reborrow, dense
+an eight-line branch, and share an attribute change. Lanes adds an
+explicit partition, accumulation and tail. The interval constructor and
+safety argument would need review on every change to traversal or
+borrowing. Keep exhaustive profile and placement comparisons for new
+claims about lowering or performance. They need no role in ordinary
+Cargo builds.
+
+[Emission cross-checks](data/emission.csv) compare all 19 ordinary
+release builds with the separately emitted linked copies. Every release
+hash changed. The once symbol disappeared in nine emitted copies
+and the pairs rectangle had 28 packed adds instead of 27. All explicit
+profiles matched their normal executables byte for byte. The table
+compares symbol presence and instruction counts, which can expose a
+difference but cannot certify equality.
+
+[Edited tests](data/edit-tests.csv) and [consumption traces](data/edit-events.csv)
+required no changes to the oracle or wire fixtures. A test-only import
+was needed in the private interval module in 10.4. The revision itself
+required adapting source matches in the tooling, including following
+the new scan helper. No repair to the proposed algorithms was needed.
+
+**Timing qualification.** A [pilot](data/pilot-edit-cpu.csv) overlapped
+other activity on the host. Waiting for system-wide I/O pressure to
+ease did not ensure an idle sibling. The [repeat](data/edit-cpu.csv)
+after two minutes was also contended, with CPU 12 busy for 96% of its
+ticks. The [paired comparisons](data/edit-paired.csv) include very
+wide bands. Joined versus the original gave 0.792 at O3 before the
+revision and 0.573 against the edited control afterwards. The latter
+is not a credible estimate of the value of editing. Use the structural
+and correctness results here. Retain both timing series for diagnosis.
+
+Reproduce with prepare, evidence, events, measure and review for
+`edit`, then `python3 emission.py`. The first timing series is archived
+under `pilot-edit`. The frozen predictions and setup for the next step
+are in [NOTES.md](NOTES.md#frozen-evaluation).

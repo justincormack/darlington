@@ -57,3 +57,28 @@ on a combined safe version (equal plus dense). Expect to retain
 sharing, a contiguous path and separate traversals. Watch for changes
 in inlining, unrolling and placement. Test the combined source for
 interactions before freezing the final comparisons.
+
+### Frozen evaluation
+
+Use the unedited source hashes in the ref, sum, split, equal, scan
+and edit build tables. Compare base, lanes, split, equal, dense and
+joined (equal plus dense) at explicit O3 and ordinary release. Keep
+the original fold inside joined. This tests a combined safe decision
+without baking in the incidental layout of a reduction. Use the 27
+even-delivery cases reserved at b998f40 with the original weighting.
+Repeat base versus joined at all four link offsets on both profiles.
+Report paired ratios relative to base at each profile, losses by case,
+and the range over placements. No subsequent tuning.
+
+- Expect joined to reduce external update time at O3, with smaller
+  gains at ordinary release. Split alone should explain most of that
+  improvement. No prediction of a durable stream gain for equal over
+  split or for lanes over the original.
+- Expect dense and joined to win scheduled stride-one updates but
+  not reliably improve larger steps. The stride-one cases have the
+  smallest grids. Expect less than a 5% reliable whole-mix contribution
+  from this guard.
+- Predict a whole-stream saving above 5% for joined at explicit O3.
+  Treat ordinary release as unresolved. Report any cases losing more
+  than 5% even if the mean improves. These predictions apply to fixed
+  placements and their controls, not a distribution of future binaries.

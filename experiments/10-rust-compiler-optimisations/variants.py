@@ -5,7 +5,15 @@ HERE=Path(__file__).resolve().parent
 
 def change(d,variant):
     src=d/'src'
-    if variant in ['scalar','lanes','pairs']:
+    if variant.endswith('Edit'):
+        original=variant.removesuffix('Edit')
+        if original!='base':
+            change(d,original)
+        revise(src)
+    elif variant=='joined':
+        change(d,'equal')
+        change(d,'dense')
+    elif variant in ['scalar','lanes','pairs']:
         f=src/'reduction.rs'
         text=f.read_text()
         f.write_text((HERE/(variant+'.rs')).read_text()+'\n'+text[text.index('#[inline]',1):])
@@ -55,3 +63,32 @@ def change(d,variant):
         f.write_text(f.read_text().replace('#[inline]', '#[inline(never)]',1))
     else:
         raise ValueError(variant)
+
+
+def revise(src):
+    # Change all three iterator idioms together in the same service revision.
+    f=src/'reduction.rs'
+    text=f.read_text()
+    assert text.count('.iter().copied().fold(')==1
+    f.write_text(text.replace('.iter().copied().fold(','.iter().fold(')
+                 .replace('u64::wrapping_add)', '|a: u64, &x| a.wrapping_add(x))',1))
+
+    f=src/'borrowed.rs'
+    text=f.read_text().replace('.map(|&x| u32::from_le_bytes(x) as usize)',
+                               '.copied().map(u32::from_le_bytes).map(|x| x as usize)')
+    text=text.replace('words.iter().all(|&word| {\n            let i = u32::from_le_bytes(word) as usize;',
+                      'words.iter().copied().map(u32::from_le_bytes).all(|id| {\n            let i = id as usize;')
+    text=text.replace('for &word in words {\n            let i = u32::from_le_bytes(word) as usize;',
+                      'for id in words.iter().copied().map(u32::from_le_bytes) {\n            let i = id as usize;')
+    assert 'from_le_bytes(word)' not in text
+    f.write_text(text)
+
+    f=src/'idiomatic.rs'
+    text=f.read_text()
+    for indent,iterator in [(8,'row.iter_mut().step_by(usize::from(step))'),(12,'row')]:
+        space=' '*indent
+        old='for x in '+iterator+' {\n'+space+'    *x = x.saturating_add(1);\n'+space+'}'
+        receiver='row.iter_mut()' if iterator=='row' else iterator
+        text=text.replace(old,receiver+'.for_each(|x| *x = x.saturating_add(1));')
+    assert 'for x in row' not in text
+    f.write_text(text)

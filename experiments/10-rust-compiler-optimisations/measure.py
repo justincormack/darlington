@@ -5,6 +5,8 @@ from collections import defaultdict
 from functools import cache
 import random
 import os
+import time
+from pathlib import Path
 
 KEY='caller width stride mode queries left split'
 SCOPES=bench.SCOPES
@@ -28,6 +30,14 @@ jobs['scan'].append(('early',4095,0,'vary',0,0,'even'))
 jobs['size']=jobs['sum']
 groups['scan']={p:['base','dense'] for p in ['1','3','s','release','novec']}
 groups['size']={p:['base','share'] for p in ['3','s','release']}
+jobs['edit']=[jobs['sum'][1],jobs['split'][0],jobs['split'][2],jobs['scan'][0],jobs['scan'][-1]]
+groups['edit']={p:[v+suffix for suffix in ['','Edit'] for v in
+                ['base','lanes','share','split','equal','dense','joined']] for p in ['3','release']}
+jobs['fresh']=[(caller,w,s,mode,q,left,'even')
+               for w,s,q,left in [(897,1,3,0),(3329,7,5,1),(6655,2,2,0)]
+               for caller in ['early','required','audit']
+               for mode in ['scan','distinct','mixed']]
+groups['fresh']={p:['base','lanes','split','equal','dense','joined'] for p in ['3','release']}
 jobs['bounds']=jobs['split']
 groups['bounds']={p:['equal','checked','assume'] for p in ['1','3','release']}
 jobs['equal']=jobs['split']
@@ -61,6 +71,27 @@ def sample(stage):
         wire(k)
     rows=[]
     rng=random.Random(1010)
+    # Avoid timing batches during sustained host I/O or CPU contention.
+    def pressure():
+        return [float(Path('/proc/pressure',field).read_text().split()[1].split('=')[1])
+                for field in ['cpu','io']]
+    if stage in ['edit','fresh','fresh-layout','ordinary-layout']:
+        # CPU 12 is CPU 4's SMT sibling on the recorded host. Pressure
+        # alone missed a busy sibling on the first edit study.
+        sibling=Path(f'/sys/devices/system/cpu/cpu{grid.CPU}/topology/thread_siblings_list')
+        cores=['cpu']
+        if sibling.read_text().strip()=='4,12':
+            cores.append('cpu12')
+        for attempt in range(60):
+            first=bench.cpu()
+            time.sleep(2)
+            last=bench.cpu()
+            def idle(c):
+                ticks=[b-a for a,b in zip(first[c],last[c])]
+                return ticks[3]/sum(ticks)
+            if max(pressure())<20 and all(idle(c)>.7 for c in cores):
+                break
+        initial=pressure()
     before=bench.cpu()
     for r in range(14):
         rng.shuffle(cases)
@@ -78,6 +109,8 @@ def sample(stage):
     for core,after in bench.cpu().items():
         d=[a-b for a,b in zip(after,before[core])]
         ticks.append([core,sum(d),d[3]])
+    if stage in ['edit','fresh','fresh-layout','ordinary-layout']:
+        bench.run.save(stage+'-pressure','point cpu10 io10',[['before',*initial],['after',*pressure()]])
     bench.run.save(stage+'-cpu','core ticks idle',ticks)
     bench.run.save(stage,KEY+' label round reps '+' '.join(SCOPES)+' digest',rows)
 

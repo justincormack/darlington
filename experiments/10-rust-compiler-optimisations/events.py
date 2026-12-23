@@ -22,7 +22,7 @@ def instrument(d,v):
     f=d/'src/borrowed.rs'
     text=f.read_text()
     once=oracle.replace_once
-    if v=='base':
+    if v in ['base','baseEdit']:
         text=once(text,'|i| i < self.0.len()', '|i| { event(0,i); i < self.0.len() }')
         g=d/'src/idiomatic.rs'
         orig=g.read_text()
@@ -96,7 +96,7 @@ def observe(path,v,ref):
 
 if __name__=='__main__':
     stage=sys.argv[1]
-    names={'bounds':['checked','assume'],'equal':['equal'],'split':['base','visit','split','swap']}[stage]
+    names={'edit':['joined','splitEdit','equalEdit','joinedEdit','baseEdit'],'bounds':['checked','assume'],'equal':['equal'],'split':['base','visit','split','swap']}[stage]
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         path=Path(tmp)
         ref=reference(path)

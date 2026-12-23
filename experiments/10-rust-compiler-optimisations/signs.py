@@ -4,6 +4,8 @@ import sys
 
 
 def part(name):
+    if 'StepBy<core::slice::iter::IterMut<u64>>' in name and 'spec_fold' in name:
+        return 'step_fold'
     if 'activity_grid::borrowed::checked::Interval' in name:
         return 'helper'
     if name=='activity_grid::rectangles':
@@ -22,8 +24,8 @@ def part(name):
         return 'words'
 
 
-def functions(d):
-    asm = (d/'asm').read_text()
+def functions(d,file='asm'):
+    asm = (d/file).read_text()
     return {k:v for k,v in re.findall(r'^[0-9a-f]+ <(.+)>:\n([\s\S]*?)\n\n',asm,re.M) if part(k)}
 
 
