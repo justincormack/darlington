@@ -207,7 +207,7 @@ def analyse(stage):
                 continue
             group = for_mix[source,caller]
             group.setdefault((layout,kind),[]).append(runs[key,'total'][5:])
-    choices,means = [],[]
+    choices,means,comparisons = [],[],[]
     for (source,caller),group in for_mix.items():
         times = {k:mean(map(median,v)) for k,v in group.items()}
         best = min(times,key=times.get)
@@ -220,8 +220,12 @@ def analyse(stage):
         ref = ('box','snapshot')
         for k,x in times.items():
             means.append([source,caller,*k,x,*ratio(mix(k),mix(ref))])
+            if stage.startswith('held') and k!=chosen:
+                comparisons.append([stage,source,caller,*chosen,*k,*ratio(mix(chosen),mix(k))])
         choices.append([source,caller,*chosen,*best,times[ref],times[chosen],times[best],
                         times[chosen]-times[best],*ratio(mix(chosen),mix(best))])
+    if comparisons:
+        save(stage+'-paired','stage source caller layout kernel other_layout other_kernel ratio lo hi',comparisons)
     save(stage+'-mix','source caller layout kind ns vs_ref lo hi',means)
     save(stage+'-decisions','source caller layout kind best_layout best_kind ref_ns chosen_ns best_ns excess_ns ratio lo hi',choices)
 

@@ -1,5 +1,11 @@
 # Experiment 05 — Maintaining an activity grid
 
+The [held-out runs](#held-out-evaluation) favour tightly packed words.
+Use current values for disjoint scheduled scans and a bounds-checked
+snapshot for arbitrary retransmissions. Selective auditing preserved
+the benefit. [Code placement](#control-for-code-placement) complicated
+the case for padding. See [reproduction](#reproduction).
+
 ## Scheduled baseline
 
 Can the cheap range proof and packed layout survive six consecutive update
@@ -243,3 +249,86 @@ All 360 differential streams passed. On the [repeated external mix](data/replay-
 direct early tight snapshot took 509 µs against 599 µs checked and 868 µs
 boxed snapshot. Tight snapshot still [won all four comparisons](data/replay-decisions.csv).
 The revision 1 ordering survived the change in load and linked code.
+
+## Held-out evaluation
+
+We fixed both choices in [NOTES.md](NOTES.md) before the audit run.
+For each producer we used the same policy across widths, densities, query
+counts, offsets and audit obligations. The reserved triples of width,
+stride and query count were (1023, 7, 3), (2048, 3, 5) and (3073, 11, 2).
+Each received equal weight at both offsets. No timing predictor or
+per-input oracle chose the kernel. A command-line flag fixes the policy
+in this common benchmark executable, so its ordinary control flow is
+included. This study does not claim elimination of the flag branch.
+
+| Input and caller | Boxed snapshot µs | Tight direct µs | Boxed checkpoint to tight µs |
+| --- | ---: | ---: | ---: |
+| Scheduled early | 690 | 169 | 260 |
+| Scheduled audit | 742 | 177 | 273 |
+| Mixed external early | 718 | 223 | 321 |
+| Mixed external audit | 757 | 228 | 323 |
+
+**The chosen fixed policies ranked first in all eight comparisons**, with
+zero measured excess over the fastest eligible fixed policy for each
+source and caller. The direct audited scheduled ratio to boxed snapshot
+was 0.237 [0.235, 0.251]. For audited external reports the ratio was
+0.301 [0.294, 0.303]. These differences include packed production,
+access, reduction and destruction. Within packed storage the margins
+are smaller.
+
+* **Scheduled scans** use current. Against padded current the direct
+  audited ratio was 0.985 [0.951, 1.014], a practical tie. Against tight
+  snapshot it was 0.936 [0.897, 0.951], just crossing the practical margin.
+  Audit retained two copies instead of six.
+* **Mixed external reports** use snapshot after bounds checking. Its
+  direct audited ratio to tight validation was 0.809 [0.800, 0.821].
+  Both copied four times. The only two distinct nonempty intervals
+  were also the two selected for audit, so checking could save no copy.
+  The ratio to padded snapshot was 0.868 [0.859, 0.884].
+
+| Evidence | Scheduled | Mixed external |
+| --- | --- | --- |
+| Stream batches | [Raw](data/held-scan.csv) | [Raw](data/held-mixed.csv) |
+| Phases | [Medians](data/held-scan-summary.csv) | [Medians](data/held-mixed-summary.csv) |
+| Copies and row visits | [Probes](data/held-scan-probe.csv) | [Probes](data/held-mixed-probe.csv) |
+| Choice and excess | [Scores](data/held-scan-decisions.csv) | [Scores](data/held-mixed-decisions.csv) |
+| Alternatives | [Paired ratios](data/held-scan-paired.csv) | [Paired ratios](data/held-mixed-paired.csv) |
+| Compilation | [Builds](data/held-scan-build.csv) | [Builds](data/held-mixed-build.csv) |
+
+### Reproduction
+
+Run from this directory with the repository toolchain, Python 3, GNU
+objdump and bundled leanc on Linux x86-64. The default pins one available
+CPU. Set BENCH_CPU to select another. Commands that benchmark replace the
+corresponding CSVs. The first three stages have distinct linked binaries.
+Use commits 80607b5 for baseline, 575e752 for external and 46f76ce for
+queries and the placement control. Use the final tree for the audit,
+replay and held-out runs.
+
+```sh
+python3 run.py audit
+python3 lifetime.py
+python3 run.py replay
+python3 run.py held-scan
+python3 run.py held-mixed
+python3 verify.py
+```
+
+To check stored data without benchmarking, run `python3 verify.py` and
+`python3 run.py STAGE --analyse` for any of the seven stage names.
+The two held-out runs passed 560 differential streams each, including
+small edge cases and scheduled regressions. [verify.py](verify.py)
+independently models active sets, sums, saturation, rejection and archives
+with Python integers. It checked 22,400 recorded batch digests across all
+seven stages and the initial loaded query run. Digest agreement complements
+the runtime cell comparisons. It cannot certify the FFI or compiler.
+
+### What changes next
+
+Carry the tight grid and both producers into the Rust comparison. Start
+at the reduction boundary, keep the existing decoding and audit consumers
+and compare the same input slices in one binary where possible. Record
+both payload residues and loop addresses. Test address-sensitive results
+again after relinking. The lifetime probe also needs to follow the
+specialised code if it moves across modules. These two checks have more
+immediate value here than a general selection library.

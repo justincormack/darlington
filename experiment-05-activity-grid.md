@@ -1,5 +1,7 @@
 # Experiment 05 — Maintaining an activity grid
 
+[Results and reproduction](experiments/05-activity-grid/report.md)
+
 ## Aim
 
 Can we keep a useful optimisation as an application changes its inputs and

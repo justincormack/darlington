@@ -1,0 +1,5 @@
+source,caller,layout,kind,best_layout,best_kind,ref_ns,chosen_ns,best_ns,excess_ns,ratio,lo,hi
+direct,early,tight,current,tight,current,690257.9444444445,168983.88888888888,168983.88888888888,0.0,1.0,1.0,1.0
+checkpoint,early,packTight,current,packTight,current,690257.9444444445,260077.59722222222,260077.59722222222,0.0,1.0,1.0,1.0
+direct,audit,tight,current,tight,current,741937.1666666666,177434.70833333334,177434.70833333334,0.0,1.0,1.0,1.0
+checkpoint,audit,packTight,current,packTight,current,741937.1666666666,273013.0416666667,273013.0416666667,0.0,1.0,1.0,1.0
