@@ -11,3 +11,7 @@ Expect zero copies at zero writes, otherwise one copy for the reference and for 
 ## Caller
 
 Use the two fitted models unchanged. On stride 16, n=32768 at O3, current should drop from 24.53 µs to 9.78 µs if the summary moves first. Snapshot should rise from 23.61 to 43.31 µs because it releases the old array. Predict the same absolute deltas for total pipeline time as a first approximation. Checked should follow current if validation stays fixed. Predict unchanged copy counts when returning both arrays. Check whether total times move less than 5% despite kernel gains. Add a dense schedule as a stress case.
+
+## Last-reference follow-up
+
+Refit only current on the original training observations with one additional coefficient for writes replacing a last reference. Predict this count as w for unique, zero for shared, limited to arrays with separately boxed elements and distinct writes. Expect a positive coefficient and a reversal for dense ownership changes. Before the new run, fix lengths 2048, 16384 and 65536 and densities 1/8, 1/2 and 1. Retain the term for time estimates only if median absolute relative error falls on the 18 new cases per level at both levels. Check 32768 at stride 8 separately for the edit study. Keep the original comparison for decision accuracy.

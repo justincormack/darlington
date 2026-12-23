@@ -100,3 +100,15 @@ python3 callers.py
 python3 releases.py
 python3 callers.py --analyse
 ```
+
+### Follow-up — does pricing last-reference writes fix the model?
+
+**Aim.** Test the explanation suggested by the dense caller reversal. Refit current on the original training data with one extra term for each overwrite of a separately boxed last reference. Predict that count as the number of writes on distinct schedules with unique input and zero otherwise. A write may be correlated with other ownership-dependent costs, so the fitted coefficient does not isolate allocator time.
+
+**Results.** The new term was 2.64 ns per such write at O1 and 2.24 ns at O3. On new lengths 2048, 16384 and 65536, strides 1, 2 and 8 and both ownership regimes, median absolute relative error for current fell from 20.7% to 1.7% at O1 and from 18.8% to 2.9% at O3. The runtime estimate passed the [predeclared test](NOTES.md).
+
+But using that estimate against the unchanged snapshot model reduced choices within 5% of the fastest from 18/18 to 9/18 at O1 and from 18/18 to 10/18 at O3. For instance, on 16384 shared dense writes the revised O3 estimate was 67.92 µs for current versus 70.61 µs for snapshot. Actual times were 66.11 and 57.53 µs. The error in the snapshot model dominated the comparison.
+
+**Conclusion.** Retain the new term for estimating current time. Do not promote the revised pair of models to a selector. A future selection experiment should predict the paired difference directly and evaluate the cost of wrong decisions.
+
+Run `python3 refine.py` for the [fresh observations](data/fresh.csv) or `python3 refine.py --analyse` for the [comparison](data/fresh-results.csv). The separate stride-8 check at 32768 elements is excluded from the above counts.

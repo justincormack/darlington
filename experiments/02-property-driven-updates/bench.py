@@ -39,14 +39,14 @@ def instrument(c):
     return c
 
 
-def build(target='measure'):
+def build(target='measure', record=None):
     sp.run(['lake','build',target], check=True)
     src = BUILD/'ir/Sparse/Core.c'
     diag = BUILD/'probe.c'
     diag.write_text(instrument(src.read_text()))
     args = shlex.split((BUILD/f'bin/{target}.rsp').read_text())
     idx = args.index(str(src)+'.o.export')
-    log = DATA/(target+'-build.txt')
+    log = DATA/((record or target)+'-build.txt')
     with log.open('w') as f:
         print(machine().rstrip(), file=f)
         print('Core.c', hashlib.sha256(src.read_bytes()).hexdigest(), file=f)

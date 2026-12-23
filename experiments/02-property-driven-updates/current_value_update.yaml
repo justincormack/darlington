@@ -57,3 +57,8 @@ caller:
   copies: experiments/02-property-driven-updates/data/pipeline.csv
   release_events: experiments/02-property-driven-updates/data/releases.csv
   caution: Unique ownership shifts last-reference element releases into the update. Dense prediction failed.
+
+timing_revision:
+  evidence: experiments/02-property-driven-updates/data/fresh-results.csv
+  extra_factor: Last-reference writes for independently boxed values on distinct schedules.
+  use: Estimate current time only. Paired selection regressed against the original snapshot model.
