@@ -186,12 +186,12 @@ Compare original and transformed source with fixed compiler settings, then vary 
 
 1. **[Lean source-to-C characterisation](experiment-01-lean-source-to-c.md).** The [first results](experiments/01-source-to-c/report.md) show large runtime improvements on some kernels. Reusing a compiled interpreter removed most of the apparent incremental build saving from specialisation. [Reproduce the measurements](experiments/01-source-to-c/method.md).
 2. **[Property-driven transformations](experiment-02-property-driven-updates.md).** [The results](experiments/02-property-driven-updates/report.md) show how moving a caller’s last read removed an array copy. The [implementation contract](experiments/02-property-driven-updates/current_value_update.yaml) separates the schedule proof from the ownership conditions that affect cost.
-3. **[Property-driven static selection](experiment-03-static-selection.md).** Use producer and caller properties to choose a single implementation before execution. Check which runtime work disappears and compare complete pipelines against unconditional reference and checked paths. Measure the cost of maintaining simple proofs.
-4. **[Efficient primitives, storage and alignment](experiment-04-efficient-primitives.md).** Compare instruction idioms and existing primitives. Revisit sparse and dense updates with unboxed storage, then test how alignment guarantees survive slicing and affect generated code.
-5. **Larger application and continuous improvement.** Choose a workload that exercises the preceding findings. Introduce workload changes and source revisions. Investigate how observations create improvement tasks and how derived implementations and evidence survive change.
+3. **[Property-driven static selection](experiment-03-static-selection.md).** The [proved wrapper](experiments/03-static-selection/report.md) compiled identically to a direct call. Removing the index list saved 23% on a dense snapshot pipeline. No fixed current-value choice cleared the 5% threshold across the mixed workload.
+4. **[Efficient primitives, storage and alignment](experiment-04-efficient-primitives.md).** The [measurements](experiments/04-efficient-primitives/report.md) show when fixed-width Lean expressions lower well and how the cost of packing or padding changes the preferred implementation. Direct packed production with native word access saved 30–37% in two update pipelines.
+5. **[Maintaining an activity grid](experiment-05-activity-grid.md).** Track per-interval sensor activity as the producer admits duplicate reports and consumers add overlapping queries and audit snapshots. Reassess the proofs, layout and static choices after each change.
 6. **Rust extension.** Repeat selected experiments using Rust implementations and appropriate cross-language specification and verification mechanisms.
 
-Keep the next two experiments small. Use performance models to propose source changes and choose between eligible implementations. Judge those choices by measured costs across the complete pipeline. Let repeated findings determine which tooling to build.
+Use performance models to propose source changes and choose between eligible implementations. Judge those choices by measured costs across the complete pipeline. Let repeated findings determine which tooling to build.
 
 ## Non-goals for the initial experiments
 

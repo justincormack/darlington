@@ -181,4 +181,4 @@ Keep the packed layout conditional on producer cost and word access.
 Carry alignment through slices only while the base guarantee holds. The
 remaining questions concern combinations in a real pipeline, particularly
 whether a direct producer can avoid the repacking cost and whether maintenance
-of range and slice proofs stays cheap as requirements change.
+of range and slice proofs stays cheap as requirements change. See the [activity grid plan](../../experiment-05-activity-grid.md).
