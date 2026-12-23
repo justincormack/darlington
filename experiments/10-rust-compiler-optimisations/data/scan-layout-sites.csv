@@ -1,0 +1,9 @@
+label,part,address,mod64,same_ops
+base-3-4,scan,0x1f740,0,1
+base-3-20,scan,0x1f750,16,1
+base-3-36,scan,0x1f760,32,1
+base-3-52,scan,0x1f770,48,1
+dense-3-4,scan,0x1f750,16,1
+dense-3-20,scan,0x1f760,32,1
+dense-3-36,scan,0x1f770,48,1
+dense-3-52,scan,0x1f780,0,1

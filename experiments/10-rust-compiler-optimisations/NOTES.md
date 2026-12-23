@@ -48,3 +48,12 @@ O3 leaves the scan scalar. Try a single step-one guard, keeping the
 fallback. Os has one shared 30-byte Copied::fold for rows and queries
 where O3 inlines the reduction. Ask whether a no-inline sum_words
 keeps O3 vectorisation but recovers some of the sharing.
+
+## 10.6
+
+Challenge base, lanes, share, split, equal and dense with equivalent
+changes to iterator spelling in all three kernels. Use the same edits
+on a combined safe version (equal plus dense). Expect to retain
+sharing, a contiguous path and separate traversals. Watch for changes
+in inlining, unrolling and placement. Test the combined source for
+interactions before freezing the final comparisons.

@@ -1,0 +1,13 @@
+label,part,address,mod64,same_ops
+base-3-4,rect,0x1e250,16,1
+base-3-20,rect,0x1e260,32,1
+base-3-36,rect,0x1e270,48,1
+base-3-52,rect,0x1e280,0,1
+share-3-4,rect,0x1e2c0,0,1
+share-3-4,words,0x1ff10,16,1
+share-3-20,rect,0x1e2d0,16,1
+share-3-20,words,0x1ff20,32,1
+share-3-36,rect,0x1e2e0,32,1
+share-3-36,words,0x1ff30,48,1
+share-3-52,rect,0x1e2f0,48,1
+share-3-52,words,0x1ff40,0,1

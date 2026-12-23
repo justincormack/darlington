@@ -6,6 +6,8 @@ from signs import functions,part
 placements={'sum':('3',['base','scalar','lanes','pairs'],['rect'])}
 placements['split']=('3',['base','split'],['apply','once','validate'])
 placements['equal']=('3',['split','equal'],['apply'])
+placements['scan']=('3',['base','dense'],['scan'])
+placements['size']=('3',['base','share'],['rect','words'])
 placements['bounds']=('3',['equal','checked','assume'],['apply','helper'])
 placements['release']=('release',['base','split'],['apply','once'])
 jobs['release']=jobs['split']

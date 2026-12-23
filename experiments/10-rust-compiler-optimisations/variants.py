@@ -36,5 +36,22 @@ def change(d,variant):
                     if !seen[i]''')
         arm='            Message::External(parts) => return apply_words(&mut self.0, *parts),'
         f.write_text(text[:start]+arm+text[end:]+'\n'+helper)
+    elif variant=='dense':
+        f=src/'idiomatic.rs'
+        old='    for row in cells.chunks_exact_mut(width) {'
+        text=f.read_text()
+        assert text.count(old)==1
+        f.write_text(text.replace(old,"""    if step == 1 {
+        for row in cells.chunks_exact_mut(width) {
+            for x in row {
+                *x = x.saturating_add(1);
+            }
+        }
+        return;
+    }
+"""+old))
+    elif variant=='share':
+        f=src/'reduction.rs'
+        f.write_text(f.read_text().replace('#[inline]', '#[inline(never)]',1))
     else:
         raise ValueError(variant)

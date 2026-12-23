@@ -259,3 +259,53 @@ whole-stream saving is small even on this update-heavy mix. Keep
 equal as a safe candidate for the edit test. Neither the maintenance
 obligation of assume nor a general validated-index library looks
 justified for this grid.
+
+## 10.5 — Scheduled scans and code size
+
+**Aim.** Test a new stride-one specialisation alongside a size decision
+suggested by Os. Run prepare and evidence for `scan`, measure and layout
+for both `scan` and `size`, then `python3 size.py`. Both source changes
+are in [variants.py](variants.py).
+
+**Dense.** Check step once and iterate each complete row directly for
+one. The original fallback remains. The caller handles zero. This
+preserves the same row order, final partial-row policy and saturating
+increment. [Tests](data/scan-tests.csv) include changing strides, zero,
+oversized strides and saturation.
+
+At O3 scan starts with a guard at 1f76b. The contiguous body unrolls
+by four and uses scalar inc/cmove. [Signals](data/scan-signals.csv)
+show seven scalar saturating sites including the fallback and zero
+vector saturating sites. Disabling loop vectorisation leaves the same
+counts and 588-byte scan, up from 275. [Remarks](data/dense-remarks.txt)
+include cost-model refusals in slice iteration and trip-count problems
+in the fallback. The slice locations alone cannot uniquely identify
+the loop. Whole linked text grows by 304 bytes.
+
+At width 4095 [O3 update time](data/scan-cells.csv) fell from 70.9
+to 35.5 µs for step one and from 33.0 to 21.0 for steps 0,1,4,1,255,2.
+Across [placements](data/scan-layout-cells.csv) step-one update ratios
+at widths 769 and 4095 were 0.408–0.503, with stream ratios 0.603–0.749.
+At step four the update ranged from 0.925 to 1.083. Even the zero-step
+stream ranged from 0.860 to 1.181. Treat the fallback cost as unresolved.
+Retain the one guard and test its contribution to the full mix.
+
+**Share.** At Os the rectangle and row helper call the same 30-byte
+Copied::fold. At O3 both inline the reduction. Set `#[inline(never)]`
+on sum_words to reconstruct sharing. The O3 rectangle drops from
+1,125 to 728 bytes. Its four packed adds move into a single 125-byte
+sum_words. A check limited to the rectangle would report a false loss.
+[Named functions](data/size-functions.csv) including row helpers shrink
+from 1,577 to 1,221 bytes. Whole text shrinks by 368 bytes to 279,235.
+At Os an extra wrapper leaves whole text unchanged. Ordinary release
+inlines row helpers elsewhere, so use its whole-text saving of 336 bytes.
+
+The [O3 stream ratio](data/size-mix.csv) of 0.767 reversed under a
+[placement change](data/size-layout-mix.csv), ranging from 0.766 to
+1.372. The slow query moved from the original to the shared version
+with unchanged instructions within each. The Os ratio was 1.002.
+
+**Conclusion.** Ordinary source expresses a useful stride specialisation
+without SIMD. The size decision is recoverable with a hint. Keep the
+hint as an edit test for sharing. Its modest size benefit and volatile
+timings give no reason to require that boundary in the application.

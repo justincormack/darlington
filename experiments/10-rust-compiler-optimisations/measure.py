@@ -22,6 +22,12 @@ groups={
 groups['sum']['both']=['base','lanes','pairs']
 
 
+jobs['scan']=[('early',w,s,'scan',0,0,'even') for w,s in
+              [(4095,1),(769,1),(4095,4),(4095,16),(127,255),(4095,0)]]
+jobs['scan'].append(('early',4095,0,'vary',0,0,'even'))
+jobs['size']=jobs['sum']
+groups['scan']={p:['base','dense'] for p in ['1','3','s','release','novec']}
+groups['size']={p:['base','share'] for p in ['3','s','release']}
 jobs['bounds']=jobs['split']
 groups['bounds']={p:['equal','checked','assume'] for p in ['1','3','release']}
 jobs['equal']=jobs['split']
@@ -34,6 +40,9 @@ def names(stage):
 @cache
 def wire(k):
     caller,w,s,mode,q,left,split=k
+    if mode=='vary':
+        raw=[bytes([x]) for x in [0,1,4,1,255,2]]
+        return ''.join(b.hex()+'\n' for b in raw).encode(),bench.verify.trace(w,raw,q,left,caller=='audit')[2]
     return packets(w,s,mode,split),expected(k)
 
 

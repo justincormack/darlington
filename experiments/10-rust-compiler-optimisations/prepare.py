@@ -2,6 +2,7 @@ from matrix import PROFILES, batch, sys
 from signs import signals
 
 stages={
+    'scan': [('dense',PROFILES),('share',PROFILES[:-1])],
     'bounds': [(v,PROFILES[:-1]) for v in ['checked','assume']],
     'equal': [('equal',PROFILES[:-1])],
     'split': [('visit',['1','3','release']),('split',PROFILES[:-1])],

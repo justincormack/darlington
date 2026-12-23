@@ -1,0 +1,16 @@
+note: <crate>/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop
+note: <crate>/src/idiomatic.rs:35:5 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified
+note: <crate>/src/idiomatic.rs:35:5 loop-vectorize (analysis): loop not vectorized: Cannot vectorize early exit loop
+note: <crate>/src/idiomatic.rs:35:5 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations
+note: <crate>/src/idiomatic.rs:35:5 loop-vectorize (missed): loop not vectorized
+note: <crate>/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop
+note: <crate>/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified
+note: <crate>/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: Cannot vectorize uncountable loop
+note: <crate>/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations
+note: <crate>/src/idiomatic.rs:26:18 loop-vectorize (missed): loop not vectorized
+note: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:180:28 loop-vectorize (missed): the cost-model indicates that vectorization is not beneficial
+note: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:180:28 loop-vectorize (missed): the cost-model indicates that interleaving is not beneficial
+note: <crate>/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator
+note: <crate>/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized
+note: <crate>/src/lib.rs:77:5 loop-vectorize (missed): the cost-model indicates that vectorization is not beneficial
+note: <crate>/src/lib.rs:77:5 loop-vectorize (missed): the cost-model indicates that interleaving is not beneficial
