@@ -41,3 +41,19 @@ columns. Their top row cycles through 0, 1 and 2. The scheduled producer
 knows row boundaries, so keep padded current for early and padded snapshot
 for required, including conversion. Expect a loop benefit at zero and a
 loss at one. Check external inputs for correctness with the new consumers.
+
+## Revision 3 and held-out decisions
+
+Keep the pre-update grids for intervals 0 and 2 through all six intervals.
+Read all their rows after processing, then release both. Compare with a
+matched early caller in the same build. Use the same query matrix as
+revision 2. Predict two copies on audit current and six on snapshot.
+Choose tight current for scheduled inputs and tight snapshot for external
+inputs, including when converted. This trades speculative alignment gains
+for simpler ID processing and no padding. The decision stays fixed across
+widths, densities, columns and query counts.
+
+On the reserved tuples above use both starting columns. Score scheduled
+and mixed external producers separately for both audit and early. Do not
+tune on these results. Repeat the external development controls on the
+final binary because revision 1 had no CPU contention log.

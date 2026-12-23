@@ -1,0 +1,161 @@
+layout,kind,caller,width,stride,mode,queries,left,copies,aligned,general,residues,row_visits
+box,snapshot,early,512,1,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,512,1,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,512,16,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,512,16,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,4095,1,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,4095,1,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,4095,16,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,early,4095,16,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,512,1,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,512,1,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,512,16,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,512,16,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,4095,1,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,4095,1,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,4095,16,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,snapshot,required,4095,16,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,512,1,distinct,0,0,0,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,512,1,mixed,0,0,2,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,512,16,distinct,0,0,0,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,512,16,mixed,0,0,2,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,4095,1,distinct,0,0,0,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,4095,1,mixed,0,0,2,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,4095,16,distinct,0,0,0,0,0,,0 0 0 0 0 0 0 0
+box,checked,early,4095,16,mixed,0,0,2,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,512,1,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,512,1,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,512,16,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,512,16,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,4095,1,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,4095,1,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,4095,16,distinct,0,0,6,0,0,,0 0 0 0 0 0 0 0
+box,checked,required,4095,16,mixed,0,0,4,0,0,,0 0 0 0 0 0 0 0
+tight,snapshot,early,512,1,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,512,1,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,512,16,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,512,16,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,4095,1,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,4095,1,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,4095,16,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,early,4095,16,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,512,1,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,512,1,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,512,16,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,512,16,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,4095,1,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,4095,1,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,4095,16,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,snapshot,required,4095,16,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,early,512,1,distinct,0,0,0,0,48,8,6 6 6 6 6 6 6 6
+tight,checked,early,512,1,mixed,0,0,2,0,48,8 8 8,6 6 6 6 6 6 6 6
+tight,checked,early,512,16,distinct,0,0,0,0,48,8,6 6 6 6 6 6 6 6
+tight,checked,early,512,16,mixed,0,0,2,0,48,8 8 8,6 6 6 6 6 6 6 6
+tight,checked,early,4095,1,distinct,0,0,0,24,24,8,6 6 6 6 6 6 6 6
+tight,checked,early,4095,1,mixed,0,0,2,24,24,8 8 8,6 6 6 6 6 6 6 6
+tight,checked,early,4095,16,distinct,0,0,0,24,24,8,6 6 6 6 6 6 6 6
+tight,checked,early,4095,16,mixed,0,0,2,24,24,8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,512,1,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,512,1,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,512,16,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,512,16,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,4095,1,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,4095,1,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,4095,16,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+tight,checked,required,4095,16,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+pad,snapshot,early,512,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,512,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,512,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,512,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,4095,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,4095,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,4095,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,early,4095,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,512,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,512,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,512,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,512,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,4095,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,4095,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,4095,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,snapshot,required,4095,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,early,512,1,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+pad,checked,early,512,1,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+pad,checked,early,512,16,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+pad,checked,early,512,16,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+pad,checked,early,4095,1,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+pad,checked,early,4095,1,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+pad,checked,early,4095,16,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+pad,checked,early,4095,16,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,512,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,512,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,512,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,512,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,4095,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,4095,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,4095,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+pad,checked,required,4095,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packTight,snapshot,early,512,1,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,512,1,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,512,16,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,512,16,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,4095,1,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,4095,1,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,4095,16,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,early,4095,16,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,512,1,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,512,1,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,512,16,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,512,16,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,4095,1,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,4095,1,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,4095,16,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,snapshot,required,4095,16,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,early,512,1,distinct,0,0,0,0,48,8,6 6 6 6 6 6 6 6
+packTight,checked,early,512,1,mixed,0,0,2,0,48,8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,early,512,16,distinct,0,0,0,0,48,8,6 6 6 6 6 6 6 6
+packTight,checked,early,512,16,mixed,0,0,2,0,48,8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,early,4095,1,distinct,0,0,0,24,24,8,6 6 6 6 6 6 6 6
+packTight,checked,early,4095,1,mixed,0,0,2,24,24,8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,early,4095,16,distinct,0,0,0,24,24,8,6 6 6 6 6 6 6 6
+packTight,checked,early,4095,16,mixed,0,0,2,24,24,8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,512,1,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,512,1,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,512,16,distinct,0,0,6,0,48,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,512,16,mixed,0,0,4,0,48,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,4095,1,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,4095,1,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,4095,16,distinct,0,0,6,24,24,8 8 8 8 8 8 8,6 6 6 6 6 6 6 6
+packTight,checked,required,4095,16,mixed,0,0,4,24,24,8 8 8 8 8,6 6 6 6 6 6 6 6
+packPad,snapshot,early,512,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,512,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,512,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,512,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,4095,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,4095,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,4095,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,early,4095,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,512,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,512,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,512,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,512,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,4095,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,4095,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,4095,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,snapshot,required,4095,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,early,512,1,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+packPad,checked,early,512,1,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,early,512,16,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+packPad,checked,early,512,16,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,early,4095,1,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+packPad,checked,early,4095,1,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,early,4095,16,distinct,0,0,0,48,0,0,6 6 6 6 6 6 6 6
+packPad,checked,early,4095,16,mixed,0,0,2,48,0,0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,512,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,512,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,512,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,512,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,4095,1,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,4095,1,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,4095,16,distinct,0,0,6,48,0,0 0 0 0 0 0 0,6 6 6 6 6 6 6 6
+packPad,checked,required,4095,16,mixed,0,0,4,48,0,0 0 0 0 0,6 6 6 6 6 6 6 6

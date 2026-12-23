@@ -42,7 +42,7 @@ def build(stage):
     shutil.copytree(HERE.parent/'02-property-driven-updates/Sparse',P/'Sparse',dirs_exist_ok=True)
     shutil.copy(HERE.parent/'03-static-selection/Range.lean',P/'Sparse')
     shutil.copy(HERE.parent/'04-efficient-primitives/Slices.lean',P)
-    for f in ['Rectangles.lean','lakefile.toml','Grid.lean','Reports.lean','words.c']:
+    for f in ['History.lean','Rectangles.lean','lakefile.toml','Grid.lean','Reports.lean','words.c']:
         shutil.copy(HERE/f,P)
     shutil.copy(HERE.parent/'04-efficient-primitives/reduce.c',P)
     src = layout('Box',BOX)+'\n'+layout('Packed',PACKED)
@@ -81,18 +81,29 @@ def build(stage):
 LAYOUTS = ['box','tight','pad','packTight','packPad']
 DEV = [(w,s) for w in (512,4095) for s in (1,16)]
 KEYS = 'layout kind caller width stride mode queries left'
-SCOPES = ['total','setup','update','report','query','release']
+SCOPES = ['total','setup','update','report','query','archive','release']
+
+
+HELD = [(1023,7,3),(2048,3,5),(3073,11,2)]
+STAGES = ['baseline','external','queries','audit','replay','held-scan','held-mixed']
 
 
 def jobs(stage):
+    external = stage in ['external','replay','held-mixed']
+    audit = stage=='audit' or stage.startswith('held')
+    modes = ['distinct','mixed'] if external else ['scan']
+    if stage.startswith('held'):
+        work = HELD
+        modes = [stage.split('-')[1]]
+    else:
+        work = [(w,s,q) for w,s in DEV for q in ([1,8] if stage in ['queries','audit'] else [0])]
     for layout in LAYOUTS:
-        for kind in ['snapshot','checked' if stage=='external' else 'current']:
-            for caller in ['early','required']:
-                for w,s in DEV:
-                    for mode in (['distinct','mixed'] if stage=='external' else ['scan']):
-                        for q in ([1,8] if stage=='queries' else [0]):
-                            for left in ([0,1] if q else [0]):
-                                yield (layout,kind,caller,str(w),str(s),mode,str(q),str(left))
+        for kind in ['snapshot','checked' if external else 'current']:
+            for caller in ['early','audit' if audit else 'required']:
+                for w,s,q in work:
+                    for mode in modes:
+                        for left in ([0,1] if q else [0]):
+                            yield (layout,kind,caller,str(w),str(s),mode,str(q),str(left))
 
 
 def run(stage):
@@ -105,7 +116,7 @@ def run(stage):
         for w,s in [(1,1),(7,0),(17,16)]:
             tests.add((*key[:3],str(w),str(s),*key[5:]))
     tests.update(jobs('baseline'))
-    if stage=='queries':
+    if stage in ('audit','queries'):
         tests.update((*key[:6],'8','1') for key in jobs('external') if key[3]=='512')
     for key in sorted(tests):
         assert output(exe,*key,'test').strip()=='pass',key
@@ -116,8 +127,8 @@ def run(stage):
         obs = output(P/'probe',*key,'0').split()
         copies = obs.count('copy')
         expected = 4 if mode=='mixed' else 6
-        if kind!='snapshot' and caller=='early':
-            expected = 2 if mode=='mixed' else 0
+        if kind!='snapshot' and caller!='required':
+            expected = (2 if mode=='mixed' else 0) + (2 if caller=='audit' else 0)
         assert copies==expected,(key,copies)
         bases = [x[4:] for x in obs if x.startswith('base')]
         if layout in ('pad','packPad'):
@@ -129,7 +140,7 @@ def run(stage):
         for i in hits+misses:
             counts[i//pitch] += 1
         if layout!='box':
-            expected = [6]*8
+            expected = [8 if caller=='audit' else 6]*8
             for t in range(6):
                 for j in range(int(q)):
                     for r in range(6):
@@ -138,7 +149,7 @@ def run(stage):
             if layout in ('pad','packPad'):
                 assert len(misses)==int(left)*36*int(q)
         events.append([*key,copies,len(hits),len(misses),' '.join(bases),' '.join(map(str,counts))])
-        assert checks.setdefault(key[3:],int(obs[-1]))==int(obs[-1])
+        assert checks.setdefault((caller=='audit',*key[3:]),int(obs[-1]))==int(obs[-1])
     save(stage+'-probe',KEYS+' copies aligned general residues row_visits',events)
     def ticks():
         return {line.split()[0]:list(map(int,line.split()[1:9])) for line in Path("/proc/stat").read_text().splitlines() if line.startswith("cpu")}
@@ -151,7 +162,7 @@ def run(stage):
             w,s,mode = key[3:6]
             reps = 12 if int(w)<1500 else 4
             v = list(map(int,output(exe,*key,str(reps)).split()))
-            assert v[-1]==reps*checks[key[3:]] % (1<<64),(key,v)
+            assert v[-1]==reps*checks[key[2]=='audit',*key[3:]] % (1<<64),(key,v)
             rows.append([*key,r,reps,*v])
     cpu = []
     for core,end in ticks().items():
@@ -170,19 +181,24 @@ def ratio(x,y):
 def analyse(stage):
     runs = defaultdict(list)
     with (DATA/(stage+'.csv')).open() as f:
-        for d in csv.DictReader(f):
-            key = tuple(d[k] for k in KEYS.split())
+        reader = csv.DictReader(f)
+        # Earlier commits had fewer dimensions and clock boundaries.
+        fields = reader.fieldnames
+        dims = fields[:fields.index('round')]
+        scopes = fields[fields.index('reps')+1:-1]
+        for d in reader:
+            key = tuple(d[k] for k in dims)
             assert int(d['round'])==len(runs[key,'total'])
-            for scope in SCOPES:
+            for scope in scopes:
                 runs[key,scope].append(int(d[scope])/int(d['reps']))
-    cases = list(jobs(stage))
-    assert len(runs)==len(cases)*len(SCOPES)
+    cases = [case[:len(dims)] for case in jobs(stage)]
+    assert len(runs)==len(cases)*len(scopes)
     rows = []
     for k in cases:
-        stats = [median(runs[k,scope][5:]) for scope in SCOPES]
+        stats = [median(runs[k,scope][5:]) for scope in scopes]
         base = ('box','snapshot',*k[2:])
         rows.append([*k,*stats,*ratio(runs[k,'total'][5:],runs[base,'total'][5:])])
-    save(stage+'-summary',KEYS+' '+' '.join(SCOPES)+' vs_box_snapshot lo hi',rows)
+    save(stage+'-summary',' '.join(dims+scopes)+' vs_box_snapshot lo hi',rows)
     for_mix = defaultdict(dict)
     for key in cases:
         layout,kind,caller,*cell = key
@@ -196,6 +212,9 @@ def analyse(stage):
         times = {k:mean(map(median,v)) for k,v in group.items()}
         best = min(times,key=times.get)
         chosen = ('pad' if source=='direct' else 'packPad','current' if caller=='early' and stage!='external' else 'snapshot')
+        if stage in ['audit','replay','held-scan','held-mixed']:
+            chosen = ('tight' if source=='direct' else 'packTight',
+                      'snapshot' if stage in ('held-mixed','replay') else 'current')
         def mix(k):
             return [mean(samples) for samples in zip(*group[k],strict=True)]
         ref = ('box','snapshot')
@@ -209,6 +228,8 @@ def analyse(stage):
 
 if __name__=='__main__':
     stage = sys.argv[1]
+    if stage not in STAGES:
+        raise SystemExit('expected one of '+', '.join(STAGES))
     if '--analyse' not in sys.argv:
         run(stage)
     analyse(stage)

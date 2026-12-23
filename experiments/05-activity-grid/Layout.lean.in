@@ -49,6 +49,14 @@ abbrev Store := TYPE
     for j in [:c.w] do
       unless readCell a (r*c.pitch+j) == e.cells[r*c.w+j]! do throw (IO.userError "NAME cell")
 
+@[noinline] def verifySaved (previous : @& Store) (c : Config) (t : Nat)
+    (oracle : Array Expected) (sums : Values) : IO Unit := do
+  let cells := if t==0 then boxed (c.rows*c.w) else oracle[t-1]!.cells
+  let mut expected := #[]
+  for r in [:c.rows] do
+    expected := expected.push ((cells.extract (r*c.w) ((r+1)*c.w)).foldl (· + ·) 0)
+  verify previous c true sums ⟨true,cells,expected⟩
+
 -- The downstream consumer requests a sample of the previous state.
 @[noinline] def sample (a : @& Store) (i : Nat) := readCell a i
 
@@ -61,9 +69,11 @@ abbrev Store := TYPE
   let mut report := 0
   let mut query := 0
   let mut digest : UInt64 := 0
+  let mut saved : Array (Nat × Store) := #[]
   for t in [:frames.size] do
     let i := (t%c.rows)*c.pitch+c.w-1
     let start ← IO.monoNanosNow
+    if c.audit && (t == 0 || t == 2) then saved := saved.push (t,a)
     let (ok,b,old) ← if c.keep then do
         let (ok,b) := applyReport a c frames[t]!
         let v := sample a i
@@ -85,8 +95,18 @@ abbrev Store := TYPE
     update := update + (mid-start)
     report := report + (qstart-mid) + (stop-qend)
     query := query + (qend-qstart)
+  let inspect ← IO.monoNanosNow
+  if !oracle.isEmpty then
+    unless saved.map Prod.fst == (if c.audit then #[0,2] else #[]) do
+      throw (IO.userError "audit selection")
+  for (t,previous) in saved do
+    let sums := totals previous c
+    if !oracle.isEmpty then
+      verifySaved previous c t oracle sums
+    digest := sums.foldl (fun h x => h*31+x) digest
   let last ← IO.monoNanosNow
+  dropGrid saved
   dropGrid a
   let done ← IO.monoNanosNow
-  return ⟨ready-begin,update,report,query,done-last,digest⟩
+  return ⟨ready-begin,update,report,query,last-inspect,done-last,digest⟩
 end NAME

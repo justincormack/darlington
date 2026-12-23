@@ -1,5 +1,5 @@
 name = "activity"
-defaultTargets = ["service"]
+defaultTargets = ["service", "History"]
 [[lean_lib]]
 name = "Sparse"
 [[lean_lib]]
@@ -10,6 +10,8 @@ name = "Reports"
 name = "Slices"
 [[lean_lib]]
 name = "Rectangles"
+[[lean_lib]]
+name = "History"
 [[lean_exe]]
 name = "service"
 root = "Main"

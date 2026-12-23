@@ -192,3 +192,54 @@ This experiment does not identify the exact microarchitectural cause.
 column one as a negative control. Both ratios there are within 1% of one.
 The speed difference in Experiment 04 also needs a placement control before
 attributing it to data alignment. Prefer tight storage for the mixed workload.
+
+## Revision 3 — Keep selected originals for audit
+
+Can current still save copies when some originals must survive later writes?
+We retained the pre-update grids for intervals 0 and 2, read all their row
+totals after interval 5, then released both. The early control ran in the
+same binary. [History.lean](History.lean) lifts scanCorrect to arbitrary
+lists of scheduled strides and retention flags, including empty intervals.
+It needed preservation of size between steps. The theorem covers archived
+and final boxed values. Native ownership and delayed sampling remain
+empirical. All 720 differential streams passed. Tests check each archived
+cell and row sum after the intervening updates.
+
+Run `python3 run.py audit` and `python3 lifetime.py`. The [probes](data/audit-probe.csv)
+caught two unexpected behaviours during development.
+
+* Importing the executable history model made Lean reuse a specialised scan
+  in History.c. Our instrumentation of Main.c then missed boxed copies.
+  History is now an independent default Lake target, checked with each
+  build. The runner checks exact event counts for every sampled policy.
+* Computing the expected initial grid inside the audit test reused the
+  producer's boxed value. Even with tests disabled, IR incremented its
+  reference count before the loop and passed it to the later archive
+  consumer. [Reconstructing the pilot](lifetime.py) gives one copy for
+  early current across both widths and strides. A separate noinline
+  verifySaved removes it. See [paired events](data/lifetime.csv) and
+  compare Pilot.ir with Main.ir.
+
+| Scheduled mix | Early µs | Audited µs | Copies early / audited |
+| --- | ---: | ---: | ---: |
+| Boxed snapshot | 1104 | 1181 | 6 / 6 |
+| Tight current | 321 | 330 | 0 / 2 |
+| Checkpoint to tight current | 425 | 440 | 0 / 2 |
+
+Tight current ranked first in all four [decisions](data/audit-decisions.csv).
+The audited direct ratio to boxed snapshot was 0.280 [0.278, 0.284].
+Tight snapshot was only 12 µs slower on average. At width 4095, stride
+16, eight column-zero queries, two copies added 524,160 payload bytes.
+Tight current update time rose from 38 to 49 µs, reading the archive
+took 6.2 µs and final disposal took 0.09 µs. Most of the gain over boxed
+storage survives selective retention.
+
+[Cached builds](data/audit-build.csv) took 135 ms median.
+[Raw streams](data/audit.csv), [CPU](data/audit-cpu.csv),
+[phase times](data/audit-summary.csv) and [mix](data/audit-mix.csv)
+include the audit consumer. We also ran `python3 run.py replay` to repeat
+revision 1 with the new binary, zero queries and [CPU logging](data/replay-cpu.csv).
+All 360 differential streams passed. On the [repeated external mix](data/replay-mix.csv)
+direct early tight snapshot took 509 µs against 599 µs checked and 868 µs
+boxed snapshot. Tight snapshot still [won all four comparisons](data/replay-decisions.csv).
+The revision 1 ordering survived the change in load and linked code.

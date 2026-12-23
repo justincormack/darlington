@@ -18,6 +18,7 @@ structure Config where
   convert : Bool
   fast : Bool
   keep : Bool
+  audit : Bool
   queries : Nat
   left : Nat
 
@@ -73,6 +74,7 @@ structure Sample where
   update : Nat
   report : Nat
   query : Nat
+  archive : Nat
   release : Nat
   digest : UInt64
 
@@ -83,7 +85,7 @@ def main (args : List String) : IO Unit := do
   let w := width.toNat!
   unless w > 0 && w ≤ 65536 && stride.toNat! ≤ 255 && left.toNat! ≤ 1 do throw (IO.userError "shape")
   let c : Config := ⟨w,8,layout=="pad" || layout=="packPad",layout.startsWith "pack",
-                     kind != "snapshot",caller=="required",queries.toNat!,left.toNat!⟩
+                     kind != "snapshot",caller=="required",caller=="audit",queries.toNat!,left.toNat!⟩
   let wire := inputs w c.rows stride.toNat! mode
   let run := if layout=="box" then Box.service else Packed.service
   if reps=="test" then
@@ -96,6 +98,7 @@ def main (args : List String) : IO Unit := do
   let mut update := 0
   let mut report := 0
   let mut query := 0
+  let mut archive := 0
   let mut release := 0
   let mut digest : UInt64 := 0
   let n := reps.toNat!
@@ -109,6 +112,7 @@ def main (args : List String) : IO Unit := do
       update := update + x.update
       report := report + x.report
       query := query + x.query
+      archive := archive + x.archive
       release := release + x.release
       digest := digest+x.digest
-  IO.println s!"{total} {start} {update} {report} {query} {release} {digest}"
+  IO.println s!"{total} {start} {update} {report} {query} {archive} {release} {digest}"
