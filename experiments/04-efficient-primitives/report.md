@@ -53,3 +53,61 @@ failed until both UInt64 bounds were given to omega. Discovery time was
 unmetered. Dynamic rotation, spread/count and the product decomposition have
 differential evidence only. The library CLZ theorem covers its own rewrite.
 None of these proofs covers Clang or the ABI.
+
+## 2. Can changing storage remove the dense reversal?
+
+Predict that a flat payload will remove the expense of releasing overwritten
+elements. Byte assembly might consume the saving. Run `python3 storage.py`
+here, or add `--analyse` for existing [samples](data/storage.csv).
+[Template](Layout.lean.in), [driver](Storage.lean.in), [codec](Codec.lean),
+[native control](access.c), [builds](data/storage-build.csv),
+[probes](data/storage-copies.csv) and [paired ratios](data/storage-summary.csv)
+use the same machine and sampling rule as Experiment 03. The scratch directory
+contains Storage.lean, Storage.ir, Storage.c and storageO3-l_*_current.asm.
+
+Init and lean.h expose scalar byte and float arrays. We found no corresponding
+UInt64Array. ByteArray.toUInt64LE! expects a whole eight-byte input. FloatArray
+with ofBits/toBits looked attractive but **failed**. At index zero the input
+0xffffffffffffffff read back as 0x7ff8000000000000, a canonical NaN, and the
+increment failed to wrap. The runner preserves this [counterexample](data/float-counterexample.txt)
+and excludes Bits from performance claims.
+
+For 32,768 words we used Experiment 03's positive strides and range loop shape,
+the same LCG and polynomial digest, and a common runtime harness with the choice
+outside each traversal. Both arrays remain live through both summaries when
+required. The consuming dispose call marks final release. Earlier deaths are
+charged where they occur, including conversion and snapshot release. The total
+starts at production and ends after disposal. Each batch checks both digests.
+Separate tests cover empty, first, last, wraparound, neighbours and original
+preservation. [Proofs](CodecProof.lean) establish the eight-byte expression's
+round trip and final byte bound. The schedule still requires distinct in-bounds
+indices. The array loops and external ABI have test coverage only.
+
+| Early current | Build µs | Summaries µs | Release µs | Sparse update / total µs | Dense update / total µs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Boxed | 270 | 59 | 76 | 12 / 425 | 179 / 586 |
+| Lean bytes | 457 | 361 | 0.06 | 20 / 841 | 315 / 1141 |
+| Native words | 210 | 85 | 0.05 | 4.6 / 296 | 73 / 369 |
+| Convert then native | 381 | 80 | 0.07 | 4.6 / 468 | 73 / 534 |
+
+First three columns use dense medians. With current and a required original,
+dense boxed update drops from 179 to 115 µs and final release rises to 147 µs.
+Native packed update goes from 73 to 77 µs. The reversal disappears. Across
+all three layouts the first shared write takes the copy path once, moving
+262,144 payload bytes by size. Early current takes it zero times. Boxed stores
+add a UInt64 constructor per word (8 bytes of value plus header, beyond the
+8-byte pointer slot), retain elements on copying and decrement the replaced
+value. Packed copies contain only data. These are layout counts, excluding
+allocator rounding. The packed loops have no small-object allocator call.
+Ordinary byte writes still have eight set sites with bounds and exclusivity
+checks. The native path uses checked word offsets, memcpy and runtime
+copy-on-write, with a unique preallocated append requirement. It assumes
+little-endian hardware. No typed or aligned pointer is required.
+
+Direct native production gives total ratios of 0.699 [0.684, 0.718] sparse
+and 0.632 [0.607, 0.641] dense versus boxed. Packing an existing array changes
+these to 1.100 and 0.911. Changing current to snapshot on direct native inputs
+has little whole-pipeline effect. Prefer a packed producer when efficient word
+access is available. Allocation, locality and instruction changes co-vary,
+so the ratios do not isolate destruction alone. Next test a contiguous
+reduction over these bytes before imposing an alignment requirement.

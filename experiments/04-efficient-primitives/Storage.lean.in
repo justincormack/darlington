@@ -1,0 +1,48 @@
+import Codec
+
+@[extern "dispose"] opaque dispose {α : Type} (xs : α) : IO Unit
+structure Sample where
+  total : Nat
+  build : Nat
+  update : Nat
+  consume : Nat
+  release : Nat
+  old : UInt64
+  new : UInt64
+  deriving Inhabited
+
+LAYOUTS
+
+def main (args : List String) : IO Unit := do
+  if args == ["bits"] then return ← Bits.check
+  if args == ["test"] then
+    Box.check
+    Bytes.check
+    Native.check
+    return
+  let [kind,n,s,count,caller,fn,source] := args | throw (IO.userError "args")
+  let reps := count.toNat!
+  let trial := match kind with
+    | "Box" => Box.trial
+    | "Bytes" => Bytes.trial
+    | "Bits" => Bits.trial
+    | "Native" => Native.trial
+    | _ => Box.trial
+  let mut total := 0
+  let mut build := 0
+  let mut update := 0
+  let mut consume := 0
+  let mut release := 0
+  let mut a : UInt64 := 0
+  let mut b : UInt64 := 0
+  for i in [:reps+3] do
+    let r ← trial n.toNat! s.toNat! (i.toUInt64+42) (source=="pack") (caller=="early") (fn=="current")
+    if i >= 3 then
+      total := total+r.total
+      build := build+r.build
+      update := update+r.update
+      consume := consume+r.consume
+      release := release+r.release
+    a := a+r.old
+    b := b+r.new
+  IO.println s!"{total} {build} {update} {consume} {release} {a} {b}"

@@ -1,0 +1,73 @@
+namespace NAME
+abbrev Store := TYPE
+
+@[inline] def make (n : Nat) : Store := MAKE
+@[inline] def add (xs : Store) (x : UInt64) : Store := PUSH
+@[inline] def get (xs : Store) (i : Nat) : UInt64 := READ
+@[inline] def put (xs : Store) (i : Nat) (x : UInt64) : Store := WRITE
+@[inline] def length (xs : Store) := LEN
+
+@[noinline] def prepare (n : Nat) (seed : UInt64) : Store := Id.run do
+  let mut state := seed
+  let mut xs := make n
+  for _ in [:n] do
+    state := state * 6364136223846793005 + 1442695040888963407
+    xs := add xs state
+  return xs
+
+@[noinline] def convert (xs : Array UInt64) : Store :=
+  xs.foldl add (make xs.size)
+
+@[noinline] def summary (xs : @& Store) : UInt64 := Id.run do
+  let mut h := 0
+  for i in [:length xs] do h := h*31 + get xs i
+  return h
+
+@[noinline] def snapshot (original out : Store) (i step : Nat) : Nat → Store
+  | 0 => out
+  | n+1 => snapshot original (put out i (get original i + 1)) (i+step) step n
+
+@[noinline] def current (out : Store) (i step : Nat) : Nat → Store
+  | 0 => out
+  | n+1 => current (put out i (get out i + 1)) (i+step) step n
+
+def check : IO Unit := do
+  let input : Array UInt64 := #[0xffffffffffffffff,0x7ff0000000000001,0,0x8000000000000000,
+    0x123456789abcdef0,0x7ff8000000001234,0xffffffffffffffff]
+  let xs := convert input
+  unless length (current (make 0) 0 1 0) == 0 && length xs == input.size do throw (IO.userError "size")
+  for s in [1,2,6,16] do
+    let count := (input.size+s-1)/s
+    let a := current xs 0 s count
+    let b := snapshot xs xs 0 s count
+    for i in [:input.size] do
+      let v := input[i]! + (if i%s == 0 then 1 else 0)
+      unless get xs i == input[i]! && get a i == v && get b i == v do
+        throw (IO.userError s!"NAME mismatch {i} {input[i]!} {get xs i} {get a i} {get b i}")
+
+@[noinline] def trial (n step : Nat) (seed : UInt64) (pack early fast : Bool) : IO Sample := do
+  let start ← IO.monoNanosNow
+  let xs := if pack then convert (Box.prepare n seed) else prepare n seed
+  let count := (n+step-1)/step
+  let t1 ← IO.monoNanosNow
+  if early then
+    let h := summary xs
+    let t2 ← IO.monoNanosNow
+    let out := if fast then current xs 0 step count else snapshot xs xs 0 step count
+    let t3 ← IO.monoNanosNow
+    let k := summary out
+    let t4 ← IO.monoNanosNow
+    dispose out
+    let stop ← IO.monoNanosNow
+    return ⟨stop-start,t1-start,t3-t2,(t2-t1)+(t4-t3),stop-t4,h,k⟩
+  else
+    let out := if fast then current xs 0 step count else snapshot xs xs 0 step count
+    let t2 ← IO.monoNanosNow
+    let h := summary xs
+    let k := summary out
+    let t3 ← IO.monoNanosNow
+    dispose xs
+    dispose out
+    let stop ← IO.monoNanosNow
+    return ⟨stop-start,t1-start,t2-t1,t3-t2,stop-t3,h,k⟩
+end NAME
