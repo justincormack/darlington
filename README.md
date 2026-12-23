@@ -185,7 +185,7 @@ Compare original and transformed source with fixed compiler settings, then vary 
 ## Initial research sequence
 
 1. **[Lean source-to-C characterisation](experiment-01-lean-source-to-c.md).** The [first results](experiments/01-source-to-c/report.md) show large runtime improvements on some kernels. Reusing a compiled interpreter removed most of the apparent incremental build saving from specialisation. [Reproduce the measurements](experiments/01-source-to-c/method.md).
-2. **[Property-driven transformations](experiment-02-property-driven-updates.md).** Prove when sparse updates can read from the evolving result. Compare their value under different ownership regimes and account for proof maintenance against a cached reference.
+2. **[Property-driven transformations](experiment-02-property-driven-updates.md).** Prove when sparse updates can read from the evolving result. Model their cost and test whether callers can establish useful ownership conditions cheaply. Maintain a small [implementation contract](experiments/02-property-driven-updates/current_value_update.yaml) across changes.
 3. **Compilation and selection.** Compare mechanisms for cheaply choosing among existing implementations, rebuilding affected pieces, and excluding unneeded variants.
 4. **Continuous improvement.** Introduce workload changes and source revisions; investigate how observations create improvement tasks and how derived implementations and evidence survive change.
 5. **Rust extension.** Repeat the experiments using Rust implementations and appropriate cross-language specification/verification mechanisms.

@@ -1,0 +1,31 @@
+# Working record for Experiment 02. Paths are relative to the repository root.
+implementation: current_value_update
+source: Benchmarks/Update/D.lean
+reference: Benchmarks/Update/R.lean
+scope: Increment every sixteenth UInt64 from index zero, with wraparound.
+
+correctness_requires:
+  - update_indices_are_distinct
+  - indices_are_in_bounds
+
+expected_benefit_when:
+  - at_least_one_write
+  - input_is_uniquely_owned_at_first_write
+
+observed_cost_factors:
+  ownership: At stride 16 the runtime advantage was much larger with unique input.
+  array_size_and_update_count: Varied together in Experiment 01. Separate effects unknown.
+
+evidence:
+  equivalence_theorem: pending
+  differential_tests:
+    cases: 264
+    scope: fixed stride 16
+    runner: scripts/suite.py
+  benchmark_results: experiments/01-source-to-c/Update/results.csv
+  copy_path_measurements:
+    report: experiments/01-source-to-c/report.md
+    scope: 256 elements, stride 16, 23 calls per variant and ownership regime
+    nonexclusive_destinations_per_call:
+      unique: {reference: 1, current_value_update: 0}
+      shared: {reference: 1, current_value_update: 1}
