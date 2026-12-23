@@ -27,8 +27,12 @@ evidence:
   element_releases: data/releases.csv
   revised_model: data/fresh-results.csv
   edits: data/edit-probes.csv
+  static_selection: ../03-static-selection/data/symbols.csv
+  range_equivalence: ../03-static-selection/Range.lean
+  mixed_decisions: ../03-static-selection/data/decisions.csv
 
 revisions:
   stride8: General theorem reused with a new schedule lemma. No recurring check.
   repeated: Validity refuted at length one. Check every call and use the snapshot on repeats.
   original_required: Stride proof unchanged. Reuse benefit lost, keep both results.
+  range: Positive stride proves validity. Removing the list mattered more than choosing current on the dense workload.
