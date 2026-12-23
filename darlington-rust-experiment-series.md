@@ -22,7 +22,7 @@ Complete Experiment 06 in five separately committed pieces. Review the baseline 
 
 ## Experiment 06 — Matched Lean/Rust activity grid
 
-[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiments 07–09 remain provisional.
+[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiments 08 and 09 remain provisional.
 
 Use three baselines to distinguish the effect of changing languages from the benefit of changing the implementation.
 
@@ -83,11 +83,11 @@ Revisit the Lean findings on schedule construction, ownership, packed storage, p
 
 Summarise the early verification check. Identify the relevant Lean specification, the remaining correspondence obligations and any toolchain incompatibilities. Leave the full verification study to Experiment 08.
 
-**Stop for review after 06.5.** Use the evidence to prioritise, revise or drop the provisional experiments below.
+**Review after 06.5 completed.** Proceed with external reports and snapshot retention. Defer SIMD and padding.
 
 ## Experiment 07 — Property-driven improvement and static selection in Rust
 
-Use the estimates from 06.5 to select only opportunities with meaningful potential benefit over idiomatic Rust. If none qualify, report why and move on.
+[Results and reproduction](experiments/07-rust-selection/report.md) cover borrowed decoding, snapshot reuse and a [fresh evaluation](experiments/07-rust-selection/report.md#073--fresh-evaluation). Borrowing avoided temporary ID vectors while preserving interval validation. Reusing storage also helped repeated external streams under default glibc. Raising allocator thresholds removed the reuse advantage. A fixed implementation matched the static choices overall. Reuse hurt audited scheduled scans.
 
 Investigate, for example:
 - Structured range/row producers versus general lists of positions. Construct properties such as bounds and distinctness rather than repeatedly discovering them.
@@ -116,7 +116,7 @@ Report the supported findings, including a producer or caller change if warrante
 
 Investigate a shared semantic boundary without requiring an entire verified Rust frontend or a new language.
 
-Use the feasibility findings from 06.5 to choose a small, worthwhile function or transformation from Experiment 06 or 07. The scheduled update, saturation operation, range/offset property, or a small low-level reduction are natural candidates.
+Prioritise the little-endian ID decoder used by [the borrowed implementation](experiments/06-rust-grid/src/borrowed.rs). Start with the mapping from four bytes to a 32-bit position and its conversion on the measured 64-bit target. If tractable, extend to concatenating two fragments and checking every ID before any write. Keep framing errors, interval rejection, cross-fragment duplicates and saturation distinct in the specification. Explicitly record which of those obligations the chosen check covers. Keep the wrapping fold from 06 as a smaller fallback.
 
 ### A. Reuse and extend the existing semantic specifications
 
@@ -144,7 +144,7 @@ Show how one Rust implementation can reuse Lean semantic knowledge. Provide a ch
 
 ## Experiment 09 — Compilation, artefact reuse and application evolution
 
-Start from the clean, cached and edit measurements recorded during Experiment 06. Include the idiomatic baseline even if Experiment 07 produced no additional variant.
+Start from the clean, cached and edit measurements recorded during Experiment 06. Compare the idiomatic baseline with borrowed decoding in single-implementation builds. Include the cost of retaining experimental variants separately. Track whether the external path still avoids allocating ID vectors. Use both sparse and dense traffic and keep allocator policy, release order and batch size fixed across compiler comparisons.
 
 Apply the [README compilation criterion](README.md). Set the runtime target from the ordinary idiomatic Cargo release build on a fixed workload mix. Specify the acceptance margin and build-cost metric before varying compiler settings. For each correct implementation, find the cheapest measured compilation configuration that meets the same runtime target. Report when none qualifies. Compare clean and representative edit costs separately so savings from flags can be distinguished from savings due to source changes.
 
@@ -160,7 +160,7 @@ Compare an ordinary Cargo release configuration against a selectively compiled/a
 
 ### B. Change the application
 
-Use one or two realistic source/workload revisions, drawing on the activity grid's external reports, query patterns and audit retention. Preserve the previously measured version and make revisions incrementally. Consider a new producer, changed report semantics, or a different distribution of queries/retention obligations.
+Use one or two realistic source/workload revisions, drawing on the activity grid's external reports, query patterns and audit retention. Preserve the previously measured version and make revisions incrementally. Prioritise a producer that must recycle its receive buffers before consumption finishes, or an audit reader that outlives a batch. Charge any copying or extra storage needed to preserve the original behaviour. Include scheduled scans as a control for allocator-dependent regressions.
 
 Record:
 - Which implementations remain valid.

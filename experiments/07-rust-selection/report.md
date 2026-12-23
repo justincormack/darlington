@@ -146,6 +146,60 @@ Reproduce with `python3 study.py archive`, then stages `thresholds` and
 `order`, each in a separate process with strace available. As before,
 `--analyse` reads the saved rounds without timing.
 
+## 07.3 — Fresh evaluation
+
+**Aim.** Test whether knowledge of the producer and caller pays for
+keeping multiple implementations. The [frozen choices](NOTES.md)
+use idiomatic scheduled scans and borrowed external input for Early.
+Required and Audit use borrowing with reuse for both formats. These
+are concrete generic calls available at the known call sites. The score
+selects their paired observations offline. There is no fourth binary,
+runtime classification or dispatch. All implementations accept all
+tested packets, including duplicates and invalid IDs.
+
+The reserved set crosses three geometries with three callers and
+scheduled, distinct and mixed reports. Each batch contains eight
+streams with default glibc settings. [Raw samples](data/fresh.csv),
+[phase medians](data/fresh-cells.csv), [allocation probes](data/fresh-alloc.csv)
+and [scores](data/fresh-score.csv) cover all 27 cases. Times below
+are µs per stream, weighting cases equally. Larger grids consequently
+contribute more elapsed time to the overall ratios.
+
+| Policy | Scheduled (9) | External (18) | All (27) | Paired vs idiomatic [low, high] |
+|---|---:|---:|---:|---:|
+| Idiomatic | 70.25 | 281.00 | 210.75 | 1.000 |
+| Borrowed, fresh snapshots | 70.49 | 152.84 | 125.39 | 0.597 [0.590, 0.600] |
+| Borrowed, reuse | 73.97 | 105.64 | 95.09 | 0.452 [0.449, 0.455] |
+| Frozen choices | 73.99 | 105.61 | 95.07 | 0.451 [0.448, 0.455] |
+
+**Decision quality.** The frozen choices saved about 55% overall.
+Borrowing alone accounted for about 40 percentage points. Signed
+regret against the best fixed mean, borrowing with reuse, was −0.015%.
+The paired ratio was 0.9998 [0.9962, 1.0011]. There is no useful
+evidence for an additional selector. Early has no slots to save, so
+even fixed reuse already avoids unnecessary storage in that caller.
+
+**Failures.** All twelve external cases at widths 2305 and 6143
+cleared the 5% margin. None of the six external cases at width 769
+did. The audited mixed case there cost 5.3% more [4.2%, 5.7%].
+Scheduled scans as a group cost 5.3% more [3.7%, 7.1%]. For scheduled
+Audit alone, mean regret against idiomatic was **15.7%**, paired ratio
+1.149 [1.098, 1.216]. At width 6143 reuse took 152 vs 128 µs and
+update alone took 69 vs 48 µs. [Follow-up traces](data/fresh-memory.csv)
+found 768 KiB of heap contraction per extra batch only with reuse.
+At width 2305 the equivalent loss was 81 vs 71 µs with 288 KiB
+of contraction. The frozen rule overgeneralised the development
+average for scheduled traffic. We have left its score unchanged.
+
+**What to retain.** Use borrowed decoding when packet storage is available
+through processing. The extra pass and sparse cases limit its payoff.
+Reuse is an option for repeated external streams with synchronous
+snapshot consumption on the measured allocator. Prefer fresh snapshots
+for isolated calls and keep them as the scheduled default pending
+further evidence. That last recommendation uses the evaluation results
+and needs a new workload before claiming a validated gain. Runtime
+checks of density or allocator state have no demonstrated role here.
+
 ## Measurement and reproduction
 
 The [runner](study.py) reuses the 06 application, corpus and independent
@@ -174,3 +228,22 @@ From this directory with the tooling from 06, reanalyse saved data with
 and replace measurements at the 07.1 commit. Disassembly is generated
 under `../../.lake/rust07`. In `../06-rust-grid` run
 `cargo test --release --locked --offline --features selection`.
+
+The first build is preserved at `3bbcb51`. The archive and fresh runs
+use the crate at `deb52d5`. The final runner also supports the one-stream
+decode workload on the later crate. Use the original commit for the
+original binary. To check all **4,634 timed batches** and regenerate the
+group and decision tables from raw data, run the following here.
+
+```sh
+for stage in decode archive thresholds order fresh
+do
+    python3 study.py "$stage" --analyse
+done
+```
+
+Run `python3 study.py fresh` to repeat the evaluation. The runner uses
+the same release executable for all three variants and checks 102
+[full traces](data/fresh-traces.csv) before timing. Its CLI accepts
+`repsxstreams`, for example `4x8` for four measured batches of eight
+streams each. The 06 numeric form still measures single streams.

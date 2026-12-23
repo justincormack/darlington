@@ -21,11 +21,18 @@ DATA = run.DATA = HERE/'data'
 P = run.ROOT/'.lake/rust07'
 KEY = 'caller width stride mode queries left streams'
 CALLERS = ['early','required','audit']
-VARIANTS = {'decode':['idiomatic','borrowed'],
+VARIANTS = {'fresh':['idiomatic','borrowed','reused'],
+            'decode':['idiomatic','borrowed'],
             'archive':['borrowed','reused'], 'order':['borrowed','reused'], 'thresholds':['borrowed','reused']}
 
 
 def jobs(stage):
+    if stage=='fresh':
+        for caller in CALLERS:
+            for w,s,q,left in [(769,19,2,1),(2305,4,6,0),(6143,3,1,1)]:
+                for mode in ['scan','distinct','mixed']:
+                    yield caller,w,s,mode,q,left,8
+        return
     if stage in ['archive','thresholds','order']:
         for caller in (['audit'] if stage=='order' else ['audit','required']):
             for w,s,q,left in [(512,1,0,0),(4095,16,0,0),(4095,1,0,0),(8191,2,3,1)]:
@@ -105,7 +112,8 @@ def memory_calls(stage):
     log = P/'memory.log'
     for k in jobs(stage):
         caller,w,s,mode,q,left,streams = k
-        if caller!='audit' or (w,s,mode) not in [(4095,16,'mixed'),(8191,2,'scan')]:
+        selected = mode=='scan' if stage=='fresh' else (w,s,mode) in [(4095,16,'mixed'),(8191,2,'scan')]
+        if caller!='audit' or not selected:
             continue
         for v in VARIANTS[stage]:
             for reps in [1,2]:
@@ -124,7 +132,7 @@ def measure(stage):
     if stage=='thresholds':
         os.environ.update(MALLOC_MMAP_THRESHOLD_='2097152', MALLOC_TRIM_THRESHOLD_='2097152')
     build(stage)
-    if stage in ['archive','thresholds','order']:
+    if stage!='decode':
         memory_calls(stage)
     cases = list(jobs(stage))
     probes = []
@@ -158,13 +166,25 @@ def measure(stage):
     run.save(stage,KEY+' variant round reps '+' '.join(SCOPES)+' digest',rows)
 
 
+def workload(row):
+    return tuple(row[x] if x in ['mode','caller'] else int(row[x]) for x in KEY.split())
+
+
 def analyse(stage):
     cases = list(jobs(stage))
     variants = VARIANTS[stage]
+    expected = {(k,v) for k in cases for v in variants}
+    with (DATA/(stage+'-alloc.csv')).open() as f:
+        for row in csv.DictReader(f):
+            k = workload(row)
+            expected.remove((k,row['variant']))
+            assert int(row['digest'])==digest(k)
+            assert int(row['bytes'])>=int(row['peak_live'])>0
+    assert not expected
     data = defaultdict(list)
     with (DATA/(stage+'.csv')).open() as f:
         for row in csv.DictReader(f):
-            k = tuple(row[x] if x in ['mode','caller'] else int(row[x]) for x in KEY.split())
+            k = workload(row)
             reps = int(row['reps'])
             assert k in cases and row['variant'] in variants and reps>0
             assert int(row['digest'])==digest(k)*reps & verify.MAX
@@ -173,6 +193,8 @@ def analyse(stage):
                 samples = data[k,row['variant'],x]
                 assert len(samples)==int(row['round'])
                 samples.append(int(row[x])/reps/k[-1])
+
+    assert all(len(data[k,v,'total'])==14 for k in cases for v in variants)
 
     def summary(keys,v):
         def times(name):
@@ -191,7 +213,36 @@ def analyse(stage):
     run.save(stage+'-cells',KEY+header,cells)
     rows = [[*g,len(keys),v,*summary(keys,v)] for g,keys in groups.items() for v in variants]
     run.save(stage+'-mix','caller reports streams cases'+header,rows)
+    if stage=='fresh':
+        score(cases,variants,data)
     print(stage,len(cases)*len(variants)*14,'timed batches verified')
+
+
+def score(cases,variants,data):
+    # Frozen in NOTES.md. Each choice refers to an already timed concrete call.
+    def choice(k,v):
+        if v!='static':
+            return v
+        if k[0]!='early':
+            return 'reused'
+        return 'idiomatic' if k[3]=='scan' else 'borrowed'
+
+    rows = []
+    for caller in ['all',*CALLERS]:
+        for mode in ['all','scan','external']:
+            keys = [k for k in cases if (caller=='all' or k[0]==caller)
+                    and (mode=='all' or (k[3]=='scan')==(mode=='scan'))]
+            def samples(k,v):
+                return data[k,choice(k,v),'total'][5:]
+            def rounds(v):
+                return [mean(r) for r in zip(*(samples(k,v) for k in keys),strict=True)]
+            costs = {v:mean(median(samples(k,v)) for k in keys) for v in [*variants,'static']}
+            best = min(variants,key=costs.get)
+            for v,cost in costs.items():
+                rows.append([caller,mode,v,len(keys),cost,best,cost/costs[best]-1,
+                             *run.ratio(rounds(v),rounds('idiomatic')),
+                             *run.ratio(rounds(v),rounds(best))])
+    run.save('fresh-score','caller reports variant cases ns best_fixed regret vs_idiomatic lo hi vs_best lower upper',rows)
 
 
 if __name__=='__main__':

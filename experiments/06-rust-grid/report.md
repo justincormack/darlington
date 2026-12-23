@@ -314,8 +314,8 @@ nightly. Any proof tool would need its own compatibility check.
 
 **Review point.** Prioritise the external producer and archive experiments
 only if their end-to-end opportunities justify the work. Retain the
-existing shared corpus and simple Cargo project. No experiments beyond
-06.5 have been run.
+existing shared corpus and simple Cargo project. The [Experiment 07 study](../07-rust-selection/report.md) now covers
+both priorities.
 
 ## Reproduction
 
@@ -353,4 +353,4 @@ Benchmark commands replace the corresponding data. Use commit 121741b
 for the original reduction build and feasibility test, b5aa537 for
 matched-only measurements and 987250d for the four-variant measurements.
 Run `python3 builds.py owned-only` and `python3 bench.py fresh` on the
-final tree. Use separate worktrees to retain historical versions.
+06.5 tree at c28d3d4. Use separate worktrees to retain historical versions.
