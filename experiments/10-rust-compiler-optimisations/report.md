@@ -77,3 +77,79 @@ where the compiler still handles transitions per ID. Eliminating the
 remaining checks and specialising the scan are new hypotheses. The
 O3 scan peels an iteration and uses scalar uadd.sat with no stride-one
 path. Its loop trip count defeated vectorisation in the remarks.
+
+## 10.2 — Wrapping reductions
+
+**Aim.** Test whether source can carry the parallel reduction independently
+of LLVM loop vectorisation. [Scalar](scalar.rs) changes syntax only.
+[Lanes](lanes.rs) partitions into fours. [Pairs](pairs.rs) expresses two
+SSE2 sums under the same x86-64 baseline. Its compile guard and four-word
+chunks establish the feature and extent of each unaligned access. The
+two-word output is fully initialised. No cross-group pointer arithmetic
+or extra alignment is required.
+
+[Lean](Lanes.lean) proves the four-lane recurrence for arbitrary initial
+accumulators, groups and tail by UInt64 associativity and commutativity
+(`lean Lanes.lean`, propext only). The Rust partition and intrinsic semantics
+are outside that theorem. [Tests](data/sum-tests.csv) include all lengths
+0–128 at eight offsets with overflowing sums checked against u128.
+
+### Protocol for this and subsequent pieces
+
+Run `python3 prepare.py sum`, `python3 prepare.py pair`,
+`python3 evidence.py sum`, `python3 measure.py sum`,
+`python3 layout.py sum` and `python3 isolated.py` sequentially.
+[Preparation](prepare.py) lists profiles per variant. Use the same commands
+with the indicated stage in later sections. The [test runner](evidence.py)
+uses a separate all-service release crate per source, the grid tests,
+136 full traces and the 09 recycled replay of 7,505 batches against the
+executable Lean model. It checks the 08 diagnostic exceptions separately.
+The normal single-service builds also check full traces directly.
+
+[Measurement](measure.py) retains 14 shuffled paired rounds with three
+warm-ups per process and 12 measured streams below width 1500, four
+otherwise. Check every batch digest against the independent Python model.
+Raw phase times are summed ns. Tables use means of case medians in µs
+over the last nine rounds. Ratios are medians of paired round means with
+second and eighth ordered values in the CSVs. These describe variability.
+Append `--analyse` to measurement or [layout](layout.py) commands to
+recheck stored batches. Layout uses four linker note lengths with
+normalised disassembly checks. The entire binary moves, so even an
+unchanged query can accompany a different update time.
+
+**Results.** [Signals](data/sum-signals.csv) and the [second control](data/pair-signals.csv)
+show why a single pass switch can mislead. Count linked rectangle paddq
+sites, including finishing and unrolled operations.
+
+| Source | O1 | O3 | O3 loop vectoriser off | Both loop and SLP off | O3 rectangle bytes | O3 query µs | O3 stream µs |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Fold | 0 | 4 | 0 | 0 | 1125 | 71.0 | 125.6 |
+| Scalar | 0 | 4 | 0 | — | 1151 | 71.1 | 121.4 |
+| Lanes | 0 | 44 | 40 | 0 | 2346 | 42.8 | 93.1 |
+| Pairs | 12 | 28 | 24 | 24 | 2147 | 43.1 | 97.4 |
+
+With loop vectorisation off, lanes still uses `add <4 x i64>` in IR.
+Switching off SLP too removes the packed adds. Pairs retains them even
+then. It controls the pair operation, while unrolling and tail handling
+remain compiler decisions. Only four sites remain in pairs at Os.
+At O1 pairs halved [stream time](data/sum-mix.csv) on this deliberately
+query-heavy mix of three Early scans with eight queries. The original
+fold recovered essentially the same packed operations as the scalar
+loop at O3. Both depend on compiler recognition.
+
+[Isolated](data/isolated.csv) O3 medians at 2,304 offset words were
+175, 175, 158 and 151 ns respectively. The artificial boundary produced
+[22 and 14 sites](data/isolated-code.csv) in lanes and pairs, half the
+in-context counts. In the [placement control](data/sum-layout-mix.csv),
+the fold query took 45 µs at three addresses and 71 at one with
+[unchanged instructions](data/sum-layout-sites.csv). Lanes stayed near
+43. Its stream ratio ranged from 0.740 to 1.007. The apparent large
+O3 win depends heavily on placement.
+
+**Conclusion.** Keep the readable fold by default. Carry lanes forward
+as a robustness check because the query time was consistent, despite
+2,160 extra linked text bytes at O3. Pairs buys control at lower levels
+at the cost of unsafe, target-specific source. No measured O3 benefit
+over safe lanes justifies retaining it. A pass-disabled build is a
+diagnostic only. Time the useful profiles and use O0, O2 and Os mainly
+to identify changes of structure.

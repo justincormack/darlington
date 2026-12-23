@@ -1,0 +1,17 @@
+label,part,address,mod64,same_ops
+base-3-4,rect,0x1e250,16,1
+base-3-20,rect,0x1e260,32,1
+base-3-36,rect,0x1e270,48,1
+base-3-52,rect,0x1e280,0,1
+scalar-3-4,rect,0x1e270,48,1
+scalar-3-20,rect,0x1e280,0,1
+scalar-3-36,rect,0x1e290,16,1
+scalar-3-52,rect,0x1e2a0,32,1
+lanes-3-4,rect,0x1e270,48,1
+lanes-3-20,rect,0x1e280,0,1
+lanes-3-36,rect,0x1e290,16,1
+lanes-3-52,rect,0x1e2a0,32,1
+pairs-3-4,rect,0x1e270,48,1
+pairs-3-20,rect,0x1e280,0,1
+pairs-3-36,rect,0x1e290,16,1
+pairs-3-52,rect,0x1e2a0,32,1

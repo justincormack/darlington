@@ -1,0 +1,110 @@
+"""Paired shuffled full streams. Kernel times are measured inside the service."""
+from matrix import WORK, DATA, bench, packets, expected, sha, csv, sys, grid, build
+from statistics import mean, median
+from collections import defaultdict
+from functools import cache
+import random
+import os
+
+KEY='caller width stride mode queries left split'
+SCOPES=bench.SCOPES
+jobs={
+    'sum': [('early',w,s,'scan',8,left,'even') for w,s,left in
+            [(769,19,1),(2305,4,0),(4095,1,0)]],
+}
+groups={
+    'sum': {p:['base','scalar','lanes','pairs'] for p in ['1','3','release','novec']}
+}
+groups['sum']['both']=['base','lanes','pairs']
+
+
+def names(stage):
+    return [v+'-'+p for p,vs in groups[stage].items() for v in vs]
+
+
+@cache
+def wire(k):
+    caller,w,s,mode,q,left,split=k
+    return packets(w,s,mode,split),expected(k)
+
+
+def sample(stage):
+    assert os.sched_getaffinity(0)=={grid.CPU}
+    manifest={}
+    for f in DATA.glob('*-build.csv'):
+        with f.open() as handle:
+            for r in csv.DictReader(handle):
+                manifest[r['label']]=r['binary']
+    labels=names(stage)
+    for label in labels:
+        assert sha(WORK/label/'grid')==manifest[label],label
+    cases=jobs[stage].copy()
+    for k in cases:
+        wire(k)
+    rows=[]
+    rng=random.Random(1010)
+    before=bench.cpu()
+    for r in range(14):
+        rng.shuffle(cases)
+        for k in cases:
+            caller,w,s,mode,q,left,split=k
+            reps=12 if w<1500 else 4
+            payload,digest=wire(k)
+            rng.shuffle(labels)
+            for label in labels:
+                bench.RUST=WORK/label/'grid'
+                result=bench.rust('borrowed','direct',caller,w,q,left,payload,reps)
+                assert result[-1]==digest*reps & bench.verify.MAX
+                rows.append([*k,label,r,reps,*result])
+    ticks=[]
+    for core,after in bench.cpu().items():
+        d=[a-b for a,b in zip(after,before[core])]
+        ticks.append([core,sum(d),d[3]])
+    bench.run.save(stage+'-cpu','core ticks idle',ticks)
+    bench.run.save(stage,KEY+' label round reps '+' '.join(SCOPES)+' digest',rows)
+
+
+def analyse(stage):
+    data=defaultdict(list)
+    with (DATA/(stage+'.csv')).open() as f:
+        for row in csv.DictReader(f):
+            k=tuple(int(row[x]) if x in ['width','stride','queries','left'] else row[x]
+                    for x in KEY.split())
+            label=row['label']
+            assert k in jobs[stage] and label in names(stage)
+            reps=int(row['reps'])
+            assert int(row['digest'])==wire(k)[1]*reps & bench.verify.MAX
+            assert int(row['total'])>=sum(int(row[x]) for x in SCOPES[1:])
+            for field in SCOPES:
+                values=data[k,label,field]
+                assert len(values)==int(row['round'])
+                values.append(int(row[field])/reps)
+    def summary(keys,label,ref):
+        def times(name,scope):
+            return [mean(xs) for xs in zip(*(data[k,name,scope][5:] for k in keys),strict=True)]
+        def ratios(scope):
+            return [round(r,4) for r in bench.run.ratio(times(label,scope),times(ref,scope))]
+        return [label,ref,*[round(mean(median(data[k,label,x][5:]) for k in keys),1) for x in SCOPES],
+                *ratios('total'),*ratios('update'),*ratios('query')]
+    mixes,cells=[],[]
+    for profile,vs in groups[stage].items():
+        for v in vs:
+            label,ref=[n+'-'+profile for n in (v,vs[0])]
+            for k in jobs[stage]:
+                cells.append([*k,*summary([k],label,ref)])
+            for mode in ['all',*sorted({k[3] for k in jobs[stage]})]:
+                keys=[k for k in jobs[stage] if mode in ['all',k[3]]]
+                mixes.append([mode,*summary(keys,label,ref)])
+                if mode=='all':
+                    x=mixes[-1]
+                    print(label,x[3],x[5],x[7],*x[10:13])
+    header=' label ref '+' '.join(SCOPES)+' total_ratio lo hi update_ratio ulo uhi query_ratio qlo qhi'
+    bench.run.save(stage+'-mix','mode'+header,mixes)
+    bench.run.save(stage+'-cells',KEY+header,cells)
+
+
+if __name__=='__main__':
+    stage=sys.argv[1]
+    if '--analyse' not in sys.argv:
+        sample(stage)
+    analyse(stage)

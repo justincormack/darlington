@@ -28,7 +28,7 @@ def source(d, variant):
 
 
 def args(p):
-    return grid.cargo('3' if p=='novec' else p,stage='b')
+    return grid.cargo('3' if p in ['novec','both'] else p,stage='b')
 
 
 def build(variant,p,pad=None):
@@ -39,6 +39,8 @@ def build(variant,p,pad=None):
     d.mkdir()
     source(d,variant)
     flags = '-Cno-vectorize-loops' if p=='novec' else ''
+    if p=='both':
+        flags='-Cno-vectorize-loops -Cno-vectorize-slp'
     cmd = args(p)
     if pad is not None:
         cmd[1]='rustc'

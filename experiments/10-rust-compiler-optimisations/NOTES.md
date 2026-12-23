@@ -16,3 +16,14 @@ O3 uses two pairs, then a horizontal sum and scalar tail. Try four
 scalar lanes over exact chunks. If loop suppression loses the packed
 adds, try explicit SSE2 to isolate control of that decision. Expect
 little benefit over the original at O3.
+
+The four-lane loop retained 40 packed add sites with loop vectorisation
+off, versus four in the reference. Disable SLP as well to test this
+dependency. Try SSE2 for a direct expression of the two pairs at O1 and
+with both vectorisers off. Check for further unrolling at O3.
+
+## 10.3
+
+The O3 update selects a fragment on every ID. Compare splitting only
+the update with splitting both traversals. Expect simpler transition
+logic to matter most for dense distinct inputs. Keep one marks vector.

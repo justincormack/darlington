@@ -1,0 +1,12 @@
+from matrix import PROFILES, batch, sys
+from signs import signals
+
+stages={
+    'sum': [('scalar',['1','3','novec','release']),('lanes',PROFILES)],
+    'pair': [('base',['both']),('lanes',['both']),('pairs',PROFILES+['both'])],
+}
+
+if __name__=='__main__':
+    stage=sys.argv[1]
+    batch(stage,[(v,p) for v,profiles in stages[stage] for p in profiles])
+    signals(stage)
