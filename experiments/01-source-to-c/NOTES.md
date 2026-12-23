@@ -13,3 +13,9 @@ The first list sum inferred a borrowed parameter and the harness reused a fold h
 **Pilot and sampling decision.** Shared lists at 256, 4096 and 32768 elements ran safely. At about 262k elements per batch the fastest fold took roughly 0.3 ms. Double that batch. Use five screening rounds followed by nine fresh rounds for the full matrix, including every possible contender. Fix this count before inspecting comparisons. Include a new process per sample and retain warm OS caches.
 
 In the fusion perf log Python buffered the four labels until the end. They describe blocks in order (D3 unique, D3 shared, R3 unique, R3 shared). Flush each label before subsequent runs.
+
+## Higher-order reduction
+
+**Before inspection.** All three variants traverse once and use the same order-sensitive rolling hash with UInt64 wraparound. The smoke and fusion folds suggest Lean may specialise the known function even without an attribute. Expect D and A to avoid per-element closure calls and boxing. R may retain them if the recursive helper blocks specialisation. If Lean specialises R, expect similar runtimes but extra compilation and object text for the generic body in R and A.
+
+**After inspection.** R calls reduce and its body boxes the accumulator and calls lean_apply_2. A retains this generic definition but kernel calls a separate specialised loop, with the same multiply and XOR operations as D. Expect A and D to tie on runtime with a large advantage over R, especially shared. D should compile more cheaply than A. Use the fusion workloads and the same five plus nine rounds.

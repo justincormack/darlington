@@ -6,8 +6,10 @@ From the repository root, use the pinned Lean toolchain, Python 3.11 or later an
 python3 scripts/build.py
 python3 scripts/suite.py Fusion         # checks and inspectable builds
 python3 scripts/suite.py run Fusion     # checks plus measurements
+python3 scripts/suite.py run Reduction
 python3 scripts/incremental.py          # after run Fusion
 python3 scripts/analyse.py              # regenerate summaries from retained data
+python3 scripts/verify.py               # independently recompute retained checksums
 ```
 
 Reruns write into `.lake/experiment/<Family>/` and leave versioned data intact. The runner retains the generated inputs, tests, IR, C, disassembly, command log, Lake log and link response file there. To analyse a new run separately, copy its `raw/` directory to `<base>/raw/<Family>/` and call `analyse.analyse(family, base)` with a Python Path. Each recorded family has a corresponding retained directory under [raw](raw/).

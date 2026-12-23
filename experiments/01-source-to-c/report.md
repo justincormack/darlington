@@ -39,3 +39,32 @@ All six workloads selected R1 as cheapest qualifying reference. O0 missed throug
 | Lake release edit | R3 539.28 | D3 538.64 | 1.002 [0.9996, 1.005] |
 
 **Conclusion.** The fusion identities remove intermediate structures that survived Lean specialisation. C work fell materially but only about 1% of a clean serial build was saved. The [Lake edit test](raw/Fusion/incremental.csv) rebuilt both Lean modules, with no clear saving. No-change medians were about 135 ms for both. For the next family retain both regimes as a disposal control and isolate operation specialisation without changing traversal count. Check for identical machine code before interpreting small differences.
+
+## 02. Specialising a higher-order reduction
+
+**Aim.** Is writing a concrete recursive loop necessary to remove a function call per element? Compare an ordinary recursive reducer R, the same function with `@[specialize]` (A), and a concrete loop D, all multiplying by 16777619 then XORing the next UInt64. Holding the traversal fixed avoids the intermediate collections from the fusion example.
+
+**Results.** [All three](../../Benchmarks/Reduction/) passed the entry probes, differential tests and a [proof by induction](../../Proofs/Reduction.lean) with a generalised accumulator. Unlike the standard fold, our unannotated helper kept the function argument. Its hot C path is equivalent to the following excerpt with shorter variable names.
+
+```c
+boxed = lean_box_uint64(acc);
+next = lean_apply_2(step, boxed, head);
+acc = lean_unbox_uint64(next);
+```
+
+The annotation produces a second worker in the Lean IR. Its C keeps the accumulator in a scalar. At O3, both A and D include `imul $0x1000193,%rax,%rax` and `xor 0x8(%rdx),%rax` in the same 104-byte entry point. Their linked kernel disassembly matches at O1, O2, O3 and Os. Reproduce with `objdump --disassemble=darlington_kernel` on each executable in `.lake/experiment/Reduction/`. The generic body in A increases O3 object text to 1205 bytes against 637 for D and 922 for R. The linker drops that unused body. At 4096 shared elements, whole-process O3 counters give about 166 million instructions for both A and D against 294 million for R.
+
+| Length | Ownership | Lake R | R3 | A3 | D3 | D1 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 256 | shared | 3.09 | 3.09 | 0.26 | 0.26 | 0.27 |
+| 256 | unique | 4.32 | 4.30 | 1.43 | 1.41 | 1.45 |
+| 4096 | shared | 51.69 | 49.18 | 4.26 | 4.26 | 4.26 |
+| 4096 | unique | 69.00 | 69.28 | 25.45 | 25.45 | 25.44 |
+| 32768 | shared | 416.54 | 415.98 | 34.32 | 34.21 | 34.64 |
+| 32768 | unique | 576.53 | 584.90 | 190.58 | 189.43 | 193.65 |
+
+Medians in microseconds per list. See [ratios and frontiers](Reduction/results.csv), [costs](Reduction/costs.csv) and [selection](Reduction/selection.csv).
+
+For shared inputs at all sizes, D1 took 166.19 ms for the candidate against R1 at 169.74 ms, a paired ratio of 0.982 [0.970, 0.994]. A1 took 172.61 ms, ratio 1.019 [1.009, 1.021]. For unique inputs the cheapest confirmed candidate reference was R2 at 171.39 ms. D1 still saved time, while A1 was inconclusive. The lowest clean medians across all workloads were D1 at 577.92 ms, R2 at 581.69 ms and As at 586.50 ms. The D/R interval [0.986, 1.0004] crosses parity.
+
+**Conclusion.** Prefer the annotation where generic reuse matters. It gave the same optimised loop without maintaining a second implementation. D saved a few milliseconds of compiler work in this isolated module, with no clear clean build saving. For the update benchmark, isolate the cost of copying by returning the whole array and consuming and releasing that result outside the timed window. Verify the actual copy path because a static call site alone was misleading for A.
