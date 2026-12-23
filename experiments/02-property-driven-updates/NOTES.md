@@ -15,3 +15,9 @@ Use the two fitted models unchanged. On stride 16, n=32768 at O3, current should
 ## Last-reference follow-up
 
 Refit only current on the original training observations with one additional coefficient for writes replacing a last reference. Predict this count as w for unique, zero for shared, limited to arrays with separately boxed elements and distinct writes. Expect a positive coefficient and a reversal for dense ownership changes. Before the new run, fix lengths 2048, 16384 and 65536 and densities 1/8, 1/2 and 1. Retain the term for time estimates only if median absolute relative error falls on the 18 new cases per level at both levels. Check 32768 at stride 8 separately for the edit study. Keep the original comparison for decision accuracy.
+
+## Source changes
+
+Start each trial from the same cached stride-16 caller. Compare nine paired Lake builds per edit, shuffling layout and edit order. No-change should reuse all artefacts. Expect the general proof and core to survive each edit in the split layout. A stride-8 schedule needs a new arithmetic lemma. A duplicate schedule should refute the old obligation and force fallback. Returning both arrays should preserve the proof and remove the reuse benefit. Time automatic validation separately from human or agent authoring. Use the previous revised current model to predict 24.09 µs for 32768 unique elements at stride 8.
+
+The [first edit series](data/edits-pilot.csv) emitted a Lean linter warning for an unused List.range' simplification hint in the negative example. Removed the hint and repeated all nine rounds for both layouts and all revisions before interpreting build costs. The runner regenerates the final series only.

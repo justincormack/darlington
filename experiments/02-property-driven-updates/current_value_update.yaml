@@ -1,64 +1,34 @@
-# Working record for Experiment 02. Paths are relative to the repository root.
+# Experiment 02 working record. Evidence paths are local to this directory.
 implementation: current_value_update
-source: experiments/02-property-driven-updates/Sparse/Core.lean
+source: Sparse/Core.lean
 entry: Sparse.current
 reference: Sparse.snapshot
-scope: Increment UInt64 values at scheduled indices with wraparound.
-fallback: Sparse.checked rejects invalid bounds and uses Sparse.snapshot for duplicates.
+scope: Increment scheduled UInt64 array entries with wraparound.
+correctness_requires: [indices_in_bounds, distinct_indices]
+fallback: Sparse.checked rejects invalid bounds and uses the snapshot for repeats.
 
-correctness_requires:
-  - update_indices_are_distinct
-  - indices_are_in_bounds
-
-expected_benefit_when:
-  - at_least_one_write
-  - input_is_uniquely_owned_at_first_write
-
-observed_cost_factors:
-  ownership: At stride 16 the runtime advantage was much larger with unique input.
-  array_size_and_update_count: Varied together in Experiment 01. Separate effects unknown.
+expected_benefit_when: [nonempty_sparse_writes, uniquely_owned_input, producer_guarantees_validity]
+caller: Compute the original summary before the update if that is the last use.
+observed_cost_factors: [array_length, write_count, ownership, last_reference_writes, validation]
+limits:
+  - The caller cannot drop a required original. Both variants then copy on a write.
+  - Dense unique overwrites release old boxed elements inside the call.
+  - Timing predictions improved on fresh cases but implementation choices regressed.
+  - At O3 with 4096 elements and 256 unique current writes, zero versus random values,
+    shuffled order and modular steps 3 and 17 were within 5%. Recheck at larger sizes.
 
 evidence:
-  equivalence_theorem:
-    file: experiments/02-property-driven-updates/Sparse/Proof.lean
-    checked: [Sparse.equivalent, Sparse.fixed, Sparse.current_size, Sparse.snapshot_size]
-    scope: List schedules including stride 16. Validator tested separately.
-  selector_tests: experiments/02-property-driven-updates/Check.lean
+  theorem: Sparse/Proof.lean # Sparse.equivalent, Sparse.fixed and both size lemmas
+  validator_tests: Check.lean # validator and compiled code are outside the theorem
+  benchmark_results: data/model.csv
+  paired_effects: data/contrasts.csv
+  copy_paths: data/probes.csv
+  pipeline: data/caller-results.csv
+  element_releases: data/releases.csv
+  revised_model: data/fresh-results.csv
+  edits: data/edit-probes.csv
 
-# Earlier range-loop evidence, predating the list-based implementation.
-experiment_01:
-  differential_tests:
-    cases: 264
-    scope: fixed stride 16
-    runner: scripts/suite.py
-  benchmark_results: experiments/01-source-to-c/Update/results.csv
-  copy_path_measurements:
-    report: experiments/01-source-to-c/report.md
-    scope: 256 elements, stride 16, 23 calls per variant and ownership regime
-    nonexclusive_destinations_per_call:
-      unique: {reference: 1, current_value_update: 0}
-      shared: {reference: 1, current_value_update: 1}
-
-experiment_02:
-  model: experiments/02-property-driven-updates/data/model.csv
-  contrasts: experiments/02-property-driven-updates/data/contrasts.csv
-  probes: experiments/02-property-driven-updates/data/probes.csv
-  material: [ownership, array_length, write_count, early_duplicate_detection]
-  negligible_at_O3_unique_current_4096_256: [zero_vs_random, shuffle_vs_spread, step3_vs_step1, step17_vs_step1]
-  unresolved_at_32768: [write_distribution, element_values, exact_stride]
-  limitation: Current kernel missed the 15% prediction error target at both levels.
-  selection: Prefer producer evidence. Include validation workspace and time if absent.
-
-caller:
-  source: experiments/02-property-driven-updates/Sparse/Caller.lean
-  useful_change: Compute the original summary before a sparse update when it is the only downstream use.
-  preserve_snapshot_when: Both arrays must escape to the consumer.
-  evidence: experiments/02-property-driven-updates/data/caller-results.csv
-  copies: experiments/02-property-driven-updates/data/pipeline.csv
-  release_events: experiments/02-property-driven-updates/data/releases.csv
-  caution: Unique ownership shifts last-reference element releases into the update. Dense prediction failed.
-
-timing_revision:
-  evidence: experiments/02-property-driven-updates/data/fresh-results.csv
-  extra_factor: Last-reference writes for independently boxed values on distinct schedules.
-  use: Estimate current time only. Paired selection regressed against the original snapshot model.
+revisions:
+  stride8: General theorem reused with a new schedule lemma. No recurring check.
+  repeated: Validity refuted at length one. Check every call and use the snapshot on repeats.
+  original_required: Stride proof unchanged. Reuse benefit lost, keep both results.

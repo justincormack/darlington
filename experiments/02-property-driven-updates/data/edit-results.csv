@@ -1,0 +1,9 @@
+edit,measure,split_ms,whole_ms,ratio,lo,hi,effect
+unchanged,wall,134.34411,133.55913,1.00057,0.99473,1.00629,negligible
+unchanged,cpu,35.124,33.848,1.02976,1.00391,1.0476,negligible
+stride,wall,539.11953,737.27715,0.73279,0.72605,0.84314,material
+stride,cpu,507.694,649.141,0.78281,0.75055,0.79963,material
+repeat,wall,539.24451,735.5213,0.74027,0.73159,0.84681,material
+repeat,cpu,503.745,637.315,0.77494,0.77134,0.81031,material
+required,wall,436.99857,638.75675,0.68168,0.59545,0.68547,material
+required,cpu,378.36,631.739,0.60256,0.59254,0.621,material

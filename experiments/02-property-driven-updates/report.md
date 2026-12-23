@@ -112,3 +112,38 @@ But using that estimate against the unchanged snapshot model reduced choices wit
 **Conclusion.** Retain the new term for estimating current time. Do not promote the revised pair of models to a selector. A future selection experiment should predict the paired difference directly and evaluate the cost of wrong decisions.
 
 Run `python3 refine.py` for the [fresh observations](data/fresh.csv) or `python3 refine.py --analyse` for the [comparison](data/fresh-results.csv). The separate stride-8 check at 32768 elements is excluded from the above counts.
+
+## 4. Changing source with a warm cache
+
+**Aim.** Determine which assumptions, proofs and compiled artefacts survive a change of schedule or caller. The [edit runner](edits.py) creates private split and whole-module Lake projects in `.lake/changes`. Both use the actual core, theorem, caller and policy source. The split layout separates each into its own module. The whole layout concatenates the definitions into the executable module.
+
+**Controls.** Start each of nine paired trials from the cached stride-16 early caller. Shuffle revision and layout order with seed 202. Time ordinary release `lake build` including proof checking as needed. Check mode and both digests after each edit, restore the original source, rebuild and verify it before the next edit. Exclude the reset and execution checks from timing. [Raw timings and rebuilt targets](data/edits.csv) include per-process CPU time and peak RSS. Durations include Lake scheduling. Wall and CPU ratios can differ. The [notebook](NOTES.md) explains why a pilot series was repeated.
+
+**Contract revisions.**
+
+| Change | Proof work and selection | What happened at 32768 elements |
+| --- | --- | --- |
+| No change | Reuse the fixed-stride proof and compiled code | No check or copy |
+| Stride 16 to 8 | Supply a new arithmetic lemma. The general proof is unchanged | No check or copy. Predicted 24.09 µs for unique current, measured 24.74 µs on the matching schedule in the fresh O3 study |
+| Repeat index zero | Prove that the old validity claim fails at length one. Change the policy to checked dispatch | One bounds scan and one duplicate check per call. The snapshot copies and releases the original |
+| Preserve both results | Change the caller only. The stride justification survives | No check. The input is now shared and current copies |
+
+The implementation record is a human-readable summary. Lean checks the evidence supplied to the static policy helper. The runtime code does not parse YAML. The revised policies and proofs were written by hand in the runner. Their authoring cost was not timed. The repeat policy deliberately exercises the general fallback. A producer that always knows its schedule repeats could select the snapshot directly.
+
+```sh
+python3 edits.py
+python3 edits.py --analyse
+```
+
+**Results.** Medians in milliseconds. Intervals are paired split/whole wall-time ratios. [Summary](data/edit-results.csv) · [Selection and ownership probes](data/edit-probes.csv)
+
+| Change | Split wall | Whole wall | Split CPU | Whole CPU | Wall ratio and interval |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Unchanged | 134 | 134 | 35 | 34 | 1.001 [0.995, 1.006] |
+| Stride | 539 | 737 | 508 | 649 | 0.733 [0.726, 0.843] |
+| Repeat | 539 | 736 | 504 | 637 | 0.740 [0.732, 0.847] |
+| Required snapshot | 437 | 639 | 378 | 632 | 0.682 [0.595, 0.685] |
+
+All 72 final builds passed. In the split layout schedule changes rebuilt Policy and the executable's Lean module. Lake reused the executable module's identical native object in these cases. The caller change rebuilt the executable module and its object. All edits relinked. The general proof, core and caller library stayed cached. In the single module every edit repeated elaboration of all definitions and proofs. Neither layout rebuilt anything on a no-change build.
+
+**Conclusion.** Separating stable evidence from the changing invocation saved work on all three edits. The useful contract fields were the schedule obligation, the separate ownership expectation and links to evidence with the workload attached. Changing the stride needed a local proof. Requiring the original invalidated a performance prediction while leaving correctness intact. I kept revision details in this report and condensed the working record after the edits.
