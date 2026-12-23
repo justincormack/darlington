@@ -114,33 +114,13 @@ Report the supported findings, including a producer or caller change if warrante
 
 ## Experiment 08 — Lean specifications and verification of Rust implementations
 
-Investigate a shared semantic boundary without requiring an entire verified Rust frontend or a new language.
+The [detailed plan](experiment-08-rust-correspondence.md) follows one external report path through three separately committed pieces.
 
-Prioritise the little-endian ID decoder used by [the borrowed implementation](experiments/06-rust-grid/src/borrowed.rs). Start with the mapping from four bytes to a 32-bit position and its conversion on the measured 64-bit target. If tractable, extend to concatenating two fragments and checking every ID before any write. Keep framing errors, interval rejection, cross-fragment duplicates and saturation distinct in the specification. Explicitly record which of those obligations the chosen check covers. Keep the wrapping fold from 06 as a smaller fallback.
+1. **Borrowed decoding.** Prove that the materialised and borrowed Lean models describe the same ordered reports or reject the batch. Cover little-endian words, fragment grouping, ordering and malformed input. Record differences in diagnostic precedence separately.
+2. **Once-only atomic updates.** Prove that a single set of marks spanning both fragments gives the same saturating updates as reading every occurrence from the original snapshot. Prove rejection before any write in the model and compose the interval results with decoding.
+3. **Executable correspondence.** Compare the Lean specification with the actual Rust snapshot, owned and borrowed paths on the shared corpus and a bounded enumeration. Observe ordered IDs as well as acceptance and complete grids. Check that deliberately introduced faults are caught.
 
-### A. Reuse and extend the existing semantic specifications
-
-Keep the mathematical/reference model and existing Lean theorems where appropriate. Define the Rust implementation's observable interface, inputs, preconditions, integer semantics and permitted effects. Reuse the conditional equivalence and range/history arguments where applicable. Identify exactly which assumptions are already covered by Rust's safe interface and which are additional obligations.
-
-Extend the shared 06.1 corpus and rerun its differential checks between the Lean reference and Rust implementations. Distinguish that evidence from a proof about the actual Rust code.
-
-### B. Try one concrete correspondence mechanism
-
-Evaluate a tractable mechanism for relating implementation to specification. Possible starting points:
-- A small cross-language executable specification and generated test vectors.
-- Fixed-width equivalence checking of a source/IR expression against its model (with explicit mapping and integer semantics).
-- A suitable existing Rust verification tool or a small semantics/model supporting a proof about the selected implementation.
-- A narrow native-operation boundary with separate functional and memory/ABI obligations.
-
-Prefer an existing tool where suitable; discover its actual supported Rust subset and toolchain requirements before choosing it. A full Rust semantics, whole-program verification, custom verifier or verified compiler is out of scope for this initial series. For unsafe code, add relevant dynamic validation where available (e.g. Miri on compatible code), edge cases and safety reasoning, but do not count tests or sanitisation as proof.
-
-State whether the result is a proof about a mathematical model, a verified transformation of source/IR, a proof about actual machine code, a checked contract, or differential evidence. Record the remaining trusted components and semantic gaps. Do not count a theorem about a separately written model as verification of Rust without a justified correspondence. No unproved assumptions or admitted theorems should be presented as established verification.
-
-Measure the cost of constructing and checking evidence where practical. Try a small source revision, such as changing a stride, length restriction, representation or retention condition. Identify what survives, what needs a local proof repair, and what must be revalidated.
-
-**Deliverable**
-
-Show how one Rust implementation can reuse Lean semantic knowledge. Provide a checked correspondence for a small fragment if feasible. Otherwise document the verification boundary and the most promising next step.
+Record the boundary between Lean proofs, Rust guarantees, source inspection and tested executions. Measure the extra machinery, recurring checking cost and repair after a source edit. Review any remaining gap before selecting stronger verification tools.
 
 ## Experiment 09 — Compilation, artefact reuse and application evolution
 
