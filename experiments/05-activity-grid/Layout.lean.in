@@ -4,14 +4,28 @@ abbrev Store := TYPE
 @[inline] def put (a : Store) (i : Nat) (v : UInt64) : Store := WRITE
 @[inline] def sum (a : Store) (i len : Nat) : UInt64 := SUM
 
-@[noinline] def applyReport (a : Store) (c : Config) (msg : ByteArray) : Bool × Store :=
-  let s := msg[0]!.toNat
-  if s == 0 then (true,a) else
-  let k := visits c.w s
-  if c.fast then
-    (true, scan (fun out i => put out i (inc (readCell out i))) a c.pitch s k 0 c.rows)
-  else
-    (true, scan (fun out i => put out i (inc (readCell a i))) a c.pitch s k 0 c.rows)
+@[noinline] def applyReport (a : Store) (c : Config) (msg : Report) : Bool × Store :=
+  match msg with
+  | .external ids => Id.run do
+    let n := c.rows*c.w
+    unless ids.all (· < n) do return (false,a)
+    let mut out := a
+    if c.fast && distinctIds n ids then
+      for i in ids do
+        let j := if c.pad then (i/c.w)*c.pitch+i%c.w else i
+        out := put out j (inc (readCell out j))
+    else
+      for i in ids do
+        let j := if c.pad then (i/c.w)*c.pitch+i%c.w else i
+        out := put out j (inc (readCell a j))
+    return (true,out)
+  | .scheduled s =>
+    if s == 0 then (true,a) else
+    let k := visits c.w s
+    if c.fast then
+      (true, scan (fun out i => put out i (inc (readCell out i))) a c.pitch s k 0 c.rows)
+    else
+      (true, scan (fun out i => put out i (inc (readCell a i))) a c.pitch s k 0 c.rows)
 
 @[noinline] def totals (a : @& Store) (c : Config) : Values := Id.run do
   let mut out := Array.emptyWithCapacity c.rows
@@ -31,21 +45,22 @@ abbrev Store := TYPE
 @[noinline] def service (c : Config) (wire : Wire) (oracle : Array Expected) : IO Sample := do
   let begin ← IO.monoNanosNow
   let mut a := PREPARE
+  let frames := decode wire
   let ready ← IO.monoNanosNow
   let mut update := 0
   let mut report := 0
   let mut digest : UInt64 := 0
-  for t in [:wire.size] do
+  for t in [:frames.size] do
     let i := (t%c.rows)*c.pitch+c.w-1
     let start ← IO.monoNanosNow
     let (ok,b,old) ← if c.keep then do
-        let (ok,b) := applyReport a c wire[t]!
+        let (ok,b) := applyReport a c frames[t]!
         let v := sample a i
         dropGrid a
         pure (ok,b,v)
       else do
         let v := sample a i
-        let (ok,b) := applyReport a c wire[t]!
+        let (ok,b) := applyReport a c frames[t]!
         pure (ok,b,v)
     let mid ← IO.monoNanosNow
     a := b

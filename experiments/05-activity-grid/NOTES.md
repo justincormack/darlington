@@ -21,3 +21,13 @@ Expect duplicate checks to be hard to repay on packed external reports.
 Predict padding will help most for repeated full rows. If audit obligations
 are sparse, expect current to keep most of its advantage on other intervals.
 Before each revision record any updated choice and the evidence for it.
+
+## Revision 1
+
+Use the original two caller obligations. Give distinct and mixed external
+streams equal weight. Each has two fragments per interval, with the second
+fragments arriving in reverse interval order before this six-interval batch
+closes. Mixed has two distinct, two repeated, one empty and one invalid
+interval. Predict padded snapshot for both sources and callers. Even the
+largest copy saving in the packed baseline leaves little time for validation.
+Keep the tighter layout eligible given the small baseline gap.

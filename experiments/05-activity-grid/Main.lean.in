@@ -1,4 +1,4 @@
-import Grid
+import Reports
 open Grid Sparse
 
 opaque wordType : NonemptyType := ⟨ByteArray, inferInstance⟩
@@ -19,12 +19,6 @@ structure Config where
   keep : Bool
 
 def Config.pitch (c : Config) := if c.pad then c.w+c.w%2 else c.w
-abbrev Wire := Array ByteArray
-
--- Each interval is one scheduled report. Zero requests an empty scan.
-def inputs (stride : Nat) : Wire :=
-  Array.replicate 6 (ByteArray.empty.push stride.toUInt8)
-
 def seedCell (i : Nat) : UInt64 :=
   if i%127 == 0 then 0xffffffffffffffff
   else if i%127 == 1 then 0xfffffffffffffffe
@@ -51,12 +45,11 @@ structure Expected where
   totals : Values
   deriving Inhabited
 
-def reference (c : Config) (wire : Wire) : Array Expected := Id.run do
+def reference (c : Config) (stride : Nat) (mode : String) : Array Expected := Id.run do
   let mut a := boxed (c.rows*c.w)
   let mut history := #[]
-  for msg in wire do
-    let s := msg[0]!.toNat
-    let indices := if s == 0 then [] else schedule c.w c.w s 0 c.rows
+  for t in [:6] do
+    let indices := logical c.w c.rows stride mode t
     let ok := indices.all (· < a.size)
     if ok then a := indices.foldl (copyChange a) a
     let mut totals := #[]
@@ -75,15 +68,15 @@ structure Sample where
 LAYOUTS
 
 def main (args : List String) : IO Unit := do
-  let [layout,kind,caller,width,stride,reps] := args | throw (IO.userError "arguments")
+  let [layout,kind,caller,width,stride,mode,reps] := args | throw (IO.userError "arguments")
   let w := width.toNat!
   unless w > 0 && w ≤ 65536 && stride.toNat! ≤ 255 do throw (IO.userError "shape")
   let c : Config := ⟨w,8,layout=="pad" || layout=="packPad",layout.startsWith "pack",
-                     kind=="current",caller=="required"⟩
-  let wire := inputs stride.toNat!
+                     kind != "snapshot",caller=="required"⟩
+  let wire := inputs w c.rows stride.toNat! mode
   let run := if layout=="box" then Box.service else Packed.service
   if reps=="test" then
-    let oracle := reference c wire
+    let oracle := reference c stride.toNat! mode
     let _ ← run c wire oracle
     IO.println "pass"
     return

@@ -41,7 +41,7 @@ def build(stage):
     P.mkdir(parents=True,exist_ok=True)
     shutil.copytree(HERE.parent/'02-property-driven-updates/Sparse',P/'Sparse',dirs_exist_ok=True)
     shutil.copy(HERE.parent/'03-static-selection/Range.lean',P/'Sparse')
-    for f in ['lakefile.toml','Grid.lean','words.c']:
+    for f in ['lakefile.toml','Grid.lean','Reports.lean','words.c']:
         shutil.copy(HERE/f,P)
     shutil.copy(HERE.parent/'04-efficient-primitives/reduce.c',P)
     src = layout('Box',BOX)+'\n'+layout('Packed',PACKED)
@@ -79,51 +79,57 @@ def build(stage):
 
 LAYOUTS = ['box','tight','pad','packTight','packPad']
 DEV = [(w,s) for w in (512,4095) for s in (1,16)]
-KEYS = 'layout kind caller width stride'
+KEYS = 'layout kind caller width stride mode'
 SCOPES = ['total','setup','update','report','release']
 
 
 def jobs(stage):
     for layout in LAYOUTS:
-        for kind in ['snapshot','current']:
+        for kind in ['snapshot','checked' if stage=='external' else 'current']:
             for caller in ['early','required']:
                 for w,s in DEV:
-                    yield (layout,kind,caller,str(w),str(s))
+                    for mode in (['distinct','mixed'] if stage=='external' else ['scan']):
+                        yield (layout,kind,caller,str(w),str(s),mode)
 
 
 def run(stage):
     exe = build(stage)
-    (DATA/'machine.txt').write_text(machine().rstrip()+'\n')
+    if not (DATA/'machine.txt').exists():
+        (DATA/'machine.txt').write_text(machine().rstrip()+'\n')
     cases = list(jobs(stage))
     tests = set(cases)
     for key in cases:
         for w,s in [(1,1),(7,0),(17,16)]:
-            tests.add((*key[:3],str(w),str(s)))
+            tests.add((*key[:3],str(w),str(s),*key[5:]))
+    tests.update(jobs('baseline'))
     for key in sorted(tests):
         assert output(exe,*key,'test').strip()=='pass',key
     print(len(tests),'differential streams passed',flush=True)
     checks,events = {},[]
     for key in cases:
-        layout,kind,caller,w,s = key
+        layout,kind,caller,w,s,mode = key
         obs = output(P/'probe',*key,'0').split()
         copies = obs.count('copy')
-        assert copies==(0 if kind=='current' and caller=='early' else 6),(key,copies)
+        expected = 4 if mode=='mixed' else 6
+        if kind!='snapshot' and caller=='early':
+            expected = 2 if mode=='mixed' else 0
+        assert copies==expected,(key,copies)
         bases = [x[4:] for x in obs if x.startswith('base')]
         if layout in ('pad','packPad'):
             assert all(b=='0' for b in bases)
         assert obs.count('hit')+obs.count('miss')==(0 if layout=='box' else 48)
         events.append([*key,copies,obs.count('hit'),obs.count('miss'),' '.join(bases)])
-        assert checks.setdefault((w,s),int(obs[-1]))==int(obs[-1])
+        assert checks.setdefault((w,s,mode),int(obs[-1]))==int(obs[-1])
     save(stage+'-probe',KEYS+' copies aligned general residues',events)
     rng = random.Random(537)
     rows = []
     for r in range(14):
         rng.shuffle(cases)
         for key in cases:
-            w,s = key[-2:]
+            w,s,mode = key[3:6]
             reps = 12 if int(w)<1500 else 4
             v = list(map(int,output(exe,*key,str(reps)).split()))
-            assert v[-1]==reps*checks[w,s] % (1<<64),(key,v)
+            assert v[-1]==reps*checks[w,s,mode] % (1<<64),(key,v)
             rows.append([*key,r,reps,*v])
     save(stage,KEYS+' round reps '+' '.join(SCOPES)+' checksum',rows)
 
@@ -162,7 +168,7 @@ def analyse(stage):
     for (source,caller),group in for_mix.items():
         times = {k:mean(map(median,v)) for k,v in group.items()}
         best = min(times,key=times.get)
-        chosen = ('pad' if source=='direct' else 'packPad','current' if caller=='early' else 'snapshot')
+        chosen = ('pad' if source=='direct' else 'packPad','current' if caller=='early' and stage!='external' else 'snapshot')
         def mix(k):
             return [mean(samples) for samples in zip(*group[k],strict=True)]
         ref = ('box','snapshot')

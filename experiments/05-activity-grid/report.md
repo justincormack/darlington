@@ -76,3 +76,49 @@ with about 166 µs spent building the grid. Conversion paid over six cycles.
 This comparison changes accessors and the reduction implementation as
 well as layout. It gives little reason to require padding for a single
 report. Preserve the scheduled path when external inputs arrive.
+
+## Revision 1 — Delayed reports and retransmissions
+
+Can checking arbitrary reports buy back the snapshot copy? [Reports.lean](Reports.lean)
+uses a bounded six-interval window. One fragment for each interval arrives
+in order, then its remaining fragment arrives in reverse interval order.
+We close the window after all twelve fragments. Each carries an interval byte
+and little-endian 32-bit logical IDs. Framing and interval tags are trusted.
+Decoding and reassembly are charged to setup. The oracle uses the original
+logical lists independently of this decoder. Scheduled input retains its
+range path. Run `python3 run.py external`.
+
+The range proof still checks unchanged. A retransmission across fragments
+refutes the distinctness premise (repeated_invalid). Both policies check
+bounds before any write. Checked additionally builds a byte-per-cell
+bitmap via an intermediate Lean array and uses current only on distinct IDs.
+A repeat falls back to snapshot. The final mixed interval has a duplicate
+before an invalid ID. Rejection preserved every cell and emitted the previous
+totals. The physicalBound lemma connects validated IDs to the padded grid.
+Decoder, bitmap and fallback behaviour were tested, without a refinement
+theorem. All 360 differential streams passed, including scheduled regressions.
+
+| Source and caller | Predicted padded snapshot µs | Best tight snapshot µs | Excess µs |
+| --- | ---: | ---: | ---: |
+| Direct early | 1228 | 1008 | 221 |
+| Direct required | 1233 | 995 | 238 |
+| Checkpoint early | 1483 | 1209 | 273 |
+| Checkpoint required | 1492 | 1190 | 302 |
+
+Our prediction missed the cost of logical-to-physical ID translation.
+Generated C in the external padded loop contains Nat division and remainder
+per write, even when the width is even. Tight storage uses the ID directly.
+At width 4095, stride 1, distinct reports and early release, padded snapshot
+spent 2314 µs in updates versus 1467 µs tight. The difference is consistent
+with the translation overhead, though the layouts also differ physically.
+Across the direct early mix, checking raised tight total time from 1008
+to 1189 µs despite reducing copies from six to zero for distinct streams
+and four to two for mixed ones. Required callers kept all copies.
+Prefer tight snapshot for this external format. Reconsider the decision
+if a producer supplies row coordinates or guarantees uniqueness.
+
+[Builds](data/external-build.csv) include 158 ms median cached Lake time.
+[Samples](data/external.csv), [cells](data/external-summary.csv),
+[copy probes](data/external-probe.csv), [mix](data/external-mix.csv)
+and [decision scores](data/external-decisions.csv) compare policies within
+this revision. Absolute times across revisions also include machine variation.

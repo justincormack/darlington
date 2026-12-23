@@ -4,6 +4,8 @@ defaultTargets = ["service"]
 name = "Sparse"
 [[lean_lib]]
 name = "Grid"
+[[lean_lib]]
+name = "Reports"
 [[lean_exe]]
 name = "service"
 root = "Main"
