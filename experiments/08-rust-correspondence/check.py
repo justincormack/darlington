@@ -35,6 +35,10 @@ def project(path, target):
         shutil.copy(HERE/'Updates.lean', path)
     (path/'lakefile.toml').write_text('name = "correspondence"\n' + ''.join(
         f'[[lean_lib]]\nname = "{m}"\n' for m in modules))
+    if target == 'oracle':
+        shutil.copy(HERE/'Oracle.lean', path)
+        with (path/'lakefile.toml').open('a') as f:
+            f.write('[[lean_exe]]\nname = "oracle"\nroot = "Oracle"\n')
 
 
 def timed(cmd, path, **kwargs):

@@ -1,5 +1,7 @@
 # Experiment 08 — From borrowed packets to atomic grid updates
 
+[Results and reproduction](experiments/08-rust-correspondence/report.md)
+
 ## Aim
 
 How much of the Rust optimisation from [Experiment 07](experiments/07-rust-selection/report.md)

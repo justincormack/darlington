@@ -1,0 +1,400 @@
+{
+  "host": "Linux-6.12.113+deb13-amd64-x86_64-with-glibc2.41",
+  "cpu": "AMD Ryzen 7 255 w/ Radeon 780M Graphics",
+  "cases": 7500,
+  "bounded": 7465,
+  "oracle": "a1b30faa97a707577e89e5b90e6aeff8db20e6581d3fd91dac92f89aed50ba79",
+  "lean_input": "215650f3316c1d6b7abcee4377a618cfe228fe0614c34d80b51a020f960229b8",
+  "rust_input": "2ac856a83dee13908b033fabc4af9305c1944099dd68aea50ae47d06694608c7",
+  "python": "3.13.5",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "build": [
+    "cargo",
+    "build",
+    "--locked",
+    "--offline",
+    "--release",
+    "--features",
+    "selection",
+    "--bin",
+    "observe"
+  ],
+  "runs": {
+    "original-clean": {
+      "module": "da6af8fe558c4b82892a8e0a41543452de5d84aefcbeebc21a7d81500ad3abaf",
+      "binary": "9857a3f1ce1b36cc75b281bad8e6964d8b5951b2df00cede9aed67cef20e258a",
+      "differences": {
+        "changed_decisions": 0,
+        "order": 0,
+        "acceptance": 0,
+        "cells": 0,
+        "any": 0
+      },
+      "service": "aea4f7e07c35bae1aaefedb0c855d6822330d95d9c6f0d614a3b5d4caa2a53eb",
+      "full_traces": 136
+    },
+    "edited-clean": {
+      "module": "7007f69552fb46f56052e2cb0380f4def67d095702604ba2c9da619a9b0ca401",
+      "binary": "1df1344bd7221018fbf677895937678066f8cf665e47c7da074c2d051dc854b3",
+      "differences": {
+        "changed_decisions": 0,
+        "order": 0,
+        "acceptance": 0,
+        "cells": 0,
+        "any": 0
+      },
+      "service": "aea4f7e07c35bae1aaefedb0c855d6822330d95d9c6f0d614a3b5d4caa2a53eb",
+      "full_traces": 136
+    },
+    "original-swap": {
+      "module": "e72996c8b9a9b325a6ed489b4258d6fc371caf2e933ea37e564203b606a3aea2",
+      "binary": "880300fceff77baae686f2a149722e3a974a7ce4939ed340a1d61d1605579aa0",
+      "differences": {
+        "changed_decisions": 0,
+        "order": 4307,
+        "acceptance": 0,
+        "cells": 0,
+        "any": 4307
+      },
+      "first_bounded_witness": {
+        "width": 1,
+        "wire": [
+          "0000000000",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "0001000000",
+          "05",
+          "04",
+          "03",
+          "02",
+          "01"
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            true,
+            [
+              18446744073709551615,
+              18446744073709551615,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ],
+        "actual": [
+          [
+            1,
+            0
+          ],
+          [
+            true,
+            [
+              18446744073709551615,
+              18446744073709551615,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ]
+      }
+    },
+    "original-truncate": {
+      "module": "5b2969267937c3ce7f582bd457badd1829993fafb1f48bffcfe559c3d451ab70",
+      "binary": "075503edbb7a101e442aa3d79518d182079a984096408dfc2a06e7ba51ec9aac",
+      "differences": {
+        "changed_decisions": 685,
+        "order": 0,
+        "acceptance": 685,
+        "cells": 1048,
+        "any": 1156
+      },
+      "first_bounded_witness": {
+        "width": 1,
+        "wire": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "00000000000000000008000000",
+          "05",
+          "04",
+          "03",
+          "02",
+          "01"
+        ],
+        "expected": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            false,
+            [
+              18446744073709551615,
+              18446744073709551614,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ],
+        "actual": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            true,
+            [
+              18446744073709551615,
+              18446744073709551614,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ]
+      }
+    },
+    "edited-swap": {
+      "module": "658c5ed358e81724851240c883b69331a2157c9563baea32cb5d98dda8e53715",
+      "binary": "d33486c9f3c6e268b9a647842878967ce74f22c21297f2f75e2aca89b00e48ca",
+      "differences": {
+        "changed_decisions": 0,
+        "order": 4307,
+        "acceptance": 0,
+        "cells": 0,
+        "any": 4307
+      },
+      "first_bounded_witness": {
+        "width": 1,
+        "wire": [
+          "0000000000",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "0001000000",
+          "05",
+          "04",
+          "03",
+          "02",
+          "01"
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ],
+          [
+            true,
+            [
+              18446744073709551615,
+              18446744073709551615,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ],
+        "actual": [
+          [
+            1,
+            0
+          ],
+          [
+            true,
+            [
+              18446744073709551615,
+              18446744073709551615,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ]
+      }
+    },
+    "edited-truncate": {
+      "module": "3495d15e5f88a29d0db74f95e1b406887ee4d3eae347778c088e531d0f84fc52",
+      "binary": "a624c47d1f3b4d6259e46828d8a13d294b26ff5b7bec4bf6060f401d174c8fb7",
+      "differences": {
+        "changed_decisions": 685,
+        "order": 0,
+        "acceptance": 685,
+        "cells": 1048,
+        "any": 1156
+      },
+      "first_bounded_witness": {
+        "width": 1,
+        "wire": [
+          "00",
+          "01",
+          "02",
+          "03",
+          "04",
+          "05",
+          "00000000000000000008000000",
+          "05",
+          "04",
+          "03",
+          "02",
+          "01"
+        ],
+        "expected": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            false,
+            [
+              18446744073709551615,
+              18446744073709551614,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ],
+        "actual": [
+          [
+            0,
+            0,
+            8
+          ],
+          [
+            true,
+            [
+              18446744073709551615,
+              18446744073709551614,
+              14170967488582549417,
+              2088359638719790806,
+              8452495862566583811,
+              14816632086413376816,
+              2734024236550618205,
+              9098160460397411210
+            ]
+          ]
+        ]
+      }
+    }
+  },
+  "sources": {
+    "Cargo.lock": "1bba479cf2657a720d4379d29f218f18db368cf6d78a96154edd601bc2df1942",
+    "Cargo.toml": "f1fb50330fd6f95015e1277957207e6d853fd161aaef81f99e676721fe766b8a",
+    "rust-toolchain.toml": "ca67e66659a82661386e5a08471c913cb8b3f7c7ce37592207d3f513589a41c2",
+    "src/bin/observe.rs": "d904ff7e4171bfcca3a0b9c70d8f5c0ebda5bdfc316e08d3b82b315048988183",
+    "src/borrowed.rs": "da6af8fe558c4b82892a8e0a41543452de5d84aefcbeebc21a7d81500ad3abaf",
+    "src/idiomatic.rs": "8bcfaa6b717b0519a745a45b63b93d153eba7757bb1bd7b08eaa78d8c251a653",
+    "src/lib.rs": "1334b6ba4f238e0673639451ddc67097c89e2aa6d778f65b0d1638642b55db36",
+    "src/main.rs": "cef18a7ed4b459e54db3670c69a97b7cd4e69636861461713ba18af8149e7f12",
+    "src/matched.rs": "0941165bd19a5ca4029e8726ec92aa183464741c95f9157228c400a2eccd09b5",
+    "src/reduction.rs": "093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5"
+  },
+  "invalid_intervals": 5896,
+  "rejected_batches": 13,
+  "diagnostics": {
+    "no frames": {
+      "native": "frame count",
+      "idiomatic": "frame count",
+      "borrowed": "frame count"
+    },
+    "too few": {
+      "native": "frame count",
+      "idiomatic": "frame count",
+      "borrowed": "frame count"
+    },
+    "too many": {
+      "native": "frame count",
+      "idiomatic": "frame count",
+      "borrowed": "frame count"
+    },
+    "short scan": {
+      "native": "frame count",
+      "idiomatic": "frame count",
+      "borrowed": "frame count"
+    },
+    "long scan": {
+      "native": "frame count",
+      "idiomatic": "frame count",
+      "borrowed": "frame count"
+    },
+    "empty fragment": {
+      "native": "empty fragment",
+      "idiomatic": "empty fragment",
+      "borrowed": "empty fragment"
+    },
+    "tail 1": {
+      "native": "fragment",
+      "idiomatic": "fragment",
+      "borrowed": "fragment"
+    },
+    "tail 2": {
+      "native": "fragment",
+      "idiomatic": "fragment",
+      "borrowed": "fragment"
+    },
+    "tail 3": {
+      "native": "fragment",
+      "idiomatic": "fragment",
+      "borrowed": "fragment"
+    },
+    "invalid tag": {
+      "native": "fragment",
+      "idiomatic": "fragment",
+      "borrowed": "fragment"
+    },
+    "overfilled": {
+      "native": "fragment counts",
+      "idiomatic": "fragment counts",
+      "borrowed": "fragment counts"
+    },
+    "count then empty": {
+      "native": "empty fragment",
+      "idiomatic": "empty fragment",
+      "borrowed": "fragment counts"
+    },
+    "count then tail": {
+      "native": "fragment",
+      "idiomatic": "fragment",
+      "borrowed": "fragment counts"
+    }
+  }
+}

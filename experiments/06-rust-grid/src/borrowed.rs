@@ -22,6 +22,14 @@ pub enum Message<'a> {
     External([Words<'a>; 2]),
 }
 
+/// Observe the very same ID sequence used for validation and writes.
+pub fn positions<'a>([first, second]: [Words<'a>; 2]) -> impl Iterator<Item = usize> + Clone + 'a {
+    first
+        .iter()
+        .chain(second.iter())
+        .map(|&x| u32::from_le_bytes(x) as usize)
+}
+
 impl Grid for Borrowed {
     type Message<'a> = Message<'a>;
 
@@ -62,10 +70,7 @@ impl Grid for Borrowed {
             Message::Scan(0) => (),
             Message::Scan(s) => scan(&mut self.0, width, *s),
             Message::External([first, second]) => {
-                let ids = first
-                    .iter()
-                    .chain(second.iter())
-                    .map(|&x| u32::from_le_bytes(x) as usize);
+                let ids = positions([first, second]);
                 if !ids.clone().all(|i| i < self.0.len()) {
                     return false;
                 }

@@ -22,7 +22,7 @@ Complete Experiment 06 in five separately committed pieces. Review the baseline 
 
 ## Experiment 06 — Matched Lean/Rust activity grid
 
-[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiments 08 and 09 remain provisional.
+[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiment 08 checked the decoder and update models. Experiment 09 remains provisional.
 
 Use three baselines to distinguish the effect of changing languages from the benefit of changing the implementation.
 
@@ -114,13 +114,13 @@ Report the supported findings, including a producer or caller change if warrante
 
 ## Experiment 08 — Lean specifications and verification of Rust implementations
 
-The [detailed plan](experiment-08-rust-correspondence.md) follows one external report path through three separately committed pieces.
+The [detailed plan](experiment-08-rust-correspondence.md) and [results](experiments/08-rust-correspondence/report.md) cover three pieces. Lean proved the model equivalences. The executing Rust variants agreed on the specified observations across 7,500 cases. Two multiply malformed cases differed in diagnostic precedence. The [fault checks](experiments/08-rust-correspondence/report.md#faults-and-revisions) demonstrated why ordered IDs and acceptance both matter even with full cell traces.
 
 1. **Borrowed decoding.** Prove that the materialised and borrowed Lean models describe the same ordered reports or reject the batch. Cover little-endian words, fragment grouping, ordering and malformed input. Record differences in diagnostic precedence separately.
 2. **Once-only atomic updates.** Prove that a single set of marks spanning both fragments gives the same saturating updates as reading every occurrence from the original snapshot. Prove rejection before any write in the model and compose the interval results with decoding.
 3. **Executable correspondence.** Compare the Lean specification with the actual Rust snapshot, owned and borrowed paths on the shared corpus and a bounded enumeration. Observe ordered IDs as well as acceptance and complete grids. Check that deliberately introduced faults are caught.
 
-Record the boundary between Lean proofs, Rust guarantees, source inspection and tested executions. Measure the extra machinery, recurring checking cost and repair after a source edit. Review any remaining gap before selecting stronger verification tools.
+The [assurance record](experiments/08-rust-correspondence/report.md#cost-and-assurance) separates Lean proofs, Rust guarantees, source inspection and tested executions. The remaining gap includes the correspondence of the Rust iterator and its validation clone with the model, and the absence of cell writes on a failing Rust path.
 
 ## Experiment 09 — Compilation, artefact reuse and application evolution
 
@@ -139,6 +139,8 @@ Separate clean and incremental build costs, CPU/wall time where feasible, compil
 Compare an ordinary Cargo release configuration against a selectively compiled/assembled variant only if there is enough code to make the experiment informative. No rustc changes are required. Avoid creating many tiny crates merely for policy control.
 
 ### B. Change the application
+
+Reuse the [08 comparison](experiments/08-rust-correspondence/compare.py) for each semantic revision. Check ordered reports, acceptance and cells separately. For a new producer, include a packet pair split across the buffer recycling boundary. State whether diagnostic precedence is observable. Preserve the old corpus when the contract changes. Charge evidence regeneration separately from ordinary Cargo edits and keep the test adapter out of performance builds.
 
 Use one or two realistic source/workload revisions, drawing on the activity grid's external reports, query patterns and audit retention. Preserve the previously measured version and make revisions incrementally. Prioritise a producer that must recycle its receive buffers before consumption finishes, or an audit reader that outlives a batch. Charge any copying or extra storage needed to preserve the original behaviour. Include scheduled scans as a control for allocator-dependent regressions.
 
