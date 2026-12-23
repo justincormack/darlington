@@ -6,7 +6,9 @@ Software optimisation is usually treated as an implicit part of compilation. Com
 
 An alternative is to treat optimisation as an ongoing development activity. Start with a clear implementation or specification, derive better implementations when justified, retain them as intelligible artefacts, and choose between them according to the requirements of a particular deployment. The compiler should increasingly be responsible for efficient lowering and code generation, rather than rediscovering high-level improvements on every build.
 
-This is influenced by the functional program transformation tradition, including John Darlington's work on deriving efficient programs from simple, obviously correct specifications. It also takes advantage of the considerably lower cost of exploring and maintaining alternative implementations with coding agents.
+**Our hypothesis is that a substantial share of optimisation work can be done once, retained as understandable source and reused across builds and source changes.** If so, we should be able to reduce recurrent compilation costs while maintaining or improving runtime performance.
+
+This is influenced by the functional program transformation tradition, including John Darlington's work on deriving efficient programs from simple, obviously correct specifications. Coding agents may reduce the cost of exploring and maintaining alternatives. We want to measure how much that changes which improvements are worth pursuing.
 
 The aim is **not just faster compilation**. It is an environment in which engineering effort can accumulate across the lifetime of a changing software system, and can be directed towards the parts of the system that benefit most from improvement.
 
@@ -16,7 +18,7 @@ The aim is **not just faster compilation**. It is an environment in which engine
 2. **Reduce recurrent compiler work.** Investigate whether optimised source can achieve comparable or better performance with cheaper compiler pipelines. Ideally, the remaining compilation task approaches efficient code generation, but the appropriate division of work is an empirical question.
 3. **Compositional optimisation.** Use explicit semantic properties of functions, interfaces and representations to enable transformations without repeatedly inspecting their implementations or performing whole-program analysis.
 4. **Multiple implementations and explicit selection.** Retain alternatives that are appropriate for different input distributions, resource constraints, hardware and operational objectives, rather than assuming there is a single best implementation.
-5. **Selective application of effort.** Use measurements, runtime observations and deployment needs to determine where additional optimisation and verification are worthwhile.
+5. **Selective application of effort.** How many builds or executions does it take to recover the cost of discovering, verifying and maintaining an alternative? How often do changes invalidate it before then?
 6. **Incremental improvement.** Preserve useful derived code and evidence across changes to the original source. Detect invalidated assumptions, repair implementations where economical, and regenerate or retire others.
 7. **Extensibility.** Make the tools for transformation, inspection, benchmarking, verification and selection available to both agents and developers. Allow new tools and techniques to emerge from experiments rather than designing all of them up front.
 8. **Language independence.** Start with Lean, then extend to Rust. The long-term environment should not depend on a single compiler or source language, although Lean may serve as a common language for specifications, properties and proofs.
@@ -63,6 +65,25 @@ Implementation selection should be explicit and have a known cost. Different dec
 Prefer resolving a decision earlier when the information is already known and doing so does not compromise adaptability. For a known homogeneous deployment, build only the relevant CPU implementation; for heterogeneous or input-dependent workloads, select appropriately at runtime.
 
 Correctness conditions are constraints on selection, not performance preferences. An implementation is eligible only where its required assumptions are met, subject to the project's chosen assurance policy. Among eligible implementations there may be trade-offs between latency, throughput, code size, memory use, compilation cost and other objectives. Preserve evidence rather than collapsing these into a universal ranking.
+
+### Example — fusing a collection pipeline
+
+Suppose we want to sum the squares of the even numbers in a list. The reference spells out the three operations. The derived version performs them in one traversal.
+
+```lean
+def sumEvenSquares (xs : List Nat) : Nat :=
+  ((xs.filter (fun x => x % 2 == 0)).map (fun x => x * x)).foldl (· + ·) 0
+
+def sumEvenSquaresFused (xs : List Nat) : Nat :=
+  xs.foldl (fun acc x => if x % 2 == 0 then acc + x * x else acc) 0
+
+theorem sumEvenSquares_eq (xs : List Nat) : sumEvenSquaresFused xs = sumEvenSquares xs := by
+  simp [sumEvenSquaresFused, sumEvenSquares, List.foldl_map, List.foldl_filter]
+```
+
+The proof uses two standard library identities to bring the map and filter into the fold. Both versions add the same squares in the same order. Whether fusion saves allocations depends on how Lean compiles the reference and whether it can reuse the input storage.
+
+For a deployment with a fixed latency target, first establish which implementations meet the correctness requirements. If both meet the latency target on the deployment workload and the fused version is cheaper to build, select it at build time. If Lean already generates equivalent code, keep the simpler reference alone.
 
 ## The compilation model
 
@@ -127,7 +148,9 @@ The environment should make it easy to:
 
 Performance priorities are not limited to the hottest code. Cold code may benefit from size optimisation, and compile time, memory consumption, startup time and worst-case behaviour can matter. An improvement in an isolated microbenchmark may not improve the larger application.
 
-Distinguish one-time costs (discovering a transformation, finding or constructing a proof, exploring alternatives) from recurrent costs (validating a changed implementation, compiling, linking, selecting and executing it). More expensive investigation can be justified for code that is reused frequently or has substantial operational impact.
+Distinguish one-time costs (discovering a transformation, finding or constructing a proof, exploring alternatives) from recurrent costs (validating a changed implementation, compiling, linking, selecting and executing it). When estimating compilation savings, count only builds that actually recompile the affected code.
+
+For example, an improvement that costs 600 CPU-seconds to generate and validate and saves two CPU-seconds per recompilation breaks even after 300 recompilations, assuming unchanged execution costs and no maintenance. Track how many recompilations occur before revalidation or repair is needed and include that work in the next estimate. Report developer effort, compute usage and elapsed time separately unless there is an explicit basis for comparing them.
 
 ## Artefacts and change over time
 
@@ -157,11 +180,11 @@ We will measure both delivered performance and the work required to obtain it:
 - Correctness evidence and coverage of assumptions.
 - Ability to reuse an improvement across changes, workloads and targets.
 
-Compare original and transformed source with fixed compiler settings, and then vary the settings to measure dependence on the conventional optimiser. Use existing compiler-optimised builds as strong baselines. In particular, look for implementations that match conventional release performance with a cheaper compilation pipeline, rather than treating unoptimised machine code as an end in itself.
+Compare original and transformed source with fixed compiler settings, then vary the settings to measure dependence on the conventional optimiser. Use the ordinary release build to set a runtime target. For each implementation, find the cheapest measured compilation pipeline that meets that target. This separates savings available through compiler flags alone from those that require a source change.
 
 ## Initial research sequence
 
-1. **Lean source-to-C characterisation.** Construct a small suite of source-level alternatives and inspect the generated C, Lean IR and native code. Establish runtime and compilation-cost baselines across C compiler optimisation levels.
+1. **[Lean source-to-C characterisation](experiment-01-lean-source-to-c.md).** Construct a small suite of source-level alternatives and inspect the generated C, Lean IR and native code. Establish runtime and compilation-cost baselines across C compiler optimisation levels.
 2. **Property-driven transformations.** Explore deriving and verifying alternatives using modular semantic properties, including proofs of conditional applicability.
 3. **Compilation and selection.** Compare mechanisms for cheaply choosing among existing implementations, rebuilding affected pieces, and excluding unneeded variants.
 4. **Continuous improvement.** Introduce workload changes and source revisions; investigate how observations create improvement tasks and how derived implementations and evidence survive change.

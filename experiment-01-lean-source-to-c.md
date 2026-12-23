@@ -2,15 +2,17 @@
 
 ## Brief for Codex
 
-Read the project README first. This is an exploratory experimental session, not the construction of the eventual improvement environment. Build a small reproducible suite measuring how explicitly optimised Lean source changes generated code, runtime performance and the work done by the downstream optimiser.
+Read the [project README](README.md) first. This is an exploratory experimental session. Build a small reproducible suite measuring how explicitly optimised Lean source changes generated code, runtime performance and the work done by the downstream optimiser.
 
 Use the standard Lean toolchain. Do not modify Lean or LLVM, implement a general transformation engine, or design a comprehensive artefact schema in this session. Be willing to adjust the examples in response to what the compiler actually produces. Explain material departures from the plan in the final report.
 
 ## Research questions
 
+**At a fixed runtime target, how much recurrent compilation work does a retained source transformation save compared with the cheapest measured way to compile the reference?**
+
 1. What source-level transformations survive into materially different generated C, and which are already performed by Lean?
 2. With identical C compiler flags, how do alternative Lean implementations compare at runtime and in compilation cost?
-3. Can a transformed implementation reach the original implementation's release-build performance with a less expensive C optimisation pipeline?
+3. Which compiler settings minimise compilation cost for each implementation at the reference release build's runtime target?
 4. Which costs are attributable to Lean-specific lowering and optimisation, and which are attributable to C optimisation and linking?
 5. What useful signals can we obtain from generated C and Lean IR before running benchmarks?
 6. Which improvements are straightforward to express in ordinary Lean, which rely on compiler attributes, and which call for an additional language or runtime mechanism?
@@ -48,13 +50,13 @@ Do not spend the session on toolchain modifications. If the toolchain is not usa
 
 ## 2. Construct the benchmark suite
 
-Aim for four or five compact benchmark families covering different mechanisms, each large enough to produce meaningful differences. Start with the first four; make the fifth optional if time permits.
+Work through the families in the order below. Start with fusion and higher-order reduction to test how much work Lean already does. Collection updates and expression evaluation then introduce ownership and static information as separate factors. The fifth family is optional.
 
 | Family | Reference form | Explicitly transformed form | Main questions |
 | --- | --- | --- | --- |
 | Collection pipeline | Separate map, filter and reduction on a list or array | An explicitly fused traversal with an accumulator | Intermediate allocations, closure applications, loop fusion |
-| Collection update/build | Straightforward functional update of an indexed collection | Equivalent single-owner/tail-recursive construction or reuse-friendly algorithm | Reference counting, exclusive-use checks, copying, allocation |
 | Higher-order reduction | General fold or reduction with a supplied operation/instance | Concrete specialised operation and traversal | Specialisation, boxing, call overhead, algebraic simplification |
+| Collection update/build | Straightforward functional update of an indexed collection | Equivalent single-owner/tail-recursive construction or reuse-friendly algorithm | Reference counting, exclusive-use checks, copying, allocation |
 | Expression evaluation | Evaluate a small expression AST or instruction stream with a runtime variable environment | Partially evaluate a fixed expression/program, retaining dynamic inputs | Eliminate interpretation and dispatch; inspect the effect of static information |
 | Optional: fixed-width arithmetic or binary parsing | Straightforward specification-oriented implementation | Explicit bounded/arithmetic representation, loop or check elimination with justified preconditions | Unboxing, representation, bounds checks, proof or test obligations |
 
@@ -67,7 +69,7 @@ For each family:
 - Provide an **annotated** (A) variant where there is a natural mechanism for requesting the same effect from Lean, for example `@[specialize]` or `@[inline]`. Do not force an annotated variant for unsuitable examples.
 - Treat a compact hand-written C baseline (N) as optional for one or two examples, where it helps identify remaining lowering or runtime overhead. Match interface semantics, allocation obligations, integer widths and input representation or document the differences. Clearly label this as a contextual comparison, not a source-transformation result.
 
-For each example record the transformation hypothesis, expected impact on generated code, and assumptions. Include at least two genuinely different mechanisms, not five copies of the same loop benchmark.
+Before inspecting generated code, record each transformation's assumptions and predictions in `NOTES.md`. Predict which differences will survive Lean compilation, how allocations and calls will change, and the likely effect on runtime and compilation cost. Keep these predictions when revising an example.
 
 For interpreter specialisation, explicitly retain the fixed input program and the transformed source. Test several dynamic inputs. If time permits test a second fixed program to check whether the approach is more than a single hand-crafted case. Do not include one-time specialisation/generation in the timed execution but report its cost separately.
 
@@ -91,26 +93,27 @@ For each applicable Lean variant, retain the generated C file once per fixed Lea
 | Derived | yes | yes | yes | yes | yes | yes, if supported |
 | Annotated | where applicable | where applicable | where applicable | where applicable | where applicable | where applicable |
 
-If the matrix is expensive, first run O1, O3 and Os across the whole suite and fill in the other cells as useful. O0 is diagnostic, not the desired production end state. Report missing cells. Keep CPU targeting fixed in this session.
+If time is limited, complete the supported matrix for the first two families before adding more. Include O0 as a diagnostic and flag any case where it meets the runtime target. Report missing cells and limit claims to the settings measured. Keep CPU targeting fixed in this session.
 
 Retain a hash of each C artefact and ensure it is identical across the different C optimisation levels. Do not regenerate the C for every flag setting. A separate experiment may regenerate the C under different Lean flags or attributes.
 
-Also establish an ordinary Lake release build baseline and record its effective settings. Explicitly investigate where this differs from a manual O3 pipeline.
+Use an ordinary Lake release build of R to set the runtime target for each workload. Run it through the same harness and record its effective settings. Investigate differences from manual O3. If Lake uses a different set of C optimisation flags, include those flags for all variants in the controlled matrix where possible. Document any remaining build differences.
 
 ### Isolation and measurement
 
-Separate the benchmark harness from the candidate implementations where practical. Keep its compilation flags and dependency objects fixed throughout the core matrix. Compile only the candidate module at each C flag setting. Use independently callable concrete functions and confirm that the candidate is actually in the measured call path. If a wrapper or module boundary changes optimisation opportunities, note the difference and preserve a comparable all-in-one Lake build for context.
+Give each variant its own Lean module and C compilation unit with the same concrete entry-point interface. Compile the harness separately and keep its object and shared dependency objects fixed. Link exactly one candidate into each timed executable and verify that the measured call reaches it. Keep variant-specific helpers in the candidate unit so their compilation cost is included. Use a separate executable for differential tests. If a wrapper or module boundary changes optimisation opportunities, preserve a comparable all-in-one Lake build for context.
 
 Do not rely on a single executable's total code size or total build time when a large fixed runtime dominates. Measure candidate object/function text size where possible; report total executable size separately. Check for duplicated or unused implementations where relevant.
 
-Timing categories:
+Compare elapsed time at three scopes. Record CPU time and peak memory where available.
 
-- Lean source elaboration and C emission combined, measured separately from the C compiler.
-- Lean proof checking/elaboration versus compiler lowering, only if a supported profiler/instrumentation can distinguish them reliably. Otherwise report the combined time without pretending to separate it.
-- C-to-object elapsed and CPU time, with peak memory where available.
-- Link time and total build time.
-- Ordinary development incremental rebuild time after a small candidate source edit for at least one representative example, and a no-change baseline if practical.
-- Time spent generating transformations and checking proofs when available; record agent effort qualitatively or with meaningful measurements rather than fabricated precise timings.
+| Scope | Measurement |
+| --- | --- |
+| C compilation | Compile the retained candidate C file to an object. |
+| Candidate compilation | Add the candidate's Lean elaboration and C emission time to its C compilation time. Measure Lean separately for each variant and reuse those samples across flag settings. |
+| End-to-end build | Time a clean build including linking, recording link time separately. For at least one representative family also compare incremental rebuilds after equivalent small source edits and a no-change build. |
+
+Time repeated Lean invocations and end-to-end builds in separate output directories so they cannot replace the retained C file. Keep diagnostic tracing out of timed builds. Split Lean elaboration, proof checking and lowering only where reliable instrumentation permits. Record transformation generation and separate proof work where measurable, identifying which costs recur. Describe agent effort qualitatively if precise timings are unavailable.
 
 Repeat compilation measurements enough to identify noise. Separate cold from warm-cache results or label the cache regime. Avoid silently including dependency builds in only one variant. Use fresh output paths or remove candidate outputs for forced recompilation tests and never discard a valid cache by accident in incremental tests. If file sizes are too small to measure reliably, aggregate repeated independent compilations, or introduce a clearly identified larger example; do not infer precise speedups below the noise floor.
 
@@ -130,7 +133,7 @@ For each candidate, preserve or make reproducibly obtainable:
 - Assembly or disassembly under at least O1 and O3, and another level if an anomaly is informative.
 - Compiler invocation, target details, artefact hashes.
 
-Inspect the generated C before interpreting the benchmarks. Follow the actual hot function and its reachable callees, not just a file-wide count. Include short representative code extracts and describe differences.
+Inspect the generated C and Lean IR before running the runtime pilot. Follow the hot function and its reachable callees. Append revised runtime predictions to `NOTES.md` with the observations that changed or confirmed the initial predictions. Include representative extracts and compare both sets of predictions with the eventual measurements.
 
 Useful indicators include:
 
@@ -153,8 +156,19 @@ Use a simple harness that generates deterministic inputs, keeps input generation
 
 For each family use at least three input sizes or meaningful workload regimes (small, medium and large; or different data shapes if relevant). Choose sizes after a pilot such that the reference and derived variants can both be measured safely and meaningfully. Report if a reference exhausts stack or memory rather than silently changing its workload.
 
-- Warm up and run repeat measurements; aim for at least 5 independent timed repetitions per configuration, adjusting batch length to dominate timer overhead.
-- Randomise or interleave execution order with a reproducible seed where practical.
+### Collection ownership
+
+Where the candidate can reuse input storage, run each size in both regimes with identical input values.
+
+- **Unique ownership.** Prepare a fresh input for each invocation outside the timed region and transfer the only live reference to the candidate. A batch container that retains the input during the call can defeat this control.
+- **Shared ownership.** Retain another reference and read the original after the call to check that it remains unchanged.
+
+Check ownership at the point of use in an untimed diagnostic run, for example with [Lean's sharing diagnostics](https://lean-lang.org/doc/reference/latest/Run-Time-Code/Reference-Counting/). Record what was verified. Keep result consumption and destruction at the same timing boundaries for all variants and document which costs are included. Report the two regimes separately.
+
+### Sampling
+
+- Warm up and adjust batch length to dominate timer overhead. Start with at least five independent rounds per workload, timing each configuration and the release baseline once per round. A batch counts as one sample.
+- Randomise order within rounds with a recorded seed. Use the same paired design for repeated compilation measurements within each cache regime. Retain round identifiers so ratios can be computed from matched samples.
 - Record raw samples, units, sample counts and a robust central value plus spread (e.g. median and IQR).
 - Keep hardware, CPU affinity/load conditions where controllable, runtime configuration and input seed constant across paired comparisons. Note thermal/frequency and shared-host limitations.
 - Report time per operation or throughput appropriate to the workload; code size and memory metrics where feasible.
@@ -162,29 +176,31 @@ For each family use at least three input sizes or meaningful workload regimes (s
 
 ## 6. Analysis
 
-For each family compare these pairs:
+### Compare costs at a fixed runtime target
 
-1. R versus D at the **same** C optimisation level: impact of changing source.
-2. R versus A at the same level: impact of asking Lean to apply a transformation.
-3. D at O1 (and optionally O0 or Os) versus R at O3: opportunity to displace C optimisation work.
-4. D at O3 versus R at O3: maximum benefit relative to the conventional baseline in this experiment.
-5. D at O1 versus D at O3: residual dependence on the downstream optimiser.
+Analyse each workload separately, including size and ownership regime. Exclude configurations that fail correctness checks or whose assumptions do not hold.
 
-A useful summary for a workload is the ratio of D/O1 median runtime to R/O3 median runtime, and the corresponding C compilation-time ratio. Also report the full pipeline cost where measured; faster C compilation need not mean faster end-to-end compilation.
+1. **Set the target.** Use time per operation. A configuration qualifies if it runs at most 5% slower than the ordinary Lake release build of R. This exploratory tolerance also admits faster configurations.
+2. **Find the cheapest settings.** For R, D and any A, search all measured settings for the lowest median compilation time among qualifying configurations. Repeat for each cost scope in section 3, keeping clean and incremental builds separate. Include the ordinary release build itself wherever costs are comparable.
+3. **Compare the winners.** Report D/R and A/R compilation-time ratios at each scope. For example, if R at O2 meets the target and costs less to compile than D at O1, beating R at O3 alone establishes no compilation saving. If no configuration qualifies for a variant, report that outcome.
+4. **Show the trade-offs.** Report the Pareto frontier across runtime, candidate compilation time and candidate text size for all eligible configurations. A point belongs on the frontier if no other point is at least as good on all three measures and better on at least one. Mark points that miss the runtime target or are indistinguishable within measurement noise.
 
-As an exploratory criterion, flag configurations where D at a cheaper optimisation level is within roughly 5% of the baseline release runtime (or faster) and C compilation is demonstrably cheaper, accounting for noise. This is a reporting threshold, not a universal success requirement. Record size and other trade-offs. If R also achieves the same result at O1, do not attribute the reduced compiler workload to transformation.
+### Account for uncertainty
 
-Classify outcomes qualitatively:
+For runtime relative to release and compilation cost relative to R, report the median of paired ratios and an uncertainty interval. For example, bootstrap whole matched rounds to obtain a 95% interval. Preserve the shared Lean timing sample across flag settings when computing candidate totals. Document the method, seed and sample counts.
 
-- Explicit source improvement survives into C and helps regardless of downstream optimiser.
-- Existing Lean optimisation already produces substantially the same result.
-- Source change exposes an opportunity only realised by the C optimiser.
-- Explicit source replaces a measurable amount of recurrent compilation work.
-- Improvements are conditional on input size/representation, or cost more in compile time, memory or code size.
-- The required behaviour cannot be controlled conveniently in ordinary Lean.
-- Inconclusive due to measurement or benchmark limitations.
+Use the initial rounds to screen configurations. If an interval crosses 1.05 for runtime or 1.00 for compilation cost, or several settings could be cheapest, run additional paired rounds for the contenders and their baselines. Include any cheaper reference setting whose runtime interval overlaps the target. Choose the follow-up sample count in advance and use these fresh rounds to assess the shortlisted comparisons.
 
-Look for causal evidence in the C/IR/assembly and the comparisons, not just a correlation between flag level and timing. Avoid claiming a particular compiler pass was responsible unless there is supporting evidence.
+Treat a configuration as meeting the target when the upper runtime ratio bound is at most 1.05. Claim a saving only when the upper cost ratio bound is below 1.00 and no unresolved cheaper reference could change the conclusion. Report unresolved comparisons as inconclusive.
+
+### Explain the result
+
+Compare R, D and A at identical flags to isolate source effects. Compare D at O1 and O3 to assess remaining dependence on downstream optimisation. Retain D/O1 versus R/O3 as a diagnostic comparison. Use C, IR and assembly to explain the results and avoid attributing a change to a particular compiler pass without evidence.
+
+Answer two questions independently for each transformation.
+
+- **What enabled the change?** Identify the information or reasoning used, such as a fusion identity, a concrete operation, unique ownership or a fixed input program. Record what Lean already did, what required annotations or downstream optimisation, and what proved difficult to express.
+- **What recurrent work did it save?** State the measured change at each compilation scope and any runtime, size or memory trade-offs. For instance, specialising an interpreter can remove dispatch using knowledge of a fixed program. That runtime gain can coexist with unchanged or higher compilation cost.
 
 ## 7. Deliverables
 
@@ -198,7 +214,7 @@ Benchmarks/                      # reference and derived Lean implementations
 Proofs/                          # where useful
 scripts/                         # reproducible compile/measure/inspect runner
 experiments/01-source-to-c/
-    NOTES.md                     # decisions, assumptions, failed avenues
+    NOTES.md                     # initial and revised predictions, decisions, failed avenues
     results.csv                  # configuration-level data and/or index
     raw/                         # raw timings or path to retained data
     report.md                    # findings
@@ -211,10 +227,10 @@ The report should contain:
 1. A concise outcome summary, including negative or inconclusive findings.
 2. Toolchain, hardware, methodology, actual settings and reproduction instructions.
 3. Source variants and correctness evidence (tested domains and proof status).
-4. Per-family performance, size and compilation timing tables or plots.
-5. Concrete C/IR/assembly observations explaining representative cases.
-6. Comparison of ordinary and selective optimisation pipelines.
-7. What work appears to have been moved out of the compiler, what remains, and limits of the attribution.
+4. Per-workload performance, size and compilation costs, including ownership checks and Pareto frontiers.
+5. Initial and revised predictions compared with measurements, illustrated by C/IR/assembly extracts.
+6. Release targets, cheapest qualifying settings for each variant and cost scope, paired ratios and uncertainty.
+7. What enabled each transformation, what recurrent work it saved and limits of the attribution.
 8. Practical obstacles to expressing transformations in Lean and controlling implementation choices.
 9. Recommendations for the next experiment based on actual results.
 
@@ -222,7 +238,7 @@ Commit source, scripts, notes, data and report in sensible increments in the exp
 
 ## 8. Scope and possible next steps
 
-Budget the initial session around the smoke test plus the four core families. If time is limited, complete the full analysis of two or three families before adding more examples. If spare time remains, an additional proof, a larger benchmark or one hand-written C baseline is more valuable than a complicated harness.
+Budget the initial session around the smoke test plus the four core families. If time is limited, complete fusion and higher-order reduction first, then collection updates, then interpreter specialisation. If spare time remains, an additional proof, a larger benchmark or one hand-written C baseline is more valuable than a complicated harness.
 
 Defer the following until the results justify them:
 
