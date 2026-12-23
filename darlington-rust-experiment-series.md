@@ -22,7 +22,7 @@ Complete Experiment 06 in five separately committed pieces. Review the baseline 
 
 ## Experiment 06 — Matched Lean/Rust activity grid
 
-[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiment 08 checked the decoder and update models. Experiment 09 is [planned in two parts](experiment-09-rust-compilation-and-evolution.md).
+[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiment 08 checked the decoder and update models. Experiment 09 [tested the compiler and a changed receiver](experiments/09-rust-evolution/report.md).
 
 Use three baselines to distinguish the effect of changing languages from the benefit of changing the implementation.
 
@@ -124,6 +124,8 @@ The [assurance record](experiments/08-rust-correspondence/report.md#cost-and-ass
 
 ## Experiment 09 — Compilation, artefact reuse and application evolution
 
+[Results and reproduction](experiments/09-rust-evolution/report.md) cover all four pieces. In the [reserved evaluation](experiments/09-rust-evolution/report.md#reserved-evaluation), the cheapest qualifying build and the fastest implementation used different compiler settings. Recycled packet storage required an interface change. The existing Lean modules and oracle survived unchanged.
+
 The [detailed plan](experiment-09-rust-compilation-and-evolution.md) separates two questions. Keep the application fixed for the compiler study. Return to ordinary release for the first comparison of the changed application so compiler settings cannot explain the effect of the revision.
 
 ### A. Compiler dependence and code-generation checks
@@ -159,3 +161,7 @@ Continue the strongest aspects of Experiments 01–05:
 Success is understanding which improvements already come naturally from Rust, which require explicit engineering, and which common Darlington mechanisms are worth building. In particular, look for a small set of transferable properties, explicit implementation choices, reusable semantic knowledge, trustworthy measurement conventions and inexpensive validation.
 
 The result should remain an ordinary Rust application, with useful optimisation and verification artefacts that accumulate during development. Performance relative to Lean is informative, but this is not a language benchmark competition.
+
+## After Experiment 09
+
+Keep the ordered-report, acceptance and cell observations together when changing producers. Reuse the existing proofs where the logical wire contract survives. Check buffer ownership and reconstruction separately. For the next application comparison, record delivery sizes and audit obligations, and include a placement control when identical loops have different timings. Keep the measured compilation target and per-caller costs visible before investing in compiler extensions or a selector.

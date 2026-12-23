@@ -1,0 +1,9 @@
+stage,label,start,first_paddq,offset
+a,idiomatic-release,113696,114183,7
+a,borrowed-release,112464,112951,55
+a,idiomatic-3,118816,119351,55
+a,borrowed-3,117152,117687,55
+b,idiomatic-release,117616,118151,7
+b,borrowed-release,114464,114999,55
+b,idiomatic-3,125568,126103,23
+b,borrowed-3,123488,124023,55

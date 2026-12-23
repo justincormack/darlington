@@ -5,6 +5,12 @@ at `d2256fb`. A uses the application at `9e1e281`. Both sources use
 fresh snapshots and a single stream, even for Audit. No tuning uses
 the 27 reserved cases.
 
+**Main result.** On the [reserved evaluation](#reserved-evaluation),
+partially borrowed decoding with explicit O3 gave the cheapest qualifying
+build. Ordinary release with the same receiver ran fastest. The Lean
+artefacts were reused unchanged. The compiler settings that just qualified
+for Owned on development missed the reserved target.
+
 ## 09.1 — Can a cheaper build meet the ordinary runtime target?
 
 **Aim.** Separate the effect of borrowing external IDs from compiler
@@ -219,3 +225,112 @@ for the development comparison. Generate inspection copies and probes
 with `python3 emit.py b`, `python3 signals.py b` and `python3 split_cost.py`.
 The [development ranking](data/b-rank.csv) and [frozen decisions](NOTES.md)
 precede final evaluation.
+
+## 09.4 — What survived the change?
+
+**Aim.** Test the earlier choices on the revised service and price
+the repairs. Score the choices fixed in [the decision record](NOTES.md)
+at `db75bbf` before opening the reserved set. No tuning followed.
+
+### Development results
+
+On the known mix, ordinary Owned went from 205.4 µs resident to 201.9 µs
+with receipt included. Ordinary Borrowed went from 134.4 to 175.1 µs.
+These are separate runs with different binaries and allocation patterns.
+Subtracting them would not isolate the cost of a copy. Within each run,
+the relative advantage of borrowing at release fell from about 34% to 13%.
+The [phase data](data/b-mix.csv) show why the original setup estimate
+was stale. Borrowed setup now includes reception and retention, rising
+from 23 to 51 µs. Its update phase also rose from 67 to 73 µs.
+
+The [build comparison](data/b-rank.csv) still favoured explicit O3
+Borrowed at 479 ms clean and 446 ms edited. Both source variants at
+explicit O3 qualified on development. The Owned result at 1.048 for
+the eighth ratio only narrowly cleared the 1.05 cut. Ordinary Borrowed
+remained fastest to run. The all-variant release build took 1,070 ms
+clean and 1,034 ms edited.
+
+### Reserved evaluation
+
+The 27 new cases use three reserved shapes, balanced fragments, three
+report modes and three callers. Each candidate runs on the recycled
+receiver. The reference is concurrent ordinary Owned. The previous
+205.4 µs reference concerned a different workload and producer.
+[Raw trials](data/fresh.csv), [individual cases](data/fresh-cells.csv),
+[groups](data/fresh-mix.csv) and [decision scores](data/decisions.csv)
+retain all results. Times are means of cell medians. Paired ratios show
+the median and second/eighth order statistics from the nine estimates.
+
+| Source and profile | Clean / edit ms | Known µs | Reserved µs | Reserved ratio [low, high] | Qualified |
+|---|---:|---:|---:|---:|---|
+| Owned release | 572 / 538 | 201.9 | 269.2 | 1.000 | yes |
+| Borrowed release | 555 / 518 | 175.1 | 222.9 | 0.828 [0.821, 0.833] | yes |
+| Owned 1 | 433 / 402 | 290.2 | 377.2 | 1.403 [1.393, 1.406] | no |
+| Borrowed 1 | 428 / 396 | 267.6 | 340.7 | 1.265 [1.254, 1.274] | no |
+| Owned 3 | 485 / 453 | 209.4 | 284.4 | 1.059 [1.042, 1.065] | no |
+| Borrowed 3 | 479 / 446 | 198.8 | 257.9 | 0.955 [0.952, 0.966] | yes |
+| Owned s | 438 / 406 | 303.7 | 393.7 | 1.462 [1.453, 1.486] | no |
+| Borrowed s | 432 / 398 | 274.5 | 343.1 | 1.274 [1.270, 1.277] | no |
+
+**The original overall build choice transferred.** Explicit O3 Borrowed
+saved 93 ms clean and 92 ms per equivalent edit relative to Owned
+release. It cost 15.7% more runtime than the fastest fixed alternative,
+ordinary Borrowed. The latter improved the paired mean by 17.2% against
+Owned release. The revised Owned-only choice failed the reserved target.
+The original Owned release still qualified.
+
+The aggregate hides costs. Against concurrent Owned release, explicit
+O3 Borrowed was 14.0% slower on scans, 5.9% faster on distinct reports
+and 7.3% faster on mixed reports. By caller the ratios were 0.984 Early,
+0.821 Required and **1.063 Audit**. At width 2689 for audited mixed input,
+query time alone was 60 vs 39 µs. The [linked locations](data/locations.csv)
+put the first vector add at offset 55 vs 7 modulo 64, consistent with
+09.2's controlled result. This does not establish a cause for every loss.
+A per-caller latency target would require a separate decision.
+
+### Evidence and repair
+
+| Earlier work | Outcome on the new producer |
+|---|---|
+| Lean proofs | All seven imported or local module files and the oracle executable retained identical hashes and modification times in the same Lake project. No proof edit. The obligation to reconstruct the ordered bytes remains at the receiver boundary. |
+| Rust interface | The original decoder still handles a resident slice. A new feature-gated receive method and caller-owned storage supply a sufficiently long loan. Owned needed an incremental bucket builder. The two update algorithms and the borrowed word iterator survived unchanged. |
+| Executable checks | The old corpus and oracle ran unchanged. The adapter needed a receiver and a different call site. Five new vectors and the deliberately late copy exercised the boundary. Reordering checks, acceptance and cells are all still needed. |
+| Performance | The decoder still avoids native ID vectors. The old density-independent allocation prediction no longer applies to the whole service. Receipt volume, first delivery size, allocator and placement materially affect costs. |
+| Decisions | Both overall choices transferred, one for build time and one for execution. The near-boundary revision for Owned failed. Report the objective alongside each recommendation. |
+| Compilation artefacts | The [transition log](data/replay.json) shows two rustc invocations for each observer build. The library changed from one native archive member to two with different hashes. The observer and service were rebuilt with different hashes. In contrast, the B explicit O3 fold edit rebuilt both units but produced identical linked bytes for each single-variant build. |
+
+During the transition the cached Lake check took 137 ms, the Rust
+observer rebuild 526 ms, Lean execution 174 ms and Rust observation
+185 ms. The recorded 50 ms comparison excludes JSON parsing of the full
+output and the separate 136 service regressions. These single observations
+measure rerun work. We did not time author effort or measure a counterfactual
+rewrite. The repair included factoring the bucket builder, implementing
+the receiver, adapting the observer, adding refill tests and changing
+the allocation check. There was no new proof library or Cargo dependency.
+
+The [original structural checks](data/b-signals.csv) still distinguish
+vectorised profiles. Release Borrowed's decoder retained the simple
+memcpy shape. The new receive method contains additional calls, so that
+local signal cannot certify the cost of the producer. The probe showed
+identical allocation counts, bytes and peaks across profiles for each
+of 36 fixed delivery/implementation combinations. Compare like deliveries,
+then perturb the split, instead of expecting constant bytes across wire
+volumes. Missing or moved code still requires inspection.
+
+**Recommendation.** Retain the ordered wire and atomic-update checks,
+a small set of contrasting delivery splits, the build/edit target test
+and the two scoped code signals. For future comparisons include a
+placement control before attributing speed to a source change. Measure
+the production distribution of first-delivery sizes and audit obligations
+before adopting a single policy. These results cover one compiler, CPU,
+allocator and workload family. They do not justify a general selector.
+
+### Reproduce the final score
+
+Use this experiment's revision for the B sources and scripts. Run the
+earlier build and measurement commands in order. Then run
+`python3 study.py fresh` followed by `python3 score.py --linked`.
+To verify only the saved results run `python3 score.py`. It checks
+12,096 paired-study batches against the independent Python oracle,
+the conformance of measured binary hashes across stages and the
+recorded reuse of Lean artefacts. It also checks the 140 placement batches.
