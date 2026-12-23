@@ -1,0 +1,9 @@
+name = "darlington"
+defaultTargets = ["bench"]
+
+[[lean_lib]]
+name = "Candidate"
+
+[[lean_exe]]
+name = "bench"
+root = "Main"
