@@ -48,3 +48,12 @@ experiment_02:
   unresolved_at_32768: [write_distribution, element_values, exact_stride]
   limitation: Current kernel missed the 15% prediction error target at both levels.
   selection: Prefer producer evidence. Include validation workspace and time if absent.
+
+caller:
+  source: experiments/02-property-driven-updates/Sparse/Caller.lean
+  useful_change: Compute the original summary before a sparse update when it is the only downstream use.
+  preserve_snapshot_when: Both arrays must escape to the consumer.
+  evidence: experiments/02-property-driven-updates/data/caller-results.csv
+  copies: experiments/02-property-driven-updates/data/pipeline.csv
+  release_events: experiments/02-property-driven-updates/data/releases.csv
+  caution: Unique ownership shifts last-reference element releases into the update. Dense prediction failed.

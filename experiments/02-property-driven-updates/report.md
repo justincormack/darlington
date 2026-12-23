@@ -72,3 +72,31 @@ python3 analyse.py
 ```
 
 The analysis uses NumPy. The scripts use the common Linux build helpers and overwrite their own data files. No claim about the cheapest compiler level follows from this two-level comparison.
+
+## 3. Establishing ownership in the caller
+
+**Aim.** Does moving the last read of the original array ahead of the update help the entire pipeline? The [caller](Sparse/Caller.lean) either computes the same digest after or before the call, or passes both arrays to a downstream consumer. Generated C preserved the order. With the third caller, comparing current and snapshot is meaningful, but removing the original would change the interface.
+
+**Method.** The same Core.c hash and O1/O3 settings as piece 2 were used. Native tests compare entire arrays at eight sizes including zero and the stride boundary. [The timing driver](callers.py) checks both digests independently, with shuffled rounds (seed 728) and the same interval rule. Schedule preparation is amortised outside timing. The outer clock spans array construction, both digests, optional validation, update and array disposal. It includes the inner clock reads. The input builder reserves capacity. A separate diagnostic checked every push for sufficient capacity and unique storage and every write for copying. The compiler did not remove the retained alias.
+
+**Results.** O3, 32768 elements, 2048 writes. Medians in µs. Each cell gives update / whole pipeline.
+
+| Caller | Snapshot | Current | Checked | Array copies for current |
+| --- | ---: | ---: | ---: | ---: |
+| Summary after | 26.12 / 446.48 | 26.79 / 447.13 | 54.04 / 474.06 | 1 |
+| Summary before | 46.31 / 443.37 | 13.01 / 412.56 | 40.11 / 445.21 | 0 |
+| Both arrays required | 26.16 / 445.57 | 26.45 / 444.09 | 55.59 / 476.01 | 1 |
+
+With the summary first, the current kernel saved a paired 13.69 µs against the predicted 14.75 µs. The whole pipeline saved 32.75 µs, ratio 0.927 [0.894, 0.941]. The snapshot control cost 20.22 µs more inside the update but the overall ratio was 0.992 [0.982, 1.014]. Dropping the old array now fell inside the inner clock. On the checked path the overall interval [0.925, 0.959] crossed the 5% decision threshold. At 256 elements the early current kernel ratio was 0.54 yet the total interval [0.930, 0.962] also crossed that threshold.
+
+**A failed prediction.** With 32768 dense writes, moving the summary first still removed one copy but increased current update time by 48.25 µs instead of saving 14.75 µs. The total ratio was 0.961 [0.944, 0.970]. At O1 the total change was negligible under our rule [0.953, 0.963]. A [separate diagnostic](releases.py) used a scratch copy of the pinned header to count last references immediately before the element decrement. With unique current, all 32768 overwrites released the last reference to the old boxed value. With a live snapshot, zero did. This identifies work moving across the timing boundary. It cannot apportion the entire slowdown to deallocation.
+
+**Conclusion.** Move the summary earlier for sparse updates when the caller needs only the summary. For required snapshots prefer the reference unless other measurements justify a change. The pipeline did not create a replacement array copy upstream. One rather than two large backing arrays were needed during an early current update, saving about 256 KiB of simultaneous pointer storage at length 32768. This is an estimate from storage reuse, not a whole-process memory measurement. Test a term for last-reference writes on fresh schedules before using the model for dense calls.
+
+[Raw samples and events](data/pipeline.csv) · [Comparisons](data/caller-results.csv) · [Element probes](data/releases.csv) · [Build](data/pipeline-build.txt)
+
+```sh
+python3 callers.py
+python3 releases.py
+python3 callers.py --analyse
+```

@@ -11,7 +11,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 os.chdir(ROOT)
-sys.path.insert(0, str(ROOT.parents[1]/'scripts'))
+sys.path.append(str(ROOT.parents[1]/'scripts'))
 from build import BIN, CLANG, machine, output
 
 BUILD = ROOT/'.lake/build'
@@ -55,6 +55,17 @@ def build(target='measure'):
             args[idx] = str(obj)
             cc = [BIN/'leanc', '-c', diag if level=='probe' else src,
                   '-O1' if level=='1' else '-O3','-DNDEBUG','-DLEAN_EXPORTING','-fno-lto','-o',obj]
+            if level=='probe' and target=='pipeline':
+                caller = BUILD/'ir/Sparse/Caller.c'
+                text, count = re.subn(r'(\w+ = lean_array_push\((\w+),)',
+                    r'if (!lean_is_exclusive(\2) || lean_array_capacity(\2) <= lean_array_size(\2)) __builtin_trap(); \1',
+                    caller.read_text())
+                assert count==1
+                probe = BUILD/'callerProbe.c'
+                probe.write_text(text)
+                args[args.index(str(caller)+'.o.export')] = str(BUILD/'callerProbe.o')
+                sp.run([BIN/'leanc','-O3','-DNDEBUG','-DLEAN_EXPORTING','-c',probe,
+                        '-o',BUILD/'callerProbe.o'],check=True)
             link = [CLANG, '-o', BUILD/(target+level), *args, '-fno-lto']
             for cmd in (cc, link):
                 print(shlex.join(map(str, cmd)), file=f)

@@ -11,3 +11,7 @@ root = "Check"
 [[lean_exe]]
 name = "measure"
 root = "Measure"
+
+[[lean_exe]]
+name = "pipeline"
+root = "Pipeline"
