@@ -38,8 +38,8 @@ def dominates(p, q):
     return p != q and all(a <= b for a, b in zip(p, q))
 
 
-def analyse(family, base=ROOT):
-    raw = base/'raw'/family
+def analyse(family, raw=None, dest=None):
+    raw = raw or ROOT/'raw'/family
     sizes = json.loads((raw/'sizes.json').read_text())
     runtime, builds = {}, {}
     for r in csv.DictReader((raw/'runtime.csv').read_text().splitlines()):
@@ -111,7 +111,7 @@ def analyse(family, base=ROOT):
                         'dearer' if bounds[1] > 1 else 'inconclusive')
                     winners.append(dict(**row, best=best, ms=round(cost(best), 3),
                                         **interval('ratio', bounds), unresolved=' '.join(unresolved), verdict=verdict))
-    dest = base/family
+    dest = dest or ROOT/family
     dest.mkdir(exist_ok=True)
     table(dest/'results.csv', results)
     table(dest/'costs.csv', costs)

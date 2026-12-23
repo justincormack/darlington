@@ -1,0 +1,14 @@
+#!/bin/sh
+# Run in order so that builds never compete with timed benchmarks.
+set -eu
+cd "$(dirname "$0")/.."
+python3 scripts/build.py
+python3 scripts/suite.py run Fusion
+python3 scripts/incremental.py
+python3 scripts/suite.py run Reduction
+python3 scripts/suite.py run Update
+python3 scripts/specialise.py
+cmp .lake/experiment/Expression/D.lean Benchmarks/Expression/D.lean
+cmp .lake/experiment/Expression/Expression.lean Proofs/Expression.lean
+python3 scripts/suite.py run Expression
+python3 scripts/edits.py

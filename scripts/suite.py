@@ -1,16 +1,18 @@
 """Build, verify and measure the source-to-C families, one at a time."""
+import argparse
 import csv
 import json
 import random
 import re
 import shutil
-import sys
-from pathlib import Path
+import subprocess
+
+from analyse import analyse
+from verify import verify
 
 from build import ROOT, OUT, LEAN, Release, machine, output, sha, timed
 
 LEVELS = '0123sz'
-REPORT = ROOT / 'experiments/01-source-to-c'
 
 
 def tests(family, variants, path, harness):
@@ -147,7 +149,6 @@ def measure(family):
                        configs[v+'3'], '4096', '128', mode]
                 print(v+'3', mode, file=f, flush=True)
                 if shutil.which('perf'):
-                    import subprocess
                     subprocess.run(cmd, stdout=f, stderr=f)
 
     clean = path/'replay'
@@ -189,8 +190,21 @@ def measure(family):
             f.flush()
 
 
+def summarise(family):
+    path = OUT/family
+    verify(family, path/'raw')
+    analyse(family, path/'raw', path/'tables')
+    print('Tables:', path/'tables')
+
+
 if __name__ == '__main__':
-    if sys.argv[1] == 'run':
-        measure(sys.argv[2])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('action', choices=['inspect', 'run', 'summarise'])
+    parser.add_argument('family', choices=['Fusion', 'Reduction', 'Update', 'Expression'])
+    args = parser.parse_args()
+    if args.action == 'inspect':
+        prepare(args.family)
     else:
-        prepare(sys.argv[1])
+        if args.action == 'run':
+            measure(args.family)
+        summarise(args.family)

@@ -37,15 +37,18 @@ def expected(family, size, reps):
     return result & MASK, original & MASK
 
 
-def verify(family):
-    raw = ROOT/'raw'/family
+def verify(family, raw=None):
+    raw = raw or ROOT/'raw'/family
     configs = set(json.loads((raw/'sizes.json').read_text())) | {'Lake'}
+    variants = 'RAD' if family == 'Reduction' else 'RD'
+    assert configs == {v+l for v in variants for l in '0123sz'} | {'Lake'}
     missing = {(i, n, mode, key) for i in range(14) for n in [256, 4096, 32768]
                for mode in ['shared', 'unique'] for key in configs}
     count = len(missing)
     for r in csv.DictReader((raw/'runtime.csv').read_text().splitlines()):
         n, mode = int(r['size']), r['mode']
         missing.remove((int(r['round']), n, mode, r['config']))
+        assert int(r['reps']) * n == 524288
         result, original = expected(family, n, int(r['reps']))
         assert int(r['result']) == result, r
         assert int(r['original']) == (original if mode == 'shared' else 0), r

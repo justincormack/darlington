@@ -2,29 +2,26 @@
 
 From the repository root, use the pinned Lean toolchain, Python 3.11 or later and GNU binutils on Linux. The standard library suffices. Set `BENCH_CPU` to choose an allowed logical CPU. The default here was 4. The runner pins itself and its children, including the compilers. No frequency or sibling-core isolation was imposed. These are warm page-cache measurements on a shared, boost-enabled machine.
 
+Run the complete experiment with `./scripts/reproduce`. It runs the smoke test, the four matrices and the Lake edit tests serially. For individual steps use the following commands.
+
 ```sh
 python3 scripts/build.py
-python3 scripts/suite.py Fusion         # checks and inspectable builds
-python3 scripts/suite.py run Fusion     # checks plus measurements
-python3 scripts/suite.py run Reduction
-python3 scripts/suite.py run Update
-python3 scripts/specialise.py          # regenerate into .lake/experiment/Expression
-cmp .lake/experiment/Expression/D.lean Benchmarks/Expression/D.lean
-cmp .lake/experiment/Expression/Expression.lean Proofs/Expression.lean
-python3 scripts/suite.py run Expression
-python3 scripts/edits.py               # Lake edit follow-up in .lake/experiment/Edits
-python3 scripts/incremental.py          # after run Fusion
-python3 scripts/analyse.py              # regenerate summaries from retained data
-python3 scripts/verify.py               # independently recompute retained checksums
+python3 scripts/suite.py inspect Fusion  # checks and inspectable builds
+python3 scripts/suite.py run Fusion      # checks, timings, verification and tables
+python3 scripts/suite.py summarise Fusion # reanalyse local timings
+python3 scripts/incremental.py           # after run Fusion
+python3 scripts/edits.py                 # interpreter edit follow-up
+python3 scripts/verify.py                # independently check versioned samples
+python3 scripts/analyse.py               # regenerate versioned tables from retained data
 ```
 
-Reruns write into `.lake/experiment/<Family>/` and leave versioned data intact. The runner retains the generated inputs, tests, IR, C, disassembly, command log, Lake log and link response file there. To analyse a new run separately, copy its `raw/` directory to `<base>/raw/<Family>/` and call `analyse.analyse(family, base)` with a Python Path. Each recorded family has a corresponding retained directory under [raw](raw/).
+Substitute `Reduction`, `Update` or `Expression` for `Fusion` in suite commands. Reruns replace scratch outputs under `.lake/experiment/<Family>/` and leave versioned data intact. See `raw/` and `tables/` there for the new run. The runner keeps generated tests, IR, C, disassembly, command log, Lake log and link response file in that workspace. Each recorded family has a corresponding retained directory under [raw](raw/). The full script also regenerates the expression specialisation and compares its source and proofs with the committed files.
 
 ## Correctness and timing
 
 - Substitute one source file for Candidate.lean in a private Lake project. R is the ordinary release build. Take its unchanged Main object and flags for all manual links. Check R3 matches the Lake candidate object by SHA-256. All levels 0, 1, 2, 3, s and z use the same retained C per variant. Flags and commands are recoverable from the smoke log and scripts. The common export fixes ownership, and noinline on that boundary prevents the harness absorbing the kernel.
 - Build a separate native differential test with the external name removed, placing each implementation in its own namespace. Check eight edge cases including empty, parity extremes and UInt64 boundaries, then 256 deterministic cases with seeds 42–297 and lengths cycling from 0 through 96. Proofs apply to the underlying Lean definitions. Neither tests nor proofs establish compiler correctness.
-- In separate diagnostic builds, trap on an unexpected reference count at kernel entry for 23 nonempty inputs per regime and variant. This checks the outer object only. For sharing, use the original again after timing and compare its aggregate XOR-based checksum across all builds. Unique invocations transfer the sole reference. Final input release is timed when the kernel owns the last reference. Destruction of the retained original is outside timing. This matters when comparing regimes.
+- In separate diagnostic builds, trap on an unexpected reference count at kernel entry for 23 nonempty inputs per regime and variant. This checks the outer object only. For sharing, use the original again after timing and compare its aggregate XOR-based checksum across all builds. Unique invocations transfer the sole reference. For list reductions, final input release is timed when the kernel owns the last reference. Update may return the same storage, in which case release follows the checksum outside timing. Destruction of the retained original is outside timing. This matters when comparing regimes.
 - Generate each input immediately before timing using the upper 32 bits of a UInt64 linear congruential generator, seed 42 plus invocation index. Exclude generation, result checksumming and printing. Use two monotonic clock reads per call, three warmups per process and 524288 elements per timed batch. The cost of reading the clock is included. Three sizes give 2048, 128 and 16 calls per batch. Compare returned checksums including warmups. Optional perf counts cover the whole process including setup, one run at 4096 elements per O3 variant and regime.
 - Randomise configuration order within matched rounds with Python seed 4711. Use five screening rounds and nine independent follow-up rounds for every contender. Each runtime observation starts a fresh process. Analyse the follow-up separately. No outlier removal. For a median of paired ratios use the second and eighth ordered values of nine (96.1% distribution-free coverage under independent continuous sampling). Screening uses the range of five (93.75%). These intervals are exploratory, with no correction for choosing among multiple settings.
 
