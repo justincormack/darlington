@@ -1,0 +1,13 @@
+label,part,address,mod64,same_ops
+base-release-4,once,0x1bdd0,16,1
+base-release-4,apply,0x1c890,16,1
+base-release-20,once,0x1bde0,32,1
+base-release-20,apply,0x1c8a0,32,1
+base-release-36,once,0x1bdf0,48,1
+base-release-36,apply,0x1c8b0,48,1
+base-release-52,once,0x1be00,0,1
+base-release-52,apply,0x1c8c0,0,1
+split-release-4,apply,0x1c920,32,1
+split-release-20,apply,0x1c930,48,1
+split-release-36,apply,0x1c940,0,1
+split-release-52,apply,0x1c950,16,1

@@ -2,6 +2,7 @@ from matrix import PROFILES, batch, sys
 from signs import signals
 
 stages={
+    'split': [('visit',['1','3','release']),('split',PROFILES[:-1])],
     'sum': [('scalar',['1','3','novec','release']),('lanes',PROFILES)],
     'pair': [('base',['both']),('lanes',['both']),('pairs',PROFILES+['both'])],
 }

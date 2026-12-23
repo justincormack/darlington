@@ -4,6 +4,9 @@ from measure import groups, jobs, sample, analyse
 from signs import functions,part
 
 placements={'sum':('3',['base','scalar','lanes','pairs'],['rect'])}
+placements['split']=('3',['base','split'],['apply','once','validate'])
+placements['release']=('release',['base','split'],['apply','once'])
+jobs['release']=jobs['split']
 
 
 def snapshot(label,parts):

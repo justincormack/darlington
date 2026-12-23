@@ -27,3 +27,10 @@ with both vectorisers off. Check for further unrolling at O3.
 The O3 update selects a fragment on every ID. Compare splitting only
 the update with splitting both traversals. Expect simpler transition
 logic to matter most for dense distinct inputs. Keep one marks vector.
+
+## 10.4
+
+The two update loops each check both marks and cells. First expose
+equal lengths with a slice of the freshly allocated marks. Then bind
+the words and exclusive cell slice in a private checked value. Expect
+the former to merge checks and the latter to leave at least one.

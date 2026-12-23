@@ -9,10 +9,14 @@ import os
 KEY='caller width stride mode queries left split'
 SCOPES=bench.SCOPES
 jobs={
+    'split': [('early',4095,s,m,0,0,delivery) for s,m,delivery in [
+        (1,'distinct','even'),(16,'distinct','even'),(1,'mixed','even'),
+        (1,'distinct','early'),(1,'distinct','late')]],
     'sum': [('early',w,s,'scan',8,left,'even') for w,s,left in
             [(769,19,1),(2305,4,0),(4095,1,0)]],
 }
 groups={
+    'split': {p:['base','visit','split'] for p in ['1','3','release']},
     'sum': {p:['base','scalar','lanes','pairs'] for p in ['1','3','release','novec']}
 }
 groups['sum']['both']=['base','lanes','pairs']

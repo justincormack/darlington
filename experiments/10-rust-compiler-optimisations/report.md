@@ -153,3 +153,53 @@ at the cost of unsafe, target-specific source. No measured O3 benefit
 over safe lanes justifies retaining it. A pass-disabled build is a
 diagnostic only. Time the useful profiles and use O0, O2 and Os mainly
 to identify changes of structure.
+
+## 10.3 — Traversing two fragments
+
+**Aim.** Carry the fragment-by-fragment shape seen in validation into
+the first-visit loop. [Visit](variants.py) keeps chained validation,
+consuming a fresh iterator directly. [Split](split.rs) uses separate
+loops for both passes, sharing each body. Both keep one allocation per
+nonempty accepted interval and decode the same immutable words twice.
+
+Run prepare, evidence, events and measure with argument `split`, then
+layout with `split` and `release`. The [event check](events.py)
+instruments validation IDs, consumed update IDs and completed cell
+stores in a separate crate. It compares these with the Lean sequence,
+the prefix through first failure and first occurrences on success.
+[Results](data/split-events.csv) cover 39,019 accepted and 5,897 rejected
+external intervals per version, including empty fragments. All three
+passed. Swapping just the two update calls changed 916 interval traces.
+Even that faulty version matched every decoded sequence, acceptance
+and intermediate grid. The order check detects divergence from the
+specified traversal even when the application result is invariant.
+
+**Results.** At O3 the [linked functions](data/split-signals.csv)
+change from apply, once and two validation helpers (706 bytes combined)
+to a 576-byte apply with four alignment-one ID loads in IR. Its validation
+comparisons at 1ea35 and 1ea64 lead to rejection. The two write sites
+near 1eaf4 and 1eb94 have their own loop back edges. There is no
+per-word fragment choice. O1, O2 and Os also have four load sites.
+O0 retains helper calls. The separate visit control still has validation
+helpers at explicit O3. This comparison includes changes to inlining
+and iterator construction. It cannot price a single branch.
+
+| Profile | Original update µs | Visit µs | Split µs | Split stream ratio | Range across four placements |
+|---|---:|---:|---:|---:|---:|
+| O1 | 326 | 212 | 147 | 0.730 | — |
+| O3 | 256 | 200 | 146 | 0.791 | 0.788–0.860 |
+| Ordinary release | 154 | 132 | 131 | 0.956 | 0.868–0.951 |
+
+[Development streams](data/split-cells.csv) use Early at width 4095
+with no queries. Include balanced dense and sparse distinct reports,
+dense mixed reports and dense distinct with either delivery carrying
+seven eighths. The [O3](data/split-layout-mix.csv) and
+[release](data/release-layout-mix.csv) effects survived all four
+placements in aggregate. Release already inlined validation. Splitting
+that pass added little there.
+
+**Conclusion.** Retain split for bounds and robustness tests. This
+source directly expresses separate traversals and reduces dependence
+on inlining across the chain. It also duplicates word decoding from
+positions, so keep the consumption check. Repeated checks remain in
+both update loops despite only two shared IR failure sites.
