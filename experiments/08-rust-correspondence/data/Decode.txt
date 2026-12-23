@@ -1,0 +1,11 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake build Decode
+1bcd36e389100b375b567405ef33debc2cc79474f3d3d4696d0421c99a834039  Decode.lean
+'Wire.exactWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.chunkSpec' depends on axioms: [propext, Quot.sound]
+'Wire.fragmentValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.scheduledValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.externalValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.sameReports' depends on axioms: [propext, Classical.choice, Quot.sound]
