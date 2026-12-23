@@ -86,3 +86,36 @@ tested. Only snapshot and checked are eligible. Checking costs an extra 9.5%
 [6.9%, 11.3%] for known repeats and 1.0% [0.1%, 1.7%] for mixed inputs.
 See [positive](data/producers.csv) and [control](data/duplicates.csv) batches
 and [all contrasts](data/producers-summary.csv). Use `--analyse` for analysis only.
+
+## 3. What does the proof cost?
+
+Run `python3 proofcost.py`. Five shuffled repetitions each start with an empty
+Lake build directory and a warm installed toolchain. The cached build makes no
+edit. Check runs Lean on Policy alone with cached imports and no code generation.
+Then the same sequence of incremental builds changes stride 16 to 8, changes
+to stride 16 over the first n−1 elements and restores the full range while
+requiring both arrays. [Raw times and source sizes](data/proof.csv).
+
+| Policy | Lines | Clean ms | Cached ms | Check ms | Stride ms | Boundary ms | Caller ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Direct | 13 | 1143 | 136 | 121 | 539 | 539 | 537 |
+| Local | 18 | 1548 | 135 | 133 | 540 | 539 | 537 |
+| Reused | 15 | 1754 | 136 | 123 | 540 | 542 | 539 |
+
+Medians include process startup. Local adds Static and Sparse.Proof to Core
+and Caller. Reuse also builds Sparse.Range including the loop proofs. The cold
+penalty includes those dependencies. Ordinary incremental builds resolve little
+difference. Reuse saved about 10 ms of standalone checking versus local here.
+
+Discovery was a one-off adaptation of stride_valid. For a variable stride we
+needed the division inequality before omega. A literal change needs the new
+stride in the proof. The local omega argument survived the shortened boundary,
+while reuse needed two lines weakening the bound. Caller changes required no
+proof work. Authoring time was not instrumented. Prepending two zeros fails
+at Nodup locally and at the schedule argument on reuse (see invalid.log under
+`../../.lake/selection/cost/{local,reuse}`). A direct unguarded call would
+still compile. Preserve the proved interface where producer validity matters.
+
+For the next study keep a single schedule representation in comparisons.
+The range change alone can conceal differences in release cost. Recheck both
+densities and both ownership obligations before recommending a default.

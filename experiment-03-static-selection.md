@@ -1,5 +1,7 @@
 # Experiment 03 — Property-driven static selection
 
+[Results and reproduction](experiments/03-static-selection/report.md)
+
 ## Aim
 
 Can a producer or caller establish enough information to select a single implementation before execution? Measure the cost of obtaining that information, prove the choice valid, and check whether the complete pipeline benefits. A successful static choice can be the reference.
