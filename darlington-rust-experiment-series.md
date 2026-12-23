@@ -22,6 +22,8 @@ Complete Experiment 06 in five separately committed pieces. Review the baseline 
 
 ## Experiment 06 — Matched Lean/Rust activity grid
 
+[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiments 07–09 remain provisional.
+
 Use three baselines to distinguish the effect of changing languages from the benefit of changing the implementation.
 
 | Baseline | What to hold fixed or vary |

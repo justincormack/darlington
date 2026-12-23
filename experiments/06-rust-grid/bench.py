@@ -160,7 +160,8 @@ def analyse(stage,variants):
 
 if __name__=='__main__':
     stage=sys.argv[1]
-    variants={'matched':['matched'],'idiomatic':['matched','native','seen','idiomatic']}[stage]
+    variants={'matched':['matched'],'idiomatic':['matched','native','seen','idiomatic'],
+              'fresh':['matched','native','seen','idiomatic']}[stage]
     if '--analyse' not in sys.argv:
         sample(stage,variants)
     analyse(stage,variants)

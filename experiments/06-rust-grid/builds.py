@@ -18,6 +18,15 @@ def builds(stage):
             for name in ['Cargo.toml','Cargo.lock','rust-toolchain.toml']:
                 shutil.copy(HERE/name,d)
             shutil.copytree(HERE/'src',d/'src')
+            if stage=='owned-only':
+                # Remove only the experimental controls from this temporary build.
+                lib=d/'src/lib.rs'
+                lib.write_text(lib.read_text().replace('pub mod matched;',''))
+                main=d/'src/main.rs'
+                lines=main.read_text().splitlines(keepends=True)
+                main.write_text(''.join(line for line in lines if not line.strip().startswith(
+                    ('matched::{','"native" =>','"seen" =>','"matched" =>'))))
+                assert main.read_text().count('=> bench::<')==1
             log = P/f'{stage}-cargo-{i}.log'
             log.write_text('')
             for action in ['clean','cached','edit']:

@@ -1,5 +1,10 @@
 # Experiment 06 — Matched Lean and Rust activity grid
 
+The [fresh evaluation](#fresh-evaluation-065) supports a
+plain owned vector as the starting point. Compact schedules and checkpoint
+format mattered. Native load instructions alone explained little about
+the cost of a complete stream. See [reproduction](#reproduction).
+
 ## 06.1 — Pin behaviour before comparing implementations
 
 Can a different service reproduce the grid's outputs on the wire, including
@@ -216,3 +221,136 @@ simplest starting point.
 and [builds](data/idiomatic-cargo.csv). The four-variant executable took
 670 ms clean, 12 ms cached and 631 ms after the reduction edit. It includes
 all controls, so this is not an isolated cost for Owned.
+
+## Fresh evaluation (06.5)
+
+We froze the [inputs and choice](NOTES.md) before opening the reserved
+cases. The final [Rust and Lean executables](data/fresh-binaries.csv)
+have the same hashes as in 06.4. We crossed the three reserved triples
+with both starting columns, producers, sources and early/audit obligations.
+Each table row below gives six direct-production cases equal weight.
+
+| Six-interval stream | Packed Lean µs | Matched Rust µs | Owned Rust µs | Owned / Lean |
+| --- | ---: | ---: | ---: | ---: |
+| Early scheduled | 406 | 101 | 101 | 0.246 [0.243, 0.256] |
+| Audited scheduled | 426 | 112 | 111 | 0.264 [0.259, 0.267] |
+| Early mixed external | 616 | 398 | 317 | 0.515 [0.509, 0.522] |
+| Audited mixed external | 622 | 526 | 453 | 0.726 [0.718, 0.738] |
+
+**Keep Owned as the Rust baseline.** Among the three Rust policies
+with the same input contract, it ranked first in six of eight [mixes](data/scores.csv).
+Native won the two early scheduled comparisons by 27 ns direct and 107 ns
+with an owned checkpoint. Both paired intervals were inside the practical
+band. This is a ranking of measured means, with near ties. The checkpoint
+score compares only Rust policies that take the same native input.
+The raw tables also retain the historical boxed conversion path for
+context. Its ratios to an owned Rust checkpoint include a format change.
+
+[Raw batches](data/fresh.csv), [cells](data/fresh-cells.csv),
+[phase means](data/fresh-mix.csv), [paired contrasts](data/fresh-pairs.csv),
+[traces](data/fresh-traces.csv), [CPU](data/fresh-cpu.csv) and
+[Lean compilation](data/fresh-lean-build.csv). The [validator](validate.py)
+checked 22,176 timed service batches across 06.3–06.5 against the Python
+oracle, including phase bounds, complete rounds and workloads.
+
+### Transfer and remaining opportunities
+
+1. **Producer structure matters.** Compare [the same active cells](data/schedules.csv)
+   delivered as scheduled ranges or distinct external IDs. At width 4095,
+   early direct Owned took 108 vs 767 µs at stride 1 and 42 vs 52 µs at
+   stride 16. This combines wire volume, decoding, validation and update
+   differences. Keep a compact range when the producer really has one.
+   It would be incorrect to assume structure for arbitrary reports.
+2. **External decoding merits the first follow-up.** Fresh Owned early
+   setup including decode took 189 µs out of 317, versus 19 µs setup on
+   matched-shape scheduled input. Test whether a producer that supplies
+   contiguous validated fragments can avoid materialising all the IDs.
+   A 25% cut in the 170 µs setup difference would save about 43 µs per
+   stream, or 13% early and 9% audited. This is a sensitivity estimate.
+   Preserve atomic rejection, delayed fragments and retransmissions.
+3. **Ownership remains workload-dependent.** In the fresh direct runs,
+   switching from snapshot to first occurrences under Rc saved about
+   18% early and 11% audited. Changing from that Rc implementation to
+   Owned gave paired ratios 0.961 and 0.962. The latter interval crossed
+   the practical margin. Audit raised the Owned external update phase
+   from 42 to 157 µs. A quarter off the latter phase would save 39 µs,
+   about 9% overall. Test archive lifetime and allocation reuse separately,
+   with allocator controls, before retaining another implementation.
+4. **No immediate SIMD or padding project.** Safe Rust already generated
+   vector reductions. Fresh Owned query time was about 45 µs in all four
+   direct groups. Code placement affected the isolated reductions. The
+   service used tight rows throughout, so benefits of an alternative
+   padded Rust producer remain unknown. A faster timed kernel alone does
+   not justify changing the representation.
+
+### Compilation and verification boundary
+
+[Build runner](builds.py), medians of five trials using the same
+release commands and algebraically equivalent fold edit. Times are
+milliseconds including Cargo startup. Clean uses a fresh private target,
+cached changes nothing and edit changes the reduction source with the
+rest cached. The project has no third-party dependencies. Default Cargo
+release used opt-level 3, no explicit LTO, CPU feature or incremental
+overrides. Raw files include CPU time and peak RSS.
+
+| Build scope | Clean | Cached | Edit |
+| --- | ---: | ---: | ---: |
+| [Reduction library](data/reduction-cargo.csv) | 69 | 12 | 35 |
+| [Matched service](data/matched-cargo.csv) | 413 | 12 | 380 |
+| [Owned service alone](data/owned-only-cargo.csv) | 398 | 12 | 364 |
+| [All Rust controls](data/idiomatic-cargo.csv) | 670 | 12 | 631 |
+
+The Owned-only measurement removes the control modules and their CLI
+arms in a private copy. The four-variant application has a real edit cost.
+This does not establish the cheapest compiler settings meeting an ordinary
+release latency target. Keep that comparison for Experiment 09.
+
+The reusable Lean evidence covers schedules, saturated updates, offsets
+and archived histories. Full traces and Miri checks increase confidence
+in the port. No proof connects Rust source or either backend to those
+theorems. The wrapping fold and little-endian byte decoding are small
+candidates for a future correspondence check. The installed Miri required
+nightly. Any proof tool would need its own compatibility check.
+
+**Review point.** Prioritise the external producer and archive experiments
+only if their end-to-end opportunities justify the work. Retain the
+existing shared corpus and simple Cargo project. No experiments beyond
+06.5 have been run.
+
+## Reproduction
+
+From this directory use ordinary `cargo test --locked --release`. The
+service accepts one hex packet per line on standard input. For an audited
+scan, this example prints six step records, the archived grids and digest.
+The diagnostic pointer count goes to standard error.
+
+```sh
+printf '01\n01\n01\n01\n01\n01\n' | cargo run --quiet --release -- idiomatic direct audit 7 2 1 test
+```
+
+The CLI arguments are variant, source, caller, width, queries, left column
+and either test or a repetition count. With a count it prints batch ns
+for total, setup, update, report, query, archive and release, then the
+digest. The complete standalone Rust project needs no Lean installation.
+
+For the experiment scripts use Python 3, Lean from the repository pin,
+the pinned stable Rust toolchain, GCC and GNU binutils on Linux x86-64.
+The timing runner pins a CPU via scripts/build.py. BENCH_CPU overrides it.
+Inspect linked assembly in `../../.lake/rust06`. Run the following to
+check the saved results without rerunning timing.
+
+```sh
+python3 corpus.py
+python3 ../05-activity-grid/verify.py
+python3 reductions.py --analyse
+python3 bench.py matched --analyse
+python3 bench.py idiomatic --analyse
+python3 bench.py fresh --analyse
+python3 validate.py
+```
+
+Benchmark commands replace the corresponding data. Use commit 121741b
+for the original reduction build and feasibility test, b5aa537 for
+matched-only measurements and 987250d for the four-variant measurements.
+Run `python3 builds.py owned-only` and `python3 bench.py fresh` on the
+final tree. Use separate worktrees to retain historical versions.
