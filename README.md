@@ -185,8 +185,8 @@ Compare original and transformed source with fixed compiler settings, then vary 
 ## Initial research sequence
 
 1. **[Lean source-to-C characterisation](experiment-01-lean-source-to-c.md).** The [first results](experiments/01-source-to-c/report.md) show large runtime improvements on some kernels. Reusing a compiled interpreter removed most of the apparent incremental build saving from specialisation. [Reproduce the measurements](experiments/01-source-to-c/method.md).
-2. **[Property-driven transformations](experiment-02-property-driven-updates.md).** Prove when sparse updates can read from the evolving result. Model their cost and test whether callers can establish useful ownership conditions cheaply. Maintain a small [implementation contract](experiments/02-property-driven-updates/current_value_update.yaml) across changes.
-3. **Compilation and selection.** Compare mechanisms for cheaply choosing among existing implementations, rebuilding affected pieces, and excluding unneeded variants.
+2. **[Property-driven transformations](experiment-02-property-driven-updates.md).** [The results](experiments/02-property-driven-updates/report.md) show how moving a caller’s last read removed an array copy. The [implementation contract](experiments/02-property-driven-updates/current_value_update.yaml) separates the schedule proof from the ownership conditions that affect cost.
+3. **Compilation and selection.** Compare static selection, checked dispatch and direct prediction of the cost difference between eligible implementations. Include caller work, validation and cached rebuilds. Measure the penalty for choosing poorly on new workloads.
 4. **Continuous improvement.** Introduce workload changes and source revisions; investigate how observations create improvement tasks and how derived implementations and evidence survive change.
 5. **Rust extension.** Repeat the experiments using Rust implementations and appropriate cross-language specification/verification mechanisms.
 

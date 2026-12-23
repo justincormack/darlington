@@ -1,5 +1,7 @@
 # Experiment 02 — When can a sparse update discard the snapshot?
 
+[Results and reproduction commands](experiments/02-property-driven-updates/report.md)
+
 ## Aim
 
 Can the requirements of a faster implementation guide changes to its callers? Establish when a sparse update is correct, predict when it saves work, and measure whether a caller can establish the useful conditions cheaply.

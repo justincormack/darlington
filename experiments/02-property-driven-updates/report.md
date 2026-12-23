@@ -2,6 +2,17 @@
 
 [Plan](../../experiment-02-property-driven-updates.md) · [Working contract](current_value_update.yaml)
 
+**The caller can establish a useful condition for reuse.** When it only needed a summary of the original array, computing that summary first removed a copy. With 2048 updates to 32768 elements at O3 the update went from 26.79 to 13.01 µs and the complete pipeline from 447.13 to 412.56 µs. A caller that actually needed both arrays still paid for the copy.
+
+The two conditions have different lifetimes. Distinct in-bounds indices justify the rewrite, regardless of sharing. Unique ownership helps predict reuse, but dense writes can move element destruction inside the timed call. A model that better predicted elapsed time made worse implementation choices. Separately compiled proof and kernel modules stayed cached through all three source edits.
+
+**Reproduce from the repository root.** Use Linux, the pinned Lean 4.37.1 via Elan, GNU binutils, Python 3 and NumPy (tested with 2.2.4). The first command builds the proofs and native tests, checks retained batch digests and regenerates the analysis tables. The second runs new measurements and replaces the recorded series in this checkout. Run it in a separate worktree to preserve local data. The earlier edit pilot is retained for context.
+
+```sh
+./experiments/02-property-driven-updates/reproduce
+./experiments/02-property-driven-updates/reproduce --measure
+```
+
 ## 1. Correctness boundary
 
 **Aim and prediction.** Test whether the remaining reads still see the original values. A repeated write should invalidate that argument even if the array has a single owner.
@@ -147,3 +158,12 @@ python3 edits.py --analyse
 All 72 final builds passed. In the split layout schedule changes rebuilt Policy and the executable's Lean module. Lake reused the executable module's identical native object in these cases. The caller change rebuilt the executable module and its object. All edits relinked. The general proof, core and caller library stayed cached. In the single module every edit repeated elaboration of all definitions and proofs. Neither layout rebuilt anything on a no-change build.
 
 **Conclusion.** Separating stable evidence from the changing invocation saved work on all three edits. The useful contract fields were the schedule obligation, the separate ownership expectation and links to evidence with the workload attached. Changing the stride needed a local proof. Requiring the original invalidated a performance prediction while leaving correctness intact. I kept revision details in this report and condensed the working record after the edits.
+
+
+## What to test next
+
+Prioritise selection using information already available to the producer and caller. Compare a static choice, a runtime validator and a rule that predicts the **difference** between complete pipeline costs. Include the cost of finding out whether the rule applies. A useful control is a caller that always uses the snapshot when it cannot prove distinctness. Keep the cached module layout.
+
+Reserve new caller patterns and write densities for evaluation. Report excess time relative to the fastest eligible choice and keep a simple baseline when uncertainty spans parity. The timing revision above improved one estimate but lost decisions against the unchanged snapshot model. Optimising that decision directly is a better next test than adding more inputs to the absolute time model.
+
+These results apply to this Lean release, separately boxed UInt64 values, precomputed lists and one boost-enabled x86-64 host. The clocks include harness costs, especially visible on zero or single writes. No general claim about cache behaviour, a different representation, concurrent sharing or other hardware follows.

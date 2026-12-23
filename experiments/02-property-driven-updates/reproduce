@@ -1,0 +1,23 @@
+#!/bin/sh
+# Default to checking retained data. --measure replaces the local timing series.
+set -eu
+cd "$(dirname "$0")"
+case "${1:-}" in
+    ""|--measure) ;;
+    *) echo "usage: ./reproduce [--measure]" >&2; exit 2 ;;
+esac
+lake build check Sparse.Proof measure pipeline
+.lake/build/bin/check
+.lake/build/bin/pipeline test
+if [ "${1:-}" = "--measure" ]; then
+    python3 bench.py
+    python3 callers.py
+    python3 releases.py
+    python3 refine.py
+    python3 edits.py
+fi
+python3 verify.py
+python3 analyse.py
+python3 callers.py --analyse
+python3 refine.py --analyse
+python3 edits.py --analyse
