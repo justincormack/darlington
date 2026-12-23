@@ -31,3 +31,13 @@ closes. Mixed has two distinct, two repeated, one empty and one invalid
 interval. Predict padded snapshot for both sources and callers. Even the
 largest copy saving in the packed baseline leaves little time for validation.
 Keep the tighter layout eligible given the small baseline gap.
+
+## Revision 2
+
+Cross the four development scans with one and eight rectangles per interval,
+starting at column zero or one with equal probability. Compare a fixed choice
+over all 16 cells. Rectangles span six consecutive rows and width minus one
+columns. Their top row cycles through 0, 1 and 2. The scheduled producer
+knows row boundaries, so keep padded current for early and padded snapshot
+for required, including conversion. Expect a loop benefit at zero and a
+loss at one. Check external inputs for correctness with the new consumers.

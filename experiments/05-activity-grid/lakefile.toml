@@ -6,6 +6,10 @@ name = "Sparse"
 name = "Grid"
 [[lean_lib]]
 name = "Reports"
+[[lean_lib]]
+name = "Slices"
+[[lean_lib]]
+name = "Rectangles"
 [[lean_exe]]
 name = "service"
 root = "Main"

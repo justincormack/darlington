@@ -122,3 +122,73 @@ if a producer supplies row coordinates or guarantees uniqueness.
 [copy probes](data/external-probe.csv), [mix](data/external-mix.csv)
 and [decision scores](data/external-decisions.csv) compare policies within
 this revision. Absolute times across revisions also include machine variation.
+
+## Revision 2 — Overlapping rectangle totals
+
+Do repeated row reductions justify a padded producer? Each interval now
+emits the eight row totals and one or eight rectangle sums, all modulo
+2⁶⁴. Each rectangle uses six consecutive rows, starting at (interval +
+query number) modulo three. The left column is fixed at zero or one for
+the stream. Width is one less than the grid width so both cases read
+equally many cells. We kept the [fixed mix](NOTES.md) of scheduled
+scans for timing and included external streams in the differential checks.
+Run `python3 run.py queries && python3 contrasts.py`.
+
+The range and external proofs needed no repair. An assumption that every
+slice inherits row alignment would be false. [Rectangles.lean](Rectangles.lean)
+reuses the earlier word-offset theorem to show exactly when it survives
+and separately bounds the row and column ranges. Generated grid_sum still
+selects by physical word parity on padded rows and actual pointer bits on
+tight rows. All 720 test streams passed, including comparisons of each
+rectangle against a cell-by-cell boxed sum.
+
+[Probes](data/queries-probe.csv) record the starting index of each packed
+reduction as per-row counts. For eight queries the edge rows are visited
+22 times each, the adjacent rows 38 times and the four middle rows 54
+times. These include six full reports per row. Of 336 reductions on
+padded storage, all 336 qualify at column zero and only 48 qualify at
+column one. On tight 4095-wide rows 168 qualify at either offset.
+
+The [initial run](data/loaded/queries.csv) overlapped heavy unrelated CPU
+use. After it ended we repeated the whole matrix, retaining both runs.
+[CPU samples](data/queries-cpu.csv) from /proc/stat show about 8% aggregate
+busy time in the repeat. [Builds](data/queries-build.csv) took 134 ms
+cached. See [batches](data/queries.csv), [cell medians](data/queries-summary.csv),
+[contrasts](data/query-effects.csv), [mix](data/queries-mix.csv) and
+[fixed decisions](data/queries-decisions.csv).
+
+| Source and caller | Padded choice µs | Fastest fixed µs | Excess µs |
+| --- | ---: | ---: | ---: |
+| Direct early current | 328.1 | 325.9 | 2.2 |
+| Checkpoint early current | 432.7 | 432.7 | 0.07 |
+| Direct required snapshot | 343.9 | 342.5 | 1.5 |
+| Checkpoint required snapshot | 453.7 | 450.8 | 2.9 |
+
+**The expected alignment gain reversed.** At width 4095, stride 16 and
+eight queries with direct early current, padded versus tight query time
+was 1.142 [1.141, 1.153] at column zero and 0.869 [0.857, 0.884] at
+column one. Total ratios were 1.056 and 0.965. Averaging hides the reversal.
+
+### Control for code placement
+
+Run `python3 recheck.py` after the query build. A [separately linked
+general-only control](data/control-effects.csv) changed time even at column
+one where both callers already used general loads. Disassembly showed the
+general loop moved. We therefore used one executable per compiler flag
+with a process-start switch for the forced general path. Both runs use
+identical padded data geometry. Only reduce.c receives the extra flag.
+Inspect `objdump --disassemble=general placed32` and the corresponding
+aligned and placed64 bodies in the scratch directory.
+
+| Function alignment | Width 4095 column 0 query µs | Forced general µs | Paired ratio |
+| --- | ---: | ---: | ---: |
+| [32 bytes](data/placed32-effects.csv) | 69.4 | 67.2 | 1.032 |
+| [64 bytes](data/placed64-effects.csv) | 124.6 | 124.3 | 1.003 |
+
+The two reduction loops start 16 or 48 bytes into a 64-byte block
+respectively. The same instruction sequences changed time substantially.
+This experiment does not identify the exact microarchitectural cause.
+[Raw 32](data/placed32.csv) and [64](data/placed64.csv) samples include
+column one as a negative control. Both ratios there are within 1% of one.
+The speed difference in Experiment 04 also needs a placement control before
+attributing it to data alignment. Prefer tight storage for the mixed workload.

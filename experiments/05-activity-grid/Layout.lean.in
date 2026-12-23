@@ -32,6 +32,16 @@ abbrev Store := TYPE
   for r in [:c.rows] do out := out.push (sum a (r*c.pitch) c.w)
   return out
 
+@[noinline] def rectangles (a : @& Store) (c : Config) (t : Nat) (rows : Values) : Values := Id.run do
+  let mut results := rows
+  for q in [:c.queries] do
+    let top := (t+q)%3
+    let mut value : UInt64 := 0
+    for j in [:6] do
+      value := value + sum a ((top+j)*c.pitch+c.left) (c.w-1)
+    results := results.push value
+  return results
+
 @[noinline] def verify (a : @& Store) (c : Config) (ok : Bool) (result : Values)
     (e : Expected) : IO Unit := do
   unless ok == e.ok && result == e.totals do throw (IO.userError "NAME output")
@@ -49,6 +59,7 @@ abbrev Store := TYPE
   let ready ← IO.monoNanosNow
   let mut update := 0
   let mut report := 0
+  let mut query := 0
   let mut digest : UInt64 := 0
   for t in [:frames.size] do
     let i := (t%c.rows)*c.pitch+c.w-1
@@ -65,13 +76,17 @@ abbrev Store := TYPE
     let mid ← IO.monoNanosNow
     a := b
     let result := totals a c
+    let qstart ← IO.monoNanosNow
+    let result := rectangles a c t result
+    let qend ← IO.monoNanosNow
     if !oracle.isEmpty then verify a c ok result oracle[t]!
     digest := result.foldl (fun h x => h*31+x) (digest*31+old+ok.toUInt8.toUInt64)
     let stop ← IO.monoNanosNow
     update := update + (mid-start)
-    report := report + (stop-mid)
+    report := report + (qstart-mid) + (stop-qend)
+    query := query + (qend-qstart)
   let last ← IO.monoNanosNow
   dropGrid a
   let done ← IO.monoNanosNow
-  return ⟨ready-begin,update,report,done-last,digest⟩
+  return ⟨ready-begin,update,report,query,done-last,digest⟩
 end NAME

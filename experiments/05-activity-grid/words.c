@@ -62,10 +62,10 @@ U grid_sum(lean_object *a,size_t i,size_t len) {
     uint8_t *p=data(a)+i*8;
     // A padded row begins at an even word index. An odd slice cannot use it.
     if (padded(a) ? !(i%2) : !((uintptr_t)p%16)) {
-        EVENT("hit ");
+        EVENT("hit%zu ",i);
         return aligned(p,len);
     }
-    EVENT("miss ");
+    EVENT("miss%zu ",i);
     return general(p,len);
 }
 

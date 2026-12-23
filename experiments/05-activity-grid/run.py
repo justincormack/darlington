@@ -41,7 +41,8 @@ def build(stage):
     P.mkdir(parents=True,exist_ok=True)
     shutil.copytree(HERE.parent/'02-property-driven-updates/Sparse',P/'Sparse',dirs_exist_ok=True)
     shutil.copy(HERE.parent/'03-static-selection/Range.lean',P/'Sparse')
-    for f in ['lakefile.toml','Grid.lean','Reports.lean','words.c']:
+    shutil.copy(HERE.parent/'04-efficient-primitives/Slices.lean',P)
+    for f in ['Rectangles.lean','lakefile.toml','Grid.lean','Reports.lean','words.c']:
         shutil.copy(HERE/f,P)
     shutil.copy(HERE.parent/'04-efficient-primitives/reduce.c',P)
     src = layout('Box',BOX)+'\n'+layout('Packed',PACKED)
@@ -79,8 +80,8 @@ def build(stage):
 
 LAYOUTS = ['box','tight','pad','packTight','packPad']
 DEV = [(w,s) for w in (512,4095) for s in (1,16)]
-KEYS = 'layout kind caller width stride mode'
-SCOPES = ['total','setup','update','report','release']
+KEYS = 'layout kind caller width stride mode queries left'
+SCOPES = ['total','setup','update','report','query','release']
 
 
 def jobs(stage):
@@ -89,7 +90,9 @@ def jobs(stage):
             for caller in ['early','required']:
                 for w,s in DEV:
                     for mode in (['distinct','mixed'] if stage=='external' else ['scan']):
-                        yield (layout,kind,caller,str(w),str(s),mode)
+                        for q in ([1,8] if stage=='queries' else [0]):
+                            for left in ([0,1] if q else [0]):
+                                yield (layout,kind,caller,str(w),str(s),mode,str(q),str(left))
 
 
 def run(stage):
@@ -102,12 +105,14 @@ def run(stage):
         for w,s in [(1,1),(7,0),(17,16)]:
             tests.add((*key[:3],str(w),str(s),*key[5:]))
     tests.update(jobs('baseline'))
+    if stage=='queries':
+        tests.update((*key[:6],'8','1') for key in jobs('external') if key[3]=='512')
     for key in sorted(tests):
         assert output(exe,*key,'test').strip()=='pass',key
     print(len(tests),'differential streams passed',flush=True)
     checks,events = {},[]
     for key in cases:
-        layout,kind,caller,w,s,mode = key
+        layout,kind,caller,w,s,mode,q,left = key
         obs = output(P/'probe',*key,'0').split()
         copies = obs.count('copy')
         expected = 4 if mode=='mixed' else 6
@@ -117,10 +122,27 @@ def run(stage):
         bases = [x[4:] for x in obs if x.startswith('base')]
         if layout in ('pad','packPad'):
             assert all(b=='0' for b in bases)
-        assert obs.count('hit')+obs.count('miss')==(0 if layout=='box' else 48)
-        events.append([*key,copies,obs.count('hit'),obs.count('miss'),' '.join(bases)])
-        assert checks.setdefault((w,s,mode),int(obs[-1]))==int(obs[-1])
-    save(stage+'-probe',KEYS+' copies aligned general residues',events)
+        hits = [int(x[3:]) for x in obs if x.startswith('hit')]
+        misses = [int(x[4:]) for x in obs if x.startswith('miss')]
+        pitch = int(w)+(int(w)%2 if layout in ('pad','packPad') else 0)
+        counts = [0]*8
+        for i in hits+misses:
+            counts[i//pitch] += 1
+        if layout!='box':
+            expected = [6]*8
+            for t in range(6):
+                for j in range(int(q)):
+                    for r in range(6):
+                        expected[(t+j)%3+r] += 1
+            assert counts==expected,(key,counts)
+            if layout in ('pad','packPad'):
+                assert len(misses)==int(left)*36*int(q)
+        events.append([*key,copies,len(hits),len(misses),' '.join(bases),' '.join(map(str,counts))])
+        assert checks.setdefault(key[3:],int(obs[-1]))==int(obs[-1])
+    save(stage+'-probe',KEYS+' copies aligned general residues row_visits',events)
+    def ticks():
+        return {line.split()[0]:list(map(int,line.split()[1:9])) for line in Path("/proc/stat").read_text().splitlines() if line.startswith("cpu")}
+    before = ticks()
     rng = random.Random(537)
     rows = []
     for r in range(14):
@@ -129,8 +151,13 @@ def run(stage):
             w,s,mode = key[3:6]
             reps = 12 if int(w)<1500 else 4
             v = list(map(int,output(exe,*key,str(reps)).split()))
-            assert v[-1]==reps*checks[w,s,mode] % (1<<64),(key,v)
+            assert v[-1]==reps*checks[key[3:]] % (1<<64),(key,v)
             rows.append([*key,r,reps,*v])
+    cpu = []
+    for core,end in ticks().items():
+        delta = [a-b for a,b in zip(end,before[core])]
+        cpu.append([core,sum(delta),delta[3],1-delta[3]/sum(delta)])
+    save(stage+'-cpu','core ticks idle busy',cpu)
     save(stage,KEYS+' round reps '+' '.join(SCOPES)+' checksum',rows)
 
 

@@ -182,3 +182,8 @@ Carry alignment through slices only while the base guarantee holds. The
 remaining questions concern combinations in a real pipeline, particularly
 whether a direct producer can avoid the repacking cost and whether maintenance
 of range and slice proofs stays cheap as requirements change. See the [activity grid plan](../../experiment-05-activity-grid.md).
+
+[Experiment 05's placement control](../05-activity-grid/report.md#control-for-code-placement)
+found large timing differences when the same reduction instructions moved.
+The alignment timings above describe those particular linked binaries.
+Attributing the whole difference to the payload guarantee remains open.
