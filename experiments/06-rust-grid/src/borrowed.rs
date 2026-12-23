@@ -57,6 +57,14 @@ impl Grid for Borrowed {
         Ok(buckets.map(Message::External))
     }
 
+    #[cfg(feature = "recycle")]
+    fn receive<'a>(
+        rx: &'a mut super::receiver::Receiver,
+        feed: &mut super::receiver::Feed<'_>,
+    ) -> Result<[Self::Message<'a>; 6], &'static str> {
+        Self::decode(rx.retain(feed))
+    }
+
     fn prepare(n: usize, checkpoint: bool) -> Self {
         Self(produce(n, checkpoint))
     }

@@ -1,0 +1,225 @@
+CPU 4
+Linux 6.12.113+deb13-amd64 x86_64
+
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen 7 255 w/ Radeon 780M Graphics
+CPU family:                              25
+Model:                                   117
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                2
+Frequency boost:                         enabled
+CPU(s) scaling MHz:                      31%
+CPU max MHz:                             4966.0000
+CPU min MHz:                             400.0000
+BogoMIPS:                                7585.54
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid overflow_recov succor smca fsrm flush_l1d amd_lbr_pmc_freeze
+Virtualization:                          AMD-V
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Mitigation; Safe RET
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Mitigation; Clear CPU buffers
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Mitigation; IBPB before exit to userspace
+
+ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+Written by Roland McGrath and Ulrich Drepper.
+
+RUSTFLAGS=None
+CARGO_ENCODED_RUSTFLAGS=None
+LD_PRELOAD=None
+GLIBC_TUNABLES=None
+MALLOC_TRIM_THRESHOLD_=None
+MALLOC_MMAP_THRESHOLD_=None
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+
+cargo 1.99.1 (5f94df478 2026-08-27)
+
+idiomatic-release
+0000000000019740 0000000000001321 t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001aa70 00000000000015cf t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C embed-bitcode=no --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=7521025f308f01b9 -C extra-filename=-0f4631afeb430d0e --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=a31352644ce66a32 -C extra-filename=-b23db467c8d43f68 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-0f4631afeb430d0e.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 81ed42017bccc4d41b6f7362bcd4e02bd79dab391b620fb9a371c81c64946102
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+idiomatic-release-edit
+0000000000019660 0000000000001321 t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001a990 00000000000015cf t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+borrowed-release
+00000000000174e0 0000000000000b49 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+0000000000018030 0000000000000df5 t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C embed-bitcode=no --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=7521025f308f01b9 -C extra-filename=-0f4631afeb430d0e --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=a31352644ce66a32 -C extra-filename=-b23db467c8d43f68 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-0f4631afeb430d0e.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 0973ae6d3f006e33d2ca76395210f7e7e52f6fb245cae21b56fe49b3855d1c3e
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+borrowed-release-edit
+0000000000017510 0000000000000b49 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+0000000000018060 0000000000000df5 t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+idiomatic-1
+000000000001ad00 0000000000000e7f t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001bb80 00000000000011a2 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=1 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=23a4ead904e4c699 -C extra-filename=-7661c8636dcc58cd --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=1 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=afa1275519e9c328 -C extra-filename=-2da040bfffc20a48 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-7661c8636dcc58cd.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 81ed42017bccc4d41b6f7362bcd4e02bd79dab391b620fb9a371c81c64946102
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+idiomatic-1-edit
+000000000001aca0 0000000000000e7f t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001bb20 00000000000011a2 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+borrowed-1
+000000000001aa20 0000000000000d45 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+000000000001b770 0000000000001087 t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=1 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=23a4ead904e4c699 -C extra-filename=-7661c8636dcc58cd --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=1 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=afa1275519e9c328 -C extra-filename=-2da040bfffc20a48 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-7661c8636dcc58cd.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 0973ae6d3f006e33d2ca76395210f7e7e52f6fb245cae21b56fe49b3855d1c3e
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+borrowed-1-edit
+000000000001a9a0 0000000000000d45 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+000000000001b6f0 0000000000001087 t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+idiomatic-3
+000000000001a910 0000000000000dfa t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001b710 0000000000001205 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=622d922ac8f65d8c -C extra-filename=-469ccf91cd512f4c --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=eddfa637414bfb00 -C extra-filename=-56bd5a079655c6c6 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-469ccf91cd512f4c.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 81ed42017bccc4d41b6f7362bcd4e02bd79dab391b620fb9a371c81c64946102
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+idiomatic-3-edit
+000000000001a910 0000000000000dfa t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001b710 0000000000001205 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+borrowed-3
+000000000001a710 0000000000000d6d t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+000000000001b480 0000000000001153 t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=622d922ac8f65d8c -C extra-filename=-469ccf91cd512f4c --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=eddfa637414bfb00 -C extra-filename=-56bd5a079655c6c6 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-469ccf91cd512f4c.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 0973ae6d3f006e33d2ca76395210f7e7e52f6fb245cae21b56fe49b3855d1c3e
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+borrowed-3-edit
+000000000001a710 0000000000000d6d t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+000000000001b480 0000000000001153 t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+idiomatic-s
+0000000000019f86 0000000000000af1 t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001aa77 0000000000000d71 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=s -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=bd0d77c89573b036 -C extra-filename=-6ec38c4df1f2d5bb --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=s -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=cb4d87d0f993a578 -C extra-filename=-1753ab7d05246f52 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-6ec38c4df1f2d5bb.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 81ed42017bccc4d41b6f7362bcd4e02bd79dab391b620fb9a371c81c64946102
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+idiomatic-s-edit
+0000000000019f06 0000000000000af1 t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+000000000001a9f7 0000000000000d71 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+borrowed-s
+0000000000019d06 0000000000000a95 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+000000000001a79b 0000000000000cfc t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=s -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=bd0d77c89573b036 -C extra-filename=-6ec38c4df1f2d5bb --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=s -C lto=off -C embed-bitcode=no -C codegen-units=16 --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=cb4d87d0f993a578 -C extra-filename=-1753ab7d05246f52 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-6ec38c4df1f2d5bb.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs 0973ae6d3f006e33d2ca76395210f7e7e52f6fb245cae21b56fe49b3855d1c3e
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+borrowed-s-edit
+0000000000019c86 0000000000000a95 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+000000000001a71b 0000000000000cfc t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+all-release
+000000000001afa0 0000000000000f10 t activity_grid::stream::<activity_grid::matched::Shared<false, false>, false, false>
+000000000001beb0 0000000000001465 t activity_grid::stream::<activity_grid::matched::Shared<false, false>, true, false>
+000000000001d320 00000000000014fd t activity_grid::stream::<activity_grid::matched::Shared<true, true>, true, false>
+000000000001e820 0000000000000fb2 t activity_grid::stream::<activity_grid::matched::Shared<true, true>, false, false>
+000000000001f7e0 00000000000014fd t activity_grid::stream::<activity_grid::matched::Shared<true, false>, true, false>
+0000000000020ce0 0000000000000fb2 t activity_grid::stream::<activity_grid::matched::Shared<true, false>, false, false>
+0000000000021ca0 0000000000000e5e t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+0000000000022b00 0000000000000e65 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, true>
+0000000000023970 000000000000139d t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, true>
+0000000000024d10 00000000000013ad t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+00000000000260c0 0000000000000ff7 t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+00000000000270c0 0000000000001515 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>
+ --crate-name activity_grid --edition=2024 src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type lib --emit=dep-info,metadata,link -C opt-level=3 -C embed-bitcode=no --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=7521025f308f01b9 -C extra-filename=-0f4631afeb430d0e --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps`
+ --crate-name activity_grid --edition=2024 src/main.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat --crate-type bin --emit=dep-info,link -C opt-level=3 -C embed-bitcode=no --cfg 'feature="recycle"' --cfg 'feature="selection"' --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values("recycle", "selection"))' -C metadata=a31352644ce66a32 -C extra-filename=-b23db467c8d43f68 --out-dir <crate>/target/release/deps -C strip=debuginfo -L dependency=<crate>/target/release/deps --extern activity_grid=<crate>/target/release/deps/libactivity_grid-0f4631afeb430d0e.rlib`
+borrowed.rs 61ea16e40e523aa45ef3e60b7810dfe4e379e9b7c7fef5e892273967dbfe5595
+idiomatic.rs 5037cee3d2c89a76031762321e6317f602d9bc6983b6f82628565373c310d777
+lib.rs d9d958c68c71cca016e530d4f1226d8fc858c29a7ef5eef8e4c31cb9ab1cfef5
+main.rs cef18a7ed4b459e54db3670c69a97b7cd4e69636861461713ba18af8149e7f12
+matched.rs 614e947c4f0d7aaefd3ed80e5267cd7f302f82fdaddf00dbce7fc3e8bd99fe8b
+receiver.rs 44c86cff39293d1cef977b47cb7ae77f751b524c48d7c1794f390e0701f168f3
+reduction.rs 093bff6dd1d3ba854de5b7189fa129d50d3c91cbc1d4f12af07a85b95ac0bfd5
+all-release-edit
+000000000001aed0 0000000000000f10 t activity_grid::stream::<activity_grid::matched::Shared<false, false>, false, false>
+000000000001bde0 0000000000001465 t activity_grid::stream::<activity_grid::matched::Shared<false, false>, true, false>
+000000000001d250 00000000000014fd t activity_grid::stream::<activity_grid::matched::Shared<true, true>, true, false>
+000000000001e750 0000000000000fb2 t activity_grid::stream::<activity_grid::matched::Shared<true, true>, false, false>
+000000000001f710 00000000000014fd t activity_grid::stream::<activity_grid::matched::Shared<true, false>, true, false>
+0000000000020c10 0000000000000fb2 t activity_grid::stream::<activity_grid::matched::Shared<true, false>, false, false>
+0000000000021bd0 0000000000000e5e t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, false>
+0000000000022a30 0000000000000e65 t activity_grid::stream::<activity_grid::borrowed::Borrowed, false, true>
+00000000000238a0 000000000000139d t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, true>
+0000000000024c40 00000000000013ad t activity_grid::stream::<activity_grid::borrowed::Borrowed, true, false>
+0000000000025ff0 0000000000000ff7 t activity_grid::stream::<activity_grid::idiomatic::Owned, false, false>
+0000000000026ff0 0000000000001515 t activity_grid::stream::<activity_grid::idiomatic::Owned, true, false>

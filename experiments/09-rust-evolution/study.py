@@ -1,5 +1,6 @@
 """Compare one-stream service calls. All times stored in ns."""
 import csv
+import os
 import json
 import random
 import sys
@@ -44,7 +45,7 @@ def jobs(stage):
         for w,s in [(512,16),(4095,1),(4095,16)]:
             for mode in ['scan','distinct']:
                 yield 'early',w,s,mode,8 if mode=='scan' else 0,0,'even'
-    elif stage=='split':
+    elif stage in ('split','high'):
         for w,s in [(769,19),(2305,4),(6143,3)]:
             for mode in ['distinct','mixed']:
                 for split in ['even','early','late']:
@@ -54,7 +55,7 @@ def jobs(stage):
 
 
 def labels(stage):
-    if stage=='split':
+    if stage in ('split','high'):
         return MATRIX[:2]
     if stage=='code':
         return [v+'-'+p+suffix for p in ['release','1','3','s'] for v in VARIANTS
@@ -68,6 +69,8 @@ def expected(k):
 
 
 def sample(stage):
+    if stage=='high':
+        os.environ.update(MALLOC_MMAP_THRESHOLD_='2097152',MALLOC_TRIM_THRESHOLD_='2097152')
     work = list(jobs(stage))
     names = labels(stage)
     origin = 'a' if stage in ['a','code'] else 'b'

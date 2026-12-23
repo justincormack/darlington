@@ -26,13 +26,20 @@ MATRIX = [v+'-'+p for p in PROFILES for v in VARIANTS]
 ALL = 'all-release'
 
 
-def cargo(profile, action='build'):
-    args = ['cargo',action,'-vv','--release','--locked','--offline','--features','selection']
+def cargo(profile, action='build', stage='a'):
+    args = ['cargo',action,'-vv','--release','--locked','--offline','--features','recycle' if stage=='b' else 'selection']
     if profile!='release':
         for flag in ['lto="off"', 'codegen-units=16',
                      'opt-level='+('"s"' if profile=='s' else profile)]:
             args.extend(['--config','profile.release.'+flag])
     return args
+
+
+def install_receiver(d):
+    for f in [GRID/'Cargo.toml', *sorted((GRID/'src').glob('*.rs'))]:
+        dest = d/f.relative_to(GRID)
+        if not dest.exists() or sha(f)!=sha(dest):
+            shutil.copy(f,dest)
 
 
 def source(d,stage,variant):
@@ -41,8 +48,7 @@ def source(d,stage,variant):
     with tarfile.open(fileobj=io.BytesIO(raw)) as ar:
         ar.extractall(d,filter='data')
     if stage=='b':
-        from receiver import adapt
-        adapt(d)
+        install_receiver(d)
     if variant=='all':
         return
     # Hold the library constant. Instantiate one concrete service in the binary.
@@ -99,7 +105,7 @@ def build(stage):
                     if mode=='edit':
                         edit(d)
                     log = d/(mode+'.log')
-                    stats = timed(cargo(p),d,log)
+                    stats = timed(cargo(p,stage=stage),d,log)
                     text = log.read_text()
                     cmds = [l.strip() for l in text.splitlines() if ' --crate-name activity_grid ' in l]
                     assert len(cmds)==(0 if mode=='cached' else 2),text[-800:]

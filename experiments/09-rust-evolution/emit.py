@@ -51,7 +51,7 @@ def probe(d,cmd):
 
 def inspect_build(stage,label):
     v,p,*change = label.split('-')
-    cmd = cargo(p)
+    cmd = cargo(p,stage=stage)
     out = WORK/(stage+'-ir')/label
     out.mkdir(parents=True,exist_ok=True)
     exe = binary(stage,label)

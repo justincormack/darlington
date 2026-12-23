@@ -2,6 +2,8 @@
 pub mod borrowed;
 pub mod idiomatic;
 pub mod matched;
+#[cfg(feature = "recycle")]
+pub mod receiver;
 pub mod reduction;
 
 use reduction::sum_words;
@@ -37,22 +39,38 @@ pub fn decode(wire: &[Vec<u8>]) -> Result<[Report; 6], &'static str> {
     if wire.len() != 12 {
         return Err("frame count");
     }
-    let mut buckets: [Vec<usize>; 6] = std::array::from_fn(|_| Vec::new());
-    let mut counts = [0; 6];
-    for msg in wire {
-        let (&tag, body) = msg.split_first().ok_or("empty fragment")?;
-        let t = usize::from(tag);
-        let (words, tail) = body.as_chunks::<4>();
-        if t >= 6 || !tail.is_empty() {
-            return Err("fragment");
+    let mut buckets = Buckets::default();
+    buckets.append(wire)?;
+    buckets.finish()
+}
+
+#[derive(Default)]
+struct Buckets {
+    ids: [Vec<usize>; 6],
+    counts: [u8; 6],
+}
+
+impl Buckets {
+    fn append(&mut self, wire: &[Vec<u8>]) -> Result<(), &'static str> {
+        for msg in wire {
+            let (&tag, body) = msg.split_first().ok_or("empty fragment")?;
+            let t = usize::from(tag);
+            let (words, tail) = body.as_chunks::<4>();
+            if t >= 6 || !tail.is_empty() {
+                return Err("fragment");
+            }
+            self.counts[t] += 1;
+            self.ids[t].extend(words.iter().map(|&x| u32::from_le_bytes(x) as usize));
         }
-        counts[t] += 1;
-        buckets[t].extend(words.iter().map(|&x| u32::from_le_bytes(x) as usize));
+        Ok(())
     }
-    if counts != [2; 6] {
-        return Err("fragment counts");
+
+    fn finish(self) -> Result<[Report; 6], &'static str> {
+        if self.counts != [2; 6] {
+            return Err("fragment counts");
+        }
+        Ok(self.ids.map(Report::External))
     }
-    Ok(buckets.map(Report::External))
 }
 
 fn initial(i: usize) -> u64 {
@@ -68,6 +86,11 @@ fn initial(i: usize) -> u64 {
 pub trait Grid: Clone {
     type Message<'a>;
     fn decode(wire: &[Vec<u8>]) -> Result<[Self::Message<'_>; 6], &'static str>;
+    #[cfg(feature = "recycle")]
+    fn receive<'a>(
+        rx: &'a mut receiver::Receiver,
+        feed: &mut receiver::Feed<'_>,
+    ) -> Result<[Self::Message<'a>; 6], &'static str>;
     fn prepare(n: usize, checkpoint: bool) -> Self;
     fn cells(&self) -> &[u64];
     fn apply(&mut self, width: usize, msg: &Self::Message<'_>) -> bool;
@@ -153,6 +176,11 @@ fn stream<G: Grid, const TRACE: bool, const REUSE: bool>(
     }
     let start = Instant::now();
     let mut grid = G::prepare(8 * c.width, c.checkpoint);
+    #[cfg(feature = "recycle")]
+    let mut receiver = receiver::Receiver::default();
+    #[cfg(feature = "recycle")]
+    let frames = receiver.read::<G>(wire)?;
+    #[cfg(not(feature = "recycle"))]
     let frames = G::decode(wire)?;
     let mut stats = Sample::default();
     stats.times[0] = start.elapsed();

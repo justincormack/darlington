@@ -23,6 +23,14 @@ impl<const NATIVE: bool, const SEEN: bool> Grid for Shared<NATIVE, SEEN> {
         super::decode(wire)
     }
 
+    #[cfg(feature = "recycle")]
+    fn receive<'a>(
+        rx: &'a mut super::receiver::Receiver,
+        feed: &mut super::receiver::Feed<'_>,
+    ) -> Result<[Self::Message<'a>; 6], &'static str> {
+        rx.materialise(feed)
+    }
+
     fn prepare(n: usize, convert: bool) -> Self {
         let values = if convert && !NATIVE {
             let boxes = checkpoint(n);

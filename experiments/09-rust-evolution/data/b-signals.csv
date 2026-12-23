@@ -1,0 +1,9 @@
+label,sha,decoder,transfers,query_found,paddq,ir_vector,apply_found,ir_i32_align1,ir_bounds,once_symbols,try_fold_symbols,receive_found,receive_calls
+idiomatic-release,edc709c11cf6214a76f7016a928167c4112dcdccca0e250a950aaff4ee10c3d6,growth,10,True,4,1,True,0,2,0,0,True,0
+borrowed-release,0d346e3b4b184f30335a7900d26306567a7597b0f7eb17bab6719f93520db6da,leaf-or-copy,1,True,4,1,True,3,2,1,0,True,26
+idiomatic-1,e3bba04cfa43786118ac76b78b5c1a50f4d20a83061f23b5484b11ea55c4743c,growth,18,True,0,0,True,0,0,1,0,True,0
+borrowed-1,c35e26d57ab6fb605043bf3534d26ceaed3c86e6bf82b02ca10fd0671776cfef,review,3,True,0,0,True,0,0,1,3,True,1
+idiomatic-3,f5581bb6b606570ea36d41d2b069b739b307b08f87d591922e425825909b4997,growth,38,True,4,1,True,0,2,0,0,True,0
+borrowed-3,d8ea938c9e72a422545f8083cc4fe3cb92ea90aa7569dfd61d35a3993bc48f07,review,1,True,4,1,True,0,0,1,2,True,1
+idiomatic-s,6e2b0917193613da2738fd039c350b0dec72eeb5b82d5c624e1d9a2877009d58,growth,16,True,0,0,True,0,0,1,0,True,0
+borrowed-s,6801138bd681a2d55465f63f9e420f02f4b443d4aecec8d6a75b72027c565892,review,4,True,0,0,True,0,0,1,3,True,1

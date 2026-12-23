@@ -1,0 +1,140 @@
+{
+  "cases": 7505,
+  "timings_ns": {
+    "resident-rust": 473706378,
+    "resident-observe": 178969712,
+    "resident-lake": 4285737737,
+    "resident-oracle": 179264406,
+    "resident-compare": 32184221,
+    "recycled-rust": 526036857,
+    "recycled-observe": 184631224,
+    "recycled-lake": 137219163,
+    "recycled-oracle": 174444707,
+    "recycled-compare": 49527703,
+    "fault-rust": 527197678,
+    "fault-observe": 183396256
+  },
+  "resident": {
+    "rustc_calls": 2,
+    "traces": 136,
+    "service": "aea4f7e07c35bae1aaefedb0c855d6822330d95d9c6f0d614a3b5d4caa2a53eb",
+    "adapter": "d904ff7e4171bfcca3a0b9c70d8f5c0ebda5bdfc316e08d3b82b315048988183",
+    "files": {
+      "Updates.olean": [
+        "27130a14c1cc627f7d7d25a79d7ce9bc485c0d95634ff6482d68957d496e0a53",
+        1798056528706577979
+      ],
+      "Grid.olean": [
+        "b77f9c202bfdaf9a2bdda98b19501dd8f73b5207c9d970de0aac904e571a3022",
+        1798056528082600322
+      ],
+      "Decode.olean": [
+        "b09a3e7318fd526dd00aeb6b8de6c1e3d751002921e943ce9d8f65b98a4c6b48",
+        1798056527718613351
+      ],
+      "Oracle.olean": [
+        "c7bacc61256939ac27c5e23f11465243abbd4a25a7557d13732e8934a23cf68e",
+        1798056529126562944
+      ],
+      "Range.olean": [
+        "c22bb0dc982832aee320def5a03d39aaf081c16ed35c60e3121f608ca956c3ac",
+        1798056527518620510
+      ],
+      "Proof.olean": [
+        "8138fd80ca5ea1eadb41a0002658953732be810e07c58c1f19ad742e924af8d1",
+        1798056526946640986
+      ],
+      "Core.olean": [
+        "ccc627277655c7efb390e48793ee946844dd8d9277f0b823f399f7b42b9e7851",
+        1798056526274665044
+      ],
+      "oracle": [
+        "a1b30faa97a707577e89e5b90e6aeff8db20e6581d3fd91dac92f89aed50ba79",
+        1798056530090528433
+      ],
+      "observe": [
+        "9857a3f1ce1b36cc75b281bad8e6964d8b5951b2df00cede9aed67cef20e258a",
+        1798056525614688668
+      ],
+      "activity-grid": [
+        "aea4f7e07c35bae1aaefedb0c855d6822330d95d9c6f0d614a3b5d4caa2a53eb",
+        1798056531282485757
+      ]
+    },
+    "rlib": {
+      "name": "libactivity_grid-b11be74b0ff729ea.rlib",
+      "sha": "ddf534c6ac336ed93a3660a5c967c11628720030a44b26f23bbd93ab3510624d",
+      "objects": {
+        "activity_grid-b11be74b0ff729ea.activity_grid.62e2fcd8cbddcce7-cgu.0.rcgu.o": "d60396cf60687a8e5a4869d3a8036e76c7fc3ca93522a15f0caa82b3d31df5b0"
+      }
+    }
+  },
+  "recycled": {
+    "rustc_calls": 2,
+    "traces": 136,
+    "service": "33f6c235893e1233b86284a1917a945d559b7737178ac50a14bac349742c6046",
+    "adapter": "4024aa9bfd7eab1d35a8bb74aeb410b1ab2dd0dd53cc51385574247eedc61bd8",
+    "files": {
+      "Updates.olean": [
+        "27130a14c1cc627f7d7d25a79d7ce9bc485c0d95634ff6482d68957d496e0a53",
+        1798056528706577979
+      ],
+      "Grid.olean": [
+        "b77f9c202bfdaf9a2bdda98b19501dd8f73b5207c9d970de0aac904e571a3022",
+        1798056528082600322
+      ],
+      "Decode.olean": [
+        "b09a3e7318fd526dd00aeb6b8de6c1e3d751002921e943ce9d8f65b98a4c6b48",
+        1798056527718613351
+      ],
+      "Oracle.olean": [
+        "c7bacc61256939ac27c5e23f11465243abbd4a25a7557d13732e8934a23cf68e",
+        1798056529126562944
+      ],
+      "Range.olean": [
+        "c22bb0dc982832aee320def5a03d39aaf081c16ed35c60e3121f608ca956c3ac",
+        1798056527518620510
+      ],
+      "Proof.olean": [
+        "8138fd80ca5ea1eadb41a0002658953732be810e07c58c1f19ad742e924af8d1",
+        1798056526946640986
+      ],
+      "Core.olean": [
+        "ccc627277655c7efb390e48793ee946844dd8d9277f0b823f399f7b42b9e7851",
+        1798056526274665044
+      ],
+      "oracle": [
+        "a1b30faa97a707577e89e5b90e6aeff8db20e6581d3fd91dac92f89aed50ba79",
+        1798056530090528433
+      ],
+      "observe": [
+        "cb9e3d30961cb7759e1bd7ce2431d743e4dd36dd87ec6a02d05f923d08751c32",
+        1798056531978460842
+      ],
+      "activity-grid": [
+        "33f6c235893e1233b86284a1917a945d559b7737178ac50a14bac349742c6046",
+        1798056533674400119
+      ]
+    },
+    "rlib": {
+      "name": "libactivity_grid-0f4631afeb430d0e.rlib",
+      "sha": "4bc357db49d50963dabd920274d253ea5dfa764eb9bcd5be744fb1177fe12fe4",
+      "objects": {
+        "activity_grid-0f4631afeb430d0e.activity_grid.8fdc32dfa7b3acf6-cgu.0.rcgu.o": "c83cc7d9e724b5e71ec04264087c34219d6e36cf694497ff8e6f3fa74f92f4a4",
+        "activity_grid-0f4631afeb430d0e.activity_grid.8fdc32dfa7b3acf6-cgu.1.rcgu.o": "3a53460be641c11ac400bb66bb77963152918d1d6ecd1a6124bac4df1e2ae7de"
+      }
+    }
+  },
+  "fault": {
+    "rustc_calls": 2,
+    "differences": 7451,
+    "extra_failures": [
+      "before",
+      "cross duplicate",
+      "short refill",
+      "late pair"
+    ],
+    "binary": "68729c01e30f732f3e08483893bd7f2b3caccd3160555f4151527dae7f51f979"
+  },
+  "lifetime": "error[E0502]: cannot borrow `slot` as mutable because it is also borrowed as immutable"
+}

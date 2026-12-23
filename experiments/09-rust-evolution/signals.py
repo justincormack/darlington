@@ -41,9 +41,8 @@ def inspect_one(stage,label):
         assert status=='leaf-or-copy' and decoder in ir
     if stage=='a' and label in ['idiomatic-release','borrowed-release-collect']:
         assert status!='leaf-or-copy'
-    if stage=='b':
-        # The receiver can bypass the old decode entry point entirely.
-        status = 'review-receiver'
+    # Preserve A's classification even if a new caller bypasses the entry point.
+    receive = asm.get(method+'receive','')
     rect = asm.get(query,'')
     vector = rect.count('paddq')
     if stage=='a' and label in ['borrowed-release','idiomatic-release']:
@@ -57,7 +56,8 @@ def inspect_one(stage,label):
             len(re.findall('load i32, .*align 1,',ir.get(apply,''))),
             ir.get(apply,'').count('panic_bounds_check'),
             sum('::once::' in k and 'activity_grid' in k for k in asm),
-            sum('try_fold' in k and 'borrowed::positions' in k for k in asm)]
+            sum('try_fold' in k and 'borrowed::positions' in k for k in asm),
+            bool(receive),receive.count('call')]
 
 
 def analyse(stage):
@@ -77,7 +77,7 @@ def analyse(stage):
             obs = list(map(int,subprocess.check_output(cmd,input=packets(w,s,mode,split)).split()))
             assert obs[-1]==expected(k)
             alloc.append([label,w,s,mode,split,*obs])
-    bench.run.save(stage+'-signals','label sha decoder transfers query_found paddq ir_vector apply_found ir_i32_align1 ir_bounds once_symbols try_fold_symbols',signals)
+    bench.run.save(stage+'-signals','label sha decoder transfers query_found paddq ir_vector apply_found ir_i32_align1 ir_bounds once_symbols try_fold_symbols receive_found receive_calls',signals)
     bench.run.save(stage+'-alloc','label width stride mode split requests bytes peak digest',alloc)
     if stage=='a':
         # Differential allocation check on dense and sparse traffic at equal width.

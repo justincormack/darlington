@@ -136,3 +136,86 @@ allocation prediction and rectangle check before interpreting changed
 code. The release profile remains an eligible alternative. Keep build
 and runtime rankings separate. There is no compelling evidence for
 special compilation units or a custom optimiser.
+
+## 09.3 — Recycle six receive slots
+
+**Aim.** Change a lifetime assumption behind the speedup without changing
+the reports. Compare two implementations that can actually run after
+the first six packets have been overwritten.
+
+The opt-in [receiver](../06-rust-grid/src/receiver.rs) gives the grid
+a receiver and an opaque feed. Only transport reads the replay fixture.
+Six vectors are cleared and refilled in order, preserving capacity
+where possible. Both paths allocate their storage per stream and pay
+for the same receipt operation. Allocation, receipt, retention, decoding
+and initialisation are in setup. Destruction of receiver storage is in
+total time, outside the old release phase. Scheduled traffic uses one
+delivery. Both external deliveries must pass framing before the first
+update. A malformed delivery can fail early.
+
+- Owned appends words to six ID buckets before permitting refill. Its
+  old decoder now shares the append and finish operations.
+- Borrowed copies the first delivery into the front half of a twelve-slot
+  array before refilling the back half. The resulting contiguous packet
+  list is the original wire in arrival order. The existing decoder,
+  `positions` iterator, `apply` method and mark loop still work. Returned
+  views borrow receiver storage independently of the fixture. A Rust
+  test drops the fixture before reading views and reuses the receiver
+  with shorter fragments.
+- The [failed alternative](conflict.rs) keeps the original slice across
+  refill. Rust rejected it with E0502. No unsafe extension was needed.
+
+### Revalidation
+
+[Replay](replay.py) builds the resident and changed applications in the
+same directories. It checks hashes of both 08 input encodings, then adds
+five cases covering pairs in one delivery, different tags on refill,
+unequal lengths, empty fragments, duplicates before invalid IDs and a
+malformed final packet. The Rust observer replaces the direct decode
+call with a receiver and a read. The compiled Lean oracle is unchanged.
+
+All three implementations agreed on the 7,505 batches under the 08
+contract, including ordered IDs, acceptance and every intermediate cell.
+The old diagnostic differences remained the same. Each revision passed
+136 service traces. Saving the first delivery **after** overwriting it
+in a private faulty build changed 7,451 results relative to the correct
+receiver, including all four new well-framed cases. These differences
+include structural errors and diagnostics. The [record](data/replay.json)
+also contains compiler rejection, build times and artifact identities.
+The physical reconstruction and absence of stale reads in Rust have
+test and inspection evidence. The Lean proofs concern the complete wire.
+
+### Where the copy costs land
+
+The [split study](data/delivery.csv) holds the logical ID sequence and
+packet order fixed. For each pair put approximately 1/8, 1/2 or 7/8
+of its IDs in the first delivery. Run Early with zero rectangle queries
+at the three development widths. At width 6143 with mixed reports all
+three splits received 327,720 bytes. Owned kept 655,416 logical bytes of
+decoded IDs. Borrowed kept the first delivery's bytes beyond the six
+receive slots. These payload counts exclude spare capacity. The separate
+[system allocator probe](data/b-alloc.csv) includes allocations made for
+the entire stream, excluding the common replay fixture.
+
+| First share | Borrowed retained bytes | Peak live bytes, Owned / Borrowed | Owned µs | Borrowed µs | Paired ratio |
+|---|---:|---:|---:|---:|---:|
+| 1/8 | 40,966 | 1,392,658 / 778,215 | 510 | 134 | 0.265 |
+| 1/2 | 163,858 | 1,359,880 / 868,329 | 347 | 317 | 0.911 |
+| 7/8 | 286,754 | 1,884,234 / 1,024,003 | 272 | 404 | 1.491 |
+
+**Conclusion.** Copy volume predicted retained payload but missed a
+ranking reversal. Raising both glibc mmap and trim thresholds to 2 MiB
+in the [same binaries](data/high-cells.csv) narrowed these times to
+144–148 µs for Owned and 135–138 µs for Borrowed. Both implementations
+change allocation patterns with split. The comparison does not isolate
+a single allocator mechanism. Lower peak storage alone did not guarantee
+a faster service. No split classifier is warranted.
+
+In the 06 crate run `cargo test --release --locked --offline --features recycle`.
+Omitting the feature retains resident input. From this directory run
+`python3 replay.py`, `python3 compile_grid.py b`, then `python3 study.py split`
+and `python3 study.py high`. Run `python3 study.py b` and `python3 rank.py b`
+for the development comparison. Generate inspection copies and probes
+with `python3 emit.py b`, `python3 signals.py b` and `python3 split_cost.py`.
+The [development ranking](data/b-rank.csv) and [frozen decisions](NOTES.md)
+precede final evaluation.
