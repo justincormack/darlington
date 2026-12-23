@@ -38,3 +38,13 @@ experiment_01:
     nonexclusive_destinations_per_call:
       unique: {reference: 1, current_value_update: 0}
       shared: {reference: 1, current_value_update: 1}
+
+experiment_02:
+  model: experiments/02-property-driven-updates/data/model.csv
+  contrasts: experiments/02-property-driven-updates/data/contrasts.csv
+  probes: experiments/02-property-driven-updates/data/probes.csv
+  material: [ownership, array_length, write_count, early_duplicate_detection]
+  negligible_at_O3_unique_current_4096_256: [zero_vs_random, shuffle_vs_spread, step3_vs_step1, step17_vs_step1]
+  unresolved_at_32768: [write_distribution, element_values, exact_stride]
+  limitation: Current kernel missed the 15% prediction error target at both levels.
+  selection: Prefer producer evidence. Include validation workspace and time if absent.

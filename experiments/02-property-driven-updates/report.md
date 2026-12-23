@@ -18,3 +18,57 @@
 lake build
 .lake/build/bin/check
 ```
+
+## 2. Performance model and validation cost
+
+**Aim.** Separate length, write count, ownership and input distribution. Predict both elapsed time and the choice between eligible kernels. The [notebook](NOTES.md) records the thresholds and split before timing.
+
+**Method.** [The driver](bench.py) builds the pinned Lake harness and recompiles only Core.c at O1 and O3 with LTO disabled. [Build details](data/measure-build.txt) include hardware, commands and C hash. On logical CPU 4, run one persistent process per level, shuffled paired batches (seed 4711), three warmups per batch and 14 rounds. Retain the last nine for estimates. Inputs are fresh arrays. The same list is retained across calls. Exclude preparation, input parsing, digest and output disposal. Include the call, schedule reference management and any release inside it. The separate validation timer includes workspace creation and disposal. Both direct paths trust an upstream bounds guarantee. The checked path also enforces bounds.
+
+[Raw O1](data/O1.csv) · [Raw O3](data/O3.csv) · [Untimed probes](data/probes.csv) · [Medians, IQR and predictions](data/model.csv) · [Paired intervals](data/contrasts.csv) · [Decisions](data/choices.csv)
+
+At both levels there were 272 configurations per round. Python independently recomputed every batch digest, including the retained original. Diagnostic builds also checked all four invocations per configuration. The entry, nonexclusive set and last-reference release events matched the predictions. The classifier allocates an n-slot array before conversion to an n-byte buffer for every nonempty in-bounds schedule. Measured capacities at n = 32768 imply 256 KiB of pointer slots and 32 KiB of byte payload, excluding headers. These are allocation sizes, not measured peak RSS.
+
+**Model.** Fit relative least squares to the training medians. Costs in ns are the intercept plus a term per write, per element copied and per element fully released. No release coefficient is identifiable for current because it never drops a full old array inside the call. These are empirical slopes, not timings of individual instructions.
+
+| Level | Kernel | Fixed | Write | Copy | Release | Held-out median absolute relative error |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| O1 | Snapshot | 21.17 | 3.96 | 0.480 | 0.582 | 7.1% |
+| O1 | Current | 20.08 | 5.09 | 0.435 | — | 19.5% |
+| O3 | Snapshot | 20.69 | 3.83 | 0.481 | 0.601 | 6.0% |
+| O3 | Current | 19.67 | 4.76 | 0.450 | — | 16.2% |
+
+The 15% error target failed for current. For checked execution, adding the separately measured validation time to the predicted selected kernel gave errors of 11.2% and 10.6%. This requires a measurement of validation for that workload. At O1 the model selected a direct kernel within 5% of the best in 36/36 held-out cases, at O3 in 35/36. The miss was a shared zero-filled array at length 32768 (6% penalty). These are choices between two already valid implementations, excluding the cost of obtaining evidence. The fixed-stride comparison and duplicate cases are separate controls.
+
+**Representative O3 medians in µs.** Each dynamic schedule below selects 2048 of 32768 elements.
+
+| Schedule | Ownership | Snapshot | Current | Validation alone | Checked including fallback |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Distinct | Unique | 46.87 | 13.72 | 25.78 | 40.89 |
+| Distinct | Shared | 27.94 | 27.70 | 25.78 | 55.45 |
+| Early repeat | Unique | 49.87 | ineligible | 20.80 | 72.44 |
+| Late repeat | Unique | 48.76 | ineligible | 25.91 | 77.73 |
+
+The proved stride-16 producer gave 13.72 µs on unique current at that size. Its list was prepared outside timing, just like the supplied schedule. The checked path on shared distinct input cost 2.03× the snapshot [1.90, 2.19]. With unique input the same ratio was 0.85 [0.76, 0.90]. On unique dense updates checked time reached 290 µs against 202 µs for the snapshot. The generated current loop increments and decrements schedule nodes where the snapshot worker borrows them, a possible contributor to the higher fitted write cost.
+
+**Factor decisions.** Ratios below use paired O3 batches. Intervals are the second and eighth ordered values of nine, about 96% marginal coverage under independent continuous sampling. They are exploratory across many comparisons. See the contrasts table for both levels and unresolved cases.
+
+| Factor | Regime and evidence | Decision |
+| --- | --- | --- |
+| Ownership | Current, 32768/2048, unique/shared 0.49 [0.48, 0.61] | Material |
+| Length | Shared current, one write, 32768/256 elements 115× [114, 121] | Material |
+| Writes | Unique current, length 32768, dense versus 1/16 density 13.8× [10.2, 14.4] | Material |
+| Duplicates | Validator, 32768/2048, early repeat 0.81 [0.79, 0.81], late 1.00 [0.99, 1.01] versus distinct | Early material, late negligible for validation. Both invalidate direct selection |
+| Distribution | Unique current, 4096/256, shuffled/spread 1.01 [0.98, 1.03]. At 32768/2048 interval [0.92, 1.28] | Negligible at the smaller size, unresolved at the larger |
+| Values | Unique current, 4096/256, zero/random 1.00 [0.98, 1.03], max/random [0.97, 1.06] | Zero negligible here, overflow case unresolved |
+| Exact stride | Permute the same 256 positions at length 4096 by steps 3 and 17. Both unique current intervals inside ±5% | Negligible here, unresolved at length 32768 |
+
+**Conclusion.** The simple model is useful for choosing between known-valid alternatives on this sample. It is less reliable for predicting absolute times. Prefer a producer guarantee over rescanning a schedule when available. Keep the fitted model unchanged for the caller test.
+
+```sh
+python3 bench.py
+python3 verify.py
+python3 analyse.py
+```
+
+The analysis uses NumPy. The scripts use the common Linux build helpers and overwrite their own data files. No claim about the cheapest compiler level follows from this two-level comparison.

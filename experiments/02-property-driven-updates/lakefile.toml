@@ -7,3 +7,7 @@ name = "Sparse"
 [[lean_exe]]
 name = "check"
 root = "Check"
+
+[[lean_exe]]
+name = "measure"
+root = "Measure"
