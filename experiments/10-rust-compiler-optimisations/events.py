@@ -34,9 +34,12 @@ def instrument(d,v):
         if v=='visit':
             text=once(text,'|i| i < cells.len()', '|i| { event(0,i); i < cells.len() }')
         else:
-            text=once(text,'\n            i < cells.len()', '\n            event(0,i); i < cells.len()')
+            text=once(text,'i < cells.len()\n', 'event(0,i); i < cells.len()\n')
         text=once(text,'if !seen[i] {','event(1,i); if !seen[i] {')
         text=once(text,'seen[i] = true;', 'event(2,i); seen[i] = true;')
+    if v in ['checked','assume']:
+        text=once(text,'use super::Words;', 'use super::{event, Words};')
+        text=text.replace('debug_assert!(i < cells.len());','assert!(i < cells.len());')
     f.write_text(text+TRACE)
 
 
@@ -93,7 +96,7 @@ def observe(path,v,ref):
 
 if __name__=='__main__':
     stage=sys.argv[1]
-    names={'split':['base','visit','split','swap']}[stage]
+    names={'bounds':['checked','assume'],'equal':['equal'],'split':['base','visit','split','swap']}[stage]
     with tempfile.TemporaryDirectory(dir=WORK) as tmp:
         path=Path(tmp)
         ref=reference(path)

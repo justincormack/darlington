@@ -22,6 +22,11 @@ groups={
 groups['sum']['both']=['base','lanes','pairs']
 
 
+jobs['bounds']=jobs['split']
+groups['bounds']={p:['equal','checked','assume'] for p in ['1','3','release']}
+jobs['equal']=jobs['split']
+groups['equal']={p:['split','equal'] for p in ['1','3','release']}
+
 def names(stage):
     return [v+'-'+p for p,vs in groups[stage].items() for v in vs]
 

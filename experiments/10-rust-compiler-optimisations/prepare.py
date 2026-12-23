@@ -2,6 +2,8 @@ from matrix import PROFILES, batch, sys
 from signs import signals
 
 stages={
+    'bounds': [(v,PROFILES[:-1]) for v in ['checked','assume']],
+    'equal': [('equal',PROFILES[:-1])],
     'split': [('visit',['1','3','release']),('split',PROFILES[:-1])],
     'sum': [('scalar',['1','3','novec','release']),('lanes',PROFILES)],
     'pair': [('base',['both']),('lanes',['both']),('pairs',PROFILES+['both'])],

@@ -34,3 +34,17 @@ The two update loops each check both marks and cells. First expose
 equal lengths with a slice of the freshly allocated marks. Then bind
 the words and exclusive cell slice in a private checked value. Expect
 the former to merge checks and the latter to leave at least one.
+
+Equal removes one O3 check per first visit. The paired stream effect
+changes sign across placements, with update medians spanning 115–134 µs
+versus 131–150 µs. One remaining check executes per occurrence even
+in release. Test a private validated value, then use one local assumption
+as a diagnostic to measure the remaining opportunity. Require a robust
+additional benefit to consider retaining unsafe code.
+
+## 10.5
+
+O3 leaves the scan scalar. Try a single step-one guard, keeping the
+fallback. Os has one shared 30-byte Copied::fold for rows and queries
+where O3 inlines the reduction. Ask whether a no-inline sum_words
+keeps O3 vectorisation but recovers some of the sharing.

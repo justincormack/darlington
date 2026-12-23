@@ -65,8 +65,8 @@ declines implicit vectorisation.
 At O3 validation uses Chain try_fold and a closure helper. The update
 in once tests fragment state at 1f630, loads an ID at 1f664, checks
 the marks bound at 1f66d and checks the cell bound on first visit at
-1f684. Its IR has one alignment-one i32 load and two bounds failure
-sites. Ordinary release inlines validation and scan into apply but
+1f684. Its IR has one alignment-one i32 load and one shared bounds failure
+site. Ordinary release inlines validation and scan into apply but
 still calls once at 1c951. Extra emission changed only the ordinary
 release hash. In particular the emitted IR puts the update in apply,
 so its counts cannot describe the normal executable.
@@ -202,4 +202,60 @@ that pass added little there.
 source directly expresses separate traversals and reduces dependence
 on inlining across the chain. It also duplicates word decoding from
 positions, so keep the consumption check. Repeated checks remain in
-both update loops despite only two shared IR failure sites.
+both update loops despite a single shared IR failure site.
+
+## 10.4 — Communicating validated bounds
+
+**Aim.** Isolate two facts. Marks and cells have equal lengths, and
+every word has already passed validation. Run prepare, evidence, events,
+measure and layout for `equal` first, then `bounds`, as in 10.3.
+
+**Results.** [Equal](variants.py) reborrows marks as
+`&mut seen[..cells.len()]`. At O3 the mark check now suffices for the
+cell update. The first loop compares at 1e30e and the second at 1e37d.
+In split the corresponding pairs were 1eb16/1eb2a and 1ebb5/1ebc5.
+The relevant apply shrank from 576 to 503 bytes. Ordinary release
+already used a single comparison per ID in both versions. Inspection
+also caught a counting error. The initial script counted LLVM's comment
+and the panic call itself. [Corrected counts](signs.py) throughout
+this report count actual calls and invokes. A single shared panic can
+serve four branches.
+
+The [equal mix](data/equal-mix.csv) yielded an O3 stream ratio of 0.940
+against split, but [placement](data/equal-layout-mix.csv) gave
+0.907–1.030. Release was essentially unchanged. A private
+[Interval](checked.rs) makes validation necessary for commit, but at
+O3 the optimiser outlines new and commit. The former returns a descriptor
+for the original three slices. No IDs are materialised and no extra
+allocation is required. Commit still checks at 1fcdd and 1fd2d.
+[Code counts](data/bounds-signals.csv) include the helpers. Together
+with apply they use 626 bytes.
+
+**Safety boundary.** The diagnostic assume variant adds one
+`assert_unchecked` at the point of consumption. Only new constructs
+the private value. It checks both slices before commit is reachable,
+using the identical little-endian conversion and cast. The words are
+shared immutable data, the grid borrow is exclusive, and commit takes
+the value by move with no replacement inputs. Neither length can
+change and the marks slice is formed at exactly that length. Both
+visits close over those same slices. Reordering or replacing a decoder,
+adding a constructor or allowing mutation requires a new review.
+The [trace build](data/bounds-events.csv) additionally asserts each
+assumption at runtime. The proof about model rejection from 08 and
+these tests have distinct scopes. Neither proves Rust memory safety.
+
+At O3 the assumption becomes llvm.assume in commit. Mark tests remain
+but bounds branches disappear. LLVM now unrolls both loops by two with
+odd prefixes, increasing commit from 373 to 532 bytes. This measures
+the combined effect. [Update times](data/bounds-mix.csv) for equal,
+checked and assume were 115, 117 and 107 µs at O3 and 132, 133 and
+120 µs in release. Paired whole-stream ratios of assume to equal
+were 1.019 at O1, 0.979 at O3 and 0.964 in release.
+
+**Conclusion.** The [four placements](data/bounds-layout-mix.csv)
+gave O3 stream ratios 0.966–0.997 and update ratios 0.905–0.943
+for assume versus equal. Improving the kernel is possible. The
+whole-stream saving is small even on this update-heavy mix. Keep
+equal as a safe candidate for the edit test. Neither the maintenance
+obligation of assume nor a general validated-index library looks
+justified for this grid.

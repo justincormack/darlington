@@ -4,6 +4,8 @@ import sys
 
 
 def part(name):
+    if 'activity_grid::borrowed::checked::Interval' in name:
+        return 'helper'
     if name=='activity_grid::rectangles':
         return 'rect'
     if name.endswith('Borrowed as activity_grid::Grid>::apply'):
@@ -43,7 +45,7 @@ def inspect(row):
         yield [label,key,start[-6:],int(size,16),int(bool(a)),a.count('paddq'),
                len(re.findall(r'\bcall\s',a)),int(bool(b)),b.count('vector.reduce.add'),
                b.count('add <2 x i64>'),b.count('llvm.uadd.sat.v'),b.count('llvm.uadd.sat.i'),
-               len(re.findall(r'load i32, .*align 1\b',b)),len(re.findall(r'call .*panic_bounds_check|invoke .*panic_bounds_check',b))]
+               len(re.findall(r'load i32, .*align 1\b',b)),len(re.findall(r'^ +(?:tail )?(?:call|invoke) .*panic_bounds_check',b,re.M))]
 
 
 def signals(stage):

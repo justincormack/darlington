@@ -1,0 +1,9 @@
+label,part,address,mod64,same_ops
+split-3-4,apply,0x1e9e0,32,1
+split-3-20,apply,0x1e9f0,48,1
+split-3-36,apply,0x1ea00,0,1
+split-3-52,apply,0x1ea10,16,1
+equal-3-4,apply,0x1e200,0,1
+equal-3-20,apply,0x1e210,16,1
+equal-3-36,apply,0x1e220,32,1
+equal-3-52,apply,0x1e230,48,1
