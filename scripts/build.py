@@ -125,7 +125,7 @@ def smoke():
         result = output(exe, *args)
         print('O'+level, 'ns, result, original', result.strip())
         assert result.split()[1:] == expected == ['12757238777857', '49033166319']
-    print(log.read_text())
+    print(log.read_text(), end="")
 
 
 if __name__ == '__main__':

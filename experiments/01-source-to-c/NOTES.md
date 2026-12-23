@@ -3,3 +3,13 @@
 ## Smoke test
 
 The first list sum inferred a borrowed parameter and the harness reused a fold helper from the candidate for its input check. That couples the harness to the selected candidate. Switching to an exported entry point and a distinct XOR check gave an owning parameter in the IR, a decrement inside the kernel and a single external call between timer reads. Check each subsequent candidate against the same harness.
+
+## Fusion
+
+**Before inspection.** Filter even UInt64 values, square and sum modulo 2⁶⁴. I expect list filter and map to survive as distinct traversals, with Lean specialising the higher-order operations. The reference may reuse unique cons cells but should need fresh cells when shared. The derived fold should have fewer calls and allocations and cheaper C compilation. I predict its largest runtime advantage on shared lists. No natural single attribute requests this fusion.
+
+**After inspection, before pilot.** The reference IR has filterTR, mapTR and foldl specialisations. Both TR loops call reverse, check exclusivity and have reuse-failure allocation paths. Map also boxes each square. The fused hot loop unboxes values and never constructs a list. I expect both unique and shared to benefit even at O1. Unique inputs still need disposal, which could mask part of the gain.
+
+**Pilot and sampling decision.** Shared lists at 256, 4096 and 32768 elements ran safely. At about 262k elements per batch the fastest fold took roughly 0.3 ms. Double that batch. Use five screening rounds followed by nine fresh rounds for the full matrix, including every possible contender. Fix this count before inspecting comparisons. Include a new process per sample and retain warm OS caches.
+
+In the fusion perf log Python buffered the four labels until the end. They describe blocks in order (D3 unique, D3 shared, R3 unique, R3 shared). Flush each label before subsequent runs.
