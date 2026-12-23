@@ -2,16 +2,17 @@
 
 ## Brief for Codex
 
-Extend Darlington from Lean to Rust. Read the project README and Experiments 01–05, especially the final activity-grid report and its negative results. Continue treating optimisation as persistent development and improvement work, not as a project to replace the standard compiler.
+Extend Darlington from Lean to Rust. Read the [project README](README.md) and Experiments 01–05, especially the [activity-grid report](experiments/05-activity-grid/report.md) and its negative results. Treat optimisation as persistent development work alongside the standard compiler.
 
 The main question is **which parts of the improvement workflow transfer between languages, and which depend on the semantics, representations and compilation mechanisms of a particular language?**
 
-Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use Rust idiomatically rather than transliterating Lean or deliberately handicapping the reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
+Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-The following is a research sequence, not a commitment to implement all four experiments in one session. Complete the matched baseline first, report it, and use the results to prioritise the remaining pieces. Keep each experiment and significant intermediate result separately committed.
+Complete Experiment 06 in five separately committed pieces. Review the baseline results before deciding which parts of Experiments 07–09 to pursue. Keep significant intermediate findings and negative results in the record.
 
 ## Questions to carry forward
 
+- How much value can Darlington add beyond a straightforward idiomatic Rust application?
 - What improvements are already natural in Rust because it has unboxed representations, explicit ownership and native operations?
 - Which opportunities from Lean disappear, and which remain or become more important?
 - Can we use properties and proofs to justify source-level changes and cheap static selection in Rust?
@@ -21,48 +22,70 @@ The following is a research sequence, not a commitment to implement all four exp
 
 ## Experiment 06 — Matched Lean/Rust activity grid
 
-**Priority: do this first.** Establish trustworthy comparisons and find the interesting remaining opportunities before introducing new optimisation tooling.
+Use three baselines to distinguish the effect of changing languages from the benefit of changing the implementation.
 
-### A. Start at the reduction boundary
+| Baseline | What to hold fixed or vary |
+| --- | --- |
+| Existing packed Lean service | Rebuild the final Experiment 05 service and rerun it alongside Rust. Keep historical timings and boxed Lean as context. |
+| Algorithmically matched Rust | Match Lean's algorithms, logical and physical layouts, caller obligations and measurement boundaries. Document any unavoidable differences. |
+| Idiomatic Rust | Preserve the observable contract. Use the simplest competitive safe Rust implementation, allowing the algorithm, layout and ownership strategy to change. |
 
-The previous alignment results turned out to be sensitive to machine-code placement. Make a small reduction harness before doing an end-to-end port.
+From the first Rust build, pin stable Rust and record ordinary Cargo builds. Measure a clean build, a cached no-change build and a representative source edit with dependencies cached. Save the edit, profile, incremental settings, effective flags, wall time and CPU time where available. Repeat comparable edits for both Rust services. Keep the optimisation-level matrix for Experiment 09.
 
-Compare:
-- The existing C general and aligned reductions from Experiments 04–05.
-- An idiomatic Rust reduction on valid `&[u64]` using explicit wrapping semantics.
-- A Rust reduction over an arbitrary byte slice, handling little-endian representation, length and alignment correctly, where that matches the existing byte interface.
-- An optional explicit target-feature/SIMD or unrolled alternative only if the ordinary Rust code leaves a meaningful opportunity.
+### 06.1 — Shared semantics, corpus and independent oracle
 
-Use identical inputs and results, and clarify which comparisons include parsing, conversion, call-boundary or dispatch overhead. Where practical place callable Rust and C kernels in the same executable, with fixed boundaries and shared storage. Never fabricate a typed Rust slice from an unaligned byte address. A typed aligned slice and a general byte slice have different preconditions; do not treat them as interchangeable.
+Make the first deliverable a small language-independent corpus of input bytes, workload parameters and expected outputs. Use the [Experiment 05 wire generator](experiments/05-activity-grid/Reports.lean) and [boxed reference](experiments/05-activity-grid/Main.lean.in) to pin the contract.
 
-Inspect release assembly, compiler-generated vectorisation, bounds checks, scalar tails, code size and actual pointer alignment. Compare different row lengths, offsets, reuse counts and working-set sizes. Preserve the earlier placement controls: record hot loop addresses, repeat sensitive comparisons after relinking or controlled placement changes, and include a negative control. Distinguish instruction-sequence effects, data alignment and code placement. Do not claim a microarchitectural explanation without evidence.
+- Use eight rows, six intervals, odd and even widths and deterministic full-width initial values including saturation edges. A scheduled stride of zero gives an empty scan.
+- Preserve the six scheduled packets or twelve tagged external fragments, the bounded reorder window and little-endian IDs. Keep the existing well-formed framing and tag assumptions explicit.
+- Count a sensor once per interval, including retransmissions across fragments. Reject the whole interval on any out-of-bounds ID, including one following a duplicate. Still emit totals for the unchanged grid.
+- Saturate cell increments and wrap row and rectangle sums. Preserve the previous-cell sample, query shapes, digest order and pre-update archives for intervals 0 and 2 when auditing.
 
-### B. Port the service faithfully, then idiomatically
+Extend the [independent Python oracle](experiments/05-activity-grid/verify.py) to read the supplied wire inputs and emit per-interval acceptance, cells, old sample, row totals, rectangle sums and archived grids. Its current digest model reconstructs a fixed schedule and fails on stride zero. Keep the existing batch checksums as a regression check. Run the same cases through the Lean reference and each Rust implementation. Compare full outputs outside timing. For random external reports, supply the logical ID lists to the reference independently of the wire decoder under test.
 
-Implement the activity grid as an ordinary small Cargo project using stable Rust and a pinned compiler. Prefer the standard library initially. Use a simple, strong packed reference based on `Vec<u64>` and ordinary safe Rust, not boxed elements. Retain a clear reference semantics for the scheduled and external cases. Where practical, also compare a shared-storage implementation to Lean's copy-on-write behaviour, e.g. `Arc` plus an explicit copy-on-write mechanism. Do not force reference counting into the idiomatic Rust baseline simply to match Lean.
+Include edge cases and seeded random reports. Cover empty intervals, row boundaries, repeated IDs, invalid suffixes, wrapping sums, saturation and archive stability after later writes. Keep malformed framing tests separate from the matched workload and state the expected handling before testing them. Reserve fresh workloads before tuning. Reuse the corpus in Experiment 08.
 
-Keep the observable behaviour of Experiment 05:
-- Eight-row grid, logical widths including odd widths, six intervals, deterministic full-width initial values including saturation edges.
-- Scheduled disjoint scans; delayed/retransmitted arbitrary reports count each position once per interval.
-- Reject an out-of-bounds interval atomically, even if a duplicate precedes the invalid ID.
-- Saturating cell increments, wrapping row and rectangle sums, and accurate archived pre-update states.
-- The same wire format, initial-state rules, query shapes, retention obligations, digest and phase boundaries.
+### 06.2 — Matched reduction harness and placement controls
 
-Compare actual output cells, every acceptance flag, row and rectangle sum and archived value against the existing reference or the independent Python oracle, not just final digests. Check edge cases and deterministic random cases. An optional slow clear Rust specification may help differential testing.
+Start performance work at the [reduction boundary](experiments/04-efficient-primitives/reduce.c). Compare the existing general and aligned C reductions, a wrapping Rust reduction over valid `&[u64]` and a little-endian Rust byte-slice reduction. Define the handling of incomplete words. Never construct a typed Rust slice from a misaligned byte address.
 
-Compare the initial port with the final Lean packed implementation (and boxed Lean only as contextual evidence). Run the same workloads, including scheduled and mixed external reports, early and retained originals, and direct production vs conversion of a checkpoint. Include full pipeline time, not just hot kernels. Distinguish a change in language from a change in algorithm, representation or ownership model. If equivalent phases cannot be isolated, record that limitation.
+Cross implementation, data alignment and code placement for the principal comparisons. Use **at least two controlled code placements** even when the first result looks unsurprising. At each placement start from the same 16-byte-aligned payload and test byte offsets 0, 8 and 1 at equal logical lengths. Keep the aligned C path to addresses satisfying its 16-byte requirement. At offset 1 use only byte-safe paths. Record actual payload and hot-loop addresses and check what changed in the linked instructions. If placement cannot be controlled, report that limit on attribution.
 
-### C. Characterise remaining opportunities
+Where practical, put Rust and C kernels in the same executable with shared storage and fixed call boundaries. Include a negative control where both choices execute the same general loop. [Experiment 05](experiments/05-activity-grid/report.md#control-for-code-placement) found large differences after relinking even with identical loop instructions.
 
-Measure preparation/decoding, updates, queries, archive maintenance, destruction, memory and allocations where practical. Record which properties actually affect cost, which were insignificant within tested conditions, and which remain unknown. Investigate surprising results with IR/assembly or instrumentation, followed by matched timing controls. Ensure instrumentation does not itself change ownership or materially change the timed algorithm.
+Vary row length, scalar tails, reuse and working-set size. Report parsing, conversion, call and dispatch costs. Inspect release assembly for vectorisation, bounds checks and code size. Only add explicit SIMD, target features or unrolling if the ordinary code leaves a meaningful opportunity.
 
-The earlier Lean work suggested that packed representation, avoiding materialised schedules, producer validity, ownership and direct reductions mattered; padding and per-input distinctness checks were often unprofitable. Treat these as hypotheses to re-evaluate in Rust, not assumptions to bake into every baseline.
+Before porting the service, try one small Rust fragment, such as the wrapping reduction, with an existing verification tool. Record whether the tool accepts the pinned compiler and constructs used. If it cannot run, document the blocker and continue the baseline with ordinary Cargo. Use this check to inform candidate selection for Experiment 08.
 
-**Deliverable:** a reproducible Rust baseline and matched comparison, with a shortlist of worthwhile Rust improvements and their estimated impact. If the idiomatic baseline already captures most of the benefit of an earlier transformation, record that as a successful negative result.
+### 06.3 — Algorithmically matched Rust service
+
+Implement the grid as a small Cargo project. Match the final packed Lean policies first. Use disjoint range scans with current-value updates for scheduled input and bounds-checked snapshot updates for external input. Preserve the [service phase boundaries](experiments/05-activity-grid/Layout.lean.in), including decoding, output consumption and final release. Generate the wire outside the timed region and decode it inside.
+
+Match early sampling, retaining the previous grid through the update, and keeping selected originals until the final audit. Where useful, try shared storage with explicit copy-on-write and verify actual copy counts in untimed probes. Record which differences in allocation, copying and representation remain.
+
+Separate direct production from checkpoint ingestion. [Lean's conversion path](experiments/05-activity-grid/Main.lean.in) includes producing a boxed checkpoint and packing it. Define the starting format, ownership, required lifetime and timed work for each checkpoint case. For a matched conversion, give both ports the same source representation and charge both for the same stages. If that is impractical, label the native checkpoint paths separately and limit direct cross-language claims to comparable cases.
+
+Run the shared corpus and the Experiment 05 workload mixes. Report paired end-to-end and phase timings against a fresh packed Lean run.
+
+### 06.4 — Idiomatic Rust service and ownership alternatives
+
+Use ordinary safe Rust, `Vec<u64>` and the standard library as the starting point. Allow direct updates where the producer guarantees validity. Let Rust ownership determine whether a checkpoint can be moved, borrowed or must be copied. An owned `Vec<u64>` in the required layout may need no conversion. Record this benefit without introducing a redundant copy. Keep reference counting optional.
+
+Compare with 06.3 on identical inputs and observable obligations. Isolate changes in algorithm, representation and ownership where practical. If the matched implementation already expresses the idiomatic solution, keep one implementation and document where the two coincide.
+
+### 06.5 — Findings and priorities
+
+Report the three baselines together. Separate preparation and decoding, updates, reports and queries, archive maintenance and destruction. Include whole-pipeline time, build and edit measurements, memory and allocations where practical. Use untimed probes to investigate surprises, then repeat matched timings without instrumentation. Check that test code has not changed ownership or the measured algorithm.
+
+Revisit the Lean findings on schedule construction, ownership, packed storage, padding and duplicate checks. Identify significant, negligible and unresolved factors. Estimate the remaining end-to-end benefit of each promising intervention relative to idiomatic Rust. Count improvements already supplied by ordinary Rust as useful negative findings.
+
+Summarise the early verification check. Identify the relevant Lean specification, the remaining correspondence obligations and any toolchain incompatibilities. Leave the full verification study to Experiment 08.
+
+**Stop for review after 06.5.** Use the evidence to prioritise, revise or drop the provisional experiments below.
 
 ## Experiment 07 — Property-driven improvement and static selection in Rust
 
-Pick a small number of opportunities from Experiment 06 where measurements show a significant potential benefit. Do not repeat the entire Lean suite mechanically.
+Use the estimates from 06.5 to select only opportunities with meaningful potential benefit over idiomatic Rust. If none qualify, report why and move on.
 
 Investigate, for example:
 - Structured range/row producers versus general lists of positions. Construct properties such as bounds and distinctness rather than repeatedly discovering them.
@@ -83,19 +106,21 @@ Investigate how ordinary Rust types, constructors, lifetimes and concrete calls 
 
 Use performance models mainly to identify significant factors and propose interventions, not to construct a sophisticated runtime selector. Benchmark the complete change. Record decision regret against a reasonable fixed alternative and negative findings, not only absolute prediction accuracy. If a small improvement is not robust, retire it rather than accumulating unnecessary variants.
 
-**Deliverable:** two or three well-investigated opportunities, including at least one meaningful producer/caller change if available. State which arose from Rust-specific mechanisms and which used the same reasoning as the Lean experiments.
+**Deliverable**
+
+Report the supported findings, including a producer or caller change if warranted. There is no minimum number of improvements. Explain which findings arose from Rust-specific mechanisms and which reused reasoning from Lean. A well-supported conclusion that no additional variant is worthwhile completes this experiment.
 
 ## Experiment 08 — Lean specifications and verification of Rust implementations
 
 Investigate a shared semantic boundary without requiring an entire verified Rust frontend or a new language.
 
-Start with a small, worthwhile function or transformation from Experiments 06–07. The scheduled update, saturation operation, range/offset property, or a small low-level reduction are natural candidates.
+Use the feasibility findings from 06.5 to choose a small, worthwhile function or transformation from Experiment 06 or 07. The scheduled update, saturation operation, range/offset property, or a small low-level reduction are natural candidates.
 
 ### A. Reuse and extend the existing semantic specifications
 
 Keep the mathematical/reference model and existing Lean theorems where appropriate. Define the Rust implementation's observable interface, inputs, preconditions, integer semantics and permitted effects. Reuse the conditional equivalence and range/history arguments where applicable. Identify exactly which assumptions are already covered by Rust's safe interface and which are additional obligations.
 
-Maintain a shared test corpus and differential checks between the Lean reference and Rust implementations. Distinguish that evidence from a proof about the actual Rust code.
+Extend the shared 06.1 corpus and rerun its differential checks between the Lean reference and Rust implementations. Distinguish that evidence from a proof about the actual Rust code.
 
 ### B. Try one concrete correspondence mechanism
 
@@ -111,11 +136,15 @@ State whether the result is a proof about a mathematical model, a verified trans
 
 Measure the cost of constructing and checking evidence where practical. Try a small source revision, such as changing a stride, length restriction, representation or retention condition. Identify what survives, what needs a local proof repair, and what must be revalidated.
 
-**Deliverable:** a concrete example of reusable Lean semantic knowledge supporting a Rust implementation, preferably with a checked correspondence for a small fragment if feasible; otherwise a documented, honest account of the verification boundary and promising tools.
+**Deliverable**
+
+Show how one Rust implementation can reuse Lean semantic knowledge. Provide a checked correspondence for a small fragment if feasible. Otherwise document the verification boundary and the most promising next step.
 
 ## Experiment 09 — Compilation, artefact reuse and application evolution
 
-Once useful Rust improvements exist, examine the cost of selecting and maintaining them. Revisit the original compilation aim, but avoid measuring artificial full rebuilds as representative of development.
+Start from the clean, cached and edit measurements recorded during Experiment 06. Include the idiomatic baseline even if Experiment 07 produced no additional variant.
+
+Apply the [README compilation criterion](README.md). Set the runtime target from the ordinary idiomatic Cargo release build on a fixed workload mix. Specify the acceptance margin and build-cost metric before varying compiler settings. For each correct implementation, find the cheapest measured compilation configuration that meets the same runtime target. Report when none qualifies. Compare clean and representative edit costs separately so savings from flags can be distinguished from savings due to source changes.
 
 ### A. Compiler dependence and code-generation checks
 
@@ -141,7 +170,9 @@ Record:
 
 Keep normal Cargo builds working. An improvement tool may generate or configure committed source and build inputs, but the application should not require it for ordinary development.
 
-**Deliverable:** a small change/revalidation study with a clear distinction between semantic, implementation, performance and native artefact validity. Extract only recurring conventions and tools; defer any general optimisation database, automatic proof architecture or agent harness until a demonstrated need exists.
+**Deliverable**
+
+Report which semantic, implementation, performance and native artefact claims survived the revisions. Extract only recurring conventions and tools. Defer general infrastructure until a demonstrated need exists.
 
 ## Common measurement and reporting requirements
 
@@ -156,8 +187,6 @@ Continue the strongest aspects of Experiments 01–05:
 - Explicitly retain evidence of insignificance as well as significant effects and unresolved factors. Do not extrapolate across compiler versions, architectures or workloads without evidence.
 - Prefer small scripts and normal repository structure. Reuse existing benchmark runners and data formats where this helps rather than imposing a new universal schema.
 - Commit meaningful intermediate findings, including failures and negative results, with reproduction instructions and raw data. Avoid committing large regenerable build artefacts.
-
-For the first Codex session, prioritise **Experiment 06**, with an initial 07 comparison if time permits; stop to review the baseline before building verification or compiler tooling. If a promising verification boundary emerges naturally, a tiny exploratory 08 example is welcome. The remaining experiments should be adjusted based on measured findings rather than treated as a rigid implementation plan.
 
 ## Criteria for the series
 
