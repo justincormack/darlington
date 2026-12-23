@@ -71,3 +71,68 @@ under `../../.lake/rust09` are regenerable. To check the stored
 `python3 study.py a --analyse` then rerun the [ranking](rank.py).
 The [checks](data/a-checks.csv) identify the binaries tested on all
 17 full traces and 27 timed inputs before measurement.
+
+## 09.2 — What does code inspection predict?
+
+**Aim.** Challenge each proposed check on both sources at all four
+profiles. [Emission](emit.py) requires a byte-identical rebuild of the
+timed binary before asking rustc for additional MIR and LLVM IR. Extra
+emission changed the hashes of the six ordinary release executables.
+The explicit profiles matched. [Identities and emission wall times](data/a-emit.csv)
+keep those artefacts separate. Assembly observations use the actual
+timed binaries. [Signals](signals.py) are specific to this toolchain
+and x86-64 target. Rerun `python3 emit.py a`, `python3 study.py code`,
+`python3 placement.py` and `python3 signals.py a` after 09.1.
+`python3 study.py code --analyse` verifies the 2,016 stored batches.
+
+### Stable and conditional findings
+
+| Property | Evidence and scope | Decision |
+|---|---|---|
+| ID materialisation | [Probe](data/a-alloc.csv) at width 4095, early distinct. Borrowed requested 459,024 bytes in 13 requests at both strides 1 and 16 in every profile. Owned requested 2,817,744 and 606,480 bytes in 25 requests. | Check density sensitivity at fixed width for the resident producer. |
+| Decoder calls | Ordinary Borrowed release has only a memcpy call in the linked decoder. Owned reaches RawVec reserve. Deliberately collecting each pair added six requests, reaching 2,031,504 dense bytes. The release check flagged extra calls for review. | Check the known release shape. Missing symbols and unrecognised transfers require investigation. No general allocation proof. |
+| Traversal and bounds | MIR for Borrowed apply shows positions, a validation fold and once. Release IR has three byte-aligned 32-bit load sites. Linked validation and update both compare the index. At explicit O3 loads also occur in separate try_fold and once code. | Direct word reads survived. A count of checks inside apply alone would misclassify out-of-line code. No bounds-elimination claim. |
+| Reduction | In [all measured builds](data/a-signals.csv) release and explicit O3 have a vector reduction in rectangle IR and four linked paddq sites. O1 and s lack these signals. The equivalent fold edit preserved that distinction. | Keep the vector check for these profiles. It cannot establish a speed guarantee. |
+
+Representative excerpts from Borrowed ordinary release. The first group
+is the validation loop, the second the subsequent marked update.
+
+```asm
+1c150  mov (%r12,%rcx,1),%edx
+1c154  cmp %rdx,%r14
+1c157  jbe 1c223
+1c15d  add $0x4,%rcx
+
+1c31f  mov (%r12),%edi
+1c323  cmp %rdi,%r14
+1c326  jbe 1c3d2
+1c32c  cmpb $0x0,(%r15,%rdi,1)
+```
+
+In the [control mix](data/code-mix.csv), the 08 iterator edit left mean
+release update time at about 80 µs for distinct reports. Under explicit
+O3 it rose from 119 to 148 µs. Both had out-of-line iterator code and
+the edit changed its shape. We cannot isolate the cost of any one
+check. The deliberately collected release control took 147 vs 106 µs
+per distinct stream. Its scheduled scans actually sped up, a warning
+that editing unrelated code can move the hot path.
+
+### Follow-up on scheduled scans
+
+[Changing only the linker build-ID note length](placement.py) produced
+four placements with matching normalised rectangle instructions.
+[Raw trials](data/placement.csv) locate the first paddq at offsets
+7, 23, 39 and 55 modulo 64. At width 2305, the first three took
+33 µs for queries, the last 52 µs. At width 4095 the corresponding
+values were 77 and 121 µs. Repeating offset 55 reproduced the slower
+times. This accounts for the scale of the scheduled reversal without
+a decoder change. It does not identify a particular hardware cause or
+justify a permanent alignment rule. No layout tuning enters the rankings.
+
+**Frozen for B.** Carry ordinary Owned and explicit O3 Borrowed forward,
+with explicit O3 Borrowed as the original overall build choice. Start
+the changed application at ordinary release. Test the old decode signal,
+allocation prediction and rectangle check before interpreting changed
+code. The release profile remains an eligible alternative. Keep build
+and runtime rankings separate. There is no compelling evidence for
+special compilation units or a custom optimiser.
