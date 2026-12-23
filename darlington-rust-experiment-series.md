@@ -22,7 +22,7 @@ Complete Experiment 06 in five separately committed pieces. Review the baseline 
 
 ## Experiment 06 — Matched Lean/Rust activity grid
 
-[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiment 08 checked the decoder and update models. Experiment 09 remains provisional.
+[Results and reproduction](experiments/06-rust-grid/report.md) cover all five pieces. The [fresh evaluation](experiments/06-rust-grid/report.md#fresh-evaluation-065) identifies external report decoding and audit allocation as candidates for review. Experiment 07 followed up both. Experiment 08 checked the decoder and update models. Experiment 09 is [planned in two parts](experiment-09-rust-compilation-and-evolution.md).
 
 Use three baselines to distinguish the effect of changing languages from the benefit of changing the implementation.
 
@@ -124,39 +124,21 @@ The [assurance record](experiments/08-rust-correspondence/report.md#cost-and-ass
 
 ## Experiment 09 — Compilation, artefact reuse and application evolution
 
-Start from the clean, cached and edit measurements recorded during Experiment 06. Compare the idiomatic baseline with borrowed decoding in single-implementation builds. Include the cost of retaining experimental variants separately. Track whether the external path still avoids allocating ID vectors. Use both sparse and dense traffic and keep allocator policy, release order and batch size fixed across compiler comparisons.
-
-Apply the [README compilation criterion](README.md). Set the runtime target from the ordinary idiomatic Cargo release build on a fixed workload mix. Specify the acceptance margin and build-cost metric before varying compiler settings. For each correct implementation, find the cheapest measured compilation configuration that meets the same runtime target. Report when none qualifies. Compare clean and representative edit costs separately so savings from flags can be distinguished from savings due to source changes.
+The [detailed plan](experiment-09-rust-compilation-and-evolution.md) separates two questions. Keep the application fixed for the compiler study. Return to ordinary release for the first comparison of the changed application so compiler settings cannot explain the effect of the revision.
 
 ### A. Compiler dependence and code-generation checks
 
-Compare ordinary reference and optimised Rust at fixed compiler settings first. On selected meaningful kernels, compare a modest matrix of optimisation levels (at least O1, O3 and size optimisation where appropriate; O0 only diagnostically). Use ordinary Cargo/rustc controls, concrete interfaces and separate compilation when useful. Record effective flags and target features. Start without cross-unit LTO for measurement isolation and report the ordinary release profile separately. Do not silently conflate per-crate settings with generic code instantiated elsewhere.
-
-Capture available intermediate artefacts (Rust source, MIR if supported/useful, LLVM IR and assembly). Introduce lightweight regression checks for meaningful structural properties of critical kernels, e.g. the absence of a particular indirect call, allocation or redundant check, or presence of an appropriate target operation. Avoid exact assembly snapshots as a general solution; verify that a structural property is meaningful for the selected compiler/target and complement it with benchmarks.
-
-Separate clean and incremental build costs, CPU/wall time where feasible, compiler/code-generation and linker costs where the standard tools provide credible measurements, object and executable size. Record limitations of attribution. Hold stable dependencies cached for representative edit tests. If the improvement has no measurable effect on ordinary build time, report that honestly.
-
-Compare an ordinary Cargo release configuration against a selectively compiled/assembled variant only if there is enough code to make the experiment informative. No rustc changes are required. Avoid creating many tiny crates merely for policy control.
+1. **09.1 — Runtime target and build costs.** Compare Owned and Borrowed at equal compiler settings, then vary optimisation level. Find the cheapest qualifying clean and edit builds for each using the [README criterion](README.md#evaluation).
+2. **09.2 — Implementation predictability.** Inspect IR and linked assembly for ID materialisation, first-visit updates and wrapping reduction. Challenge lightweight regression checks with contrasting builds and measurements. Freeze the findings and choices before B.
 
 ### B. Change the application
 
-Reuse the [08 comparison](experiments/08-rust-correspondence/compare.py) for each semantic revision. Check ordered reports, acceptance and cells separately. For a new producer, include a packet pair split across the buffer recycling boundary. State whether diagnostic precedence is observable. Preserve the old corpus when the contract changes. Charge evidence regeneration separately from ordinary Cargo edits and keep the test adapter out of performance builds.
-
-Use one or two realistic source/workload revisions, drawing on the activity grid's external reports, query patterns and audit retention. Preserve the previously measured version and make revisions incrementally. Prioritise a producer that must recycle its receive buffers before consumption finishes, or an audit reader that outlives a batch. Charge any copying or extra storage needed to preserve the original behaviour. Include scheduled scans as a control for allocator-dependent regressions.
-
-Record:
-- Which implementations remain valid.
-- Which semantic properties or safety obligations are invalidated.
-- Which performance findings are stale, and which still apply.
-- Which selection decisions change.
-- Which compiled artefacts and checks can be reused.
-- The human/agent effort required to repair them, where observable.
-
-Keep normal Cargo builds working. An improvement tool may generate or configure committed source and build inputs, but the application should not require it for ordinary development.
+3. **09.3 — Recycled receive buffers.** Receive external packets in two deliveries through six reusable slots. Compare incremental materialisation with retaining the first delivery and borrowing the second. Keep the wire semantics and rerun the [08 correspondence checks](experiments/08-rust-correspondence/report.md).
+4. **09.4 — Evidence after the revision.** Test A's predictions before retuning. Record which semantic proofs, Rust interfaces, executable specifications, performance findings, implementation choices and compiled artefacts survived. Measure repair costs and score revised choices on reserved workloads.
 
 **Deliverable**
 
-Report which semantic, implementation, performance and native artefact claims survived the revisions. Extract only recurring conventions and tools. Defer general infrastructure until a demonstrated need exists.
+Report the compiler findings and the application revision separately. Identify which checks predicted a meaningful regression and which earlier work actually reduced the cost of implementing or validating the change.
 
 ## Common measurement and reporting requirements
 
