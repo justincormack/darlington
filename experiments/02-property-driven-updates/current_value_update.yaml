@@ -1,8 +1,10 @@
 # Working record for Experiment 02. Paths are relative to the repository root.
 implementation: current_value_update
-source: Benchmarks/Update/D.lean
-reference: Benchmarks/Update/R.lean
-scope: Increment every sixteenth UInt64 from index zero, with wraparound.
+source: experiments/02-property-driven-updates/Sparse/Core.lean
+entry: Sparse.current
+reference: Sparse.snapshot
+scope: Increment UInt64 values at scheduled indices with wraparound.
+fallback: Sparse.checked rejects invalid bounds and uses Sparse.snapshot for duplicates.
 
 correctness_requires:
   - update_indices_are_distinct
@@ -17,7 +19,14 @@ observed_cost_factors:
   array_size_and_update_count: Varied together in Experiment 01. Separate effects unknown.
 
 evidence:
-  equivalence_theorem: pending
+  equivalence_theorem:
+    file: experiments/02-property-driven-updates/Sparse/Proof.lean
+    checked: [Sparse.equivalent, Sparse.fixed, Sparse.current_size, Sparse.snapshot_size]
+    scope: List schedules including stride 16. Validator tested separately.
+  selector_tests: experiments/02-property-driven-updates/Check.lean
+
+# Earlier range-loop evidence, predating the list-based implementation.
+experiment_01:
   differential_tests:
     cases: 264
     scope: fixed stride 16

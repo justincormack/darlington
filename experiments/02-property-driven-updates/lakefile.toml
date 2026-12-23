@@ -1,0 +1,9 @@
+name = "sparse"
+defaultTargets = ["check", "Sparse.Proof"]
+
+[[lean_lib]]
+name = "Sparse"
+
+[[lean_exe]]
+name = "check"
+root = "Check"
