@@ -1,5 +1,7 @@
 # Experiment 10 — Reconstructing compiler optimisations in Rust
 
+[Results and reproduction](experiments/10-rust-compiler-optimisations/report.md) cover all six pieces. The [decision record](experiments/10-rust-compiler-optimisations/NOTES.md) identifies the predictions frozen before evaluation.
+
 ## Aim
 
 Does keeping optimisation decisions in readable Rust materially limit

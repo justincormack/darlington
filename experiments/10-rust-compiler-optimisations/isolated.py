@@ -1,4 +1,4 @@
-from matrix import WORK, HERE, args, source, bench, sha, output, re
+from matrix import WORK, HERE, args, source, bench, sha, output
 from statistics import median
 import random
 import shutil

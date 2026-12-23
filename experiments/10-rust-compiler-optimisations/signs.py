@@ -1,5 +1,6 @@
 """Review signals for the pinned version. Missing and split functions need inspection."""
-from matrix import WORK, DATA, bench, csv, output, re, sha
+from matrix import WORK, DATA, bench, output, re, sha
+import csv
 import sys
 
 

@@ -1,5 +1,5 @@
 """09 linker note control. Compare the same source at four placements."""
-from matrix import build, WORK, bench, sys, re, sha
+from matrix import build, WORK, bench, sys, re
 from measure import groups, jobs, sample, analyse
 from signs import functions,part
 

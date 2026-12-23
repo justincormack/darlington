@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–09 are complete. Continue with the [Experiment 10 plan](experiment-10-rust-compiler-optimisations.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–10 are complete. Start future work from the [Experiment 10 conclusions](experiments/10-rust-compiler-optimisations/report.md#what-the-evidence-supports). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -147,6 +147,8 @@ Report the compiler findings and the application revision separately. Identify w
 Keep the ordered-report, acceptance and cell observations together when changing producers. Reuse the existing proofs where the logical wire contract survives. Check buffer ownership and reconstruction separately. For the next application comparison, record delivery sizes and audit obligations, and include a placement control when identical loops have different timings. Keep the measured compilation target and per-caller costs visible before investing in compiler extensions or a selector.
 
 ## Experiment 10 — Reconstructing compiler optimisations in Rust
+
+[Results and reproduction](experiments/10-rust-compiler-optimisations/report.md) cover all six pieces. Separate fragment loops and stride-one specialisation survived an equivalent edit. Equal-length slices removed one redundant check at explicit O3. Eliminating the final check required an additional assumption in the tested formulations. The small whole-stream saving did not justify maintaining unsafe code. A shared vector reduction saved text but its runtime effect reversed with placement.
 
 The [detailed plan](experiment-10-rust-compiler-optimisations.md) asks whether keeping optimisation decisions in Rust limits the quality of the resulting grid implementation. Start with the recycled receiver from 09. Distinguish decisions observed in compiler output from new optimisations suggested by inspection.
 

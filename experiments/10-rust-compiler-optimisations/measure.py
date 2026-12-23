@@ -1,5 +1,6 @@
 """Paired shuffled full streams. Kernel times are measured inside the service."""
-from matrix import WORK, DATA, bench, packets, expected, sha, csv, sys, grid, build
+from matrix import WORK, DATA, bench, packets, expected, sha, sys, grid
+import csv
 from statistics import mean, median
 from collections import defaultdict
 from functools import cache
@@ -33,6 +34,8 @@ groups['size']={p:['base','share'] for p in ['3','s','release']}
 jobs['edit']=[jobs['sum'][1],jobs['split'][0],jobs['split'][2],jobs['scan'][0],jobs['scan'][-1]]
 groups['edit']={p:[v+suffix for suffix in ['','Edit'] for v in
                 ['base','lanes','share','split','equal','dense','joined']] for p in ['3','release']}
+jobs['repeat']=jobs['edit']
+groups['repeat']=groups['edit']
 jobs['fresh']=[(caller,w,s,mode,q,left,'even')
                for w,s,q,left in [(897,1,3,0),(3329,7,5,1),(6655,2,2,0)]
                for caller in ['early','required','audit']
@@ -82,7 +85,7 @@ def sample(stage):
         cores=['cpu']
         if sibling.read_text().strip()=='4,12':
             cores.append('cpu12')
-        for attempt in range(60):
+        for attempt in range(10 if stage.endswith('-layout') else 60):
             first=bench.cpu()
             time.sleep(2)
             last=bench.cpu()

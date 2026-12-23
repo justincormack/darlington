@@ -6,6 +6,13 @@ All commands here run in this directory, sequentially, with the pinned
 toolchains and repository history. Private sources and dumps go in
 `../../.lake/rust10/<variant>-<profile>/`.
 
+**Main finding.** Readable Rust expressed the consequential decisions
+examined here. On the [reserved mix](#reserved-evaluation), separate
+fragment loops, a common bounds check and a stride-one path together
+saved 9–18% across explicit O3 placements and 2–9% in ordinary release.
+Individual cases lost up to 27%. The [case summary](#what-the-evidence-supports)
+records which changes are worth keeping.
+
 ## 10.1 — Establish what the compiler did
 
 **Aim.** Test the predictions from 09 on the recycled receiver and find
@@ -232,7 +239,7 @@ allocation is required. Commit still checks at 1fcdd and 1fd2d.
 with apply they use 626 bytes.
 
 **Safety boundary.** The diagnostic assume variant adds one
-`assert_unchecked` at the point of consumption. Only new constructs
+`assert_unchecked` at the point of consumption. Only `new` constructs
 the private value. It checks both slices before commit is reachable,
 using the identical little-endian conversion and cast. The words are
 shared immutable data, the grid borrow is exclusive, and commit takes
@@ -391,3 +398,132 @@ Reproduce with prepare, evidence, events, measure and review for
 `edit`, then `python3 emission.py`. The first timing series is archived
 under `pilot-edit`. The frozen predictions and setup for the next step
 are in [NOTES.md](NOTES.md#frozen-evaluation).
+
+After the frozen evaluation, [one further replay](data/repeat-paired.csv)
+of the edit mix had [CPU 12 idle for 818 of 823 ticks](data/repeat-cpu.csv).
+Joined versus the matched original gave O3 ratios of 0.769 before
+and 0.678 after the edit, and release ratios of 0.932 and 0.830.
+The O3 dense distinct update changed from 349 to 427 µs in the
+original and from 185 to 163 in joined. The source decisions survived
+this edit, but the relative timings moved substantially. No version
+was selected using this replay.
+
+### Reserved evaluation
+
+The [freeze](NOTES.md#frozen-evaluation) at b9a1422 predates opening
+the 27 cases. Each of three reserved shapes crosses three callers and
+three traffic modes. Report the ratio of each complete service to the
+original in the same profile. Times in µs and paired ratios use the
+[10.2 protocol](#protocol-for-this-and-subsequent-pieces).
+CPU 12 was idle for 97.3% of [the main series](data/fresh-cpu.csv)
+and more than 99% of both placement series.
+
+| Source | O3 µs | O3 ratio | Release µs | Release ratio | Slower cases O3 / release |
+|---|---:|---:|---:|---:|---:|
+| Original | 288.6 | 1.000 | 248.5 | 1.000 | — |
+| Lanes | 261.0 | 0.903 | 237.1 | 0.951 | 0 / 3 |
+| Split | 251.6 | 0.874 | 228.5 | 0.920 | 3 / 0 |
+| Equal | 241.4 | 0.841 | 228.0 | 0.918 | 0 / 0 |
+| Dense | 264.3 | 0.918 | 238.8 | 0.960 | 0 / 8 |
+| Joined | 237.1 | 0.826 | 243.7 | 0.979 | 0 / 9 |
+
+[All results](data/fresh-mix.csv) and [per-case ratios](data/fresh-cells.csv)
+include descriptive bands. Joined gave 0.816–0.832 at explicit O3
+and 0.966–0.992 in release. The worst of its nine ordinary release
+[losses](data/fresh-losses.csv) was 1.8% for Early scheduled traffic
+at width 6655. No main-series case lost over 5%.
+
+**Placement changes the judgement.** The four [explicit O3 controls](data/fresh-layout-mix.csv)
+gave aggregate ratios of 0.863, 0.818, 0.881 and 0.912. [Ordinary release](data/ordinary-layout-mix.csv)
+gave 0.962, 0.976, 0.905 and 0.955. This supports a greater than 5%
+aggregate saving for joined at explicit O3. Ordinary release benefited
+less consistently. Both versions used identical instructions across
+their own four placements in the inspected regions after normalising
+addresses. The O3 and release text increases for joined were 80 and
+320 bytes respectively.
+
+There were nine [O3 case and placement combinations](data/fresh-layout-cells.csv)
+with losses over 5%, eight at the longest note. The worst was 26.9%
+for Early scan at width 3329. Its query time grew by 58% despite an
+update improvement of 5%. Two [release cases](data/ordinary-layout-cells.csv)
+lost over 5%, also at the longest note, both scheduled at width 3329.
+These reversals rule out a per-case guarantee.
+
+**Which decisions mattered?** The [phase breakdown](data/breakdown.csv)
+includes snapshots in the update cost. Across placements joined's
+external update ratios were 0.703–0.748 at explicit O3 and 0.842–0.942
+in release. Split alone captured much of the O3 improvement. Scheduled
+step-one ratios were 0.487–0.569 and 0.501–0.553 respectively. Larger
+strides ranged on both sides of parity. In the main mix adding dense to
+equal gave total ratios 0.979 at explicit O3 and 1.071 in release.
+The release query alone went from 26.6 to 41.6 µs despite unchanged
+query source. Treat the apparent wins of lanes and the apparent costs
+of the guard with the same caution. The controls do not support a
+stable ranking of all six sources.
+
+### What the evidence supports
+
+| Compiler decision or new hypothesis | Simplest useful expression | Lowering and remaining difference | Evidence and confidence | Cost and disposition |
+|---|---|---|---|---|
+| Packed wrapping reduction | Natural fold or scalar loop | Recognition and profile dependent. O3 recovers two pairs | High for this target, pass control and sum tests | Four sites and 1,125 bytes in the original rectangle. Keep the fold |
+| Independent lanes | Explicit chunking | SLP dependent at O3 without loop vectorisation. Different unrolling | High for structure, scoped Lean proof and tails. Moderate for timing | Larger code and steadier heavy queries. Keep as an alternative |
+| Two packed sums | Primitive-assisted SSE2 | Survives both disabled passes. Unrolling still varies | High for control, manual safety argument and tests | Useful O1 control. Retire target-specific code |
+| Ordered fragments | Explicit split traversal | Stable separate loops in the optimised edit. Helpers vary | High for consumption on tested inputs, swap caught | One shared body, duplicated conversions. Keep the observer |
+| Common slice length | Explicit reborrow | Profile dependent. Release already merged checks | High for checks, low for stream effect | One line. Safe to carry with split |
+| Previously validated IDs | Private checked value, primitive-assisted assumption for elimination | Safe value leaves a comparison. Assumption removes it and changes unrolling | High for O3 structure, manual invariant and event checks | Small stream gain. Retire unsafe variant |
+| Contiguous scheduled case | Explicit guard | Stable specialisation in tested edits, scalar saturation | High at step one, unresolved fallback cost | Adds code. Keep for workloads with enough contiguous scans |
+| Shared reduction | Explicit no-inline hint | Sharing survived the edit. Exact boundary depends on compiler | High for linked size, low for timing | 368 text bytes saved at O3. Optional size choice |
+
+No examined case meets the criterion for inadequate source expression.
+The strongest limitation is communicating an invariant about a second
+pass over immutable data. A private Rust value keeps the validated
+inputs together but conveys little to this optimiser. A narrowly scoped
+assumption closes that gap at a maintenance cost. The measurements give
+little support for generalising it into a library. The existing SSE2
+intrinsics already supply the other missing control.
+
+Inspection was most useful when it changed the experiment. It exposed
+the separate SLP dependency, the Os sharing opportunity, the second
+bound even after validation, and the caller-dependent location of
+checks. A matching opcode count neither explains a pass nor guarantees
+a fast loop. None of these results warrants storing derived LLVM IR
+or assembly as a maintained implementation. Keep the source, tests,
+limited checks and reproducible evidence. This judgement covers one
+toolchain, processor and application family.
+
+**Next comparison.** Carry the safe split traversal and its observer
+into the next receiver change. Test the stride guard only with a stated
+frequency of step-one scans. Include a link placement control before
+ranking source variants, and record sibling activity from the first
+pilot. The source alternatives remain in the experiment directory.
+The reference grid is unchanged.
+
+### Reproduce and check
+
+Run the commands in each section from this experiment's directory.
+For 10.6, after the edit study, run the following sequentially.
+
+```sh
+python3 measure.py fresh
+python3 layout.py fresh
+python3 layout.py ordinary
+python3 review.py fresh
+python3 breakdown.py
+python3 measure.py repeat
+python3 review.py repeat
+python3 audit_results.py --linked
+```
+
+The recorded layout series built both sets of controls first using
+`--prepare` and ran them with `--sample`. The unsuffixed commands do
+both. Review the CPU files for contention. The edit and fresh studies
+wait up to two minutes for quieter conditions, and placement runs
+up to 20 seconds. The wait is bounded and cannot guarantee isolation.
+
+For stored evidence alone run `python3 audit_results.py`. It checks
+the digest, rounds and phase sums for 24,486 service batches, including
+the noisy edit pilot, and 168 isolated sums. It recomputes summary
+tables and checks test counts. With linked builds present, `--linked`
+also checks hashes for 151 distinct build labels, regenerates the
+code signals and compares the two sets of disassemblies. Use this
+repository revision for the historical scripts and the receiver sources.

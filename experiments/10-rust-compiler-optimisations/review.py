@@ -1,8 +1,9 @@
 """Analyse matched edits and check a few pinned-code predictions."""
 from collections import defaultdict
-from statistics import mean, median
-from matrix import DATA, bench, csv, sys
-from measure import jobs, groups, names
+from statistics import mean
+from matrix import DATA, bench, sys
+import csv
+from measure import jobs, groups
 
 
 def read(name):
