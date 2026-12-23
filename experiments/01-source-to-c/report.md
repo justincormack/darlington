@@ -1,5 +1,24 @@
 # Experiment 01 — Lean source to C
 
+**Explicit source changes improved execution much more consistently than rebuilds.** Fusion cut the clean serial build by about 1%. Specialising a fixed expression cut it by about 5–6%, but the incremental benefit disappeared within measurement uncertainty when the reference reused a compiled interpreter. The best next test is whether a semantic property can justify a useful rewrite across source changes at a tolerable maintenance cost.
+
+[Reproduction and measurement details](method.md) · [Predictions and adjustments](NOTES.md) · [Original questions](../../experiment-01-lean-source-to-c.md) · [Next experiment](../../experiment-02-property-driven-updates.md)
+
+### Results at a glance
+
+The first two columns give paired median derived/reference runtime ratios at O3 on 4096 elements. Lower is better. The last column compares the cheapest settings meeting the ordinary Lake reference runtime target within 5% for shared inputs at that size. Candidate cost covers Lean through object generation. These are separate comparisons.
+
+| Transformation | Shared runtime | Unique runtime | Candidate build |
+| --- | ---: | ---: | ---: |
+| List fusion | 0.101 | 0.419 | 0.961 |
+| Concrete reduction | 0.087 | 0.367 | 0.982 |
+| Sparse update | 0.967 | 0.258 | 0.997, inconclusive |
+| Fixed expression | 0.088 | 0.368 | 0.840 |
+
+All 54 manual configurations ran on three sizes and two ownership regimes. None at O0 met the target. O1 often sufficed, including for the unmodified fusion reference. The derived expression also did well at Oz. The choice of reference flags matters most when savings are small. The independent checksum implementation agreed on all 4872 runtime batches including the four Lake baselines.
+
+**Limits.** These are small kernels on one x86-64 host and one pinned Lean distribution. The scope labelled clean is a serial compiler replay. Only the two edit studies measure ordinary Lake incremental builds. We measured Lean elaboration and lowering together. The timings cannot assign savings to individual passes. Except for the printer invocation, we did not measure discovery effort or long-term maintenance. We omitted the optional fifth family and handwritten C comparison to investigate interpreter caching instead.
+
 ## 00. Establishing the measurement boundary
 
 **Aim.** Can we vary just the C optimiser and still run a real Lean function through Lake's normal runtime and harness?
