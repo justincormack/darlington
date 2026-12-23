@@ -9,18 +9,32 @@ use std::io::{self, BufRead};
 use std::time::{Duration, Instant};
 
 fn bench<G: Grid>(c: Config, wire: &[Vec<u8>], count: &str) -> Result<(), String> {
+    bench_batch::<G, false>(c, wire, count)
+}
+
+fn bench_batch<G: Grid, const REUSE: bool>(
+    c: Config,
+    wire: &[Vec<u8>],
+    count: &str,
+) -> Result<(), String> {
     if count == "test" {
-        let s = service::<G, true>(c, wire)?;
+        let s = if REUSE {
+            activity_grid::batch::<G, true, REUSE>(c, wire, 1)?
+        } else {
+            service::<G, true>(c, wire)?
+        };
         println!("{}", s.digest);
         eprintln!("{}", s.replacements);
         return Ok(());
     }
+    let (count, streams) = count.split_once('x').unwrap_or((count, "1"));
+    let streams = streams.parse().map_err(|_| "streams")?;
     let reps: usize = count.parse().map_err(|_| "count")?;
     let mut times = [Duration::ZERO; 7];
     let mut h = 0u64;
     for i in 0..reps + 3 {
         let start = Instant::now();
-        let s = service::<G, false>(black_box(c), black_box(wire))?;
+        let s = activity_grid::batch::<G, false, REUSE>(black_box(c), black_box(wire), streams)?;
         let total = start.elapsed();
         black_box(s.digest);
         if i >= 3 {
@@ -74,16 +88,13 @@ fn main() -> Result<(), String> {
     }
     match kind.as_str() {
         #[cfg(feature = "selection")]
-        "borrowed" => run_borrowed(c, &wire, reps),
+        "borrowed" => bench_batch::<activity_grid::borrowed::Borrowed, false>(c, &wire, reps),
+        #[cfg(feature = "selection")]
+        "reused" => bench_batch::<activity_grid::borrowed::Borrowed, true>(c, &wire, reps),
         "native" => bench::<Native>(c, &wire, reps),
         "seen" => bench::<Seen>(c, &wire, reps),
         "idiomatic" => bench::<Owned>(c, &wire, reps),
         "matched" => bench::<Matched>(c, &wire, reps),
         _ => Err("variant".into()),
     }
-}
-
-#[cfg(feature = "selection")]
-fn run_borrowed(c: Config, wire: &[Vec<u8>], reps: &str) -> Result<(), String> {
-    bench::<activity_grid::borrowed::Borrowed>(c, wire, reps)
 }

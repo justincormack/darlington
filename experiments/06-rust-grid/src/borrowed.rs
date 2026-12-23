@@ -2,8 +2,18 @@
 use super::Grid;
 use super::idiomatic::{once, produce, scan};
 
-#[derive(Clone)]
 pub struct Borrowed(Vec<u64>);
+
+// Delegate clone_from so a finished snapshot can keep its allocation.
+impl Clone for Borrowed {
+    fn clone(&self) -> Self {
+        Self(self.0.clone())
+    }
+
+    fn clone_from(&mut self, source: &Self) {
+        self.0.clone_from(&source.0);
+    }
+}
 
 type Words<'a> = &'a [[u8; 4]];
 
@@ -65,5 +75,46 @@ impl Grid for Borrowed {
             }
         }
         true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Caller, Config, idiomatic::Owned, service, stream};
+
+    #[test]
+    fn reuse_after_consumption() {
+        for (caller, slots) in [
+            (Caller::Audit, 2),
+            (Caller::Required, 1),
+            (Caller::Early, 0),
+        ] {
+            let c = Config {
+                width: 19,
+                queries: 2,
+                left: 1,
+                caller,
+                checkpoint: false,
+            };
+            let mut saved = Vec::new();
+            for stride in [1, 0, 3, 255] {
+                let wire = vec![vec![stride]; 6];
+                let expected = service::<Owned, false>(c, &wire).unwrap();
+                let actual = stream::<Borrowed, false, true>(c, &wire, &mut saved).unwrap();
+                assert_eq!(actual.digest, expected.digest);
+                assert_eq!(saved.len(), slots);
+                for (j, old) in saved.iter().enumerate() {
+                    let mut cells = produce(8 * c.width, false);
+                    let updates = if caller == Caller::Audit { 2 * j } else { 5 };
+                    if stride != 0 {
+                        for _ in 0..updates {
+                            scan(&mut cells, c.width, stride);
+                        }
+                    }
+                    assert_eq!(old.cells(), cells);
+                }
+            }
+        }
     }
 }

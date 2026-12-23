@@ -100,11 +100,53 @@ pub struct Sample {
     pub replacements: usize,
 }
 
-/// Trace is instantiated separately to keep all full-cell observations out of timing.
-#[inline(never)]
 pub fn service<G: Grid, const TRACE: bool>(
     c: Config,
     wire: &[Vec<u8>],
+) -> Result<Sample, &'static str> {
+    stream::<G, TRACE, false>(c, wire, &mut Vec::new())
+}
+
+/// Repeat the same workload for timing. Storage is private to one batch.
+/// Only the reuse policy keeps finished snapshots between streams.
+pub fn batch<G: Grid, const TRACE: bool, const REUSE: bool>(
+    c: Config,
+    wire: &[Vec<u8>],
+    streams: usize,
+) -> Result<Sample, &'static str> {
+    let mut saved = Vec::new();
+    let mut total = Sample::default();
+    for _ in 0..streams {
+        let s = stream::<G, TRACE, REUSE>(c, wire, &mut saved)?;
+        total.digest = total.digest.wrapping_add(s.digest);
+        total.replacements += s.replacements;
+        for (t, x) in total.times.iter_mut().zip(s.times) {
+            *t += x;
+        }
+    }
+    if REUSE {
+        let release = Instant::now();
+        drop(saved);
+        total.times[5] += release.elapsed();
+    }
+    Ok(total)
+}
+
+fn snapshot<G: Grid>(saved: &mut Vec<G>, slot: usize, grid: &G) {
+    if let Some(old) = saved.get_mut(slot) {
+        old.clone_from(grid);
+    } else {
+        saved.push(grid.clone());
+    }
+}
+
+// A batch fixes both shape and caller. Required consumes slot 0 after
+// each update. Audit consumes slots 0 and 1 only at the end of the stream.
+#[inline(never)]
+fn stream<G: Grid, const TRACE: bool, const REUSE: bool>(
+    c: Config,
+    wire: &[Vec<u8>],
+    saved: &mut Vec<G>,
 ) -> Result<Sample, &'static str> {
     if !(1..=65536).contains(&c.width) || c.left > 1 {
         return Err("shape");
@@ -114,20 +156,27 @@ pub fn service<G: Grid, const TRACE: bool>(
     let frames = G::decode(wire)?;
     let mut stats = Sample::default();
     stats.times[0] = start.elapsed();
-    let mut saved = Vec::new();
     let mut h = 0;
     for (t, msg) in frames.iter().enumerate() {
         let i = (t + 1) * c.width - 1;
         let a = Instant::now();
         if c.caller == Caller::Audit && (t == 0 || t == 2) {
-            saved.push(grid.clone());
+            if REUSE {
+                snapshot(saved, t / 2, &grid);
+            } else {
+                saved.push(grid.clone());
+            }
         }
         let pre = if TRACE {
             Some(grid.cells().as_ptr())
         } else {
             None
         };
-        let (old, ok) = if c.caller == Caller::Required {
+        let (old, ok) = if REUSE && c.caller == Caller::Required {
+            snapshot(saved, 0, &grid);
+            let ok = grid.apply(c.width, msg);
+            (black_box(saved[0].cells())[i], ok)
+        } else if c.caller == Caller::Required {
             let previous = grid.clone();
             let ok = grid.apply(c.width, msg);
             (black_box(previous.cells())[i], ok)
@@ -158,16 +207,23 @@ pub fn service<G: Grid, const TRACE: bool>(
         stats.times[3] += e - d;
     }
     let inspect = Instant::now();
-    for old in &saved {
+    let archive = if c.caller == Caller::Audit {
+        saved.as_slice()
+    } else {
+        &[]
+    };
+    for old in archive {
         h = row_totals(old.cells(), c.width)
             .into_iter()
             .fold(h, combine);
     }
     if TRACE {
-        println!("{:?}", saved.iter().map(Grid::cells).collect::<Vec<_>>());
+        println!("{:?}", archive.iter().map(Grid::cells).collect::<Vec<_>>());
     }
     let release = Instant::now();
-    drop(saved);
+    if !REUSE {
+        drop(std::mem::take(saved));
+    }
     drop(grid);
     stats.times[4] = release - inspect;
     stats.times[5] = release.elapsed();

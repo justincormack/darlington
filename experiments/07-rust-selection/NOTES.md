@@ -30,3 +30,22 @@ rounds. Use paired median ratios with second and eighth order statistics.
 Look for effects beyond 5% in the complete service, including sensitivity
 to allocator and binary changes. Keep a simpler choice for marginal results.
 No runtime classifier or density inference from packet contents.
+
+## Frozen after 07.2, before sampling the reserved cases
+
+For the default glibc, eight-stream caller, choose at concrete call sites.
+
+| Known caller | Scheduled producer | External producer |
+|---|---|---|
+| Early | idiomatic | borrowed |
+| Required | reused | reused |
+| Audit | reused | reused |
+
+Use the existing scheduled baseline where no snapshot is needed. Choose
+borrowing for external reports without predicting density. For both
+retaining callers the default eight-stream averages favour reuse for
+both formats, accepting a known risk on large scheduled cases. Do not
+infer a threshold from a single reversal. Compare with each of the
+three fixed implementations on all 27 cells, including fixed reuse
+which simply has no snapshots to store for Early. Use relative excess
+of the equal-cell mean of medians over the best fixed mean as regret.

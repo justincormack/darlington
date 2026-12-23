@@ -1,0 +1,17 @@
+caller,width,stride,mode,queries,left,streams,variant,reps,shrinks,bytes,munmaps
+audit,4095,16,mixed,0,0,1,borrowed,1,0,0,1
+audit,4095,16,mixed,0,0,1,borrowed,2,0,0,1
+audit,4095,16,mixed,0,0,1,reused,1,0,0,1
+audit,4095,16,mixed,0,0,1,reused,2,0,0,1
+audit,4095,16,mixed,0,0,8,borrowed,1,0,0,1
+audit,4095,16,mixed,0,0,8,borrowed,2,0,0,1
+audit,4095,16,mixed,0,0,8,reused,1,0,0,1
+audit,4095,16,mixed,0,0,8,reused,2,0,0,1
+audit,8191,2,scan,3,1,1,borrowed,1,0,0,1
+audit,8191,2,scan,3,1,1,borrowed,2,0,0,1
+audit,8191,2,scan,3,1,1,reused,1,0,0,1
+audit,8191,2,scan,3,1,1,reused,2,0,0,1
+audit,8191,2,scan,3,1,8,borrowed,1,0,0,1
+audit,8191,2,scan,3,1,8,borrowed,2,0,0,1
+audit,8191,2,scan,3,1,8,reused,1,0,0,1
+audit,8191,2,scan,3,1,8,reused,2,0,0,1

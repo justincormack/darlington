@@ -3,6 +3,8 @@ import csv
 import os
 from pathlib import Path
 import random
+import re
+import shutil
 import subprocess
 import sys
 from collections import defaultdict
@@ -19,10 +21,18 @@ DATA = run.DATA = HERE/'data'
 P = run.ROOT/'.lake/rust07'
 KEY = 'caller width stride mode queries left streams'
 CALLERS = ['early','required','audit']
-VARIANTS = {'decode':['idiomatic','borrowed']}
+VARIANTS = {'decode':['idiomatic','borrowed'],
+            'archive':['borrowed','reused'], 'order':['borrowed','reused'], 'thresholds':['borrowed','reused']}
 
 
 def jobs(stage):
+    if stage in ['archive','thresholds','order']:
+        for caller in (['audit'] if stage=='order' else ['audit','required']):
+            for w,s,q,left in [(512,1,0,0),(4095,16,0,0),(4095,1,0,0),(8191,2,3,1)]:
+                for mode in ['scan','mixed']:
+                    for streams in [1,8]:
+                        yield caller,w,s,mode,q,left,streams
+        return
     for caller in CALLERS:
         for w in [512,4095]:
             for s in [1,16]:
@@ -35,7 +45,22 @@ def jobs(stage):
 def build(stage):
     P.mkdir(parents=True,exist_ok=True)
     command = ['cargo','build','--release','--locked','--offline','--features','selection']
-    subprocess.run(command,cwd=GRID,check=True)
+    crate = GRID
+    if stage=='order':
+        # Perturb only the release order of the fresh control in a private build.
+        crate = P/'grid-first'
+        crate.mkdir(exist_ok=True)
+        for name in ['Cargo.toml','Cargo.lock','rust-toolchain.toml']:
+            shutil.copy(GRID/name,crate/name)
+        shutil.copytree(GRID/'src',crate/'src',dirs_exist_ok=True)
+        lib = crate/'src/lib.rs'
+        text = lib.read_text()
+        fresh = '    if !REUSE {\n        drop(std::mem::take(saved));\n    }\n'
+        drop = '    drop(grid);\n'
+        assert text.count(fresh+drop)==1
+        lib.write_text(text.replace(fresh+drop,drop+fresh))
+    bench.RUST = crate/'target/release/activity-grid'
+    subprocess.run(command,cwd=crate,check=True)
     exe = bench.RUST
     (P/(stage+'.asm')).write_text(run.output('objdump','-Cd',exe))
     with (DATA/(stage+'-build.txt')).open('w') as f:
@@ -56,8 +81,13 @@ def build(stage):
     driver = (GRID/'src/main.rs').read_text()
     marker = '    if count == "test" {'
     assert driver.count(marker)==1
-    driver = driver.replace(marker,'    if count == "probe" {return probe::<G>(c,wire);}\n'+marker)
-    (P/'probe.rs').write_text(driver+(GRID/'counters.rs').read_text())
+    driver = driver.replace(marker,'    if let Some(n) = count.strip_prefix("probe") {return probe::<G, REUSE>(c,wire,n.parse().unwrap());}\n'+marker)
+    counters = (GRID/'counters.rs').read_text()
+    counters = counters.replace('fn probe<G: Grid>(c: Config, wire: &[Vec<u8>])',
+                                'fn probe<G: Grid, const REUSE: bool>(c: Config, wire: &[Vec<u8>], n: usize)')
+    counters = counters.replace('service::<G, false>(black_box(c), black_box(wire))',
+                                'activity_grid::batch::<G, false, REUSE>(black_box(c), black_box(wire), n)')
+    (P/'probe.rs').write_text(driver+counters)
     lib = exe.parent
     run.output('rustc','--edition=2024','-O','--cfg','feature="selection"',P/'probe.rs',
                '--extern',f'activity_grid={lib}/libactivity_grid.rlib','-L',lib/'deps',
@@ -69,14 +99,39 @@ def digest(k):
     return verify.reference(w,s,mode,q,left,caller=='audit')*streams & verify.MAX
 
 
+def memory_calls(stage):
+    """Difference two separate strace runs with one more measured batch."""
+    rows = []
+    log = P/'memory.log'
+    for k in jobs(stage):
+        caller,w,s,mode,q,left,streams = k
+        if caller!='audit' or (w,s,mode) not in [(4095,16,'mixed'),(8191,2,'scan')]:
+            continue
+        for v in VARIANTS[stage]:
+            for reps in [1,2]:
+                cmd = ['strace','-e','brk,mmap,munmap','-o',log,bench.RUST,v,'direct',
+                       caller,str(w),str(q),str(left),f'{reps}x{streams}']
+                obs = subprocess.check_output(cmd,input=wire(w,s,mode))
+                assert int(obs.split()[-1])==digest(k)*reps & verify.MAX
+                text = log.read_text()
+                breaks = [int(b,16) for b in re.findall(r'^brk.*= (0x[0-9a-f]+)',text,re.M)]
+                shrink = [a-b for a,b in zip(breaks,breaks[1:]) if a>b]
+                rows.append([*k,v,reps,len(shrink),sum(shrink),text.count('munmap(')])
+    run.save(stage+'-memory',KEY+' variant reps shrinks bytes munmaps',rows)
+
+
 def measure(stage):
+    if stage=='thresholds':
+        os.environ.update(MALLOC_MMAP_THRESHOLD_='2097152', MALLOC_TRIM_THRESHOLD_='2097152')
     build(stage)
+    if stage in ['archive','thresholds','order']:
+        memory_calls(stage)
     cases = list(jobs(stage))
     probes = []
     for k in cases:
         caller,w,s,mode,q,left,streams = k
         for v in VARIANTS[stage]:
-            cmd = [P/'alloc',v,'direct',caller,str(w),str(q),str(left),'probe']
+            cmd = [P/'alloc',v,'direct',caller,str(w),str(q),str(left),f'probe{streams}']
             obs = list(map(int,subprocess.check_output(cmd,input=wire(w,s,mode)).split()))
             assert obs[-1]==digest(k)
             probes.append([*k,v,*obs])
@@ -88,11 +143,11 @@ def measure(stage):
         rng.shuffle(cases)
         for k in cases:
             caller,w,s,mode,q,left,streams = k
-            reps = 12 if w<1500 else 4
+            reps = max(1,(12 if w<1500 else 4)//streams)
             names = VARIANTS[stage].copy()
             rng.shuffle(names)
             for v in names:
-                values = bench.rust(v,'direct',caller,w,q,left,wire(w,s,mode),reps)
+                values = bench.rust(v,'direct',caller,w,q,left,wire(w,s,mode),f'{reps}x{streams}')
                 assert values[-1]==digest(k)*reps & verify.MAX
                 rows.append([*k,v,r,reps,*values])
     ticks = []
@@ -129,7 +184,7 @@ def analyse(stage):
     cells = []
     for k in cases:
         caller,w,s,mode,q,left,streams = k
-        groups[caller,'repeat06' if left else mode,streams].append(k)
+        groups[caller,'repeat06' if stage=='decode' and left else mode,streams].append(k)
         for v in variants:
             cells.append([*k,v,*summary([k],v)])
     header = ' variant '+' '.join(SCOPES)+' ratio lo hi'

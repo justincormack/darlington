@@ -68,6 +68,84 @@ despite identical scan logic. Keep the scheduled reference available.
 Large setup and release changes for required snapshots and the remaining
 155 µs audit update on repeat traffic warrant allocator controls.
 
+## 07.2 — Keep snapshot storage until the batch ends
+
+**Aim.** Separate the price of copying mandatory originals from the cost
+of allocating them. A caller with several streams of the same shape
+can reuse storage after each consumer finishes.
+
+**Implementation and limits.** The [batch caller](../06-rust-grid/src/lib.rs)
+chooses reuse with a const parameter. Both paths borrow reports. Fresh
+storage uses the original clone and release points. Reuse keeps one slot
+for Required, read after each update, or two for Audit, read only after
+all six intervals. The next snapshot overwrites a consumed slot using
+`Vec::clone_from`. Both still copy six or two full grids per stream,
+respectively, including before empty or rejected intervals. The current
+grid is rebuilt every time. This is valid for the synchronous consumers
+here. Overlapping readers would require a different ownership contract.
+
+Batches contain one or eight repetitions of the same resident stream.
+Each starts with empty storage and pays for the final drop. A Rust test
+also changes the stride across calls, checks every retained cell and
+compares the digest to Owned to catch stale snapshots. Timed repetition
+alone could miss that bug. [Linked symbols](data/archive-build.txt)
+show separate fresh and reuse instances of the same stream function.
+
+**Results.** Mean µs per stream across four geometries, paired
+reuse/fresh ratios. The right column repeats the comparison with both
+`MALLOC_MMAP_THRESHOLD_` and `MALLOC_TRIM_THRESHOLD_` set to 2 MiB
+in the same binary. [Default](data/archive-mix.csv) and
+[raised thresholds](data/thresholds-mix.csv) have the full phase data.
+
+| Caller, reports | Streams | Fresh | Reuse | Default ratio [low, high] | Raised ratio |
+|---|---:|---:|---:|---:|---:|
+| Audit, scheduled | 1 | 166 | 204 | 1.215 [1.194, 1.262] | 0.998 |
+| Audit, mixed | 1 | 287 | 362 | 1.252 [1.226, 1.286] | 0.995 |
+| Required, mixed | 1 | 295 | 296 | 1.009 [0.999, 1.014] | 0.995 |
+| Audit, scheduled | 8 | 167 | 127 | 0.759 [0.747, 0.780] | 1.002 |
+| Audit, mixed | 8 | 287 | 180 | 0.626 [0.619, 0.637] | 1.000 |
+| Required, scheduled | 8 | 175 | 123 | 0.706 [0.693, 0.715] | 0.998 |
+| Required, mixed | 8 | 296 | 181 | 0.610 [0.606, 0.617] | 0.999 |
+
+For eight audited mixed streams at width 4095, stride 16, reuse removed
+21 requests and cut cumulative bytes from 7,343,104 to 3,673,312.
+[Peak live bytes](data/archive-alloc.csv) stayed at 819,096. Slots
+remain live longer. Update fell from 128 to 36 µs and release from
+21 to 4 µs per stream. In contrast, a single Required stream cut
+requests from 17 to 13 but showed little time benefit. At width 512
+the eight-stream ratios were near parity for both callers.
+
+**Why could equal allocations be slower?** At width 4095, stride 16,
+one audited mixed stream requested identical storage on both paths
+yet took 191 vs 266 µs. Fresh drops snapshots before the working grid.
+Reuse drops the grid first. Separate [strace runs](data/archive-memory.csv)
+with two versus one measured batches after identical warmup show
+an extra 524,288 vs 786,432 bytes of downward program-break movement
+per added batch. With eight streams the corresponding amounts are
+4,194,304 vs 786,432 bytes. This measures changes in the heap boundary,
+not RSS or the number of bytes copied.
+
+A [private build](data/order-build.txt) reversed only the fresh drop
+order. Both paths then gave [786,432 bytes](data/order-memory.csv)
+for one stream and [275 vs 277 µs](data/order-cells.csv). Across
+one-stream audit groups the paired ratios became 1.001 and 0.999.
+The rebuild also changed reporting times, so compare within builds.
+At width 8191, eight audited scheduled streams were a counterexample
+to blanket reuse, 233 vs 267 µs. Only reuse showed an extra 1 MiB
+heap contraction. With [raised thresholds](data/thresholds-memory.csv)
+neither case showed contraction and the timing gaps disappeared.
+This supports an allocator-dependent explanation. It does not isolate
+the two thresholds or predict another allocator.
+
+**Conclusion.** Reuse is a candidate for repeated retained streams
+under the default allocator. Keep fresh storage for standalone calls.
+The workload model needs batch size, allocation policy and release
+order alongside total bytes. There is little evidence for a
+general-purpose pool. The three runs checked 2,240 timed batches.
+Reproduce with `python3 study.py archive`, then stages `thresholds` and
+`order`, each in a separate process with strace available. As before,
+`--analyse` reads the saved rounds without timing.
+
 ## Measurement and reproduction
 
 The [runner](study.py) reuses the 06 application, corpus and independent
