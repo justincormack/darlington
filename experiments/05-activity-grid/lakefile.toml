@@ -1,0 +1,10 @@
+name = "activity"
+defaultTargets = ["service"]
+[[lean_lib]]
+name = "Sparse"
+[[lean_lib]]
+name = "Grid"
+[[lean_exe]]
+name = "service"
+root = "Main"
+moreLinkArgs = ["words.o", "reduce.o"]

@@ -1,0 +1,108 @@
+import Grid
+open Grid Sparse
+
+opaque wordType : NonemptyType := ⟨ByteArray, inferInstance⟩
+abbrev Words := wordType.type
+instance : Nonempty Words := wordType.property
+@[extern "new_grid"] opaque allocate (n : USize) (pad : Bool) : Words
+@[extern "grid_read"] opaque readAt (a : @& Words) (i : USize) : UInt64
+@[extern "grid_write"] opaque writeAt (a : Words) (i : USize) (x : UInt64) : Words
+@[extern "grid_sum"] opaque wordSum (a : @& Words) (i len : USize) : UInt64
+@[extern "drop_grid"] opaque dropGrid {α : Type} (a : α) : IO Unit
+
+structure Config where
+  w : Nat
+  rows : Nat
+  pad : Bool
+  convert : Bool
+  fast : Bool
+  keep : Bool
+
+def Config.pitch (c : Config) := if c.pad then c.w+c.w%2 else c.w
+abbrev Wire := Array ByteArray
+
+-- Each interval is one scheduled report. Zero requests an empty scan.
+def inputs (stride : Nat) : Wire :=
+  Array.replicate 6 (ByteArray.empty.push stride.toUInt8)
+
+def seedCell (i : Nat) : UInt64 :=
+  if i%127 == 0 then 0xffffffffffffffff
+  else if i%127 == 1 then 0xfffffffffffffffe
+  else i.toUInt64 * 6364136223846793005 + 1442695040888963407
+
+@[noinline] def boxed (n : Nat) : Values := Id.run do
+  let mut a := Array.emptyWithCapacity n
+  for i in [:n] do a := a.push (seedCell i)
+  return a
+
+@[noinline] def packed (c : Config) : Words := Id.run do
+  let src := if c.convert then boxed (c.rows*c.w) else #[]
+  let mut a := allocate (c.rows*c.pitch).toUSize c.pad
+  for r in [:c.rows] do
+    for j in [:c.w] do
+      let i := r*c.w+j
+      let x := if c.convert then src[i]! else seedCell i
+      a := writeAt a (r*c.pitch+j).toUSize x
+  return a
+
+structure Expected where
+  ok : Bool
+  cells : Values
+  totals : Values
+  deriving Inhabited
+
+def reference (c : Config) (wire : Wire) : Array Expected := Id.run do
+  let mut a := boxed (c.rows*c.w)
+  let mut history := #[]
+  for msg in wire do
+    let s := msg[0]!.toNat
+    let indices := if s == 0 then [] else schedule c.w c.w s 0 c.rows
+    let ok := indices.all (· < a.size)
+    if ok then a := indices.foldl (copyChange a) a
+    let mut totals := #[]
+    for r in [:c.rows] do
+      totals := totals.push ((a.extract (r*c.w) ((r+1)*c.w)).foldl (· + ·) 0)
+    history := history.push ⟨ok,a,totals⟩
+  return history
+
+structure Sample where
+  setup : Nat
+  update : Nat
+  report : Nat
+  release : Nat
+  digest : UInt64
+
+LAYOUTS
+
+def main (args : List String) : IO Unit := do
+  let [layout,kind,caller,width,stride,reps] := args | throw (IO.userError "arguments")
+  let w := width.toNat!
+  unless w > 0 && w ≤ 65536 && stride.toNat! ≤ 255 do throw (IO.userError "shape")
+  let c : Config := ⟨w,8,layout=="pad" || layout=="packPad",layout.startsWith "pack",
+                     kind=="current",caller=="required"⟩
+  let wire := inputs stride.toNat!
+  let run := if layout=="box" then Box.service else Packed.service
+  if reps=="test" then
+    let oracle := reference c wire
+    let _ ← run c wire oracle
+    IO.println "pass"
+    return
+  let mut total := 0
+  let mut start := 0
+  let mut update := 0
+  let mut report := 0
+  let mut release := 0
+  let mut digest : UInt64 := 0
+  let n := reps.toNat!
+  for i in [:(if n==0 then 1 else n+3)] do
+    let t ← IO.monoNanosNow
+    let x ← run c wire #[]
+    let stop ← IO.monoNanosNow
+    if i ≥ 3 || n==0 then
+      total := total + (stop-t)
+      start := start + x.setup
+      update := update + x.update
+      report := report + x.report
+      release := release + x.release
+      digest := digest+x.digest
+  IO.println s!"{total} {start} {update} {report} {release} {digest}"

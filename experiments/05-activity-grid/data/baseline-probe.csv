@@ -1,0 +1,81 @@
+layout,kind,caller,width,stride,copies,aligned,general,residues
+box,snapshot,early,512,1,6,0,0,
+box,snapshot,early,512,16,6,0,0,
+box,snapshot,early,4095,1,6,0,0,
+box,snapshot,early,4095,16,6,0,0,
+box,snapshot,required,512,1,6,0,0,
+box,snapshot,required,512,16,6,0,0,
+box,snapshot,required,4095,1,6,0,0,
+box,snapshot,required,4095,16,6,0,0,
+box,current,early,512,1,0,0,0,
+box,current,early,512,16,0,0,0,
+box,current,early,4095,1,0,0,0,
+box,current,early,4095,16,0,0,0,
+box,current,required,512,1,6,0,0,
+box,current,required,512,16,6,0,0,
+box,current,required,4095,1,6,0,0,
+box,current,required,4095,16,6,0,0,
+tight,snapshot,early,512,1,6,0,48,8 8 8 8 8 8 8
+tight,snapshot,early,512,16,6,0,48,8 8 8 8 8 8 8
+tight,snapshot,early,4095,1,6,24,24,8 8 8 8 8 8 8
+tight,snapshot,early,4095,16,6,24,24,8 8 8 8 8 8 8
+tight,snapshot,required,512,1,6,0,48,8 8 8 8 8 8 8
+tight,snapshot,required,512,16,6,0,48,8 8 8 8 8 8 8
+tight,snapshot,required,4095,1,6,24,24,8 8 8 8 8 8 8
+tight,snapshot,required,4095,16,6,24,24,8 8 8 8 8 8 8
+tight,current,early,512,1,0,0,48,8
+tight,current,early,512,16,0,0,48,8
+tight,current,early,4095,1,0,24,24,8
+tight,current,early,4095,16,0,24,24,8
+tight,current,required,512,1,6,0,48,8 8 8 8 8 8 8
+tight,current,required,512,16,6,0,48,8 8 8 8 8 8 8
+tight,current,required,4095,1,6,24,24,8 8 8 8 8 8 8
+tight,current,required,4095,16,6,24,24,8 8 8 8 8 8 8
+pad,snapshot,early,512,1,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,early,512,16,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,early,4095,1,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,early,4095,16,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,required,512,1,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,required,512,16,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,required,4095,1,6,48,0,0 0 0 0 0 0 0
+pad,snapshot,required,4095,16,6,48,0,0 0 0 0 0 0 0
+pad,current,early,512,1,0,48,0,0
+pad,current,early,512,16,0,48,0,0
+pad,current,early,4095,1,0,48,0,0
+pad,current,early,4095,16,0,48,0,0
+pad,current,required,512,1,6,48,0,0 0 0 0 0 0 0
+pad,current,required,512,16,6,48,0,0 0 0 0 0 0 0
+pad,current,required,4095,1,6,48,0,0 0 0 0 0 0 0
+pad,current,required,4095,16,6,48,0,0 0 0 0 0 0 0
+packTight,snapshot,early,512,1,6,0,48,8 8 8 8 8 8 8
+packTight,snapshot,early,512,16,6,0,48,8 8 8 8 8 8 8
+packTight,snapshot,early,4095,1,6,24,24,8 8 8 8 8 8 8
+packTight,snapshot,early,4095,16,6,24,24,8 8 8 8 8 8 8
+packTight,snapshot,required,512,1,6,0,48,8 8 8 8 8 8 8
+packTight,snapshot,required,512,16,6,0,48,8 8 8 8 8 8 8
+packTight,snapshot,required,4095,1,6,24,24,8 8 8 8 8 8 8
+packTight,snapshot,required,4095,16,6,24,24,8 8 8 8 8 8 8
+packTight,current,early,512,1,0,0,48,8
+packTight,current,early,512,16,0,0,48,8
+packTight,current,early,4095,1,0,24,24,8
+packTight,current,early,4095,16,0,24,24,8
+packTight,current,required,512,1,6,0,48,8 8 8 8 8 8 8
+packTight,current,required,512,16,6,0,48,8 8 8 8 8 8 8
+packTight,current,required,4095,1,6,24,24,8 8 8 8 8 8 8
+packTight,current,required,4095,16,6,24,24,8 8 8 8 8 8 8
+packPad,snapshot,early,512,1,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,early,512,16,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,early,4095,1,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,early,4095,16,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,required,512,1,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,required,512,16,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,required,4095,1,6,48,0,0 0 0 0 0 0 0
+packPad,snapshot,required,4095,16,6,48,0,0 0 0 0 0 0 0
+packPad,current,early,512,1,0,48,0,0
+packPad,current,early,512,16,0,48,0,0
+packPad,current,early,4095,1,0,48,0,0
+packPad,current,early,4095,16,0,48,0,0
+packPad,current,required,512,1,6,48,0,0 0 0 0 0 0 0
+packPad,current,required,512,16,6,48,0,0 0 0 0 0 0 0
+packPad,current,required,4095,1,6,48,0,0 0 0 0 0 0 0
+packPad,current,required,4095,16,6,48,0,0 0 0 0 0 0 0

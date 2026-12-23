@@ -1,0 +1,62 @@
+namespace NAME
+abbrev Store := TYPE
+@[inline] def readCell (a : Store) (i : Nat) : UInt64 := READ
+@[inline] def put (a : Store) (i : Nat) (v : UInt64) : Store := WRITE
+@[inline] def sum (a : Store) (i len : Nat) : UInt64 := SUM
+
+@[noinline] def applyReport (a : Store) (c : Config) (msg : ByteArray) : Bool × Store :=
+  let s := msg[0]!.toNat
+  if s == 0 then (true,a) else
+  let k := visits c.w s
+  if c.fast then
+    (true, scan (fun out i => put out i (inc (readCell out i))) a c.pitch s k 0 c.rows)
+  else
+    (true, scan (fun out i => put out i (inc (readCell a i))) a c.pitch s k 0 c.rows)
+
+@[noinline] def totals (a : @& Store) (c : Config) : Values := Id.run do
+  let mut out := Array.emptyWithCapacity c.rows
+  for r in [:c.rows] do out := out.push (sum a (r*c.pitch) c.w)
+  return out
+
+@[noinline] def verify (a : @& Store) (c : Config) (ok : Bool) (result : Values)
+    (e : Expected) : IO Unit := do
+  unless ok == e.ok && result == e.totals do throw (IO.userError "NAME output")
+  for r in [:c.rows] do
+    for j in [:c.w] do
+      unless readCell a (r*c.pitch+j) == e.cells[r*c.w+j]! do throw (IO.userError "NAME cell")
+
+-- The downstream consumer requests a sample of the previous state.
+@[noinline] def sample (a : @& Store) (i : Nat) := readCell a i
+
+@[noinline] def service (c : Config) (wire : Wire) (oracle : Array Expected) : IO Sample := do
+  let begin ← IO.monoNanosNow
+  let mut a := PREPARE
+  let ready ← IO.monoNanosNow
+  let mut update := 0
+  let mut report := 0
+  let mut digest : UInt64 := 0
+  for t in [:wire.size] do
+    let i := (t%c.rows)*c.pitch+c.w-1
+    let start ← IO.monoNanosNow
+    let (ok,b,old) ← if c.keep then do
+        let (ok,b) := applyReport a c wire[t]!
+        let v := sample a i
+        dropGrid a
+        pure (ok,b,v)
+      else do
+        let v := sample a i
+        let (ok,b) := applyReport a c wire[t]!
+        pure (ok,b,v)
+    let mid ← IO.monoNanosNow
+    a := b
+    let result := totals a c
+    if !oracle.isEmpty then verify a c ok result oracle[t]!
+    digest := result.foldl (fun h x => h*31+x) (digest*31+old+ok.toUInt8.toUInt64)
+    let stop ← IO.monoNanosNow
+    update := update + (mid-start)
+    report := report + (stop-mid)
+  let last ← IO.monoNanosNow
+  dropGrid a
+  let done ← IO.monoNanosNow
+  return ⟨ready-begin,update,report,done-last,digest⟩
+end NAME
