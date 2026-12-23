@@ -1,0 +1,31 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+lake build Updates
+1bcd36e389100b375b567405ef33debc2cc79474f3d3d4696d0421c99a834039  Decode.lean
+03cd032f7859213fc12626ff28d156b9c5bb5184c159c4416c105ce10a7d30e9  Grid.lean
+9c7086c1a3216d719b0d715eca019994958dfe72caf7532085e414ff17e55a80  Sparse/Core.lean
+06c331d6812567a3f24e2df4feffd63dbba9344964794144049b46f7971dea53  Sparse/Proof.lean
+2d8e1c26515f8f36e201e8d3445c03460cec1a63ae51ba077829a3ef1c319d1e  Sparse/Range.lean
+95ff328647800b3fa7c54982f59b0ba294576ab368719363665764f2a03b7e60  Updates.lean
+'Sparse.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.current_size' depends on axioms: [propext]
+'Sparse.snapshot_size' depends on axioms: [propext]
+'Sparse.rangeCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.exactWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.chunkSpec' depends on axioms: [propext, Quot.sound]
+'Wire.fragmentValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.scheduledValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.externalValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Wire.sameReports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Grid.scanCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.prefixMarks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.splitWrites' depends on axioms: [propext, Quot.sound]
+'Interval.bounded' depends on axioms: [propext]
+'Interval.eraseLater' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.writesOnce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.atomic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.batchCorrect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.noIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Interval.sixSteps' depends on axioms: [propext, Classical.choice, Quot.sound]

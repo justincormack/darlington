@@ -42,3 +42,42 @@ and records file hashes and axiom reports. Three clean checks took a
 including Lake startup, excluding project preparation. The one-time
 work was 306 lines of definitions, proofs and axiom queries in one
 module. No Rust source changes were needed for this piece.
+
+## 08.2 — Once-only updates and atomic rejection
+
+**Aim.** Extend the scheduled-update result to arbitrary reports with
+retransmissions. A duplicate violates the old distinctness hypothesis.
+It does not invalidate the transformation if later visits are skipped.
+
+[Updates.lean](Updates.lean) uses the saturating `Grid.inc`, `change`,
+`copyChange` and [`Grid.remaining`](../05-activity-grid/Grid.lean).
+No changes to earlier proofs were needed. The reference applies every
+write using the starting value. The alternative checks all bounds before
+entering a recursive walk that changes the current cell and records
+the position of each write. Its marks are a function from indices to
+booleans. There is no claim that these functions have the representation
+or cost of Rust's boolean vector.
+
+| Checked statement | Domain and result |
+|---|---|
+| `member`, `distinct`, `bounded` | Retaining first visits from empty marks preserves membership and bounds, and yields a distinct list. |
+| `walkSpec`, `prefixMarks`, `splitWrites` | Marks describe exactly the prefix already visited. The walk implements the first-visit fold. Splitting the input carries the first fragment's marks into the second. |
+| `snapshotAt`, `eraseLater`, `accepted` | Each addressed cell ends at the saturating increment of its starting value. Removing duplicate snapshot writes preserves all cells. This discharges the distinct-input requirement of the existing current-value proof. |
+| `writesOnce`, `atomic`, `correct` | For every array and ID list, successful writes occur in first-visit order. Any invalid ID gives rejection, the original array and an empty write trace. The two acceptance decisions and outputs agree. |
+| `batchCorrect`, `noIntervals`, `sixSteps` | Both model pipelines agree on every packet batch. Malformed packets yield no intervals. External success gives six decisions and intermediate arrays. Both sides share the same scheduled expansion. |
+
+For example, on a single cell starting at zero, visiting index zero twice
+naively produces two instead of one. Accepting that prefix prematurely
+misses a trailing index one. The proved model rejects the extended list
+and accepts the next valid interval from the unchanged state. The checked
+examples also show why equal final cells cannot certify zero writes.
+A valid increment at saturation emits a write even though the cell stays
+at its maximum.
+
+**Result.** The proof needed 218 new lines including executable definitions
+and examples. [Three trials](data/Updates.csv) of `python3 check.py Updates`
+gave median clean and cached checks of 937 and 136 ms for the combined
+project including imports. [Source hashes and axiom reports](data/Updates.txt)
+record the checked versions. Only standard Lean axioms appear. The trace
+describes logical cell writes in the model. For Rust the next check must
+compare actual observations and inspect the validation boundary separately.

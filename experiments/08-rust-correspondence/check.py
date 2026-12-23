@@ -24,6 +24,15 @@ def project(path, target):
     shutil.copy(ROOT/'lean-toolchain', path)
     modules = ['Decode']
     shutil.copy(HERE/'Decode.lean', path)
+    if target != 'Decode':
+        modules += ['Sparse','Grid','Updates']
+        sparse = path/'Sparse'
+        sparse.mkdir(exist_ok=True)
+        for name in ['Core.lean','Proof.lean']:
+            shutil.copy(HERE.parent/'02-property-driven-updates/Sparse'/name, sparse)
+        shutil.copy(HERE.parent/'03-static-selection/Range.lean', sparse)
+        shutil.copy(HERE.parent/'05-activity-grid/Grid.lean', path)
+        shutil.copy(HERE/'Updates.lean', path)
     (path/'lakefile.toml').write_text('name = "correspondence"\n' + ''.join(
         f'[[lean_lib]]\nname = "{m}"\n' for m in modules))
 
