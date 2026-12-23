@@ -27,3 +27,9 @@ In the fusion perf log Python buffered the four labels until the end. They descr
 **After inspection.** R passes the same array twice to the specialised loop (borrowed snapshot and owned result). D passes one owned array. Both call lean_array_get_borrowed and lean_array_set. The pinned header calls lean_copy_expand_array_nonlinear if the destination is shared. Count nonexclusive destinations immediately before set in an untimed probe. Expect one per call except D unique, which should have zero. Keep three sizes, both regimes and the same five plus nine rounds.
 
 An additional test against an indexed list specification ran on the pinned CPU during the start of Update build screening round 0. Its impact is visible in wall versus CPU time. Retain those observations. The nine follow-up rounds used for conclusions were separate.
+
+## Expression evaluation
+
+**Before inspection.** Fix a small arithmetic AST and feed it changing UInt64 values. Preserve the same fold, ownership and inputs for both kernels. A tiny printer should remove all recursive evaluator calls from D. Expect Lean to lift R's AST out of the loop but retain dispatch. Predict cheaper C compilation and faster execution for D, particularly shared. A generic operation attribute is unlikely to evaluate a recursively changing AST at compile time. Also generate and prove a second expression as a correctness check only.
+
+**After inspection.** The reference IR has closed program constants, and generated C calls eval from each fold step and recursively within add and mul. The apply sites in constructor eliminators are off this path. D is arithmetic inside the fold. Predict a large advantage even with shared static program nodes, and less candidate C work because this module no longer builds the interpreter at all. Keep the same workloads and five plus nine rounds.

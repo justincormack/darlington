@@ -13,6 +13,8 @@ MASK = (1 << 64) - 1
 def compute(family, xs):
     if family == 'Fusion':
         return sum(x*x for x in xs if x % 2 == 0)
+    if family == 'Expression':
+        return sum((x+7)*(x+11)+x*13 for x in xs)
     if family == 'Update':
         return sum(xs) + (len(xs)+15)//16
     if family == 'Reduction':

@@ -91,3 +91,26 @@ Medians in microseconds per array. See [ratios and frontiers](Update/results.csv
 O1 was the cheapest qualifying setting for both variants in five regimes. D1 reduced median C compilation from 46.92 to 46.07 ms (paired ratio 0.982 [0.976, 0.985]). The candidate ratio was 0.997 [0.990, 1.016] and the clean ratio 1.001 [0.991, 1.010]. At 32768 shared elements R1 overlapped the target. Comparing only with the confirmed R2 candidate would suggest a saving, but R1 could erase it.
 
 **Conclusion.** Precisely which value stays live matters. D removed a copy on unique inputs, with little benefit on shared ones. On unique inputs R must also drop the old array inside the kernel. The runtime difference includes both copying and release costs. There is no reliable overall build saving. In the interpreter test use the same traversal for both variants and keep the shared input comparison as a way to see computation without last-reference disposal.
+
+## 04. A fixed arithmetic interpreter
+
+**Aim.** How much of the work done on each list element can we perform once when its program is known? Keep the program static in both [variants](../../Benchmarks/Expression/). R interprets a constant syntax tree. A [Lean printer](../../scripts/Specialise.lean) emits the corresponding expression for D. Each input value remains dynamic.
+
+**Results.** The one-time printer invocation including Lean startup and elaboration took 151 ms wall and 150 ms CPU. The test module including both [proofs](../../Proofs/Expression.lean) took 195 ms wall in a separate check. These single observations exclude writing the printer. Lean proved equivalence for the measured program on all UInt64 lists and for a second program on all UInt64 values. The first also passed 264 differential tests and both ownership probes. The second was a correctness check only.
+
+Lean lifted the tree into closed constants. R still calls `eval` from inside the fold at O3. D computes `(x + 7) * (x + 11) + x * 13` with UInt64 wraparound. Its O3 loop uses one multiply and address arithmetic for the additions and multiplication by 13. The object contains 736 text bytes against 1543 for R. At 4096 shared inputs, whole-process instruction counts were about 170 million for D3 and 310 million for R3.
+
+| Length | Ownership | Lake R | R1 | D1 | R3 | D3 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 256 | shared | 2.86 | 3.02 | 0.25 | 2.93 | 0.25 |
+| 256 | unique | 4.03 | 4.14 | 1.40 | 4.09 | 1.41 |
+| 4096 | shared | 46.23 | 49.00 | 4.02 | 46.01 | 3.99 |
+| 4096 | unique | 67.81 | 70.06 | 25.06 | 68.15 | 25.19 |
+| 32768 | shared | 378.58 | 392.26 | 31.79 | 376.08 | 31.71 |
+| 32768 | unique | 530.32 | 545.25 | 192.27 | 531.10 | 190.72 |
+
+Medians in microseconds per list. See [ratios and frontiers](Expression/results.csv), [costs](Expression/costs.csv) and [selection](Expression/selection.csv).
+
+Dz was the cheapest confirmed candidate across the six workloads at 165.12 ms, narrowly ahead of D1 at 165.18 ms. The qualifying reference cost 193.33–196.81 ms. For the 4096 shared case the paired ratios were 0.754 [0.747, 0.756] for C, 0.840 [0.821, 0.844] for the candidate and 0.942 [0.935, 0.947] for the clean build. The latter fell from 611.05 to 575.63 ms.
+
+**Conclusion.** With this whole-module boundary, avoiding interpretation reduced both runtime and recurrent compilation. At the 4096 shared candidate medians it takes about five recompilations to recover the 151 ms generation step alone, ignoring runtime benefits, validation, development and maintenance. The reference pays for compiling the interpreter and its type definitions on every forced rebuild. An application may already have these cached. Test that boundary before extrapolating this result to development builds.
