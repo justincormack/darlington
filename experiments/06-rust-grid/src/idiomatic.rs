@@ -22,9 +22,9 @@ pub(super) fn scan(cells: &mut [u64], width: usize, step: u8) {
 }
 
 // Call only after checking the entire interval for invalid positions.
-pub(super) fn once(cells: &mut [u64], ids: &[usize]) {
+pub(super) fn once(cells: &mut [u64], ids: impl Iterator<Item = usize>) {
     let mut seen = vec![false; cells.len()];
-    for &i in ids {
+    for i in ids {
         if !seen[i] {
             cells[i] = cells[i].saturating_add(1);
             seen[i] = true;
@@ -33,6 +33,12 @@ pub(super) fn once(cells: &mut [u64], ids: &[usize]) {
 }
 
 impl Grid for Owned {
+    type Message<'a> = Report;
+
+    fn decode(wire: &[Vec<u8>]) -> Result<[Report; 6], &'static str> {
+        super::decode(wire)
+    }
+
     fn prepare(n: usize, checkpoint: bool) -> Self {
         Self(produce(n, checkpoint))
     }
@@ -50,7 +56,7 @@ impl Grid for Owned {
                     return false;
                 }
                 if !ids.is_empty() {
-                    once(&mut self.0, ids);
+                    once(&mut self.0, ids.iter().copied());
                 }
             }
         }

@@ -73,10 +73,17 @@ fn main() -> Result<(), String> {
         );
     }
     match kind.as_str() {
+        #[cfg(feature = "selection")]
+        "borrowed" => run_borrowed(c, &wire, reps),
         "native" => bench::<Native>(c, &wire, reps),
         "seen" => bench::<Seen>(c, &wire, reps),
         "idiomatic" => bench::<Owned>(c, &wire, reps),
         "matched" => bench::<Matched>(c, &wire, reps),
         _ => Err("variant".into()),
     }
+}
+
+#[cfg(feature = "selection")]
+fn run_borrowed(c: Config, wire: &[Vec<u8>], reps: &str) -> Result<(), String> {
+    bench::<activity_grid::borrowed::Borrowed>(c, wire, reps)
 }

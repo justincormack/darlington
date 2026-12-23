@@ -17,6 +17,12 @@ pub type Native = Shared<true, false>;
 pub type Seen = Shared<true, true>;
 
 impl<const NATIVE: bool, const SEEN: bool> Grid for Shared<NATIVE, SEEN> {
+    type Message<'a> = Report;
+
+    fn decode(wire: &[Vec<u8>]) -> Result<[Report; 6], &'static str> {
+        super::decode(wire)
+    }
+
     fn prepare(n: usize, convert: bool) -> Self {
         let values = if convert && !NATIVE {
             let boxes = checkpoint(n);
@@ -42,7 +48,10 @@ impl<const NATIVE: bool, const SEEN: bool> Grid for Shared<NATIVE, SEEN> {
                     return true;
                 }
                 if SEEN {
-                    once(Rc::make_mut(&mut self.0).as_mut_slice(), ids);
+                    once(
+                        Rc::make_mut(&mut self.0).as_mut_slice(),
+                        ids.iter().copied(),
+                    );
                 } else {
                     let original = Rc::clone(&self.0);
                     let out = Rc::make_mut(&mut self.0);

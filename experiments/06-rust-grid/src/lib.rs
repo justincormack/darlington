@@ -1,3 +1,5 @@
+#[cfg(feature = "selection")]
+pub mod borrowed;
 pub mod idiomatic;
 pub mod matched;
 pub mod reduction;
@@ -64,9 +66,11 @@ fn initial(i: usize) -> u64 {
 }
 
 pub trait Grid: Clone {
+    type Message<'a>;
+    fn decode(wire: &[Vec<u8>]) -> Result<[Self::Message<'_>; 6], &'static str>;
     fn prepare(n: usize, checkpoint: bool) -> Self;
     fn cells(&self) -> &[u64];
-    fn apply(&mut self, width: usize, msg: &Report) -> bool;
+    fn apply(&mut self, width: usize, msg: &Self::Message<'_>) -> bool;
 }
 
 fn combine(h: u64, x: u64) -> u64 {
@@ -107,7 +111,7 @@ pub fn service<G: Grid, const TRACE: bool>(
     }
     let start = Instant::now();
     let mut grid = G::prepare(8 * c.width, c.checkpoint);
-    let frames = decode(wire)?;
+    let frames = G::decode(wire)?;
     let mut stats = Sample::default();
     stats.times[0] = start.elapsed();
     let mut saved = Vec::new();
@@ -178,13 +182,19 @@ mod tests {
     fn malformed_batches() {
         let good: Vec<_> = (0..6).chain(0..6).map(|x| vec![x]).collect();
         assert!(decode(&good).is_ok());
+        #[cfg(feature = "selection")]
+        assert!(borrowed::Borrowed::decode(&good).is_ok());
         for bad in [vec![], good[..11].to_vec(), vec![vec![]; 6]] {
             assert!(decode(&bad).is_err());
+            #[cfg(feature = "selection")]
+            assert!(borrowed::Borrowed::decode(&bad).is_err());
         }
-        for first in [vec![0, 1], vec![6], vec![1]] {
+        for first in [vec![], vec![0, 1], vec![6], vec![1]] {
             let mut bad = good.clone();
             bad[0] = first;
             assert!(decode(&bad).is_err());
+            #[cfg(feature = "selection")]
+            assert!(borrowed::Borrowed::decode(&bad).is_err());
         }
     }
 }
