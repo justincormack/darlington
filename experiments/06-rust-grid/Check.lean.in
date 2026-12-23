@@ -1,0 +1,43 @@
+import Reports
+import Lean.Data.Json
+open Lean Grid Sparse
+
+REFERENCE
+
+structure Case where
+  w : Nat
+  q : Nat
+  left : Nat
+  audit : Bool
+  packets : Array (Array Nat)
+  ids : Array (List Nat)
+  deriving FromJson
+
+def main (args : List String) : IO Unit := do
+  let cases ← IO.FS.lines args.head!
+  for line in cases do
+    let c ← IO.ofExcept ((Json.parse line).bind (fromJson? (α := Case)))
+    let config : Config := ⟨c.w,8,false,false,false,false,c.audit,c.q,c.left⟩
+    let reports := decode (c.packets.map fun a => ByteArray.mk (a.map Nat.toUInt8))
+    let states := reference config c.ids
+    let mut old := boxed (c.w*8)
+    let mut archive := #[]
+    let mut h : UInt64 := 0
+    for t in [:6] do
+      let ids := match reports[t]! with
+        | .scheduled s => if s == 0 then [] else schedule c.w c.w s 0 8
+        | .external xs => xs.toList
+      unless ids == c.ids[t]! do throw (IO.userError "wire mismatch")
+      if c.audit && (t==0 || t==2) then archive := archive.push old
+      let step := states[t]!
+      let sample := old[(t+1)*c.w-1]!
+      let rows := step.totals.extract 0 8
+      let rects := step.totals.extract 8 step.totals.size
+      IO.println s!"[{step.ok},{sample},{step.cells},{rows},{rects}]"
+      h := step.totals.foldl (fun a x => a*31+x) (h*31+sample+step.ok.toUInt8.toUInt64)
+      old := step.cells
+    for grid in archive do
+      for r in [:8] do
+        h := h*31 + (grid.extract (r*c.w) ((r+1)*c.w)).foldl (· + ·) 0
+    IO.println s!"{archive}"
+    IO.println h
