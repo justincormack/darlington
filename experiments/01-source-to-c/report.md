@@ -68,3 +68,26 @@ Medians in microseconds per list. See [ratios and frontiers](Reduction/results.c
 For shared inputs at all sizes, D1 took 166.19 ms for the candidate against R1 at 169.74 ms, a paired ratio of 0.982 [0.970, 0.994]. A1 took 172.61 ms, ratio 1.019 [1.009, 1.021]. For unique inputs the cheapest confirmed candidate reference was R2 at 171.39 ms. D1 still saved time, while A1 was inconclusive. The lowest clean medians across all workloads were D1 at 577.92 ms, R2 at 581.69 ms and As at 586.50 ms. The D/R interval [0.986, 1.0004] crosses parity.
 
 **Conclusion.** Prefer the annotation where generic reuse matters. It gave the same optimised loop without maintaining a second implementation. D saved a few milliseconds of compiler work in this isolated module, with no clear clean build saving. For the update benchmark, isolate the cost of copying by returning the whole array and consuming and releasing that result outside the timed window. Verify the actual copy path because a static call site alone was misleading for A.
+
+## 03. Sparse array updates
+
+**Aim.** Can a local change to which array we read let Lean reuse storage? R reads the original snapshot, D the current output. Both increment every sixteenth element with wraparound. Each index is visited once. Repeated indices could make the two readings differ.
+
+**Results.** Both [implementations](../../Benchmarks/Update/) passed 264 whole-array comparisons including a check against an indexed list specification. Equivalence here is tested. The [array harness](../../Benchmarks/UpdateMain.lean) converts the list to an array before the clock starts, then reads the whole result and releases it after the clock stops. Per-input preparation remains outside timing.
+
+The reference calls `lean_inc_ref` before giving its loop two aliases of the same input. D passes a single owned array. Both use `lean_array_set`. At O3 the object still references `lean_copy_expand_array_nonlinear` and both bounds panic paths. A diagnostic counted destinations failing `lean_is_exclusive` immediately before set, which selects the copy path in the pinned runtime header. Across 23 calls per variant and regime at size 256, the count per call was one for both shared cases, one for R unique and zero for D unique. The derived object has 1048 bytes of O3 text against 1253 for R.
+
+| Length | Ownership | Lake R | R1 | D1 | R3 | D3 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 256 | shared | 0.204 | 0.199 | 0.197 | 0.205 | 0.195 |
+| 256 | unique | 0.345 | 0.338 | 0.114 | 0.347 | 0.103 |
+| 4096 | shared | 2.84 | 2.94 | 2.91 | 2.86 | 2.77 |
+| 4096 | unique | 5.12 | 5.21 | 1.55 | 5.13 | 1.32 |
+| 32768 | shared | 24.30 | 25.00 | 24.37 | 24.05 | 23.98 |
+| 32768 | unique | 44.52 | 45.63 | 12.92 | 44.45 | 11.60 |
+
+Medians in microseconds per array. See [ratios and frontiers](Update/results.csv), [costs](Update/costs.csv) and [selection](Update/selection.csv).
+
+O1 was the cheapest qualifying setting for both variants in five regimes. D1 reduced median C compilation from 46.92 to 46.07 ms (paired ratio 0.982 [0.976, 0.985]). The candidate ratio was 0.997 [0.990, 1.016] and the clean ratio 1.001 [0.991, 1.010]. At 32768 shared elements R1 overlapped the target. Comparing only with the confirmed R2 candidate would suggest a saving, but R1 could erase it.
+
+**Conclusion.** Precisely which value stays live matters. D removed a copy on unique inputs, with little benefit on shared ones. On unique inputs R must also drop the old array inside the kernel. The runtime difference includes both copying and release costs. There is no reliable overall build saving. In the interpreter test use the same traversal for both variants and keep the shared input comparison as a way to see computation without last-reference disposal.

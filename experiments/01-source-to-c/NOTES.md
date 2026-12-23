@@ -19,3 +19,11 @@ In the fusion perf log Python buffered the four labels until the end. They descr
 **Before inspection.** All three variants traverse once and use the same order-sensitive rolling hash with UInt64 wraparound. The smoke and fusion folds suggest Lean may specialise the known function even without an attribute. Expect D and A to avoid per-element closure calls and boxing. R may retain them if the recursive helper blocks specialisation. If Lean specialises R, expect similar runtimes but extra compilation and object text for the generic body in R and A.
 
 **After inspection.** R calls reduce and its body boxes the accumulator and calls lean_apply_2. A retains this generic definition but kernel calls a separate specialised loop, with the same multiply and XOR operations as D. Expect A and D to tie on runtime with a large advantage over R, especially shared. D should compile more cheaply than A. Use the fusion workloads and the same five plus nine rounds.
+
+## Sparse array update
+
+**Before inspection.** Increment every sixteenth element with wraparound. Read the old values from the original snapshot (R) or the evolving result (D). Each index occurs at most once, so earlier writes cannot change the next read. Expect R to retain the original across the loop and copy once even with unique input. D should copy only when shared. Predict similar C cost, and a runtime advantage for D only with unique inputs. Both should keep bounds checks. No attribute should be needed.
+
+**After inspection.** R passes the same array twice to the specialised loop (borrowed snapshot and owned result). D passes one owned array. Both call lean_array_get_borrowed and lean_array_set. The pinned header calls lean_copy_expand_array_nonlinear if the destination is shared. Count nonexclusive destinations immediately before set in an untimed probe. Expect one per call except D unique, which should have zero. Keep three sizes, both regimes and the same five plus nine rounds.
+
+An additional test against an indexed list specification ran on the pinned CPU during the start of Update build screening round 0. Its impact is visible in wall versus CPU time. Retain those observations. The nine follow-up rounds used for conclusions were separate.

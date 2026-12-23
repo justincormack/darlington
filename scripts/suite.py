@@ -27,6 +27,12 @@ def main : IO Unit := do
     [0xffffffffffffffff, 0xfffffffffffffffe, 0x8000000000000000, 0, 1]]
   for xs in edge ++ (List.range 256).map (fun i => inputs (i % 97) (42 + i.toUInt64)) do
 """
+    if family == 'Update':
+        text += '''
+    let expected := xs.zipIdx.map fun (x, i) => if i % 16 == 0 then x + 1 else x
+    let xs := xs.toArray
+    unless (R.kernel xs).toList == expected do throw (IO.userError "incorrect sparse update")
+'''
     for name in variants:
         if name != 'R':
             text += f'    unless R.kernel xs == {name}.kernel xs do throw (IO.userError "{name} mismatch")\n'
@@ -43,12 +49,21 @@ def ownership(rel, path):
     # Instrument a separate object. Fail before executing the kernel if
     # any non-empty input has the wrong sharing state.
     c = (path/'Candidate.c').read_text()
-    pattern = r'(uint64_t darlington_kernel\(lean_object\* (\w+)\)\{)'
+    pattern = r'((?:uint64_t|lean_object\*) darlington_kernel\(lean_object\* (\w+)\)\{)'
     for mode in ('unique', 'shared'):
         def guard(m):
             return m[1] + f'\nif (lean_is_exclusive({m[2]}) != {int(mode == "unique")}) __builtin_trap();'
         code, count = re.subn(pattern, guard, c)
         assert count == 1
+        if path.parent.name == 'Update':
+            copies = int(mode == 'shared' or path.name == 'R')
+            code = 'static unsigned copies;\n' + code
+            code, count = re.subn(r'(\w+ = lean_array_set\((\w+),)',
+                                  r'copies += !lean_is_exclusive(\2);\n\1', code)
+            assert count == 1
+            code, count = re.subn(r'(darlington_kernel\(lean_object\* \w+\)\{[^}]+?)(return \w+;)',
+                                  rf'\1if (copies != {copies}) __builtin_trap(); copies = 0;\n\2', code)
+            assert count == 1
         (path/'probe.c').write_text(code)
         output(*rel.compile(path/'probe.c', '3', path/'probe.o'))
         output(*rel.link(path/'probe.o', path/'probe'))
@@ -60,7 +75,8 @@ def prepare(family):
     path = OUT/family
     path.mkdir(parents=True, exist_ok=True)
     variants = {f.stem: f.read_text() for f in sorted((ROOT/'Benchmarks'/family).glob('*.lean'))}
-    harness = (ROOT/'Main.lean').read_text()
+    harness_path = ROOT/'Benchmarks'/(family+'Main.lean')
+    harness = (harness_path if harness_path.exists() else ROOT/'Main.lean').read_text()
     (path/'machine.txt').write_text(machine())
     tests(family, variants, path, harness)
     rel = Release(path/'release', variants['R'], harness)

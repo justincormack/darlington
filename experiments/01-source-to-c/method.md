@@ -7,6 +7,7 @@ python3 scripts/build.py
 python3 scripts/suite.py Fusion         # checks and inspectable builds
 python3 scripts/suite.py run Fusion     # checks plus measurements
 python3 scripts/suite.py run Reduction
+python3 scripts/suite.py run Update
 python3 scripts/incremental.py          # after run Fusion
 python3 scripts/analyse.py              # regenerate summaries from retained data
 python3 scripts/verify.py               # independently recompute retained checksums

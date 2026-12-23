@@ -13,6 +13,8 @@ MASK = (1 << 64) - 1
 def compute(family, xs):
     if family == 'Fusion':
         return sum(x*x for x in xs if x % 2 == 0)
+    if family == 'Update':
+        return sum(xs) + (len(xs)+15)//16
     if family == 'Reduction':
         return reduce(lambda h, x: (h * 16777619 & MASK) ^ x, xs, 0)
     raise ValueError(family)
