@@ -1,0 +1,44 @@
+A fold extract
+File "client.ml", line 5, characters 48-49:
+5 |   let answer = fold (fun _ x -> Bytes.get_uint8 x 0) 0 slot in
+                                                    ^
+Error: The value x has type int but an expression was expected of type bytes
+B local library
+File "client.ml", line 4, characters 26-31:
+4 |   let x = Bytes.get_uint8 v.buf v.offset in saved := (fun () -> x); x
+                              ^^^^^
+Error: This value is local to the parent region
+         because it is the field buf of the record at file "client.ml", line 4, characters 26-27
+         which is local to the parent region.
+       However, the highlighted expression is expected to be global.
+B local cache
+File "client.ml", line 4, characters 38-39:
+4 |   saved := (fun () -> Bytes.get_uint8 v.buf v.offset); 0
+                                          ^
+Error: The value v is local to the parent region
+       but is expected to be global
+         because it is used inside the function at file "client.ml", line 4, characters 11-53
+         which is expected to be global.
+B local extract
+File "client.ml", line 4, characters 55-56:
+4 |   let b = v.buf in saved := (fun () -> Bytes.get_uint8 b 0); 0
+                                                           ^
+Error: The value b is local to the parent region
+         because it is the field buf of the record at file "client.ml", line 4, characters 10-11
+         which is local to the parent region.
+       However, the value b highlighted is expected to be global
+         because it is used inside the function at file "client.ml", line 4, characters 28-59
+         which is expected to be global.
+B globalfield cache
+File "client.ml", line 4, characters 38-39:
+4 |   saved := (fun () -> Bytes.get_uint8 v.buf v.offset); 0
+                                          ^
+Error: The value v is local to the parent region
+       but is expected to be global
+         because it is used inside the function at file "client.ml", line 4, characters 11-53
+         which is expected to be global.
+B fold extract
+File "client.ml", line 5, characters 48-49:
+5 |   let answer = fold (fun _ x -> Bytes.get_uint8 x 0) 0 slot in
+                                                    ^
+Error: The value x has type int but an expression was expected of type bytes

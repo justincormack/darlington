@@ -8,6 +8,11 @@ import sys
 NEW={'storage':['A-bytegrid','B3-packed','B3-bytegrid','C3-flat']}
 SOURCES['storage']=[s+'-pair' for s in ['A-packed','B-packed']+NEW['storage']]
 CASES['storage']=DEV
+NEW['views']=['A-view','B3-view','C3-local']
+SOURCES['views']=[a+'-packed-'+k for a in ('A','B3') for k in ('pair','material')]
+SOURCES['views']+=[s+'-pair' for s in NEW['views']]
+CASES['views']=[('early',w,s,m,0,0,split) for w,s,m in
+                [(769,19,'distinct'),(2305,4,'mixed')] for split in ('even','early','late')]
 
 
 def stage(name):

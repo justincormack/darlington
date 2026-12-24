@@ -153,3 +153,49 @@ but losing sparse distinct by 11% on case medians. Keep Bigarray and
 -O3 as the OxCaml control for the following pieces. The largest change
 here required only a compiler flag. Reserve the unboxed result for the
 maintenance test with a real module boundary.
+
+## 11.3 — Can an independent decoder retain a temporary?
+
+Run `python3 clients.py` and `python3 stages.py views`.
+We placed the second traversal behind [Window](window.mli), compiled
+opaque, and kept the validation pass and marks unchanged. A and B3
+use the same ordinary record. C3 changes its parameter mode to local
+and forces the three-field record into the caller's region. The trailing
+unit in the caller keeps the argument out of tail position.
+
+[Separate clients](data/views.csv) saved a closure, replaced A with B
+in the same slot, then called it. Both ordinary interfaces allowed
+caching the record or extracting the bytes and returned 66 (B).
+C rejected both, yet allowed retaining the decoded scalar or a copy
+(65). Declaring the bytes field global restored the extraction bug.
+A scalar-only fold in both languages prevents obtaining bytes from the
+callback, at the price of changing what the observer can do. None of
+these experiments rules out mutations through other aliases.
+
+There was a real integration cost. Even the valid scalar client failed
+with Bytes.get_uint8 because its argument must be global. See the
+[diagnostics](data/views.txt). A local signature for the existing
+checked byte primitive repaired it. [Window](window.ml) uses the same
+approach for checked native-endian 32-bit reads with a little-endian
+guard in all three arms. The builtin's synchronous, non-retaining
+behaviour is trusted. No packet buffer moves onto the stack.
+
+| Equal work, Early | A | B3 | C3 |
+|---|---:|---:|---:|
+| Extra managed words for 12 views / 8 views | 48 / 32 | 48 / 32 | 0 / 0 |
+| Sustained time relative to own compiler's direct pair | 0.932 | 1.016 | 1.012 |
+| Linked update_packet / Window.update bytes | 122 / 321 | 138 / 377 | 174 / 377 |
+
+Cmm at generated grid.ml line 96 changes from alloc to alloc_local.
+The record still exists. Each one needs four words including its header.
+The two balanced cases retain 3,942 and 46,178 first-delivery bytes
+respectively, beyond 7,884 and 92,360 bytes received. In the second
+case unequal splits move the retained copy between 11,546 and 80,814
+bytes. Locality saves none of that traffic. See [cases](data/views-cases.csv),
+[ratios](data/views-mix.csv) and [oracle checks](data/views-tests.csv).
+
+Keep direct traversal for the simple service. In a separate consumer,
+locality enforces useful obligations with similar observed throughput.
+The A view also changes the byte accessor and call boundary, so its
+timing difference cannot establish a benefit from allocating records.
+Test the same distinction between wrapper and storage for grid ownership.
