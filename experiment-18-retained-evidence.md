@@ -1,5 +1,8 @@
 # Experiment 18 — What is retained evidence worth to a fresh maintainer?
 
+**Completed.** [Results and recommendations](experiments/18-retained-evidence/report.md) ·
+[Reproduction and audit](experiments/18-retained-evidence/reproduce.md)
+
 ## Aim
 
 Separate the value of a runnable reference, formal properties and

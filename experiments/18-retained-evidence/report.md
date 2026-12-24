@@ -1,6 +1,19 @@
 # Experiment 18 — What is retained evidence worth?
 
-[Plan](../../experiment-18-retained-evidence.md)
+[Plan](../../experiment-18-retained-evidence.md) · [Reproduce](reproduce.md) ·
+[Results](#184--what-improved) · [Recommendations](#what-is-worth-retaining)
+
+**All 32 fresh maintainers delivered correct patches under the hidden
+tests.** More evidence yielded no consistent time saving. Compared
+with the reference-only group, the group also given property notes
+and proofs consumed 52% more uncached input tokens. The most
+interesting tradeoff occurred within the full-history group. One
+maintainer delivered a known alternative twice as quickly as the
+other, but its code took 48–71% longer to run across placements.
+
+This is a pilot on one Rust component with two repetitions per task
+and condition. It measures the costs of presenting and using evidence
+more clearly than it measures errors prevented by that evidence.
 
 ## 18.1 — Find a real performance reversal
 
@@ -195,7 +208,7 @@ are totals over eight sessions per group.
 Median final file times equalled median first times in each group.
 Means expose the cost of later revisions. B's mean rose from 22.1
 to 31.2 s. The largest time differences across conditions were on
-the sparse task. Both A and B first drafts arrived in 17–23 s there,
+the sparse task. All A and B first drafts arrived in 17–23 s there,
 compared with 32–58 s in C and D. All four C and D sessions read
 Lean source and timed variants. These are observed associations
 across four attempts on each side.
@@ -274,3 +287,51 @@ in apply where separately emitted. See [linked identities and raw
 measurements](data/layout.json) and the [check](placement.py).
 This is a follow-up prompted by the results. Nothing establishes
 that the historical notes caused either choice.
+
+## What is worth retaining?
+
+The [preparation measurements](data/effort.json) give some scale.
+For the sparse issue the runnable reference added 504 bytes.
+Properties and the imported proof project added 28,399 bytes,
+including dependencies for the larger grid model. The history
+added 1,072 bytes. Checking the existing Lean model cost a median
+937 ms clean and 136 ms cached. Repeating the development pilot
+took 121 ms to compile and 542 ms to run. These are regeneration
+costs. They exclude writing, maintaining and deciding to trust the
+artefacts.
+
+For this component I would keep the following arrangement.
+
+1. **Keep a runnable reference and a short statement of the assumptions.**
+   The reference was cheap to supply and every eligible session read
+   it. The key facts are which state a reading observes, when later
+   readings can be discarded and what must remain unchanged on
+   rejection. Source alone also sufficed here. A correctness benefit
+   for the extra evidence remains unmeasured.
+2. **Link to proof sources on demand.** A model can explain the scope
+   of an optimisation even when its code no longer matches the
+   maintenance request. The two proof-bearing groups saw both
+   explanations and proofs. Their separate effects remain unknown.
+   The measured token cost gives a reason to test selective loading.
+3. **Record the conditions and alternatives behind a performance
+   decision.** Include the crossover, inputs and a way to rerun
+   the comparison. A winning implementation can become a useful
+   fallback while another change beats it. The snapshot case shows
+   why an environment should leave room for another candidate.
+
+The evidence is deliberately narrow. There are two attempts per
+issue and group, one small kernel, explicit contracts and one CLI
+configuration. Independent sessions can still share cached prefixes,
+machine load and model biases. All groups had perfect observed
+acceptance. This leaves little room to detect an improvement, and
+there is substantial variation within groups. No general ranking of
+the artefacts or return on their lifetime maintenance cost follows.
+
+**Next experiment.** Keep the reference fixed. Cross a concise
+property summary with access to proof sources on a multi-file change
+where the caller silently stops establishing a precondition, like
+[Experiment 15](../15-conditional-evolution/report.md). Add an
+on-demand retrieval condition and record whether anyone asks for
+the missing fact before editing. Calibrate difficulty on separate
+issues and reserve new witnesses. That would test a harder maintenance
+decision before investing in more tooling.

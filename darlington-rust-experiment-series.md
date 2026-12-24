@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–17 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). The [compiler effort study](experiments/17-compiler-effort/report.md) compares the grid, ripgrep and Unicode table generation. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–18 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). The [compiler effort study](experiments/17-compiler-effort/report.md) compares the grid, ripgrep and Unicode table generation. The [retained evidence study](experiments/18-retained-evidence/report.md) tests maintenance with fresh agent sessions. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -217,6 +217,17 @@ An open question is how to compare a fixed default and a rule learned elsewhere 
 2. **17.2 — Price compilation.** Time clean, unchanged and edited release builds. Check the actual linked executables and include replay costs in the decision.
 3. **17.3 — Measure interaction.** Compare marginal effects in paired rounds, recording both absolute and proportional savings.
 4. **17.4 — Search for qualifying pipelines.** Add O2 where O1 misses. Test sensitivity to the workload guarantee and physical placement.
+
+## Experiment 18 — What is retained evidence worth?
+
+**Completed.** The [plan](experiment-18-retained-evidence.md) crosses four maintenance issues with four cumulative information conditions. The [results](experiments/18-retained-evidence/report.md) show 32 correct submissions, with higher inference use for the proof-bearing groups and no consistent advantage in completion time.
+
+1. **18.1 — Establish a reversal.** Check the cost of first visits versus snapshots on sparse and dense reports.
+2. **18.2 — Separate conditions.** Freeze evidence, controls, independent hidden tests and the time budget before dispatch.
+3. **18.3 — Collect independent submissions.** Run two randomised blocks of fresh sessions. Check what each maintainer actually opened.
+4. **18.4 — Measure value.** Grade all patches and recover intermediate drafts. Separate time to correctness, further work, inference use and runtime.
+
+Next, distinguish concise assumption summaries from linked proofs on a harder change involving a silent breach of a caller guarantee. Compare immediate access with retrieval on demand.
 
 ## Common measurement and reporting requirements
 
