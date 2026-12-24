@@ -2,7 +2,7 @@
 import hashlib,json,random,os
 from pathlib import Path
 D=Path(__file__).resolve().parent/'data'
-W=Path(os.environ['W']).resolve()
+W=Path(os.environ.setdefault('W',str(D.parents[2]/'.lake/rust16'))).resolve()
 
 def digest(buf):return hashlib.sha256(buf).hexdigest()
 def sha(p):return digest(p.read_bytes())

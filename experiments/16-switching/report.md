@@ -113,3 +113,57 @@ period by weighting the median per job by its announced case share
 and giving the two reserves equal weight. Vary jobs per period.
 Compare with both fixed choices and a caller using the class of
 each job. Keep any discrepancy between training and evaluation.
+
+### How much did retention buy?
+
+[Events](data/events.csv) · [Replay totals](data/runs.csv) ·
+[Medians](data/cost.csv) · [Calculation](account.py)
+
+Each replay had nine workload switches and five releases including
+initial installation. Four switches went back to R. Of five moves to
+M, the first integrated it, two restored it on a new revision and
+two restored it on that same revision with a cache hit. M remained
+active through the dependency update at step 21. At step 2, M was
+never needed. All four B cherry-picks and all four reverts restored
+the expected source unchanged in every replay. The selected versions
+of args.rs did not change upstream. The two inactive release changes
+before the first restoration offered little integration resistance.
+
+The common releases cost 42.68 s including tests. The table excludes
+that amount. All times are seconds. The last two columns include
+preparation at first use if it fell on a switch. Each column is a
+median over five replays. The build and test charge is shared across
+replays, so the spread does not measure compilation variability.
+
+| Policy | Source | Activation | Extra preparation | Total | Nine switches | Longest switch |
+|---|---:|---:|---:|---:|---:|---:|
+| A upstream | 0 | 0.092 | 0 | 0.092 | 0 | — |
+| B Git on demand | 0.148 | 0.253 | 14.353 | 14.753 | 11.048 | 3.671 |
+| C patch in advance | 0.080 | 0.255 | 17.921 | 18.255 | 0.162 | 0.019 |
+| L patch on demand | 0.062 | 0.255 | 14.353 | 14.673 | 10.986 | 3.658 |
+| D caller flag | 0 | 0.256 | 0.150 | 0.406 | 0.163 | 0.019 |
+| G Git in advance, supplementary | 0.106 | 0.253 | 17.921 | 18.281 | 0.163 | 0.018 |
+
+**Control added after the primary replay.** Could direct Git history
+support the same readiness? [G](eager_git.py) reconstructs B's exact
+commit and cherry-picks it without committing in a preparation tree
+at each later release. All [five runs](data/eager.csv) reached the
+same trees as C. G and C moved about eleven seconds of work away
+from switches. Their extra preparation at the idle release cost
+3.57 s. On-demand B and L paid almost identical costs. Two warm B
+returns took about 24 ms each including source restoration. Preparing
+from Git gave the same practical readiness as retaining a patch.
+
+The separate [fallback drill](data/drill.csv) deliberately offered
+a step 21 binary at step 30. In all 20 trials the digest check
+rejected it and left the active manifest untouched. We then actually
+activated the current R fallback. Median rejection took 15.0 ms,
+recovery 17.7 ms and combined time 32.8 ms. This covers local hash
+checking, a tiny CLI canary and a manifest change. It says nothing
+about network distribution, detecting silent logical mistakes or
+restarting a service.
+
+**Conclusion.** Readiness can matter even if it increases total work.
+Build and retest policy explained most of the difference. A patch and
+a commit ID carried the same edit successfully. Keep D in the runtime
+comparison because it also avoided the second build and test suite.
