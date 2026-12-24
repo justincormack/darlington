@@ -67,3 +67,15 @@ request volume alone controlled the long ACK wait. Expect little
 benefit from changing proportions and keep N. Compare Y with B and
 Z with P on four matched builds under the new seeds. Leave H out
 because even the large-reply development runs gave no clear benefit.
+
+## Contention and follow-ups
+
+Retain N seed 2009 in the burst scores. Its fourth measured second
+saw unusual sibling activity and high send lag. Repeat it separately.
+On A 4101, the first 90-second ordinary observation, the worker sibling
+was busy for 9% of ticks including 71% across seconds 76–80. N 4101
+timed out twice while other work was running. Both aborts are recorded
+in data/long/aborted.txt. Wait for that work to finish and require
+12 seconds of low system pressure before resuming. N then completed.
+Repeat A with that gate too. These runs cannot replace the original
+observations or resolve causality on their own.

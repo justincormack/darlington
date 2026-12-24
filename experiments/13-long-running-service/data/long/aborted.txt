@@ -1,0 +1,12 @@
+N ordinary 4101, first attempt. Counters include one second of warm-up.
+timeout lane 3 thread 2 scheduled 2912000 sent 2804059 done 2803078
+timeout lane 3 thread 0 scheduled 2912000 sent 2809227 done 2808360
+timeout lane 4 thread 3 scheduled 2912000 sent 2810284 done 2810119
+Thread 1 saved 2912000 rows including readback completion. Other output files were stale.
+Approx 5s after exit, system PSI some avg10 (%) CPU 38.52 memory 3.22 IO 2.18
+N ordinary 4101, second attempt after two 2s periods with >70% idle.
+timeout lane 6 thread 3 scheduled 2912000 sent 53910 done 53483
+timeout lane 6 thread 0 scheduled 2912000 sent 58166 done 57703
+timeout lane 3 thread 2 scheduled 2912000 sent 59854 done 59306
+Thread 1 completed its 2912000 requests, other row files were stale.
+After exit system CPU PSI some avg60 15.74%, IO 8.47%.
