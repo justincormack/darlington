@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–12 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md) and [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–12 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md) and [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md). Next, [Experiment 13](experiment-13-long-running-service.md) moves to a long-running cache service. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -170,6 +170,14 @@ The [detailed plan](experiment-12-profile-guided-improvement.md) asks whether pr
 1. **12.1–12.2 — Grid pilot.** Use the [known safe alternatives](experiments/10-rust-compiler-optimisations/report.md#what-the-evidence-supports) to calibrate profiling and investigate placement. Try BOLT if feasible. Report this pilot independently.
 2. **12.3–12.4 — Existing application.** Profile ripgrep, bound the improvement session and score the frozen choices on independent requests. Record what we would have tried without profiling.
 3. **12.5–12.6 — Durability.** Change workload and source separately. Identify the cost of stale choices, the benefit of retraining and the effort needed to preserve the useful source decisions.
+
+## Experiment 13 — Profile-directed improvement in a long-running service
+
+The [plan](experiment-13-long-running-service.md) carries the source and compiler comparisons from 12 into Pelikan Segcache. A server can save work on one request while delaying another or holding memory for the lifetime of the connection.
+
+1. **13.1 — Establish the service.** Calibrate a replayable open-loop workload and check replies, final state and client headroom.
+2. **13.2–13.3 — Profile and improve.** Test at most two source opportunities. Compare the original and edited server with and without compiler PGO at common offered rates. Report client latency distributions, useful throughput and server memory.
+3. **13.4 — Change the traffic.** Compare a burst with the same reads redistributed over time. Measure recovery on the same connections, then isolate the effects of retraining and any source repair.
 
 ## Common measurement and reporting requirements
 
