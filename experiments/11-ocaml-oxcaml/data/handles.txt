@@ -1,0 +1,65 @@
+A scoped consume
+File "client.ml", line 2, characters 48-52:
+2 | let () = Printf.printf "%Ld" (run (fun old _ -> step old))
+                                                    ^^^^
+Error: Unbound value step
+A private extract
+File "client.ml", line 4, characters 19-26:
+4 |   let result = old.storage.{0} in
+                       ^^^^^^^
+Error: Unbound record field storage
+B scoped consume
+File "client.ml", line 2, characters 48-52:
+2 | let () = Printf.printf "%Ld" (run (fun old _ -> step old))
+                                                    ^^^^
+Error: Unbound value step
+B private extract
+File "client.ml", line 4, characters 19-26:
+4 |   let result = old.storage.{0} in
+                       ^^^^^^^
+Error: Unbound record field storage
+B unique stale
+File "client.ml", line 4, characters 44-47:
+4 |   let result = let _next = step old in read old in
+                                                ^^^
+Error: This value is used here, but it has already been used as unique at:
+File "client.ml", line 4, characters 32-35:
+4 |   let result = let _next = step old in read old in
+                                    ^^^
+B unique twice
+File "client.ml", line 4, characters 50-53:
+4 |   let result = let _next = step old in read (step old) in
+                                                      ^^^
+Error: This value is used here, but it has already been used as unique at:
+File "client.ml", line 4, characters 32-35:
+4 |   let result = let _next = step old in read (step old) in
+                                    ^^^
+B unique closure
+File "client.ml", line 4, characters 55-58:
+4 |   let result = let f () = read old in let _next = step old in f () in
+                                                           ^^^
+Error: This value is used here as unique, but it has already been used at:
+File "client.ml", line 4, characters 31-34:
+4 |   let result = let f () = read old in let _next = step old in f () in
+                                   ^^^
+B unique extract
+File "client.ml", line 4, characters 19-26:
+4 |   let result = old.storage.{0} in
+                       ^^^^^^^
+Error: Unbound record field storage
+B deep initial_write
+File "deep.ml", line 7, characters 4-11:
+7 |   { storage }
+        ^^^^^^^
+Error: This value is used here as unique, but it has already been used at:
+File "deep.ml", line 6, characters 2-9:
+6 |   storage.{0} <- 7L;
+      ^^^^^^^
+B deep update
+File "deep.ml", line 7, characters 3-10:
+7 |   {storage}
+       ^^^^^^^
+Error: This value is used here as unique, but it has already been used at:
+File "deep.ml", line 6, characters 2-9:
+6 |   storage.{0} <- Int64.succ storage.{0};
+      ^^^^^^^

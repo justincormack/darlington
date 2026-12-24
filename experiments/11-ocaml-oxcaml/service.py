@@ -53,10 +53,17 @@ def build(arm,store,mode='normal'):
     if mode in ('events','swap'):
         text=events(text,mode=='swap')
     modules=[]
+    if store in ("copy","reuse","consume"):
+        from policies import policy
+        text=policy(text,store,arm=="C3")
+        store="packed"
     if store in ('view','local'):
         text=view_source(d,text,store=='local',mode)
         store='packed'
         modules.append('window')
+    if mode=="snapshots":
+        text=text.replace("Observer.sample previous i, ok",
+            "prerr_endline (vector (8*w) (fun j -> word (Observer.sample previous j)));\n        Observer.sample previous i, ok")
     (d/'grid.ml').write_text(text)
     for src,dst in [(store,'cells'),('observer','observer'),('driver','driver')]:
         shutil.copy(HERE/(src+'.ml'),d/(dst+'.ml'))

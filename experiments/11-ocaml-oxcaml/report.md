@@ -199,3 +199,53 @@ locality enforces useful obligations with similar observed throughput.
 The A view also changes the byte accessor and call boundary, so its
 timing difference cannot establish a benefit from allocating records.
 Test the same distinction between wrapper and storage for grid ownership.
+
+## 11.4 — Who can reuse a previous grid?
+
+Run `python3 owner.py` and `python3 stages.py owners`. In the
+[separate client](owner.py), an abstract type alone hid the storage
+but allowed reading the old handle after a step (8 instead of 7),
+updating twice (9) or retaining a closure (8). A portable scoped API
+passed only the old and new numbers, safely giving 7 but losing the
+ability to step an arbitrary handle. A unique argument and result
+allowed reading the successor and rejected all three stale uses.
+See [outcomes](data/handles.csv) and [compiler errors](data/handles.txt).
+
+Array1.init can produce a unique payload. Our direct set followed by
+returning that payload as unique failed, even for initialisation.
+The [stream implementation](policies.py) instead consumes a unique
+abstract handle whose Bigarray field is explicitly aliased. It creates
+the grid privately and passes that same storage through each advance.
+The mode governs the handle. Encapsulation and correct snapshot policy
+still govern the bytes. Adding a public wrap operation to the small
+API let the independent alias see 8 even under uniqueness.
+
+All [service checks](data/owners-tests.csv) passed. Separate
+[snapshot builds](data/snapshots.csv) additionally read all cells of
+60 original grids per implementation via the opaque observer after
+updating. At width 2,305 the grid occupies 147,520 external bytes.
+Early needs only one live grid. The unnecessary retention variant
+and Required each copy 885,120 bytes per stream, including rejected
+intervals. Reusing one destination cuts six destination allocations to
+one, still copying six grids. Audit copies 295,040 bytes and retains
+both archives alongside the grid. Unreachable payloads awaiting collection
+may increase actual residency.
+
+| 16-stream median µs/stream, scan / mixed | A | B3 |
+|---|---:|---:|
+| Early, sample first | 153 / 329 | 165 / 183 |
+| Early, retain through update | 266 / 419 | 170 / 248 |
+| Required, fresh destinations | 262 / 421 | 170 / 244 |
+| Required, one reusable destination | 207 / 349 | 225 / 201 |
+
+[Raw observations](data/owners.csv) include a reversal for B3 Required.
+A 64-stream scan with scratch triggered no minor collection and still
+had a 0.76 ms final drain, versus one and 1.74 ms with fresh destinations.
+GC counts alone do not explain the reversal. Retain both policies for
+the final test. The B3 and C3 consuming versions allocated identical
+managed words (464 on Early scan, versus 441 direct). Extracting
+`.text` via `objcopy -j .text -O binary` on their timed executables
+gave the same SHA-256
+`4ab23e49b99a5d6de53ebbde32be8c04c9bc1c1d5d972e948f5790e23e4dbd23`.
+The consuming annotation added protection without changing those
+instructions. The handle API itself has a cost.

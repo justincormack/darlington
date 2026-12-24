@@ -15,12 +15,21 @@ CASES['views']=[('early',w,s,m,0,0,split) for w,s,m in
                 [(769,19,'distinct'),(2305,4,'mixed')] for split in ('even','early','late')]
 
 
+NEW['owners']=[a+'-'+t for a in ('A','B3') for t in ('copy','reuse','consume')]+['C3-consume']
+SOURCES['owners']=[s+'-pair' for s in ['A-packed','B3-packed']+NEW['owners']]
+CASES['owners']=[(c,2305,4,m,0,0,'even') for c in ('early','required','audit')
+                 for m in ('scan','mixed')]
+
+
 def stage(name):
     if '--analyse' not in sys.argv:
         pairs=[s.split('-') for s in NEW[name]]
         rows=[build(a,s,m) for a,s in pairs for m in ['normal','events']]
         save(name+'-build','label source binary wall_ns inspect',rows)
         replay(pairs,name)
+        if name=='owners':
+            from snapshots import snapshots
+            snapshots([('A','packed'),('B3','packed')]+pairs)
         sample(name)
     analyse(name)
 
