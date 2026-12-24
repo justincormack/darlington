@@ -375,3 +375,36 @@ arrivals were unsent. Those attempts failed. They provide no complete
 quantile. After the other workload exited we waited for sustained low
 pressure and used the same frozen job again. The table shows the
 completed run. Its sibling was active for 0.25% of ticks.
+
+### Longer PGO follow-up
+
+The first steady trials prompted an [additional freeze](data/freeze-duration.json)
+before these runs. B and P use seed 4101 at 128k like the ordinary A
+and N above, in a separate later block. At 48k all four builds use
+seed 4104. These are single 90-second observations. Do not combine
+them with the short-trial medians.
+
+| Rate/s | Arm | p99 µs | Seconds with p99 >100 µs | µs CPU/request | Missed 1 ms |
+|---:|---|---:|---:|---:|---:|
+| 48k | A | 681.19 | 87 | 4.58 | 284 |
+| 48k | B | 680.93 | 74 | 5.32 | 240 |
+| 48k | N | 16.89 | 0 | 7.77 | 39 |
+| 48k | P | 17.00 | 0 | 7.64 | 170 |
+| 128k | B | 263.76 | 71 | 6.26 | 264 |
+| 128k | P | 16.85 | 1 | 6.79 | 927 |
+
+[Full scores](data/duration-score.csv) · [Windows](data/duration-windows.csv) ·
+[Busy histograms](data/duration/) · [Low-rate histograms](data/light90/)
+
+A at 48k switched after three seconds and B after sixteen. B at 128k
+switched after nineteen. Each stayed slow. PGO changed the compiled
+implementation without removing the socket behaviour. At low rate N
+used 69% more CPU per request than A, P 44% more than B. The fraction
+of time spent waiting differs across these runs. These costs belong
+to the resulting service behaviour under this traffic. They are not
+estimates of the cost of the socket option itself.
+
+P at 128k also illustrates why to count misses directly. Its one slow
+second and 927 late requests coexist with a short whole-run p99.
+B's longer delay often remained under 1 ms. Which behaviour is
+preferable depends on the latency objective and CPU budget.
