@@ -1,0 +1,26 @@
+{
+ "build_s": 2.347027625888586,
+ "bytes": 27631424,
+ "compiled": [
+  "grep-searcher",
+  "ripgrep",
+  "grep-printer",
+  "grep"
+ ],
+ "gate": {
+  "binary": "1f8904ed4c3eec2aa3ea790ab606d643c1aba77cb27aa8f69bda0dd960f09791",
+  "counts": [
+   912,
+   0,
+   0
+  ],
+  "fixtures": "edf61c8c8308431c506a867cffe470ab291c4f25fd3d3ca1f5e46a208893aeed",
+  "seconds": 1.90039
+ },
+ "lock": "878a0516a9b6b26fcf05cc9d1de48ccd6fbc905c65144d643f2d09ccf9912666",
+ "sha": "5837c9083432e4e2eeaaf060556cef6a9df272684c390bf18f0f1d01d48990a6",
+ "step": 2,
+ "tree": "1afbe2a46c0b8706870aa8c10cb08913da103ad0a641a4de3d382253543d365e",
+ "upstream": "fdfc418be55ff91e0c2efad6a3e27db054cb5534",
+ "version": "R"
+}

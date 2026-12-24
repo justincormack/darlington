@@ -1,0 +1,470 @@
+{
+ "epoch": 8,
+ "hashes": {
+  "M": "5529ece46bc7305dc864948830c6618c2615f3cf5ec9ad6a0dd8d445ebd7fe79",
+  "R": "d6ac13e81c75e9dba06722f26d1700ba75d68584c6a62da1a2114c349be9c8c5"
+ },
+ "rounds": [
+  {
+   "keys": [
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold2/small",
+    "hold2/large",
+    "hold2/large",
+    "hold1/small",
+    "hold2/large",
+    "hold1/large",
+    "hold1/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/small",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large"
+   ],
+   "ns": {
+    "F": 258735445,
+    "M": 252451122,
+    "R": 228422637,
+    "job": 227812646
+   },
+   "order": [
+    "R",
+    "job",
+    "F",
+    "M"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    97,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold2/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/small",
+    "hold2/large",
+    "hold1/small",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/small"
+   ],
+   "ns": {
+    "F": 258043414,
+    "M": 255880511,
+    "R": 230673672,
+    "job": 225388150
+   },
+   "order": [
+    "R",
+    "F",
+    "job",
+    "M"
+   ],
+   "sibling": [
+    0,
+    0,
+    1,
+    97,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/small",
+    "hold1/small",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/small"
+   ],
+   "ns": {
+    "F": 255698173,
+    "M": 262776113,
+    "R": 227138048,
+    "job": 229351735
+   },
+   "order": [
+    "job",
+    "F",
+    "M",
+    "R"
+   ],
+   "sibling": [
+    2,
+    0,
+    0,
+    96,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/small",
+    "hold1/large",
+    "hold2/large",
+    "hold1/small",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large"
+   ],
+   "ns": {
+    "F": 255357152,
+    "M": 258599704,
+    "R": 227232504,
+    "job": 229305600
+   },
+   "order": [
+    "F",
+    "R",
+    "M",
+    "job"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    96,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold2/large",
+    "hold1/large",
+    "hold1/small",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/small",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/small",
+    "hold2/large",
+    "hold1/small",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large"
+   ],
+   "ns": {
+    "F": 255139739,
+    "M": 256233794,
+    "R": 224233251,
+    "job": 228258131
+   },
+   "order": [
+    "M",
+    "R",
+    "F",
+    "job"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    97,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold1/large",
+    "hold1/large",
+    "hold1/small",
+    "hold1/large",
+    "hold2/large",
+    "hold1/small",
+    "hold2/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/small",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large"
+   ],
+   "ns": {
+    "F": 256889368,
+    "M": 258209911,
+    "R": 226293025,
+    "job": 228305319
+   },
+   "order": [
+    "F",
+    "M",
+    "R",
+    "job"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    96,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold2/large",
+    "hold1/small",
+    "hold2/small",
+    "hold2/small",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/small",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large"
+   ],
+   "ns": {
+    "F": 258084670,
+    "M": 256746673,
+    "R": 224448239,
+    "job": 225833393
+   },
+   "order": [
+    "F",
+    "M",
+    "job",
+    "R"
+   ],
+   "sibling": [
+    0,
+    0,
+    1,
+    96,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold2/large",
+    "hold2/small",
+    "hold2/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold1/small",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/small",
+    "hold1/large",
+    "hold1/large",
+    "hold2/small",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large"
+   ],
+   "ns": {
+    "F": 256245566,
+    "M": 254708751,
+    "R": 228268671,
+    "job": 228870216
+   },
+   "order": [
+    "job",
+    "F",
+    "R",
+    "M"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    96,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold2/small",
+    "hold1/small",
+    "hold2/large",
+    "hold2/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large"
+   ],
+   "ns": {
+    "F": 256502652,
+    "M": 255613917,
+    "R": 225972260,
+    "job": 231863274
+   },
+   "order": [
+    "R",
+    "F",
+    "job",
+    "M"
+   ],
+   "sibling": [
+    1,
+    0,
+    1,
+    96,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "keys": [
+    "hold1/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold1/large",
+    "hold2/large",
+    "hold2/large",
+    "hold1/large",
+    "hold2/small",
+    "hold1/large",
+    "hold2/large",
+    "hold1/small",
+    "hold2/large",
+    "hold2/large",
+    "hold1/small"
+   ],
+   "ns": {
+    "F": 252313989,
+    "M": 254891530,
+    "R": 225535403,
+    "job": 227857590
+   },
+   "order": [
+    "M",
+    "job",
+    "F",
+    "R"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    95,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "step": 15
+}

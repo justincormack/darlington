@@ -7,8 +7,8 @@ from matplotlib import pyplot as plt
 from matplotlib.ticker import PercentFormatter
 from statistics import median
 root=Path(__file__).resolve().parent
-def read(name):
-    with (root/'data'/f'{name}.csv').open() as f:return list(csv.DictReader(f))
+def read(name,folder='data'):
+    with (root/folder/f'{name}.csv').open() as f:return list(csv.DictReader(f))
 def plot():
     matplotlib.rcParams.update({'svg.hashsalt':'rg16','svg.fonttype':'none','font.family':'DejaVu Sans',
         'font.size':10,'text.color':'#193744','axes.labelcolor':'#193744',
@@ -18,7 +18,7 @@ def plot():
     fig,(ax,b)=plt.subplots(2,1,figsize=(10,7.6),gridspec_kw={'height_ratios':[1.08,1]})
     fig.subplots_adjust(top=.79,bottom=.138,left=.20,right=.942,hspace=.61)
     fig.text(.048,.94,'Nine switches across five ripgrep revisions',fontsize=19,weight='bold')
-    fig.text(.05,.895,'The preferred read strategy changes with the mix of small and large files.',fontsize=11)
+    fig.text(.05,.895,'The same workload schedule produced different results on two copies of the same files.',fontsize=11)
     ax.set_title('Mapped vs buffered duration',fontsize=12,loc='left',weight='bold',pad=12)
     ax.set_xlim(-.6,17.6)
     ax.set_ylim(-23,56)
@@ -32,16 +32,15 @@ def plot():
         ax.text((start+end-1)/2,49,'Step '+str(step),ha='center',va='center',fontsize=9)
         if start:ax.axvline(start-.5,color='#9caeb6',ls=':',lw=.95)
     ax.axhline(0,color='#8c9ba2',lw=1)
-    for choice,label,color in [('R','Use buffer',orange),('M','Use map',teal)]:
-        items=[r for r in epochs if r['choice']==choice]
-        ax.bar([int(r['epoch']) for r in items],[100*(float(r['M_over_R'])-1) for r in items],
-               color=color,width=.67,label=label)
+    for items,label,color,offset in [(epochs,'First copy',teal,-.19),(read('epochs','repeat'),'Fresh copy',orange,.19)]:
+        ax.bar([int(r['epoch'])+offset for r in items],[100*(float(r['M_over_R'])-1) for r in items],
+               color=color,width=.36,label=label)
     ax.legend(frameon=False,loc='lower right',ncol=2,bbox_to_anchor=(1.01,1.01))
     ax.set_xlabel('Workload period')
     ax.set_ylabel('Time difference')
     costs={r['policy']:(float(r['total_s']),float(r['switches_s'])) for r in read('cost')}
     costs['G']=tuple(median(float(r[k]) for r in read('eager')) for k in ['total_s','switches_s'])
-    b.set_title('Where the time went',loc='left',weight='bold',fontsize=12,pad=13)
+    b.set_title('Preparation and switches, first run',loc='left',weight='bold',fontsize=12,pad=13)
     b.set_xlim(0,21.3)
     b.set_xticks(range(0,21,5))
     b.set_axisbelow(True)

@@ -1,0 +1,23 @@
+{
+ "build_s": 1.8990177372470498,
+ "bytes": 27514432,
+ "compiled": [
+  "ripgrep"
+ ],
+ "gate": {
+  "binary": "91bed6f308b417764178f005ffb689d3a423e842f0744d092cd20395d3e6398c",
+  "counts": [
+   914,
+   0,
+   0
+  ],
+  "fixtures": "edf61c8c8308431c506a867cffe470ab291c4f25fd3d3ca1f5e46a208893aeed",
+  "seconds": 1.69568
+ },
+ "lock": "999692828f9ed8ddce5be15278cbc83824027daa679a059f75319ee7063926af",
+ "sha": "07a1571b8ada4cff7c41d4d2157135ec8c783b86a742d513101db1d4842d0222",
+ "step": 30,
+ "tree": "479409a2e5678a60e83dd4a2ed65adfe21fa1250455ad64de511d684bfbb369a",
+ "upstream": "985394a19edbe878449bff0086c831a46c79e7af",
+ "version": "M"
+}

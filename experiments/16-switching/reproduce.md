@@ -70,13 +70,16 @@ commands below. They save new samples outside the published record.
 
 ```bash
 python3 - <<'PY'
-import pilot
+import pilot, shutil
+inputs = pilot.D/'inputs.json'
 pilot.D = pilot.W/'fresh-pilot'
 pilot.D.mkdir()
+shutil.copy(inputs, pilot.D)
 pilot.pilot(pilot.W/'bin/0-R')
 pilot.BASE.remove('-a')
 pilot.D = pilot.W/'fresh-discovery'
 pilot.D.mkdir()
+shutil.copy(inputs, pilot.D)
 pilot.pilot(pilot.W/'bin/0-R')
 PY
 ```
@@ -115,3 +118,42 @@ the same round. The 18 deployment periods are projections of this
 smaller set of measurements. The additional [mixed batch](mixed.py)
 measures actual sequences at one of those periods. The controls were
 added after the primary observations and do not affect the schedule.
+
+For the representative caller check, inspect the actual linked
+executables at step 15. The hexadecimal sizes come from nm.
+
+```bash
+symbol='<rg::args::ArgMatches>::searcher'
+for version in R M; do
+    exe="$W/bin/15-$version"
+    nm -S -C "$exe" | grep -F "$symbol"
+    objdump -C -d --disassemble="$symbol" "$exe" | grep -c 'call.*is_present'
+done
+```
+
+## Repeat and file controls
+
+Run `python3 audit_repeat.py` on the published checkout to check the
+second set of ten tables and the two follow-up tables. The [repeat](repeat/)
+uses the same published pilot, schedule and input hashes. The second
+run followed the recipe above in a separate export using a local
+fetch of the same pinned Git history. The chart reads both sets of
+period estimates.
+
+To repeat the controls, keep the two work directories intact and
+use the same filesystem for both. Set W to the first one and OTHER
+to the second. Run from the first experiment directory. Use a fresh
+work area for each complete study, as the aliases are created once.
+The control uses GNU objcopy and regular Linux hard links. Neither
+command modifies existing input file contents.
+
+```bash
+python3 cross.py "$OTHER"
+python3 copies.py "$OTHER"
+```
+
+The cross records each event as build, file set, mode, nanoseconds,
+minor faults and major faults. The aliases record copy index, mode
+and nanoseconds. Indices 0 and 1 are the two existing file sets,
+and indices 2 through 7 come from six further runs of the generator.
+The retained inode numbers check that there were 32 distinct files.
