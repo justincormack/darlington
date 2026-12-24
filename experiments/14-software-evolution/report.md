@@ -234,3 +234,11 @@ cache cost 4.63/4.44/4.49 s on A/B/C. The first actual change rebuilt
 the build script and binary. At zero the two edited releases matched
 byte for byte on both builds. This supports using cross-arm differences
 as a noise check when the same identity holds later.
+
+The individual development gains are small enough that physical
+placement could matter. Before timing the reserve, schedule [two
+extra link layouts](placement.py) for each of the same checkpoints
+after the primary series. Relink the two distinct sources with 4- and
+52-byte build IDs as in Experiment 12. Check the address of
+GitignoreBuilder::build and retime alongside the originals. No
+selection by performance and no charge for these research repetitions.
