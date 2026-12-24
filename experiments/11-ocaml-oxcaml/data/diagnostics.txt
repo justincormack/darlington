@@ -1,0 +1,103 @@
+A unboxed default positive
+File "probe.ml", line 1, characters 11-18:
+1 | let f (x : int64_u) = x
+               ^^^^^^^
+Error: Unbound type constructor int64_u
+Hint:              Did you mean int64?
+A array default positive
+File "probe.ml", line 1, characters 30-31:
+1 | let f () : int64_u array = [| #1L |]
+                                  ^
+Error: Syntax error
+A local default positive
+File "probe.ml", line 2, characters 18-19:
+2 | let use (v : view @ local) = Bytes.length v.payload
+                      ^
+Error: Syntax error: ) expected
+File "probe.ml", line 2, characters 8-9:
+2 | let use (v : view @ local) = Bytes.length v.payload
+            ^
+  This ( might be unmatched
+A unique default positive
+File "probe.ml", line 2, characters 13-14:
+2 | let step : t @ unique -> t @ unique = fun x -> x
+                 ^
+Error: Syntax error
+A tail default positive
+File "probe.ml", line 2, characters 18-19:
+2 | let use (v : view @ local) = Bytes.length v.payload
+                      ^
+Error: Syntax error: ) expected
+File "probe.ml", line 2, characters 8-9:
+2 | let use (v : view @ local) = Bytes.length v.payload
+            ^
+  This ( might be unmatched
+A field default positive
+File "probe.ml", line 2, characters 13-14:
+2 | let step : t @ unique -> t @ unique = fun x -> x
+                 ^
+Error: Syntax error
+B unboxed default negative
+File "probe.ml", line 2, characters 12-23:
+2 | let g x = f (x : int64)
+                ^^^^^^^^^^^
+Error: This expression has type int64 but an expression was expected of type
+         int64_u
+B array default negative
+File "probe.ml", line 2, characters 25-29:
+2 | let g () : int64 array = f ()
+                             ^^^^
+Error: This expression has type int64_u array
+       but an expression was expected of type int64 array
+       Type int64_u is not compatible with type int64
+B local default negative
+File "probe.ml", line 5, characters 43-44:
+5 | let bad (v : view @ local) = saved := Some v
+                                               ^
+Error: This value is local to the parent region
+       but is expected to be global
+         because it is contained (via constructor Some) in the value at file "probe.ml", line 5, characters 38-44
+         which is expected to be global.
+B unique default negative
+File "probe.ml", line 4, characters 30-31:
+4 | let bad x = let y = step x in x, y
+                                  ^
+Error: This value is used here, but it has already been used as unique at:
+File "probe.ml", line 4, characters 25-26:
+4 | let bad x = let y = step x in x, y
+                             ^
+B tail default negative
+File "probe.ml", line 3, characters 14-34:
+3 | let f x = use (stack_ {payload=x})
+                  ^^^^^^^^^^^^^^^^^^^^
+Error: This value is local because it is stack_-allocated.
+       However, the highlighted expression is expected to be local to the parent region or global
+         because it is an argument in a tail call.
+B field default negative
+File "probe.ml", line 3, characters 24-35:
+3 | let f () = step {data = Bytes.empty}
+                            ^^^^^^^^^^^
+Error: This value is aliased
+       but is expected to be unique
+         because it is the field data of the record at file "probe.ml", line 3, characters 16-36
+         which is expected to be unique.
+B zero default negative
+File "probe.ml", line 2, characters 5-15:
+2 | let[@zero_alloc] bad x = ref x
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc failed on function Probe.bad (camlProbe__bad_1_3_code).
+
+File "probe.ml", line 2, characters 25-30:
+2 | let[@zero_alloc] bad x = ref x
+                             ^^^^^
+Error: allocation of 16 bytes
+B strict default negative
+File "probe.ml", line 2, characters 5-15:
+2 | let[@zero_alloc strict] bad x = ref x
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc strict failed on function Probe.bad (camlProbe__bad_1_3_code).
+
+File "probe.ml", line 2, characters 32-37:
+2 | let[@zero_alloc strict] bad x = ref x
+                                    ^^^^^
+Error: allocation of 16 bytes

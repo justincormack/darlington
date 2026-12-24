@@ -1,0 +1,17 @@
+source,reps,mean_ns,reference,ratio,lo,hi
+A-boxed-material,1,2528389.3,A-packed-pair,2.5908,2.4498,2.6482
+A-boxed-material,16,2406708.9,A-packed-pair,2.608,2.5902,2.6304
+A-boxed-pair,1,2398848.5,A-packed-pair,2.4676,2.335,2.5382
+A-boxed-pair,16,2232365.3,A-packed-pair,2.4243,2.4194,2.4412
+A-packed-material,1,1173377.2,A-packed-pair,1.1952,1.1478,1.2546
+A-packed-material,16,1103282.0,A-packed-pair,1.1963,1.181,1.2152
+A-packed-pair,1,981291.3,A-packed-pair,1.0,1.0,1.0
+A-packed-pair,16,921544.9,A-packed-pair,1.0,1.0,1.0
+B-boxed-material,1,2312143.7,B-packed-pair,1.5195,1.4394,1.5766
+B-boxed-material,16,2366354.1,B-packed-pair,1.5753,1.5625,1.5812
+B-boxed-pair,1,2135515.0,B-packed-pair,1.3314,1.2851,1.392
+B-boxed-pair,16,2175614.2,B-packed-pair,1.4343,1.4254,1.4556
+B-packed-material,1,1741647.8,B-packed-pair,1.1062,1.0901,1.1222
+B-packed-material,16,1678715.1,B-packed-pair,1.1134,1.1037,1.1186
+B-packed-pair,1,1578013.2,B-packed-pair,1.0,1.0,1.0
+B-packed-pair,16,1504461.0,B-packed-pair,1.0,1.0,1.0

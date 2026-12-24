@@ -1,0 +1,2279 @@
+opam-version: "2.0"
+compiler: [
+  "base-bigarray.base"
+  "base-domains.base"
+  "base-nnp.base"
+  "base-threads.base"
+  "base-unix.base"
+  "ocaml.5.4.0"
+  "ocaml-config.3"
+  "ocaml-options-vanilla.1"
+  "ocaml-variants.5.4.0+ox"
+  "oxcaml.latest"
+  "oxcaml-alcotest.guard"
+  "oxcaml-angstrom.guard"
+  "oxcaml-backoff.guard"
+  "oxcaml-base64.guard"
+  "oxcaml-bigstringaf.guard"
+  "oxcaml-chrome-trace.guard"
+  "oxcaml-cmarkit.guard"
+  "oxcaml-compiler.5.4.0-ox9"
+  "oxcaml-ctypes.guard"
+  "oxcaml-ctypes-foreign.guard"
+  "oxcaml-digestif.guard"
+  "oxcaml-dot-merlin-reader.guard"
+  "oxcaml-dune.guard"
+  "oxcaml-dune-action-plugin.guard"
+  "oxcaml-dune-build-info.guard"
+  "oxcaml-dune-configurator.guard"
+  "oxcaml-dune-glob.guard"
+  "oxcaml-dune-private-libs.guard"
+  "oxcaml-dune-rpc.guard"
+  "oxcaml-dune-rpc-lwt.guard"
+  "oxcaml-dune-site.guard"
+  "oxcaml-dyn.guard"
+  "oxcaml-eio.guard"
+  "oxcaml-eio_linux.guard"
+  "oxcaml-eio_main.guard"
+  "oxcaml-eio_posix.guard"
+  "oxcaml-extlib.guard"
+  "oxcaml-faraday.guard"
+  "oxcaml-fs-io.guard"
+  "oxcaml-gen_js_api.guard"
+  "oxcaml-js_of_ocaml.guard"
+  "oxcaml-js_of_ocaml-compiler.guard"
+  "oxcaml-js_of_ocaml-ppx.guard"
+  "oxcaml-js_of_ocaml-runtime.guard"
+  "oxcaml-js_of_ocaml-toplevel.guard"
+  "oxcaml-jsonrpc.guard"
+  "oxcaml-lsp.guard"
+  "oxcaml-lwt.guard"
+  "oxcaml-lwt_direct.guard"
+  "oxcaml-lwt_ppx.guard"
+  "oxcaml-lwt_runtime_events.guard"
+  "oxcaml-mdx.guard"
+  "oxcaml-merlin.guard"
+  "oxcaml-merlin-lib.guard"
+  "oxcaml-notty-community.guard"
+  "oxcaml-ocaml-compiler-libs.guard"
+  "oxcaml-ocaml-index.guard"
+  "oxcaml-ocaml-lsp-server.guard"
+  "oxcaml-ocamlbuild.guard"
+  "oxcaml-ocamlc-loc.guard"
+  "oxcaml-ocamlfind.guard"
+  "oxcaml-ocamlformat.guard"
+  "oxcaml-ocamlformat-lib.guard"
+  "oxcaml-odoc.guard"
+  "oxcaml-ojs.guard"
+  "oxcaml-omd.guard"
+  "oxcaml-opam-core.guard"
+  "oxcaml-opam-format.guard"
+  "oxcaml-ordering.guard"
+  "oxcaml-otoml.guard"
+  "oxcaml-patch-guards.ox"
+  "oxcaml-ppx_deriving.guard"
+  "oxcaml-ppxlib.guard"
+  "oxcaml-ppxlib_ast.guard"
+  "oxcaml-re.guard"
+  "oxcaml-sedlex.guard"
+  "oxcaml-sherlodoc.guard"
+  "oxcaml-spawn.guard"
+  "oxcaml-stdune.guard"
+  "oxcaml-top-closure.guard"
+  "oxcaml-topkg.guard"
+  "oxcaml-utop.guard"
+  "oxcaml-uutf.guard"
+  "oxcaml-wasm_of_ocaml-compiler.guard"
+  "oxcaml-xdg.guard"
+  "oxcaml-yojson.guard"
+  "oxcaml-zarith.guard"
+]
+roots: ["dune.3.25.0" "ocaml-variants.5.4.0+ox"]
+installed: [
+  "base-bigarray.base"
+  "base-domains.base"
+  "base-nnp.base"
+  "base-threads.base"
+  "base-unix.base"
+  "conf-autoconf.1"
+  "conf-rsync.1"
+  "conf-which.1"
+  "dune.3.25.0"
+  "ocaml.5.4.0"
+  "ocaml-config.3"
+  "ocaml-options-vanilla.1"
+  "ocaml-variants.5.4.0+ox"
+  "oxcaml.latest"
+  "oxcaml-alcotest.guard"
+  "oxcaml-angstrom.guard"
+  "oxcaml-backoff.guard"
+  "oxcaml-base64.guard"
+  "oxcaml-bigstringaf.guard"
+  "oxcaml-chrome-trace.guard"
+  "oxcaml-cmarkit.guard"
+  "oxcaml-compiler.5.4.0-ox9"
+  "oxcaml-ctypes.guard"
+  "oxcaml-ctypes-foreign.guard"
+  "oxcaml-digestif.guard"
+  "oxcaml-dot-merlin-reader.guard"
+  "oxcaml-dune.guard"
+  "oxcaml-dune-action-plugin.guard"
+  "oxcaml-dune-build-info.guard"
+  "oxcaml-dune-configurator.guard"
+  "oxcaml-dune-glob.guard"
+  "oxcaml-dune-private-libs.guard"
+  "oxcaml-dune-rpc.guard"
+  "oxcaml-dune-rpc-lwt.guard"
+  "oxcaml-dune-site.guard"
+  "oxcaml-dyn.guard"
+  "oxcaml-eio.guard"
+  "oxcaml-eio_linux.guard"
+  "oxcaml-eio_main.guard"
+  "oxcaml-eio_posix.guard"
+  "oxcaml-extlib.guard"
+  "oxcaml-faraday.guard"
+  "oxcaml-fs-io.guard"
+  "oxcaml-gen_js_api.guard"
+  "oxcaml-js_of_ocaml.guard"
+  "oxcaml-js_of_ocaml-compiler.guard"
+  "oxcaml-js_of_ocaml-ppx.guard"
+  "oxcaml-js_of_ocaml-runtime.guard"
+  "oxcaml-js_of_ocaml-toplevel.guard"
+  "oxcaml-jsonrpc.guard"
+  "oxcaml-lsp.guard"
+  "oxcaml-lwt.guard"
+  "oxcaml-lwt_direct.guard"
+  "oxcaml-lwt_ppx.guard"
+  "oxcaml-lwt_runtime_events.guard"
+  "oxcaml-mdx.guard"
+  "oxcaml-merlin.guard"
+  "oxcaml-merlin-lib.guard"
+  "oxcaml-notty-community.guard"
+  "oxcaml-ocaml-compiler-libs.guard"
+  "oxcaml-ocaml-index.guard"
+  "oxcaml-ocaml-lsp-server.guard"
+  "oxcaml-ocamlbuild.guard"
+  "oxcaml-ocamlc-loc.guard"
+  "oxcaml-ocamlfind.guard"
+  "oxcaml-ocamlformat.guard"
+  "oxcaml-ocamlformat-lib.guard"
+  "oxcaml-odoc.guard"
+  "oxcaml-ojs.guard"
+  "oxcaml-omd.guard"
+  "oxcaml-opam-core.guard"
+  "oxcaml-opam-format.guard"
+  "oxcaml-ordering.guard"
+  "oxcaml-otoml.guard"
+  "oxcaml-patch-guards.ox"
+  "oxcaml-ppx_deriving.guard"
+  "oxcaml-ppxlib.guard"
+  "oxcaml-ppxlib_ast.guard"
+  "oxcaml-re.guard"
+  "oxcaml-sedlex.guard"
+  "oxcaml-sherlodoc.guard"
+  "oxcaml-spawn.guard"
+  "oxcaml-stdune.guard"
+  "oxcaml-top-closure.guard"
+  "oxcaml-topkg.guard"
+  "oxcaml-utop.guard"
+  "oxcaml-uutf.guard"
+  "oxcaml-wasm_of_ocaml-compiler.guard"
+  "oxcaml-xdg.guard"
+  "oxcaml-yojson.guard"
+  "oxcaml-zarith.guard"
+]
+package "base-bigarray" {
+  opam-version: "2.0"
+  version: "base"
+  synopsis: ""
+  description: "Bigarray library distributed with the OCaml compiler"
+  maintainer: "https://github.com/ocaml/opam-repository/issues"
+}
+package "base-domains" {
+  opam-version: "2.0"
+  version: "base"
+  synopsis: ""
+  description:
+    "Domains-based parallelism distributed with the Multicore OCaml compiler\""
+  maintainer: "https://github.com/ocaml-multicore/multicore-opam/issues"
+  depends: [
+    "ocaml" {>= "5.0"} |
+    "ocaml-variants"
+      {= "4.14.0+domains" | = "4.12.0+domains+effects" | = "4.12.0+domains" |
+       = "4.10.0+multicore" |
+       = "4.10.0+multicore+no-effect-syntax" |
+       = "4.06.1+multicore"}
+  ]
+}
+package "base-nnp" {
+  opam-version: "2.0"
+  version: "base"
+  synopsis: "Naked pointers prohibited in the OCaml heap"
+  description: """\
+Installed when the compiler does not permit naked pointers in
+the heap. Prior to OCaml 5.00.0, this mode was expressly selected
+by configuring with --disable-naked-pointers. The shared memory
+parallelism added in OCaml 5.00.0 requires this mode."""
+  maintainer: "https://github.com/ocaml/opam-repository/issues"
+  depends: [
+    "base-domains" | "ocaml-option-nnp" |
+    "ocaml-variants" {= "4.06.1+no-naked-pointers+flambda"}
+  ]
+}
+package "base-threads" {
+  opam-version: "2.0"
+  version: "base"
+  synopsis: ""
+  description: "Threads library distributed with the OCaml compiler"
+  maintainer: "https://github.com/ocaml/opam-repository/issues"
+}
+package "base-unix" {
+  opam-version: "2.0"
+  version: "base"
+  synopsis: ""
+  description: "Unix library distributed with the OCaml compiler"
+  maintainer: "https://github.com/ocaml/opam-repository/issues"
+}
+package "conf-autoconf" {
+  opam-version: "2.0"
+  version: "1"
+  synopsis: "Virtual package relying on autoconf installation"
+  description: """\
+This package can only install if the autoconf command
+is available on the system."""
+  maintainer: "unixjunkie@sdf.org"
+  authors: "https://www.gnu.org/software/autoconf/autoconf.html#maintainer"
+  license: "GPL-3.0-only"
+  homepage: "http://www.gnu.org/software/autoconf"
+  bug-reports: "https://github.com/ocaml/opam-repository/issues"
+  flags: conf
+  build: [
+    ["sh" "-exc" "autoconf -V"]
+      {os = "win32" & os-distribution != "cygwinports"}
+    ["autoconf" "-V"] {os != "win32" | os-distribution = "cygwinports"}
+  ]
+  depexts: [
+    ["autoconf"] {os-family = "debian" | os-family = "ubuntu"}
+    ["autoconf"] {os-distribution = "centos"}
+    ["autoconf"] {os-family = "fedora"}
+    ["autoconf"] {os-distribution = "arch"}
+    ["dev-build/autoconf"] {os-distribution = "gentoo"}
+    ["autoconf"] {os-distribution = "nixos"}
+    ["autoconf" "automake"] {os = "macos" & os-distribution = "homebrew"}
+    ["autoconf"] {os = "macos" & os-distribution = "macports"}
+    ["devel/autoconf"] {os = "openbsd"}
+    ["autoconf"] {os = "freebsd"}
+    ["autoconf"] {os = "netbsd"}
+    ["autoconf"] {os-distribution = "alpine"}
+    ["autoconf"] {os-distribution = "ol"}
+    ["autoconf"] {os-distribution = "rhel"}
+    ["system:autoconf"] {os = "win32" & os-distribution = "cygwinports"}
+    ["autoconf"] {os-distribution = "cygwin"}
+    ["autoconf"] {os-family = "suse" | os-family = "opensuse"}
+    ["autoconf"] {os-family = "altlinux"}
+  ]
+}
+package "conf-rsync" {
+  opam-version: "2.0"
+  version: "1"
+  synopsis: "Virtual package relying on rsync"
+  description:
+    "This package can only install if the rsync program is installed on the system."
+  maintainer: "David Allsopp <dra27@dra27.uk>"
+  authors: ["Andrew Tridgell" "Paul Mackerras" "Wayne Davison"]
+  license: "GPL-3.0-or-later"
+  homepage: "https://rsync.samba.org/"
+  bug-reports: "https://github.com/ocaml/opam-repository/issues"
+  flags: conf
+  build: ["rsync" "--version"]
+  depexts: [
+    ["rsync"] {os-family = "debian" | os-family = "ubuntu"}
+    ["rsync"] {os-family = "fedora"}
+    ["rsync"]
+      {os-distribution = "centos" | os-distribution = "rhel" |
+       os-distribution = "ol"}
+    ["rsync"] {os-family = "suse" | os-family = "opensuse"}
+    ["rsync"] {os-distribution = "mageia"}
+    ["rsync"] {os-family = "altlinux"}
+    ["rsync"] {os-distribution = "alpine"}
+    ["rsync"] {os-family = "arch"}
+    ["net-misc/rsync"] {os-distribution = "gentoo"}
+    ["rsync"] {os-distribution = "nixos"}
+    ["rsync"] {os = "freebsd"}
+    ["system:rsync"] {os = "win32" & os-distribution = "cygwinports"}
+    ["rsync"] {os-distribution = "cygwin" | os-distribution = "msys2"}
+  ]
+  x-maintenance-intent: ["(any)"]
+}
+package "conf-which" {
+  opam-version: "2.0"
+  version: "1"
+  synopsis: "Virtual package relying on which"
+  description:
+    "This package can only install if the which program is installed on the system."
+  maintainer: "unixjunkie@sdf.org"
+  authors: "Carlo Wood"
+  license: "GPL-2.0-or-later"
+  homepage: "http://www.gnu.org/software/which/"
+  bug-reports: "https://github.com/ocaml/opam-repository/issues"
+  flags: conf
+  build: ["which" "which"]
+  depexts: [
+    ["which"] {os-distribution = "centos"}
+    ["which"] {os-family = "fedora"}
+    ["which"] {os-distribution = "ol"}
+    ["which"] {os-family = "suse" | os-family = "opensuse"}
+    ["debianutils"] {os-family = "debian"}
+    ["debianutils"] {os-family = "ubuntu"}
+    ["which"] {os-distribution = "nixos"}
+    ["which"] {os-family = "arch"}
+    ["which"] {os-family = "altlinux"}
+  ]
+}
+package "dune" {
+  opam-version: "2.0"
+  version: "3.25.0"
+  synopsis: "Fast, portable, and opinionated build system"
+  description: """\
+Dune is a build system that was designed to simplify the release of
+Jane Street packages. It reads metadata from "dune" files following a
+very simple s-expression syntax.
+
+Dune is fast, has very low-overhead, and supports parallel builds on
+all platforms. It has no system dependencies; all you need to build
+dune or packages using dune is OCaml. You don't need make or bash
+as long as the packages themselves don't use bash explicitly.
+
+Dune is composable; supporting multi-package development by simply
+dropping multiple repositories into the same directory.
+
+Dune also supports multi-context builds, such as building against
+several opam roots/switches simultaneously. This helps maintaining
+packages across several versions of OCaml and gives cross-compilation
+for free."""
+  maintainer: "Jane Street Group, LLC <opensource@janestreet.com>"
+  authors: "Jane Street Group, LLC <opensource@janestreet.com>"
+  license: "MIT"
+  homepage: "https://github.com/ocaml/dune"
+  doc: "https://dune.readthedocs.io/"
+  bug-reports: "https://github.com/ocaml/dune/issues"
+  depends: [
+    ("ocaml" {>= "4.14"} |
+     ("ocaml" {>= "4.02" & < "4.14~~"} & "ocamlfind-secondary" &
+      "ocaml-secondary-compiler" {>= "4.14"}))
+    "base-unix"
+    "base-threads"
+    "lwt" {with-dev-setup & os != "win32"}
+    "cinaps" {with-dev-setup}
+    "csexp" {with-dev-setup & >= "1.3.0"}
+    "js_of_ocaml" {with-dev-setup & >= "6.4" & os != "win32"}
+    "js_of_ocaml-compiler" {with-dev-setup & >= "6.4" & os != "win32"}
+    "mdx" {with-dev-setup & >= "2.3.0" & os != "win32"}
+    "menhir" {with-dev-setup & os != "win32"}
+    "ocamlfind" {with-dev-setup & os != "win32"}
+    "odoc" {with-dev-setup & >= "3.2.0" & os != "win32"}
+    "ppx_expect" {with-dev-setup & >= "v0.17" & os != "win32"}
+    "ppx_optcomp" {with-dev-setup}
+    "spawn" {with-dev-setup}
+    "ppx_inline_test" {with-dev-setup & os != "win32"}
+    "ppxlib" {with-dev-setup & >= "0.37.0" & os != "win32"}
+    "ctypes" {with-dev-setup & os != "win32"}
+    "utop" {with-dev-setup & >= "2.6.0" & os != "win32"}
+    "melange" {with-dev-setup & >= "7.0.0" & os != "win32"}
+    "conf-git-daemon" {with-test}
+  ]
+  conflicts: [
+    "merlin" {< "3.4.0"}
+    "ocaml-lsp-server" {< "1.3.0"}
+    "dune-configurator" {< "2.3.0"}
+    "odoc" {< "2.0.1"}
+    "dune-release" {< "2.0.0"}
+    "js_of_ocaml-compiler" {< "3.6.0"}
+    "jbuilder" {= "transition"}
+  ]
+  build: [
+    ["ocaml" "boot/bootstrap.ml" "-j" jobs]
+    [
+      "./_boot/dune.exe"
+      "build"
+      "dune.install"
+      "--release"
+      "--profile"
+      "dune-bootstrap"
+      "-j"
+      jobs
+    ]
+  ]
+  dev-repo: "git+https://github.com/ocaml/dune.git"
+  url {
+    src:
+      "https://github.com/ocaml/dune/releases/download/3.25.0/dune-3.25.0.tbz"
+    checksum: [
+      "sha256=1d706779fa8405769a1ae667e4baaf4220ed87ec9d8be9d4fea0cf75bd79013b"
+      "sha512=5a03cac721d558b75d68888be0fab149bff7dd3e21a42ea7ac127e44d82b1d6b0454eb4fc9d2395815c5faecd66d4b553e6226508b788bd5a60530b457ecbd19"
+    ]
+  }
+  x-commit-hash: "b845053f93d094f89c2ca933f960d853e3588e52"
+  x-maintenance-intent: ["(latest)"]
+}
+package "ocaml" {
+  opam-version: "2.0"
+  version: "5.4.0"
+  synopsis: "The OCaml compiler (virtual package)"
+  description: """\
+This package requires a matching implementation of OCaml,
+and polls it to initialise specific variables like `ocaml:native-dynlink`"""
+  maintainer: "David Allsopp <dra27@dra27.uk>"
+  authors: [
+    "Xavier Leroy"
+    "Damien Doligez"
+    "Alain Frisch"
+    "Jacques Garrigue"
+    "Didier Rémy"
+    "KC Sivaramakrishnan"
+    "Jérôme Vouillon"
+  ]
+  license: "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+  homepage: "https://ocaml.org"
+  bug-reports: "https://github.com/ocaml/opam-repository/issues"
+  depends: [
+    "ocaml-config" {>= "3"}
+    "ocaml-base-compiler" {>= "5.4.0~" & < "5.4.1~"} |
+    "ocaml-variants" {>= "5.4.0~" & < "5.4.1~"} |
+    "ocaml-system" {>= "5.4.0~" & < "5.4.1~"} |
+    "dkml-base-compiler" {>= "5.4.0~" & < "5.4.1~"}
+    ("ocaml-env-mingw64" {os = "win32"} | "ocaml-env-mingw32" {os = "win32"} |
+     "ocaml-env-msvc64" {os = "win32"} |
+     "ocaml-env-msvc32" {os = "win32"})
+  ]
+  flags: conf
+  setenv: [
+    [OCAMLTOP_INCLUDE_PATH += "%{toplevel}%"]
+    [CAML_LD_LIBRARY_PATH = "%{_:stubsdir}%"]
+    [CAML_LD_LIBRARY_PATH += "%{lib}%/stublibs"]
+    [OCAML_TOPLEVEL_PATH = "%{toplevel}%"]
+  ]
+  build: [
+    "ocaml" "%{ocaml-config:share}%/gen_ocaml_config.ml" _:version _:name
+  ]
+  build-env: [
+    [CAML_LD_LIBRARY_PATH = ""]
+    [LSAN_OPTIONS = "detect_leaks=0,exitcode=0"]
+    [ASAN_OPTIONS = "detect_leaks=0,exitcode=0"]
+  ]
+  x-env-path-rewrite: [
+    [CAML_LD_LIBRARY_PATH (";" {os = "win32"} ":" {os != "win32"}) "target"]
+    [OCAMLTOP_INCLUDE_PATH (";" {os = "win32"} ":" {os != "win32"}) "target"]
+  ]
+  x-revision: "5"
+}
+package "ocaml-config" {
+  opam-version: "2.0"
+  version: "3"
+  synopsis: "OCaml Switch Configuration"
+  description:
+    "This package is used by the OCaml package to set-up its variables."
+  maintainer: "David Allsopp <david@tarides.com>"
+  authors: [
+    "Louis Gesbert <louis.gesbert@ocamlpro.com>"
+    "David Allsopp <david.allsopp@metastack.com>"
+  ]
+  license: "ISC"
+  homepage: "https://opam.ocaml.org/"
+  bug-reports: "https://github.com/ocaml/opam/issues"
+  depends: [
+    "ocaml-base-compiler" {>= "5.0.0~" | os = "win32"} |
+    "ocaml-variants" {>= "5.0.0~" | os = "win32"} |
+    "ocaml-system" {>= "5.0.0~" | os = "win32"} |
+    "dkml-base-compiler" {>= "4.12.0~"}
+  ]
+  substs: "gen_ocaml_config.ml"
+  extra-source "gen_ocaml_config.ml.in" {
+    src:
+      "https://raw.githubusercontent.com/ocaml/ocaml/66f33f6e08857f3c3cb53fc1759fbad6860c59bd/tools/opam/gen_ocaml_config.ml.in"
+    checksum: [
+      "sha256=a9ad8d84a08961159653a978db92d10f694510182b206cacb96d5c9f63b5121e"
+      "md5=c0a50fb1f6ffe7a48bf8600e83ae6d38"
+    ]
+  }
+  extra-source "ocaml-config.install" {
+    src:
+      "https://raw.githubusercontent.com/ocaml/ocaml/363fb9f5a2fb87dbd5f8cc579af87dd04e14343b/tools/opam/ocaml-config.install"
+    checksum: [
+      "sha256=6e4fd93f4cce6bad0ed3c08afd0248dbe7d7817109281de6294e5b5ef5597051"
+      "md5=8e50c5e2517d3463b3aad649748cafd7"
+    ]
+  }
+}
+package "ocaml-options-vanilla" {
+  opam-version: "2.0"
+  version: "1"
+  synopsis: "Ensure that OCaml is compiled with no special options enabled"
+  maintainer: "David Allsopp <david@tarides.com>"
+  authors: ["David Allsopp" "Louis Gesbert"]
+  license: "CC0-1.0+"
+  homepage: "https://opam.ocaml.org"
+  bug-reports: "https://github.com/ocaml/opam-repository/issues"
+  depends: [
+    "ocaml-base-compiler" {post} | "ocaml-system" {post} |
+    "ocaml-variants" {post & >= "4.12.0~"}
+  ]
+  conflicts: [
+    "ocaml-option-32bit"
+    "ocaml-option-afl"
+    "ocaml-option-bytecode-only"
+      {arch = "arm64" | (arch = "x86_64" & os != "win32")}
+    "ocaml-option-default-unsafe-string"
+    "ocaml-option-flambda"
+    "ocaml-option-fp"
+    "ocaml-option-musl"
+    "ocaml-option-no-flat-float-array"
+    "ocaml-option-no-compression" {os != "win32"}
+    "ocaml-option-spacetime"
+    "ocaml-option-static"
+    "ocaml-option-nnp"
+    "ocaml-option-nnpchecker"
+    "ocaml-option-address-sanitizer"
+    "ocaml-option-leak-sanitizer"
+    "ocaml-option-tsan"
+    "ocaml-option-mingw"
+  ]
+  flags: compiler
+}
+package "ocaml-variants" {
+  opam-version: "2.0"
+  version: "5.4.0+ox"
+  synopsis: "OxCaml releases branched from OCaml 5.4"
+  maintainer: "Jane Street <opensource-contacts@janestreet.com>"
+  authors: "Xavier Leroy and many contributors"
+  license: "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/oxcaml/issues"
+  depends: ["oxcaml-compiler"]
+  conflict-class: "ocaml-core-compiler"
+  flags: compiler
+  dev-repo: "git+https://github.com/oxcaml/oxcaml.git#main"
+}
+package "oxcaml" {
+  opam-version: "2.0"
+  version: "latest"
+  synopsis: "OxCaml current/bleeding-edge release"
+  maintainer: "Jane Street <opensource-contacts@janestreet.com>"
+  authors: "Xavier Leroy and many contributors"
+  license: "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/oxcaml/issues"
+  depends: [
+    "oxcaml-compiler" {>= "5.4.0-ox9~" & < "5.4.0-ox10~"}
+  ]
+  install: [
+    "sh"
+    "./write-config.sh"
+    name
+    "-v"
+    "release:string"
+    oxcaml-compiler:release
+    "-v"
+    "commit:string"
+    oxcaml-compiler:commit
+  ]
+  dev-repo: "git+https://github.com/oxcaml/oxcaml.git#main"
+  extra-source "write-config.sh" {
+    src:
+      "https://raw.githubusercontent.com/dra27/mingw-w64-shims/refs/tags/1.0.1/write-config.sh"
+    checksum: [
+      "sha256=b6cc5f98c2cfc23a7bc7774038621a2e7e7b94ed3d3080db40bc455a2575fc7a"
+      "sha512=00c4e7c605e46c8fb4d24c40da0a9317e31e3ec723a7aac59546b1cfb180024cc76dbd27c2aca8d223047ad4b0a4bcd047443fc64a6e218a21931aaa672c3e71"
+    ]
+  }
+}
+package "oxcaml-alcotest" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched alcotest (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-backoff" {post} | "oxcaml-backoff-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-alcotest-patches" "alcotest"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-angstrom" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched angstrom (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-faraday" {post} | "oxcaml-faraday-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-angstrom-patches"
+    "angstrom"
+    "oxcaml-compiler" {< "5.4.0-ox1"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-backoff" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched backoff (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-base64" {post} | "oxcaml-base64-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-backoff-patches" "backoff"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-base64" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched base64 (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-bigstringaf" {post} | "oxcaml-bigstringaf-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-base64-patches" "base64"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-bigstringaf" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched bigstringaf (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-chrome-trace" {post} | "oxcaml-chrome-trace-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-bigstringaf-patches" "bigstringaf"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-chrome-trace" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched chrome-trace (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ctypes" {post} | "oxcaml-ctypes-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-chrome-trace-patches"
+    "chrome-trace" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-cmarkit" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched cmarkit (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-extlib" {post} | "oxcaml-extlib-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-cmarkit-patches"
+    "cmarkit"
+    "oxcaml-compiler" {< "5.2.0minus31"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-compiler" {
+  opam-version: "2.0"
+  version: "5.4.0-ox9"
+  synopsis: "OxCaml"
+  maintainer: "Jane Street <opensource-contacts@janestreet.com>"
+  authors: "Xavier Leroy and many contributors"
+  license: "LGPL-2.1-or-later WITH OCaml-LGPL-linking-exception"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/oxcaml/issues"
+  depends: [
+    "conf-autoconf" {build}
+    "conf-which" {build}
+    "conf-rsync" {build}
+    "ocaml-variants" {= "5.4.0+ox" & post}
+    "oxcaml" {post}
+    "base-unix" {post}
+    "base-bigarray" {post}
+    "base-threads" {post}
+    "base-domains" {post}
+    "base-nnp" {post}
+    "ocaml-options-vanilla" {post}
+    "oxcaml-patch-guards" {post}
+  ]
+  conflicts: [
+    "sexplib0" {< "v0.18~"}
+    "base" {< "v0.18~"}
+    "odoc" {< "3.2.0"}
+    "jingoo" {< "1.3"}
+    "mdx" {>= "2.7.0"}
+  ]
+  setenv: CAML_LD_LIBRARY_PATH = "%{lib}%/stublibs"
+  build: [
+    [
+      "sh"
+      "-c"
+      "echo '(dirs (:standard \\ init_deps dune-3.23.1 menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa ocaml-5.4.0))' >> dune"
+    ]
+    ["tar" "-xf" "init-compiler.tar.gz"]
+    ["tar" "-xf" "init-dune.tbz"]
+    ["tar" "-xf" "init-menhir.tar.gz"]
+    [
+      "sh"
+      "-exc"
+      "cd ocaml-5.4.0 && ./configure --prefix %{build}%/init_deps --disable-ocamldoc"
+    ] {os != "openbsd" & os != "macos"}
+    [
+      "sh"
+      "-exc"
+      "cd ocaml-5.4.0 && ./configure --prefix %{build}%/init_deps --disable-ocamldoc CC=cc ASPP='cc -c'"
+    ] {os = "openbsd" | os = "macos"}
+    ["sh" "-exc" "make -C ocaml-5.4.0 -j%{jobs}%"]
+    ["sh" "-exc" "make -C ocaml-5.4.0 install"]
+    [
+      "sh"
+      "-exc"
+      "cd dune-3.23.1; PATH=%{build}%/init_deps/bin/:$PATH ocaml boot/bootstrap.ml -j %{jobs}%"
+    ]
+    [
+      "sh"
+      "-exc"
+      "cd dune-3.23.1; PATH=%{build}%/init_deps/bin/:$PATH ./_boot/dune.exe build dune.install --release --profile dune-bootstrap -j %{jobs}%"
+    ]
+    [
+      "sh"
+      "-exc"
+      "cd dune-3.23.1; PATH=%{build}%/init_deps/bin/:$PATH ./_boot/dune.exe install --root %{build}%/dune-3.23.1 --prefix %{build}%/init_deps/ dune"
+    ]
+    [
+      "sh"
+      "-exc"
+      "cd menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa; PATH=%{build}%/init_deps/bin/:$PATH %{build}%/init_deps/bin/dune build --profile release --root %{build}%/menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa @install -j %{jobs}%"
+    ]
+    [
+      "sh"
+      "-exc"
+      "cd menhir-20231231-d3d815e4f554da68b8c247241c8f8678926eecaa; PATH=%{build}%/init_deps/bin/:$PATH %{build}%/init_deps/bin/dune install --prefix %{build}%/init_deps/ -p menhirLib,menhir -j %{jobs}%"
+    ]
+    ["sh" "-exc" "autoconf || autoconf27"]
+    [
+      "sh"
+      "-exc"
+      "PATH=%{build}%/init_deps/bin/:$PATH ./configure --enable-middle-end=flambda2 --enable-runtime5 --enable-stack-checks --enable-poll-insertion --enable-multidomain --disable-warn-error '--prefix=%{prefix}%' '--with-dune=%{build}%/init_deps/bin/dune'"
+    ]
+    [
+      "sh"
+      "-exc"
+      "unset INSIDE_DUNE; PATH=%{build}%/init_deps/bin/:$PATH make -j%{jobs}%"
+    ]
+    [
+      "sh"
+      "./write-config.sh"
+      name
+      "-v"
+      "release:string"
+      "5.4.0-ox9"
+      "-v"
+      "commit:string"
+      "c4aac9393f6763c9697206a972e112eb89bcc244"
+    ]
+  ]
+  install: ["sh" "-exc" "PATH=%{build}%/init_deps/bin/:$PATH make install"]
+  dev-repo: "git+https://github.com/oxcaml/oxcaml.git#main"
+  url {
+    src:
+      "https://github.com/oxcaml/oxcaml/archive/refs/tags/5.4.0-ox9.tar.gz"
+    checksum:
+      "sha256=051aebee65ee2182aaec8b1911a5d6485df0688a8e982ecd6e87280c2092ad3c"
+  }
+  extra-source "init-compiler.tar.gz" {
+    src: "https://github.com/ocaml/ocaml/archive/5.4.0.tar.gz"
+    checksum:
+      "sha256=4ab55ac30d247e20f35df20a9f7596e5eb5f92fbbd0f8e3e54838bbc3edf931e"
+  }
+  extra-source "init-dune.tbz" {
+    src:
+      "https://github.com/ocaml/dune/releases/download/3.23.1/dune-3.23.1.tbz"
+    checksum:
+      "sha256=93b4e7157f6ba8feb61cfc5f86008efd2c59037ba78a017d92b4abf30632348f"
+  }
+  extra-source "init-menhir.tar.gz" {
+    src:
+      "https://gitlab.inria.fr/fpottier/menhir/-/archive/20231231/archive.tar.gz"
+    checksum: [
+      "md5=799748bc3b7a542798a85956c7863865"
+      "sha512=620ff3443143535e03ac98c5e8ee2ddf9ba48f8cfe441302118def1da3e03ffac7f48d4d4cb129766b625ecad0fb341da1baa0169dee8b6d07a5b0bbb735cf2f"
+    ]
+  }
+  extra-source "write-config.sh" {
+    src:
+      "https://raw.githubusercontent.com/dra27/mingw-w64-shims/refs/tags/1.0.1/write-config.sh"
+    checksum: [
+      "sha256=b6cc5f98c2cfc23a7bc7774038621a2e7e7b94ed3d3080db40bc455a2575fc7a"
+      "sha512=00c4e7c605e46c8fb4d24c40da0a9317e31e3ec723a7aac59546b1cfb180024cc76dbd27c2aca8d223047ad4b0a4bcd047443fc64a6e218a21931aaa672c3e71"
+    ]
+  }
+}
+package "oxcaml-ctypes" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ctypes (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ctypes-foreign" {post} | "oxcaml-ctypes-foreign-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ctypes-patches" "ctypes"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ctypes-foreign" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ctypes-foreign (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-digestif" {post} | "oxcaml-digestif-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ctypes-foreign-patches" "ctypes-foreign"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-digestif" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched digestif (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dot-merlin-reader" {post} |
+     "oxcaml-dot-merlin-reader-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-digestif-patches" "digestif"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dot-merlin-reader" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dot-merlin-reader (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune" {post} | "oxcaml-dune-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-dot-merlin-reader-patches" "dot-merlin-reader"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-action-plugin" {post} |
+     "oxcaml-dune-action-plugin-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-patches"
+    "dune" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-action-plugin" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-action-plugin (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-build-info" {post} |
+     "oxcaml-dune-build-info-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-action-plugin-patches"
+    "dune-action-plugin" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-build-info" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-build-info (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-configurator" {post} |
+     "oxcaml-dune-configurator-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-build-info-patches"
+    "dune-build-info" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-configurator" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-configurator (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-glob" {post} | "oxcaml-dune-glob-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-configurator-patches"
+    "dune-configurator" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-glob" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-glob (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-private-libs" {post} |
+     "oxcaml-dune-private-libs-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-glob-patches"
+    "dune-glob" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-private-libs" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-private-libs (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-rpc" {post} | "oxcaml-dune-rpc-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-private-libs-patches"
+    "dune-private-libs" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-rpc" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-rpc (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-rpc-lwt" {post} | "oxcaml-dune-rpc-lwt-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-rpc-patches"
+    "dune-rpc" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-rpc-lwt" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-rpc-lwt (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dune-site" {post} | "oxcaml-dune-site-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-rpc-lwt-patches"
+    "dune-rpc-lwt" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dune-site" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dune-site (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-dyn" {post} | "oxcaml-dyn-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dune-site-patches"
+    "dune-site" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-dyn" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched dyn (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-eio" {post} | "oxcaml-eio-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-dyn-patches"
+    "dyn" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-eio" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched eio (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-eio_linux" {post} | "oxcaml-eio_linux-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-eio-patches"
+    "eio" {< "1.4"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-eio_linux" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched eio_linux (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-eio_main" {post} | "oxcaml-eio_main-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-eio_linux-patches"
+    "eio_linux" {< "1.4"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-eio_main" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched eio_main (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-eio_posix" {post} | "oxcaml-eio_posix-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-eio_main-patches"
+    "eio_main" {< "1.4"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-eio_posix" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched eio_posix (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-fs-io" {post} | "oxcaml-fs-io-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-eio_posix-patches"
+    "eio_posix" {< "1.4"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-extlib" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched extlib (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-omd" {post} | "oxcaml-omd-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-extlib-patches"
+    "extlib"
+    "oxcaml-compiler" {< "5.2.0minus31"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-faraday" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched faraday (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-cmarkit" {post} | "oxcaml-cmarkit-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-faraday-patches"
+    "faraday"
+    "oxcaml-compiler" {< "5.4.0-ox1"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-fs-io" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched fs-io (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-gen_js_api" {post} | "oxcaml-gen_js_api-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-fs-io-patches"
+    "fs-io" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-gen_js_api" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched gen_js_api (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-js_of_ocaml" {post} | "oxcaml-js_of_ocaml-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-gen_js_api-patches" "gen_js_api"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-js_of_ocaml" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched js_of_ocaml (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-js_of_ocaml-compiler" {post} |
+     "oxcaml-js_of_ocaml-compiler-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-js_of_ocaml-patches" "js_of_ocaml"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-js_of_ocaml-compiler" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched js_of_ocaml-compiler (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-js_of_ocaml-ppx" {post} |
+     "oxcaml-js_of_ocaml-ppx-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-js_of_ocaml-compiler-patches" "js_of_ocaml-compiler"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-js_of_ocaml-ppx" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched js_of_ocaml-ppx (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-js_of_ocaml-runtime" {post} |
+     "oxcaml-js_of_ocaml-runtime-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-js_of_ocaml-ppx-patches" "js_of_ocaml-ppx"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-js_of_ocaml-runtime" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched js_of_ocaml-runtime (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-js_of_ocaml-toplevel" {post} |
+     "oxcaml-js_of_ocaml-toplevel-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-js_of_ocaml-runtime-patches" "js_of_ocaml-runtime"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-js_of_ocaml-toplevel" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched js_of_ocaml-toplevel (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-jsonrpc" {post} | "oxcaml-jsonrpc-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-js_of_ocaml-toplevel-patches" "js_of_ocaml-toplevel"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-jsonrpc" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched jsonrpc (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-lsp" {post} | "oxcaml-lsp-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-jsonrpc-patches" "jsonrpc"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-lsp" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched lsp (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-lwt" {post} | "oxcaml-lwt-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-lsp-patches" "lsp"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-lwt" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched lwt (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-lwt_direct" {post} | "oxcaml-lwt_direct-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-lwt-patches" "lwt"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-lwt_direct" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched lwt_direct (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-lwt_ppx" {post} | "oxcaml-lwt_ppx-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-lwt_direct-patches" "lwt_direct"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-lwt_ppx" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched lwt_ppx (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-lwt_runtime_events" {post} |
+     "oxcaml-lwt_runtime_events-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-lwt_ppx-patches" "lwt_ppx"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-lwt_runtime_events" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched lwt_runtime_events (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-mdx" {post} | "oxcaml-mdx-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-lwt_runtime_events-patches" "lwt_runtime_events"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-mdx" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched mdx (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-merlin" {post} | "oxcaml-merlin-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-mdx-patches"
+    "mdx" {< "2.6.0"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-merlin" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched merlin (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-merlin-lib" {post} | "oxcaml-merlin-lib-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-merlin-patches" "merlin"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-merlin-lib" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched merlin-lib (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-notty-community" {post} |
+     "oxcaml-notty-community-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-merlin-lib-patches" "merlin-lib"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-notty-community" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched notty-community (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocaml-compiler-libs" {post} |
+     "oxcaml-ocaml-compiler-libs-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-notty-community-patches" "notty-community"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocaml-compiler-libs" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocaml-compiler-libs (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocaml-index" {post} | "oxcaml-ocaml-index-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocaml-compiler-libs-patches" "ocaml-compiler-libs"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocaml-index" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocaml-index (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocaml-lsp-server" {post} |
+     "oxcaml-ocaml-lsp-server-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocaml-index-patches" "ocaml-index"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocaml-lsp-server" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocaml-lsp-server (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocamlbuild" {post} | "oxcaml-ocamlbuild-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocaml-lsp-server-patches" "ocaml-lsp-server"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocamlbuild" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocamlbuild (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocamlc-loc" {post} | "oxcaml-ocamlc-loc-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocamlbuild-patches" "ocamlbuild"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocamlc-loc" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocamlc-loc (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocamlfind" {post} | "oxcaml-ocamlfind-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-ocamlc-loc-patches"
+    "ocamlc-loc" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocamlfind" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocamlfind (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocamlformat" {post} | "oxcaml-ocamlformat-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocamlfind-patches" "ocamlfind"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocamlformat" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocamlformat (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ocamlformat-lib" {post} |
+     "oxcaml-ocamlformat-lib-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocamlformat-patches" "ocamlformat"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ocamlformat-lib" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ocamlformat-lib (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-odoc" {post} | "oxcaml-odoc-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ocamlformat-lib-patches" "ocamlformat-lib"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-odoc" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched odoc (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ojs" {post} | "oxcaml-ojs-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-odoc-patches" "odoc"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ojs" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ojs (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-opam-core" {post} | "oxcaml-opam-core-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ojs-patches" "ojs"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-omd" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched omd (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-yojson" {post} | "oxcaml-yojson-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-omd-patches"
+    "omd"
+    "oxcaml-compiler" {< "5.2.0minus31"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-opam-core" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched opam-core (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-opam-format" {post} | "oxcaml-opam-format-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-opam-core-patches" "opam-core"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-opam-format" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched opam-format (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ordering" {post} | "oxcaml-ordering-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-opam-format-patches" "opam-format"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ordering" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ordering (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-otoml" {post} | "oxcaml-otoml-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-ordering-patches"
+    "ordering" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-otoml" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched otoml (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ppx_deriving" {post} | "oxcaml-ppx_deriving-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-otoml-patches" "otoml"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-patch-guards" {
+  opam-version: "2.0"
+  version: "ox"
+  synopsis: "OxCaml patched upstream packages"
+  description: """\
+oxcaml-patch-guards and the associated oxcaml-* packages ensure that when a
+non-Jane Street package in opam-repository has to be patched to work with OxCaml
+that only those patched versions can be used in a switch with OxCaml."""
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    "oxcaml-angstrom" {post} | "oxcaml-angstrom-patches" {post} |
+    "oxcaml-cmarkit" {post} & "oxcaml-compiler" {post & < "5.4.0-ox1"} |
+    "oxcaml-cmarkit-patches" {post} &
+    "oxcaml-compiler" {post & < "5.4.0-ox1"} |
+    "oxcaml-alcotest" {post} & "oxcaml-compiler" {post & < "5.2.0minus31"} |
+    "oxcaml-alcotest-patches" {post} &
+    "oxcaml-compiler" {post & < "5.2.0minus31"}
+  ]
+}
+package "oxcaml-ppx_deriving" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ppx_deriving (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ppxlib" {post} | "oxcaml-ppxlib-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ppx_deriving-patches" "ppx_deriving"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ppxlib" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ppxlib (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-ppxlib_ast" {post} | "oxcaml-ppxlib_ast-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ppxlib-patches" "ppxlib"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-ppxlib_ast" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched ppxlib_ast (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-re" {post} | "oxcaml-re-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-ppxlib_ast-patches" "ppxlib_ast"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-re" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched re (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-sedlex" {post} | "oxcaml-sedlex-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-re-patches" "re"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-sedlex" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched sedlex (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-sherlodoc" {post} | "oxcaml-sherlodoc-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-sedlex-patches" "sedlex"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-sherlodoc" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched sherlodoc (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-spawn" {post} | "oxcaml-spawn-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-sherlodoc-patches" "sherlodoc"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-spawn" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched spawn (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-stdune" {post} | "oxcaml-stdune-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-spawn-patches" "spawn"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-stdune" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched stdune (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-top-closure" {post} | "oxcaml-top-closure-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-stdune-patches"
+    "stdune" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-top-closure" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched top-closure (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-topkg" {post} | "oxcaml-topkg-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-top-closure-patches"
+    "top-closure" {< "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-topkg" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched topkg (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-utop" {post} | "oxcaml-utop-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-topkg-patches" "topkg"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-utop" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched utop (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-uutf" {post} | "oxcaml-uutf-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-utop-patches" "utop"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-uutf" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched uutf (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-wasm_of_ocaml-compiler" {post} |
+     "oxcaml-wasm_of_ocaml-compiler-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-uutf-patches" "uutf"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-wasm_of_ocaml-compiler" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched wasm_of_ocaml-compiler (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-xdg" {post} | "oxcaml-xdg-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-wasm_of_ocaml-compiler-patches" "wasm_of_ocaml-compiler"
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-xdg" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched xdg (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-zarith" {post} | "oxcaml-zarith-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-xdg-patches"
+    "xdg" {>= "3.21.0" & < "3.24.2"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-yojson" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched yojson (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    ("oxcaml-alcotest" {post} | "oxcaml-alcotest-patches" {post})
+    "oxcaml" {post}
+  ]
+  conflicts: [
+    "oxcaml-yojson-patches"
+    "yojson"
+    "oxcaml-compiler" {< "5.2.0minus31"}
+  ]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}
+package "oxcaml-zarith" {
+  opam-version: "2.0"
+  version: "guard"
+  synopsis: "OxCaml patched zarith (not installed)"
+  description: "OxCaml meta-package indicating this package is not installed"
+  maintainer: "David Allsopp <dallsopp@janestreet.com>"
+  authors: "David Allsopp"
+  license: "CC0-1.0+"
+  homepage: "https://oxcaml.org"
+  bug-reports: "https://github.com/oxcaml/opam-repository/issues"
+  depends: [
+    "oxcaml" {post}
+  ]
+  conflicts: ["oxcaml-zarith-patches" "zarith"]
+  messages:
+    "WARNING! An older version of OxCaml is being installed"
+      {oxcaml:version = "archived"}
+}

@@ -1,0 +1,261 @@
+5.4.0
+version: 5.4.0
+standard_library_default: /home/justin/.opam/5.4.0/lib/ocaml
+standard_library: /home/justin/.opam/5.4.0/lib/ocaml
+ccomp_type: cc
+c_compiler: gcc
+bytecode_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+ocamlc_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+bytecode_cppflags:  -D_FILE_OFFSET_BITS=64
+ocamlc_cppflags:  -D_FILE_OFFSET_BITS=64
+native_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+ocamlopt_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+native_cppflags:  -D_FILE_OFFSET_BITS=64
+ocamlopt_cppflags:  -D_FILE_OFFSET_BITS=64
+bytecomp_c_compiler: gcc -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread   -D_FILE_OFFSET_BITS=64
+native_c_compiler: gcc -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread   -D_FILE_OFFSET_BITS=64
+bytecomp_c_libraries: -lzstd   -lm  -lpthread
+native_c_libraries:  -lm  -lpthread
+compression_c_libraries: -lzstd
+native_ldflags:
+native_pack_linker: ld -r -o
+native_compiler: true
+architecture: amd64
+model: default
+int_size: 63
+word_size: 64
+system: linux
+asm: as
+asm_cfi_supported: true
+asm_size_type_directives: true
+with_frame_pointers: false
+with_nonexecstack_note: true
+ext_exe:
+ext_obj: .o
+ext_asm: .s
+ext_lib: .a
+ext_dll: .so
+os_type: Unix
+default_executable_name: a.out
+systhread_supported: true
+host: x86_64-pc-linux-gnu
+target: x86_64-pc-linux-gnu
+flambda: false
+safe_string: true
+default_safe_string: true
+flat_float_array: true
+align_double: false
+align_int64: false
+function_sections: true
+afl_instrument: false
+tsan: false
+windows_unicode: false
+supports_shared_libraries: true
+native_dynlink: true
+naked_pointers: false
+with_codegen_invariants: true
+exec_magic_number: Caml1999X036
+cmi_magic_number: Caml1999I036
+cmo_magic_number: Caml1999O036
+cma_magic_number: Caml1999A036
+cmx_magic_number: Caml1999Y036
+cmxa_magic_number: Caml1999Z036
+ast_impl_magic_number: Caml1999M036
+ast_intf_magic_number: Caml1999N036
+cmxs_magic_number: Caml1999D036
+cmt_magic_number: Caml1999T036
+linear_magic_number: Caml1999L036
+
+base-bigarray         base
+base-domains          base
+base-effects          base
+base-nnp              base
+base-threads          base
+base-unix             base
+dune                  3.25.0
+ocaml                 5.4.0
+ocaml-base-compiler   5.4.0
+ocaml-compiler        5.4.0
+ocaml-config          3
+ocaml-options-vanilla 1
+
+word size 64, minor heap 262144, space overhead 120, verbose 0
+5.4.0+ox
+version: 5.4.0+ox
+standard_library_default: /home/justin/.opam/5.4.0+ox/lib/ocaml
+standard_library: /home/justin/.opam/5.4.0+ox/lib/ocaml
+ccomp_type: cc
+c_compiler: gcc
+bytecode_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+ocamlc_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+bytecode_cppflags:  -D_FILE_OFFSET_BITS=64
+ocamlc_cppflags:  -D_FILE_OFFSET_BITS=64
+native_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+ocamlopt_cflags: -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread
+native_cppflags:  -D_FILE_OFFSET_BITS=64
+ocamlopt_cppflags:  -D_FILE_OFFSET_BITS=64
+bytecomp_c_compiler: gcc -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread   -D_FILE_OFFSET_BITS=64
+native_c_compiler: gcc -O2 -fno-strict-aliasing -fwrapv -fPIC  -pthread   -D_FILE_OFFSET_BITS=64
+bytecomp_c_libraries:   -lm  -lpthread
+native_c_libraries:  -lm  -lpthread
+compression_c_libraries:
+native_ldflags:
+native_pack_linker: ld -r -o
+native_compiler: true
+architecture: amd64
+model: default
+int_size: 63
+word_size: 64
+system: linux
+asm: as
+asm_cfi_supported: true
+asm_size_type_directives: true
+with_frame_pointers: false
+with_address_sanitizer: false
+with_cpp_mangling: false
+with_nonexecstack_note: true
+name_mangling_scheme: flat
+ext_exe:
+ext_obj: .o
+ext_asm: .s
+ext_lib: .a
+ext_dll: .so
+os_type: Unix
+default_executable_name: a.out
+systhread_supported: true
+host: x86_64-pc-linux-gnu
+target: x86_64-pc-linux-gnu
+flambda: false
+flambda2: true
+safe_string: true
+default_safe_string: true
+flat_float_array: true
+align_double: false
+align_int64: false
+function_sections: true
+afl_instrument: false
+tsan: false
+windows_unicode: false
+supports_shared_libraries: true
+native_dynlink: true
+naked_pointers: false
+parameterised_modules: true
+with_codegen_invariants: true
+exec_magic_number: Caml1999X586
+cmi_magic_number: Caml1999I586
+cmo_magic_number: Caml1999O586
+cma_magic_number: Caml1999A586
+cmx_magic_number: Caml1999Y586
+cmxa_magic_number: Caml1999Z586
+ast_impl_magic_number: Caml1999M586
+ast_intf_magic_number: Caml1999N586
+cmxs_magic_number: Caml1999D586
+cmt_magic_number: Caml1999T586
+cms_magic_number: Caml1999S586
+cmj_magic_number: Caml1999J586
+cmja_magic_number: Caml1999K586
+linear_magic_number: Caml1999L586
+flambda_backend: true
+probes: true
+stack_allocation: true
+runtime5: true
+no_stack_checks: false
+multidomain: true
+poll_insertion: true
+ox: true
+oxcaml_dwarf: false
+objcopy: /usr/bin/llvm-objcopy
+
+base-bigarray                 base
+base-domains                  base
+base-nnp                      base
+base-threads                  base
+base-unix                     base
+conf-autoconf                 1
+conf-rsync                    1
+conf-which                    1
+dune                          3.25.0
+ocaml                         5.4.0
+ocaml-config                  3
+ocaml-options-vanilla         1
+ocaml-variants                5.4.0+ox
+oxcaml                        latest
+oxcaml-alcotest               guard
+oxcaml-angstrom               guard
+oxcaml-backoff                guard
+oxcaml-base64                 guard
+oxcaml-bigstringaf            guard
+oxcaml-chrome-trace           guard
+oxcaml-cmarkit                guard
+oxcaml-compiler               5.4.0-ox9
+oxcaml-ctypes                 guard
+oxcaml-ctypes-foreign         guard
+oxcaml-digestif               guard
+oxcaml-dot-merlin-reader      guard
+oxcaml-dune                   guard
+oxcaml-dune-action-plugin     guard
+oxcaml-dune-build-info        guard
+oxcaml-dune-configurator      guard
+oxcaml-dune-glob              guard
+oxcaml-dune-private-libs      guard
+oxcaml-dune-rpc               guard
+oxcaml-dune-rpc-lwt           guard
+oxcaml-dune-site              guard
+oxcaml-dyn                    guard
+oxcaml-eio                    guard
+oxcaml-eio_linux              guard
+oxcaml-eio_main               guard
+oxcaml-eio_posix              guard
+oxcaml-extlib                 guard
+oxcaml-faraday                guard
+oxcaml-fs-io                  guard
+oxcaml-gen_js_api             guard
+oxcaml-js_of_ocaml            guard
+oxcaml-js_of_ocaml-compiler   guard
+oxcaml-js_of_ocaml-ppx        guard
+oxcaml-js_of_ocaml-runtime    guard
+oxcaml-js_of_ocaml-toplevel   guard
+oxcaml-jsonrpc                guard
+oxcaml-lsp                    guard
+oxcaml-lwt                    guard
+oxcaml-lwt_direct             guard
+oxcaml-lwt_ppx                guard
+oxcaml-lwt_runtime_events     guard
+oxcaml-mdx                    guard
+oxcaml-merlin                 guard
+oxcaml-merlin-lib             guard
+oxcaml-notty-community        guard
+oxcaml-ocaml-compiler-libs    guard
+oxcaml-ocaml-index            guard
+oxcaml-ocaml-lsp-server       guard
+oxcaml-ocamlbuild             guard
+oxcaml-ocamlc-loc             guard
+oxcaml-ocamlfind              guard
+oxcaml-ocamlformat            guard
+oxcaml-ocamlformat-lib        guard
+oxcaml-odoc                   guard
+oxcaml-ojs                    guard
+oxcaml-omd                    guard
+oxcaml-opam-core              guard
+oxcaml-opam-format            guard
+oxcaml-ordering               guard
+oxcaml-otoml                  guard
+oxcaml-patch-guards           ox
+oxcaml-ppx_deriving           guard
+oxcaml-ppxlib                 guard
+oxcaml-ppxlib_ast             guard
+oxcaml-re                     guard
+oxcaml-sedlex                 guard
+oxcaml-sherlodoc              guard
+oxcaml-spawn                  guard
+oxcaml-stdune                 guard
+oxcaml-top-closure            guard
+oxcaml-topkg                  guard
+oxcaml-utop                   guard
+oxcaml-uutf                   guard
+oxcaml-wasm_of_ocaml-compiler guard
+oxcaml-xdg                    guard
+oxcaml-yojson                 guard
+oxcaml-zarith                 guard
+
+word size 64, minor heap 1048576, space overhead 80, verbose 0

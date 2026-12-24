@@ -1,0 +1,100 @@
+# Experiment 11 — Keeping grid optimisations across OCaml interfaces
+
+[Plan](../../experiment-11-ocaml-oxcaml.md) · [Initial predictions](NOTES.md) · [Data](data)
+
+## 11.1 — Can both toolchains run the same service?
+
+Yes. We built the portable [grid](grid.ml) and [driver](driver.ml) unchanged
+with upstream OCaml 5.4.0 (A, classic backend) and OxCaml 5.4.0-ox9
+(B, Flambda 2). C denotes a source change on the OxCaml switch.
+The [build hashes](data/service-build.csv) match across A and B for
+each input source set. Each normal binary matched its own extra
+Cmm/assembly emission build byte for byte. We inspect the timed executable
+with objdump regardless. Default minor heaps differ fourfold (262,144
+vs 1,048,576 words), and space overhead is 120 vs 80. B/A includes
+the runtime, libraries and those defaults.
+
+[Probes](data/probes.csv) and [errors](data/diagnostics.txt) show that
+OxCaml accepts unboxed words and arrays, local and unique parameters
+and both allocation checks under the default extension settings.
+All eight deliberate mistakes failed there. Upstream accepts both
+allocation annotations even on a returning allocation. Upstream also
+supports packed Bigarray. A stack argument in tail position and an
+already aliased payload in a unique record failed on OxCaml, so test
+the actual caller and the payload separately.
+
+### Contract and checks
+
+Both variants copy incoming packets into six reusable slots and retain
+the first delivery with one copy of its bytes before refill. The occupied
+length controls decoding even when a slot shrinks. Pair reads two ranges
+directly. Material creates an ID array per interval. Both use the same
+structural error precedence, validate before writing, skip duplicate
+increments with fresh marks and specialise stride one. IDs are unsigned
+32-bit values in 63-bit ints. Saturation checks the all-ones word, and
+sums and digest wrap in 64 bits. The checkpoint variant transfers an
+existing initial grid through opaque identity as in Rust.
+
+Each of eight combinations passed [7,505 batches](data/service-tests.csv)
+including 14 structural errors and 17 complete Python traces from each
+producer. The Lean oracle covers the model. These are differential tests
+of the compiled implementations. Separate event builds matched validation,
+traversal and first writes on 39,019 accepted and 5,897 rejected external
+intervals per path. Rejections made no writes. Swapping update traversals
+passed the output checks but broke 916 event sequences. Keep this extra
+check when changing the consumer.
+
+### Six development workloads
+
+Mean of case medians in milliseconds per stream, 16-stream batches,
+Early caller. The [paired ratios](data/service-mix.csv) use within-round
+means so may differ slightly from dividing the displayed times.
+
+| Default native build | Boxed material | Boxed pair | Bigarray material | Bigarray pair |
+|---|---:|---:|---:|---:|
+| A | 2.407 | 2.232 | 1.103 | 0.922 |
+| B | 2.366 | 2.176 | 1.679 | 1.504 |
+
+Use packed pair as the reference in both arms. Packing storage alone
+does not guarantee cheap reads. On the dense scheduled case it allocated
+97,244 OCaml words in A and 1,857,796 in B, plus 262,080 external bytes
+in each. In the linked A Grid.sum (0x6d8a0, 128 bytes) the checked load
+feeds an add. B Grid.sum (0xa39f0, 202 bytes) calls Cells.get inside the
+loop and reads the result at offset 8. The B Cmm application at
+grid.ml line 123 agrees. Add an OxCaml -O3 control before testing a
+result convention. Otherwise a per-word box could obscure a per-call box.
+
+## Reproduction and measurement
+
+Run from this directory. With opam installed on a fresh account,
+`sh setup.sh` restores both frozen switches. Leave any system compiler
+alone. Native builds use explicit opam switches, safe access, one domain
+and the bundled Unix library. No Dune project is needed. The oracle also
+uses the repo's pinned Lean and Lake. See [host](data/host.txt),
+[compiler configs](data/compilers.txt) and the commands in [service.py](service.py).
+
+```sh
+sh environment.sh
+python3 probes.py
+python3 service.py
+python3 replay11.py
+python3 measure11.py service
+```
+
+Builds go to `../../.lake/ocaml11/LABEL/` with linked `asm` and
+`grid.cmm` for normal services. Clean wall times include opam launches.
+In each case shuffle implementations within 14 rounds on CPU 4,
+drop five warmups and report the median with second and eighth order
+statistics for paired ratios. These bands describe variation within a
+run. Per-stage CPU files include the sibling (cpu12). Report both
+single and batched times. Clock reads use Unix.gettimeofday, so short
+individual measurements have microsecond resolution. Parsing and fixture
+generation are outside the clock. Charge initialisation, receive, updates,
+snapshots, queries and observation. Check the digest of every batch.
+
+Separate 64-stream runs subtract an empty driver from minor + major
+− promoted words. GC files include collections, a process heap high
+water mark and a timed final major collection outside the batch. This
+does not measure peak live data or include external Bigarray storage.
+Use `python3 measure11.py service --analyse` to recompute summaries
+from counters and raw times without rebuilding.
