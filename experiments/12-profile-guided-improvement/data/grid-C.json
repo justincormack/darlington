@@ -1,0 +1,26 @@
+{
+  "binary": "6f982c63fbe4a5eab4c811f1ab7cc4b05f5d191f5e8ec958ceee9cc757262514",
+  "build": {
+    "binary": "6f982c63fbe4a5eab4c811f1ab7cc4b05f5d191f5e8ec958ceee9cc757262514",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": "",
+    "seconds": 0.31,
+    "warnings": 0
+  },
+  "file_bytes": 527768,
+  "inspection": {
+    "binary": "6f982c63fbe4a5eab4c811f1ab7cc4b05f5d191f5e8ec958ceee9cc757262514",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": "--emit=llvm-ir,mir",
+    "seconds": 0.3,
+    "warnings": 0
+  },
+  "ir": "85beba87a79bc2c5de2fcd67716fe73459257131ab2c7bb7ca9183596a493996",
+  "size_text": 374762,
+  "source": "8f1e56768272e6111d9194d15053f583d1936b4147b2579a5ff135f7a0ffe7d1",
+  "text": 279683,
+  "traces": 34,
+  "variant": "joined"
+}

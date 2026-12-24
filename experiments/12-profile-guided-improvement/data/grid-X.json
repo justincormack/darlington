@@ -1,0 +1,51 @@
+{
+  "binary": "01039d7c22a9bd9817e243331f936873d0d3b686e1407d0beb47acd4b69df3f7",
+  "build": {
+    "binary": "01039d7c22a9bd9817e243331f936873d0d3b686e1407d0beb47acd4b69df3f7",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": "-Cprofile-use=$W/grid-X/merged.profdata",
+    "seconds": 0.26,
+    "warnings": 0
+  },
+  "file_bytes": 524640,
+  "inspection": {
+    "binary": "01039d7c22a9bd9817e243331f936873d0d3b686e1407d0beb47acd4b69df3f7",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": "-Cprofile-use=$W/grid-X/merged.profdata --emit=llvm-ir,mir",
+    "seconds": 0.28,
+    "warnings": 0
+  },
+  "ir": "88fccb78a5279de76590136d71d0724d5019fdd3f153a4ee531a2f45d6fe7560",
+  "mix": "contrast",
+  "size_text": 371210,
+  "source": "d31ea6182b2857015072fec3a20388976df9db4da5e603692ce8fe50c52d648b",
+  "text": 277747,
+  "traces": 34,
+  "training": {
+    "instrument": {
+      "binary": "144639a86881135210e7e1a0b7ec516348b693bc6d94e087184ad01fb961b8e6",
+      "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+      "examples": [],
+      "flags": "-Cprofile-generate=$W/grid-X/raw",
+      "seconds": 0.32,
+      "warnings": 0
+    },
+    "profile": "25d7ebe9093bf925b1a236e10f8510b4b6ff4c0e798eacf77e41676cf849e7ad",
+    "raw": [
+      "fbe76b30f5d34f0cb783ad4ca742ff5b6d606c2afe0be3a67886f3400c3280cc"
+    ],
+    "requests": 3840,
+    "summary": [
+      "Functions shown: 153",
+      "Total functions: 153",
+      "Maximum function count: 497868800",
+      "Maximum internal block count: 73532160",
+      "Total number of blocks: 1010",
+      "Total count: 1279778212"
+    ],
+    "train_seconds": 0.787
+  },
+  "variant": "base"
+}

@@ -1,0 +1,30 @@
+arm,part,entry,lines,paddq,calls,first_jump,first_branch_weights
+A,rect,0x1e260,305,4,6,je,-
+A,apply,0x1ed00,62,0,3,je,-
+A,once,0x1f5b0,97,0,10,je,-
+A,scan,0x1f750,93,0,2,je,-
+B,rect,0x17f90,276,4,6,je,-
+B,apply,0x195c0,69,0,3,jne,"!{!""branch_weights"", i32 16128, i32 6912}"
+B,scan,0x19d30,83,0,2,je,-
+B,once,0x19e50,99,0,10,je,-
+C,apply,0x1e230,148,0,11,je,-
+C,rect,0x1ef00,305,4,6,je,-
+C,scan,0x1f6a0,160,0,3,jne,-
+D,scan,0x17f30,147,0,3,jne,-
+D,apply,0x18160,219,0,11,jne,"!{!""branch_weights"", i32 16128, i32 6912}"
+D,rect,0x1a840,276,4,6,je,-
+X,apply,0x19e00,63,0,3,je,"!{!""branch_weights"", i32 4608, i32 18432}"
+X,once,0x19fd0,99,0,10,je,-
+X,rect,0x1a5d0,276,4,6,je,-
+X,scan,0x1aab0,83,0,2,je,-
+E,apply,0x1e210,148,0,11,je,-
+E,rect,0x1eee0,305,4,6,je,-
+E,scan,0x1f920,93,0,2,je,-
+G,rect,0x1e270,305,4,6,je,-
+G,apply,0x1ed10,62,0,3,je,-
+G,once,0x1f5c0,97,0,10,je,-
+G,scan,0x1f760,160,0,3,jne,-
+H,rect,0x1e260,305,4,6,je,-
+H,apply,0x1ed00,70,0,3,jne,"!{!""branch_weights"", !""expected"", i32 2000, i32 1}"
+H,once,0x1f5c0,97,0,10,je,-
+H,scan,0x1f760,93,0,2,je,-

@@ -1,0 +1,26 @@
+# Experiment 12 decisions
+
+Before collecting profiles, carry joined from 10 as the unaided grid
+choice. Expect the dense guard to dominate the primary improvement and
+the separate traversal to matter most under contrast. Reconsider the
+combination if update time is small or the additional path hurts the
+other traffic. Look for inlining and branch order changes under PGO.
+Do not pursue another reduction unless query costs persist across layouts.
+
+On ripgrep I would first try reducing allocation or copying in formatting
+frequent matches. I expect file opening and traversal to limit sparse
+queries and would leave the search engine alone. Change priority if
+profiles put little weight on formatting, or show a repeatedly paid
+cost shared across request classes. Keep a no-change option.
+
+## Grid pilot
+
+Use equal weights across two training shapes and all callers, 64 actual
+streams per process. Development uses q8 controls, the plan fixes fresh
+cases. Keep joined as C. On primary the scheduled stride-one update
+accounts for about 45 µs per weighted stream by itself. The external
+paths remain expensive. PGO selected scan fall-through at the Borrowed
+match under primary and external fall-through under contrast. Try one
+cold_path at the start of the external arm as H to recover the first
+decision. Predict no robust gain from that hint in isolation, larger
+gains from C and a smaller incremental PGO benefit on C.
