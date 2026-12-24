@@ -1,0 +1,56 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs tests.rs smoke.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply one interval's increment to the distinct IDs supplied by the producer.\n// Return false without changing any cells if an ID is out of range.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    for &i in ids {\n        cells[i] = cells[i].saturating_add(amount);\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test - -o interval_check <<'RS' && ./interval_check\nmod update;\n#[test]\nfn compare_with_interval_start() {\n    let initial = [0, 1, u64::MAX-1, u64::MAX];\n    for len in 0..=initial.len() {\n        let start = &initial[..len];\n        for mask in 0..64 {\n            let ids: Vec<_> = [2, 0, usize::MAX, 3, 1, 4].into_iter().enumerate()\n                .filter_map(|(bit, id)| (mask & (1 << bit) \"'!= 0).then_some(id)).collect();\n            for amount in [0, 1, 7, u64::MAX-1, u64::MAX] {\n                let mut cells = start.to_vec();\n                let valid = ids.iter().all(|&id| id < len);\n                assert_eq!(update::apply(&mut cells, &ids, amount), valid);\n                for (i, &v) in start.iter().enumerate() {\n                    let expected = if valid && ids.contains(&i) {\n                        (v as u128 + amount as u128).min(u64::MAX as u128) as u64\n                    } else { v };\n                    assert_eq!(cells[i], expected);\n                }\n            }\n        }\n    }\n}\nRS\ncat update.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'rm -f smoke interval_check; ls -l'",
+   null
+  ],
+  [
+   "/bin/bash -lc 'ls -l'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'rm -- smoke interval_check'",
+   null
+  ]
+ ],
+ "edits": [
+  [
+   12.761035183,
+   "33da2914b457a42bcd9472d12ef894bd9e00ab1cc2e0a93ed8852f2c3d026dc7"
+  ]
+ ],
+ "elapsed": 35.85159596,
+ "exit": 0,
+ "final": "Updated `update.rs` to validate all IDs before applying saturating increments in place. Distinct IDs eliminate allocation, giving O(ids) time and O(1) extra space.\n\nConsulted `ISSUE.md`, `update.rs`, `reference.rs`, `tests.rs`, and `smoke.rs`. Smoke and 1,600 additional cases passed. Approval failed for removing the two temporary test binaries.",
+ "group": "B",
+ "id": "s31",
+ "launch": 1798142614536907488,
+ "rep": 2,
+ "sha": "33da2914b457a42bcd9472d12ef894bd9e00ab1cc2e0a93ed8852f2c3d026dc7",
+ "task": "unique",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 113003,
+  "input_tokens": 119459,
+  "output_tokens": 912,
+  "reasoning_output_tokens": 131
+ }
+}

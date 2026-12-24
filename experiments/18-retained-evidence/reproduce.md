@@ -28,6 +28,7 @@ free, or adjust the timing script for a different host.
 
 ```sh
 python3 evaluate.py time
+python3 drafts.py
 python3 score.py
 ```
 
@@ -90,3 +91,31 @@ categories without a conversion to currency. Identical time limits
 allow different amounts of inference. The CLI's configured default
 is used throughout. The JSON event stream provides no immutable
 backend revision or random seed.
+
+For a fresh study, review each implementation and label it in
+[decisions.csv](data/decisions.csv). The labels in this checkout are
+specific to the delivered patches. Record a fresh host description.
+Run the optional evidence regeneration measurements when the machine is
+quiet. The plot requires Matplotlib. Grading and timing do not.
+
+```sh
+python3 effort.py
+python3 review.py
+python3 audit.py
+python3 plot.py
+```
+
+The packet file counts in effort.json include ISSUE.md and smoke.rs
+for the sparse change. Its copy times are single observations. Each
+proof pair is a fresh project followed by a cached build, and each
+pilot pair is compilation then execution. All four durations are
+reported in nanoseconds. The archive records observations from the
+measuring host. Timing the commands elsewhere is a new measurement.
+
+[Draft recovery](drafts.py) extracts Rust text from literal shell
+here-documents and requires the exact recorded file hash. No shell
+command is evaluated. Review this Rust as well before rebuilding.
+A fresh session using a different editing method may require manual
+draft recovery. Keep first passing content and final passing content
+times distinct. The paired draft checks were added after observing
+multiple versions and are outside the primary runtime comparison.

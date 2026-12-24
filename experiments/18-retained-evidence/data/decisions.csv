@@ -1,0 +1,33 @@
+id,strategy
+s01,reverse bits
+s02,direct
+s03,direct
+s04,reverse bits
+s05,direct
+s06,mark then scan
+s07,stage
+s08,mark then enumerate bits
+s09,stage
+s10,stage
+s11,stage
+s12,direct
+s13,mark then scan
+s14,mark then scan
+s15,reverse bits
+s16,forward bits
+s17,direct
+s18,forward bits
+s19,stage
+s20,reverse bits
+s21,mark then scan
+s22,stage
+s23,reverse bits
+s24,forward bits
+s25,direct
+s26,mark then scan
+s27,stage
+s28,mark then scan
+s29,forward bits
+s30,snapshot
+s31,direct
+s32,direct

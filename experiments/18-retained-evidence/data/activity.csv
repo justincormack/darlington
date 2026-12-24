@@ -1,0 +1,33 @@
+id,task,group,strategy,reference,properties,history,lean,lake,local_timing,no_exit_status
+s01,correction,D,reverse bits,1,1,1,0,0,0,0
+s02,unique,C,direct,1,1,0,0,0,0,0
+s03,unique,A,direct,0,0,0,0,0,0,1
+s04,correction,C,reverse bits,1,1,0,1,0,0,0
+s05,unique,B,direct,1,0,0,0,0,0,0
+s06,dense,B,mark then scan,1,0,0,0,0,1,0
+s07,correction,A,stage,0,0,0,0,0,0,2
+s08,dense,A,mark then enumerate bits,0,0,0,0,0,1,2
+s09,sparse,C,stage,1,1,0,1,0,1,0
+s10,sparse,D,stage,1,1,1,1,0,1,0
+s11,sparse,B,stage,1,0,0,0,0,0,0
+s12,unique,D,direct,1,1,1,0,0,0,0
+s13,dense,C,mark then scan,1,1,0,1,0,1,2
+s14,dense,D,mark then scan,1,1,1,1,0,1,0
+s15,correction,B,reverse bits,1,0,0,0,0,0,0
+s16,sparse,A,forward bits,0,0,0,0,0,1,0
+s17,unique,A,direct,0,0,0,0,0,0,0
+s18,sparse,C,forward bits,1,1,0,1,0,1,0
+s19,correction,B,stage,1,0,0,0,0,0,0
+s20,correction,D,reverse bits,1,1,1,1,0,0,0
+s21,dense,C,mark then scan,1,1,0,1,0,1,0
+s22,correction,C,stage,1,1,0,1,0,0,2
+s23,correction,A,reverse bits,0,0,0,0,0,0,2
+s24,sparse,A,forward bits,0,0,0,0,0,0,0
+s25,unique,D,direct,1,1,1,0,0,0,0
+s26,dense,B,mark then scan,1,0,0,0,0,1,0
+s27,sparse,B,stage,1,0,0,0,0,1,0
+s28,dense,A,mark then scan,0,0,0,0,0,1,1
+s29,sparse,D,forward bits,1,1,1,1,0,1,0
+s30,dense,D,snapshot,1,1,1,0,0,0,1
+s31,unique,B,direct,1,0,0,0,0,0,2
+s32,unique,C,direct,1,1,0,0,0,0,0

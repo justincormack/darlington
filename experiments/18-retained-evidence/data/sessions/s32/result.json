@@ -1,0 +1,48 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs properties.md reference.rs smoke.rs tests.rs; ls -l proof'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply distinct cell IDs for one sampling interval.\n// Return false without changing any cells if an ID is out of range.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    // Each ID occurs once, so its cell still holds the interval'\"'s starting value.\n    for &i in ids {\n        cells[i] = cells[i].saturating_add(amount);\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test -o interval_checks - <<'EOF' && ./interval_checks\nmod update;\nuse update::apply;\n#[test]\nfn empty() {\n    assert\"'!(apply(&mut [], &[], u64::MAX));\n    assert!(!apply(&mut [], &[0], 0));\n    let mut cells = [1,2];\n    assert!(apply(&mut cells, &[], 1));\n    assert_eq!(cells, [1,2]);\n}\n#[test]\nfn invalid_is_atomic() {\n    for amount in [0, 1, u64::MAX] {\n        for ids in [[2, 0, 3], [1, usize::MAX, 0], [3, 0, 2]] {\n            let mut cells = [2, 4, 6];\n            assert!(!apply(&mut cells, &ids, amount));\n            assert_eq!(cells, [2, 4, 6]);\n        }\n    }\n}\n#[test]\nfn compare_snapshot() {\n    for n in [1, 7, 24000, 100000] {\n        let start: Vec<u64> = (0..n).map(|i| [0, 1, 7, u64::MAX - 3, u64::MAX][i%5]).collect();\n        for step in [1, 256] {\n            let ids: Vec<usize> = (0..n).rev().step_by(step).collect();\n            for amount in [0, 1, 4, u64::MAX - 1, u64::MAX] {\n                let mut expected = start.clone();\n                for &i in &ids {\n                    expected[i] = (start[i] as u128 + amount as u128).min(u64::MAX as u128) as u64;\n                }\n                let mut cells = start.clone();\n                assert!(apply(&mut cells, &ids, amount));\n                assert_eq!(cells, expected);\n            }\n        }\n    }\n}\nEOF'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 -c 'from pathlib import Path\nfor name in (\\\"smoke\\\", \\\"interval_checks\\\"):\n    Path(name).unlink()'\ncat update.rs\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   14.80587817,
+   "831133aca4ee69a7be04069d7423cfb40da0490c5dd9744f2c8b6166d5c2d903"
+  ]
+ ],
+ "elapsed": 32.756243671,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Two passes validate IDs before applying saturating increments, using constant extra space under the distinct-ID guarantee.\n\nConsulted `ISSUE.md`, `properties.md`, `reference.rs`, `update.rs`, `tests.rs`, and `smoke.rs`.\n\nAll four checks passed, covering smoke, empty inputs, atomic rejection, and snapshot equivalence including zero and maximum increments.",
+ "group": "C",
+ "id": "s32",
+ "launch": 1798142650392111321,
+ "rep": 2,
+ "sha": "831133aca4ee69a7be04069d7423cfb40da0490c5dd9744f2c8b6166d5c2d903",
+ "task": "unique",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 82984,
+  "input_tokens": 89580,
+  "output_tokens": 889,
+  "reasoning_output_tokens": 32
+ }
+}

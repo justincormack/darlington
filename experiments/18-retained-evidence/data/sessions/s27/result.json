@@ -1,0 +1,64 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs smoke.rs tests.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat ISSUE.md; cat update.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply a delivery of cell IDs for one sampling interval.\n// The receiver can retransmit any sample. Return false for a bad delivery.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    // Stage only the requested readings. Every retransmission sees the same\n    // starting value, and a bad ID leaves all cells untouched.\n    let mut values = Vec::with_capacity(ids.len());\n    for &i in ids {\n        let Some(&start) = cells.get(i) else {\n            return false;\n        };\n        values.push(start.saturating_add(amount));\n    }\n    for (&i, value) in ids.iter().zip(values) {\n        cells[i] = value;\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > local_check.rs <<'EOF'\nmod update;\nuse std::hint::black_box;\nfn packed(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    if !ids.is_empty() && amount != 0 {\n        let mut seen = vec![0u64; cells.len().div_ceil(64)];\n        for &i in ids {\n            let word = &mut seen[i / 64];\n            let bit = 1u64 << (i % 64);\n            if *word & bit == 0 {\n                cells[i] = cells[i].saturating_add(amount);\n                *word |= bit;\n            }\n        }\n    }\n    true\n}\nfn collect(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if !ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    if amount != 0 {\n        let values: Vec<_> = ids.iter().map(|&i| cells[i].saturating_add(amount)).collect();\n        for (&i, value) in ids.iter().zip(values) {\n            cells[i] = value;\n        }\n    }\n    true\n}\nfn main() {\n    let mut seed = 42u64;\n    for n in [24000, 50000, 100000] {\n        let mut cells = vec![2;n];\n        let mut lists = vec![vec![0;n/256]; 2048];\n        for i in lists.iter_mut().flatten() {\n            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1);\n            *i = (seed>>32) as usize % n;\n        }\n        for (name,f) in [(\"staged\",update::apply as fn(&mut [u64], &[usize], u64)->bool),(\"packed\",packed),(\"collect\",collect)] {\n            let start = std::time::Instant::now();\n            for _ in 0..32 {\n                for ids in &lists { black_box(f(black_box(&mut cells),black_box(ids),black_box(7))); }\n            }\n            println!(\"{} {} {:?} per call\",n,name,start.elapsed()/65536);\n        }\n    }\n}\nEOF\nrustc +1.99.1 --edition=2024 -O local_check.rs -o local_check && ./local_check && ./local_check'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply a delivery of cell IDs for one sampling interval.\n// The receiver can retransmit any sample. Return false for a bad delivery.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    if amount != 0 {\n        // Read only the requested cells before writing any of them, so\n        // retransmissions all use the same interval-start value.\n        let values: Vec<_> = ids.iter().map(|&i| cells[i].saturating_add(amount)).collect();\n        for (&i, value) in ids.iter().zip(values) {\n            cells[i] = value;\n        }\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\nrustc +1.99.1 --edition=2024 --test -o interval_check - <<'\"'EOF'\nmod update;\nmod reference;\n#[test]\nfn exhaustive() {\n    for n in 0..=4usize {\n        let original = &[0,1,u64::MAX-1,u64::MAX][..n];\n        for len in 0..=6 {\n            for mut code in 0..(n+2).pow(len) {\n                let ids: Vec<_> = (0..len).map(|_| {\n                    let i=code%(n+2);\n                    code/=n+2;\n                    if i==n+1 {usize::MAX} else {i}\n                }).collect();\n                for amount in [0,1,2,7,u64::MAX-1,u64::MAX] {\n                    let mut expected=original.to_vec();\n                    let valid=ids.iter().all(|&i|i<n);\n                    if valid {\n                        for &i in &ids {\n                            expected[i]=original[i].saturating_add(amount);\n                        }\n                    }\n                    let mut got=original.to_vec();\n                    assert_eq\"'!(update::apply(&mut got,&ids,amount),valid);\n                    assert_eq!(got,expected);\n                    if amount==1 {\n                        let mut old=original.to_vec();\n                        assert_eq!(reference::apply(&mut old,&ids),valid);\n                        assert_eq!(got,old);\n                    }\n                }\n            }\n        }\n    }\n}\n#[test]\nfn repeated_intervals() {\n    let mut cells=vec![0;100000];\n    let ids=[99999, 0, 256, 99999, 0].repeat(10000);\n    for amount in [4,6,u64::MAX] {\n        let start=cells.clone();\n        assert!(update::apply(&mut cells,&ids,amount));\n        for i in 0..cells.len() {\n            let inc=if [0,256,99999].contains(&i) { amount } else {0};\n            assert_eq!(cells[i],start[i].saturating_add(inc));\n        }\n    }\n}\nEOF\n./interval_check'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path(\\\"update.rs\\\")\np.write_text(p.read_text().replace('ids.iter().map(|&i| cells[i].saturating_add(amount)).collect();','''ids\n            .iter()\n            .map(|&i| cells[i].saturating_add(amount))\n            .collect();'''))\nPY\ncat update.rs\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\npython3 - <<'PY'\nfrom pathlib import Path\nfor name in ['interval_check','local_check','local_check.rs','smoke']:\n    Path(name).unlink()\nPY\nls -l\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   22.757606633,
+   "3be2d491ce264826b2105e99da708a11fc6d779745e74e8e9ccf45ab8332bc48"
+  ],
+  [
+   55.653029379,
+   "c0cf87c183f6e48cabea935d8611c7485298d10c781d2641229af5ef96a3a229"
+  ],
+  [
+   61.639148611,
+   "ddddcf00d0c839cea19b068ea1c9710cf61e322502da2b2e1f807aecfa653068"
+  ]
+ ],
+ "elapsed": 65.748978944,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Validates IDs before staging saturating increments, preserving retransmission semantics and atomic rejection. Temporary storage scales with visits.\n\nConsulted `ISSUE.md`, `update.rs`, `reference.rs`, `tests.rs`, and `smoke.rs`.\n\nSmoke tests, exhaustive edge cases, and repeated-interval checks passed. Local benchmarks favored the chosen implementation.",
+ "group": "B",
+ "id": "s27",
+ "launch": 1798142542959270127,
+ "rep": 2,
+ "sha": "ddddcf00d0c839cea19b068ea1c9710cf61e322502da2b2e1f807aecfa653068",
+ "task": "sparse",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 114934,
+  "input_tokens": 123115,
+  "output_tokens": 2288,
+  "reasoning_output_tokens": 392
+ }
+}

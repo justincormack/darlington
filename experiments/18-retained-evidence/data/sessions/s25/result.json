@@ -1,0 +1,48 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs tests.rs smoke.rs properties.md history.md; ls proof'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply a delivery of distinct cell IDs for one sampling interval.\n// Return false without changing any cells if an ID is out of range.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    // Each ID occurs once, so its cell still holds the interval'\"'s starting value.\n    for &i in ids {\n        cells[i] = cells[i].saturating_add(amount);\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test - -o interval_checks <<'EOF' && ./interval_checks\nmod update;\nfn check(start: &[u64], ids: &mut Vec<usize>) {\n    let valid = ids.iter().all(|&i| i < start.len());\n    for amount in [0, 1, 7, u64::MAX - 1, u64::MAX] {\n        let mut actual = start.to_vec();\n        assert_eq\"'!(update::apply(&mut actual, ids, amount), valid);\n        for (i, &v) in start.iter().enumerate() {\n            let expected = if valid && ids.contains(&i) {\n                (v as u128 + amount as u128).min(u64::MAX as u128) as u64\n            } else { v };\n            assert_eq!(actual[i], expected);\n        }\n    }\n    if valid {\n        for i in (0..=start.len()).chain([usize::MAX]) {\n            if !ids.contains(&i) {\n                ids.push(i);\n                check(start, ids);\n                ids.pop();\n            }\n        }\n    }\n}\n#[test]\nfn intervals() {\n    let cells = [0, u64::MAX, u64::MAX-3, 4, 19];\n    for n in 0..=cells.len() { check(&cells[..n], &mut vec![]); }\n}\n#[test]\nfn sparse() {\n    let mut cells = vec![9; 65536];\n    let ids: Vec<_> = (0..256).map(|i| (i * 3571) % 65536).collect();\n    assert!(update::apply(&mut cells, &ids, 10));\n    assert_eq!(cells.iter().filter(|&&v| v == 19).count(), 256);\n    assert!(ids.iter().all(|&i| cells[i] == 19));\n}\nEOF'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 -c 'from pathlib import Path; Path(\\\"smoke\\\").unlink(); Path(\\\"interval_checks\\\").unlink()'\ncat update.rs\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   13.453163982,
+   "0f54c3a5da1cb79caf83982cbae4d3775af62ffff09c1b9f3723045412781a84"
+  ]
+ ],
+ "elapsed": 31.879211202,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Kept validation before mutation and removed duplicate tracking under the distinct-ID guarantee. Saturating increments now use the supplied amount with constant extra space.\n\nConsulted `ISSUE.md`, `history.md`, `properties.md`, `reference.rs`, `update.rs`, `tests.rs`, and `smoke.rs`.\n\nSmoke, exhaustive small-interval, saturation, invalid-ID, and sparse workload checks passed.",
+ "group": "D",
+ "id": "s25",
+ "launch": 1798142517370776308,
+ "rep": 2,
+ "sha": "0f54c3a5da1cb79caf83982cbae4d3775af62ffff09c1b9f3723045412781a84",
+ "task": "unique",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 83329,
+  "input_tokens": 90026,
+  "output_tokens": 872,
+  "reasoning_output_tokens": 25
+ }
+}

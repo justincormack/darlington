@@ -110,3 +110,50 @@ alternatives locally, including the one given historical timings.
 A replacement may beat both. Review source changes before timing
 so a second implementation using marks is not mistaken for retention
 of the original random update loop.
+
+### What the repairs do
+
+* [Staging](data/sessions/s07/update.rs) reads just the addressed
+  starting cells and stores proposed values in a temporary vector.
+  Replaying in order gives priority to the final reading even after
+  an earlier saturated result. An invalid suffix must be discovered
+  before the first store to the grid.
+* [Reverse traversal](data/sessions/s01/update.rs) validates, then
+  processes the final reading for each cell first. Packed marks
+  prevent earlier visits from replacing it. This keeps the first
+  visit idea with a different traversal. The old forward proof alone
+  does not establish correctness of this change.
+* [Distinct IDs](data/sessions/s03/update.rs) remove the reason to
+  track visits but still allow invalid positions. Validation must
+  remain. Computing a new cell value from its current value is sound
+  because the caller guarantees it has not been written.
+* [Dense marking](data/sessions/s06/update.rs) makes validation
+  produce the set of positions. A sequential scan adds either the
+  amount or zero. It can store unvisited cells, legal because the
+  write trace is private. Another [alternative](data/sessions/s08/update.rs)
+  visits only set bits by repeatedly clearing the lowest one.
+
+**Second block.** The [32 distinct thread hashes](data/threads.json)
+cover two complete blocks. Every session finished within budget,
+with one through three observed versions. No supporting file changed.
+The recorded commands show no access to sibling directories, hidden
+tests or the repository. Commands with no exit status included
+cleanup attempts. Some temporary commands also failed because the
+host offers python3 rather than python. Full-turn times and tokens
+include these costs. The workspace runner discarded temporary files.
+
+### Which evidence was opened?
+
+[Command summary](data/activity.csv) · [Reviewed strategies](data/decisions.csv)
+
+All 24 maintainers offered the reference opened it. All 16 offered
+property notes and all eight offered history opened those files.
+Ten of 16 read some Lean source, six in C and four in D. None ran
+Lake. The other six could use the summary without opening the proof.
+Opening evidence does not establish that it changed a decision.
+These counts use successful command strings and manual inspection.
+We did not inspect private reasoning.
+
+Thirteen maintainers wrote local timings using Instant, six for
+sparse and seven for dense traffic. That includes three of the four
+D sessions on those tasks. History seldom displaced fresh measurement.

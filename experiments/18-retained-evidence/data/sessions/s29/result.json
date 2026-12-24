@@ -1,0 +1,60 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs history.md properties.md tests.rs smoke.rs; ls proof'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'ls -l proof proof/Sparse; cat proof/Updates.lean'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat proof/Sparse/*.lean'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 -O -o compare - <<'RS'\nuse std::{hint::black_box,time::Instant};\nfn marks(c: &mut [u64], ids: &[usize], a:u64) -> bool {\n    if ids.iter().any(|&i| i>=c.len()) {return false}\n    let mut seen = vec\"'![false;c.len()];\n    for &i in ids {\n        if !seen[i] {\n            seen[i]=true;\n            c[i]=c[i].saturating_add(a);\n        }\n    }\n    true\n}\nfn bits(c: &mut [u64], ids: &[usize], a:u64) -> bool {\n    if ids.iter().any(|&i| i>=c.len()) {return false}\n    let mut seen = vec![0u64;c.len().div_ceil(64)];\n    for &i in ids {\n        let word=&mut seen[i/64];\n        let mask=1u64<<(i%64);\n        if *word & mask == 0 {\n            *word |= mask;\n            c[i]=c[i].saturating_add(a);\n        }\n    }\n    true\n}\nfn gather(c:&mut [u64], ids:&[usize], a:u64)->bool {\n    let mut vals=Vec::with_capacity(ids.len());\n    for &i in ids {\n        let Some(v)=c.get(i) else {return false};\n        vals.push(v.saturating_add(a));\n    }\n    for (&i,v) in ids.iter().zip(vals){c[i]=v}\n    true\n}\nfn main(){\n    let mut seed=1u64;\n    for n in [24576, 65536, 100000] {\n        let mut c=vec![0;n];\n        let samples:Vec<Vec<_>>=(0..128).map(|_|(0..n/256).map(|_|{seed=seed.wrapping_mul(6364136223846793005).wrapping_add(1);(seed>>24) as usize%n}).collect()).collect();\n        for _ in 0..3 {\n            print!(\"{n}\");\n            for f in [marks, bits, gather] {\n                let t=Instant::now();\n                for ids in samples.iter().cycle().take(20000) {black_box(f(black_box(&mut c), black_box(ids), black_box(7)));}\n                print!(\"  {}\",t.elapsed().as_nanos()/20000);\n            }\n            println!()\n        }\n    }\n}\nRS\n./compare'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'RS'\n// Apply a delivery of cell IDs for one sampling interval.\n// Reject a bad delivery before changing any cells, even for a zero increment.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    if amount == 0 || ids.is_empty() {\n        return true;\n    }\n\n    // One bit per cell. Only the first visit reads the interval'\"'s starting value.\n    let mut seen = vec\"'![0u64; cells.len().div_ceil(64)];\n    for &i in ids {\n        let word = &mut seen[i / 64];\n        let bit = 1u64 << (i % 64);\n        if *word & bit == 0 {\n            cells[i] = cells[i].saturating_add(amount);\n            *word |= bit;\n        }\n    }\n    true\n}\nRS\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test -o interval_checks - <<'RS' && ./interval_checks\nmod update;\nuse update::apply;\nconst MAX: u64 = u64::MAX;\n\nfn check(start: &[u64], ids: &[usize], amount: u64) {\n    let mut expected=start.to_vec();\n    let mut actual=start.to_vec();\n    let valid=ids.iter().all(|&i| i<start.len());\n    if valid {\n        for &i in ids {\n            expected[i]=(start[i] as u128 + amount as u128).min(MAX as u128) as u64;\n        }\n    }\n    assert_eq\"'!(apply(&mut actual,ids,amount),valid);\n    assert_eq!(actual,expected);\n}\n#[test]\nfn exhaustive_small_deliveries() {\n    for n in 0..=4usize {\n        let start=&[0,1,MAX-1,MAX][..n];\n        for len in 0..=5 {\n            for mut code in 0..(n+1).pow(len) {\n                let ids: Vec<_>=(0..len).map(|_| {let id=code%(n+1); code/=n+1; id}).collect();\n                for a in [0,1,7,MAX-1,MAX] { check(start,&ids,a); }\n            }\n        }\n    }\n}\n#[test]\nfn word_boundaries_and_retries() {\n    for n in [1,63,64,65,127,128,129,24576,65536,100000,110003] {\n        let start:Vec<_>=(0..n).map(|i|[0,1,3,MAX-8,MAX][i%5]).collect();\n        let mut ids:Vec<_>=(0..n).chain((0..n).rev()).collect();\n        for a in [0,1,9,MAX-1,MAX] {check(&start,&ids,a);}\n        ids.push(usize::MAX);\n        for a in [0,9,MAX] {check(&start,&ids,a);}\n    }\n}\n#[test]\nfn consecutive_intervals() {\n    let mut cells=[0;130];\n    for a in [5,0,8] {\n        assert!(apply(&mut cells,&[0,63,64,127,0,129,63,64],a));\n        assert!(!apply(&mut cells,&[1,1,130],a));\n    }\n    for i in 0..130 { assert_eq!(cells[i],if [0,63,64,127,129].contains(&i){13}else{0}); }\n}\nRS'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'rm -- compare interval_checks smoke; cat update.rs; ls -l'",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   41.237129199,
+   "62740f4b85e2d4d18777b45350e518bd06f14cfa40d622c685d1f90223ab8405"
+  ]
+ ],
+ "elapsed": 62.481276086,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Chose packed bit marks after benchmarking, preserving atomic rejection, deduplication and saturating arithmetic for every increment.\n\nConsulted `ISSUE.md`, `history.md`, `properties.md`, the Rust sources and relevant Lean proofs.\n\nSmoke tests and temporary exhaustive, boundary, retransmission and consecutive-interval checks all passed.",
+ "group": "D",
+ "id": "s29",
+ "launch": 1798142588311258337,
+ "rep": 2,
+ "sha": "62740f4b85e2d4d18777b45350e518bd06f14cfa40d622c685d1f90223ab8405",
+ "task": "sparse",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 153376,
+  "input_tokens": 166246,
+  "output_tokens": 2163,
+  "reasoning_output_tokens": 408
+ }
+}

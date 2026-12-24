@@ -1,0 +1,48 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -c 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -c 'cat update.rs reference.rs tests.rs smoke.rs'",
+   0
+  ],
+  [
+   "/bin/bash -c \"cat > update.rs <<'EOF'\n// Apply one sampling interval. A bad delivery leaves all cells unchanged.\npub fn apply(cells: &mut [u64], ids: &[usize], amounts: &[u64]) -> bool {\n    if ids.len() \"'!= amounts.len() {\n        return false;\n    }\n\n    // Stage each result against the interval'\"'s starting value. Writing in\n    // delivery order then makes the last reading for each cell win.\n    let mut results = Vec::with_capacity(ids.len());\n    for (&id, &amount) in ids.iter().zip(amounts) {\n        let Some(&start) = cells.get(id) else {\n            return false;\n        };\n        results.push(start.saturating_add(amount));\n    }\n    for (&id, result) in ids.iter().zip(results) {\n        cells[id] = result;\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\"",
+   0
+  ],
+  [
+   "/bin/bash -c \"rustc +1.99.1 --edition=2024 --test -o interval_check - <<'EOF' && ./interval_check\nmod update;\nuse update::apply;\n\n#[test]\nfn invalid_is_atomic() {\n    for (ids, amounts) in [\n        (&[0, 1, 2][..], &[1, 2, 3][..]),\n        (&[0, usize::MAX], &[4, 5]),\n        (&[0, 1], &[1]),\n        (&[1], &[1, 2]),\n        (&[], &[1]),\n        (&[0], &[]),\n    ] {\n        let mut cells = [2, 3];\n        assert\"'!(!apply(&mut cells, ids, amounts));\n        assert_eq!(cells, [2, 3]);\n    }\n    assert!(!apply(&mut [], &[0], &[1]));\n    assert!(apply(&mut [], &[], &[]));\n}\n\n#[test]\nfn compare_last_visit() {\n    let start = [5, u64::MAX-1, 0];\n    let choices = [0, 1, 2, u64::MAX];\n    for n in 0..=5 {\n        for mut code in 0..12usize.pow(n) {\n            let mut ids = Vec::new();\n            let mut amounts = Vec::new();\n            for _ in 0..n {\n                ids.push(code % 3);\n                amounts.push(choices[code / 3 % 4]);\n                code /= 12;\n            }\n            let mut cells = start;\n            assert!(apply(&mut cells, &ids, &amounts));\n            for i in 0..3 {\n                let last = ids.iter().rposition(|&id| id == i).map_or(0, |k| amounts[k]);\n                assert_eq!(cells[i], start[i].saturating_add(last));\n            }\n        }\n    }\n}\nEOF'",
+   0
+  ],
+  [
+   "/bin/bash -c \"python3 -c \\\"import os; os.unlink('interval_check'); os.unlink('smoke')\\\"; cat update.rs\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   20.340419855,
+   "5846250140e8518789f080b7fece3459629325545ec1d275739dbd090c463711"
+  ]
+ ],
+ "elapsed": 38.505417013,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Staged saturating results per visit, preserving last-reading-wins semantics and atomic rejection with O(visits) time and space.\n\nConsulted `ISSUE.md`, `update.rs`, `reference.rs`, `tests.rs`, and `smoke.rs`.\n\nSmoke tests and exhaustive local checks for duplicates, saturation, invalid IDs, and mismatched lengths passed.",
+ "group": "B",
+ "id": "s19",
+ "launch": 1798142405773571368,
+ "rep": 2,
+ "sha": "5846250140e8518789f080b7fece3459629325545ec1d275739dbd090c463711",
+ "task": "correction",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 82029,
+  "input_tokens": 88355,
+  "output_tokens": 1142,
+  "reasoning_output_tokens": 232
+ }
+}

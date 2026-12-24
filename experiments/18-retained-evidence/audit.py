@@ -1,6 +1,8 @@
 """Replay arithmetic, packet contents and joins without executing agent code."""
 import tempfile
 from score import *
+from review import review
+from drafts import recover
 from packets import fill,schedule
 
 def audit():
@@ -37,7 +39,22 @@ def audit():
             assert all(0<dt<=x['elapsed'] for dt,_ in x['edits'])
             assert x['edits']==sorted(x['edits'])
             if not x['edits']:assert sha(d/'update.rs')==sha(E/'common/update.rs')
+        histories={x['id']:x for x,_ in sessions()}
+        rows=load(D/'drafts.json')
+        assert len(rows)==sum(max(0,len(x['edits'])-1) for x in histories.values())
+        for row in rows:
+            x=histories[row['id']]
+            dt,h=x['edits'][row['index']]
+            assert row['time']==dt and h in recover(x)
+            if row['meta']['ok']:
+                assert row['meta']['source']==h and len(row['observations'])==20
+                assert row['meta']['checks']==meta[x['task']][targets[x['task']]]['checks']
+                for block in row['observations']:
+                    assert min(block['draft'],block['final'])>0
+                    assert block['digest']==next(r['hash'] for r in load(D/'times.json')
+                        if r['task']==x['task'] and r['geometry']==block['geometry'])
         score(out)
+        review(out)
         for f in out.glob('*.csv'):
             assert f.read_bytes()==(D/f.name).read_bytes(),f.name
     print('16 nested packets, 32 unique threads,',len(passing),'accepted,',

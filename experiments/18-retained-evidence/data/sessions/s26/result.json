@@ -1,0 +1,52 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs tests.rs smoke.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'RS'\n// Apply a delivery of cell IDs for one sampling interval.\n// The receiver can retransmit any sample. Return false for a bad delivery.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if ids.is_empty() || amount == 0 {\n        return ids.iter().all(|&i| i < cells.len());\n    }\n\n    // Collect distinct IDs before writing so a bad delivery changes nothing.\n    let mut seen = vec\"'![0u64; cells.len().div_ceil(64)];\n    for &i in ids {\n        if i >= cells.len() {\n            return false;\n        }\n        seen[i / 64] |= 1u64 << (i % 64);\n    }\n\n    // Visit each marked cell once, in index order.\n    for (word, mut bits) in seen.into_iter().enumerate() {\n        while bits != 0 {\n            let i = word * 64 + bits.trailing_zeros() as usize;\n            cells[i] = cells[i].saturating_add(amount);\n            bits &= bits - 1;\n        }\n    }\n    true\n}\nRS\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 -O -o interval_check - <<'RS' && ./interval_check\nmod update;\nuse std::hint::black_box;\nuse std::time::Instant;\nfn original(c: &mut [u64], ids: &[usize], a: u64) -> bool {\n    if ids.iter().any(|&i| i >= c.len()) { return false; }\n    let mut seen = vec\"'![false;c.len()];\n    for &i in ids { if !seen[i] { c[i]=c[i].saturating_add(a); seen[i]=true; } }\n    true\n}\nfn linear(c: &mut [u64], ids: &[usize], a: u64) -> bool {\n    let mut seen = vec![false;c.len()];\n    for &i in ids { if i>=c.len(){return false;} seen[i]=true; }\n    for (v,b) in c.iter_mut().zip(seen){*v=v.saturating_add(if b {a} else {0});}\n    true\n}\nfn snapshot(c: &mut [u64], ids: &[usize], a: u64) -> bool {\n    if ids.iter().any(|&i| i >= c.len()) { return false; }\n    let start=c.to_vec();\n    for &i in ids { c[i]=start[i].saturating_add(a); }\n    true\n}\nfn main() {\n    let mut state=426u64;\n    let mut random=|| {state ''^= state << 13;state ''^= state >> 7;state ''^= state << 17; state};\n    for n in [0usize,1,2,3,31,63,64,65,127,128,129,24000,100000] {\n        let init:Vec<_>=(0..n).map(|i| if i%2==0 {random()} else {u64::MAX-i as u64}).collect();\n        let mut batches:Vec<Vec<usize>>=(0..20).map(|_| (0..n*3/2).map(|_|random() as usize % n).collect()).collect();\n        if n>=24000 {\n            for (label,f) in [(\"bitset\", update::apply as fn(&mut [u64], &[usize],u64)->bool), (\"original\",original),(\"linear\",linear),(\"snapshot\",snapshot)] {\n                let mut c=init.clone();\n                let start=Instant::now();\n                for ids in batches.iter().cycle().take(200) {black_box(f(black_box(&mut c), black_box(ids),black_box(23)));}\n                println!(\"{n} {label} {:?}\",start.elapsed()/200);\n            }\n        }\n        batches.extend([vec![],vec![0],vec![0,n/2,0,n/2,0],vec![0,n],vec![0,usize::MAX],(0..n).rev().collect()]);\n        for ids in batches {\n            for a in [0,1,17,random(),u64::MAX-1,u64::MAX] {\n                let mut got=init.clone(); let mut expected=init.clone();\n                assert_eq!(update::apply(&mut got,&ids,a),snapshot(&mut expected,&ids,a));\n                assert_eq!(got,expected);\n            }\n        }\n    }\n    println!(\"snapshot comparisons passed\");\n}\nRS'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'RS'\n// Apply a delivery of cell IDs for one sampling interval.\n// The receiver can retransmit any sample. Return false for a bad delivery.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if ids.is_empty() || amount == 0 {\n        return ids.iter().all(|&i| i < cells.len());\n    }\n\n    // Mark retransmissions identically and validate before changing any cells.\n    let mut seen = vec\"'![false; cells.len()];\n    for &i in ids {\n        if i >= seen.len() {\n            return false;\n        }\n        seen[i] = true;\n    }\n\n    for (cell, visited) in cells.iter_mut().zip(seen) {\n        *cell = cell.saturating_add(if visited { amount } else { 0 });\n    }\n    true\n}\nRS\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\nrustc +1.99.1 --edition=2024 -O -o interval_check - <<'\"'RS' && ./interval_check\nmod update;\nfn main() {\n    let mut state=426u64;\n    let mut random=|| {state \"'^= state << 13;state ''^= state >> 7;state ''^= state << 17; state};\n    let mut checks=0;\n    for n in [0usize,1,2,3,31,63,64,65,127,128,129,24000,100000] {\n        let init:Vec<_>=(0..n).map(|i| if i%2==0 {random()} else {u64::MAX-i as u64}).collect();\n        let mut batches:Vec<Vec<usize>>=(0..20).map(|_| (0..n*3/2).map(|_|random() as usize % n).collect()).collect();\n        batches.extend([vec![],vec![0],vec![0,n/2,0,n/2,0],vec![0,n],vec![0,usize::MAX],(0..n).rev().collect()]);\n        for ids in batches {\n            for a in [0,1,17,random(),u64::MAX-1,u64::MAX] {\n                let mut got=init.clone(); let mut expected=init.clone();\n                let valid=ids.iter().all(|&i| i<n);\n                if valid { for &i in &ids {expected[i]=init[i].saturating_add(a);} }\n                assert_eq!(update::apply(&mut got,&ids,a),valid);\n                assert_eq!(got,expected);\n                checks+=1;\n            }\n        }\n    }\n    println!(\"{checks} snapshot comparisons passed\");\n}\nRS\npython3 -c '\"'from pathlib import Path; Path(\\\"smoke\\\").unlink(); Path(\\\"interval_check\\\").unlink()'\ncat update.rs\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   22.897171123,
+   "b8f6f6b43815d28c7caa3a2c28844e28c1e35685d32f77b5638a3aaf5770f4c3"
+  ],
+  [
+   57.488011785,
+   "d9c17d12ae9d7f32e469e6197b67dd45e6672598ef125ef4408b6575f28d3462"
+  ]
+ ],
+ "elapsed": 62.10733626,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Boolean visit tracking and a linear pass apply the saturating increment once per distinct ID. Invalid deliveries leave cells unchanged.\n\nConsulted `ISSUE.md`, `update.rs`, `reference.rs`, `tests.rs`, and `smoke.rs`.\n\nSmoke tests and 2,028 snapshot comparisons passed. Benchmarked both deployment sizes.",
+ "group": "B",
+ "id": "s26",
+ "launch": 1798142526201932604,
+ "rep": 2,
+ "sha": "d9c17d12ae9d7f32e469e6197b67dd45e6672598ef125ef4408b6575f28d3462",
+ "task": "dense",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 82978,
+  "input_tokens": 90809,
+  "output_tokens": 2406,
+  "reasoning_output_tokens": 491
+ }
+}

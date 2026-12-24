@@ -46,6 +46,7 @@ def score(out):
     perf=performance(out)
     meta=load(D/'checks.json')
     records=[]
+    early=load(D/'drafts.json')
     for x,d in sessions():
         t,k=x['task'],x['id']
         ok=meta[t][k]['ok']
@@ -55,11 +56,12 @@ def score(out):
         u=x['usage']
         elapsed=x['elapsed']
         edit=x['edits'][-1][0] if x['edits'] else None
+        first=min([edit if ok else 110]+[r['time'] for r in early if r['id']==k and r['meta']['ok']])
         if u:assert u['input_tokens']>=u['cached_input_tokens']>=0
         paired=perf.get((t,k),[])
         regression=all(r['median']>1.10 and r['losses']>=7 for r in paired) if ok else None
         records.append(dict(id=k,group=x['group'],task=t,rep=x['rep'],accepted=int(ok),timeout=int(x['timeout']),
-            file_s=edit if ok else None,capped_s=edit if ok else 110,turn_s=elapsed,
+            first_s=first,file_s=edit if ok else None,capped_s=edit if ok else 110,turn_s=elapsed,
             commands=len(x['commands']),versions=len(x['edits']),lines=churn(d/'update.rs'),
             input=u['input_tokens'] if u else None,cached=u['cached_input_tokens'] if u else None,
             uncached=u['input_tokens']-u['cached_input_tokens'] if u else None,
@@ -73,7 +75,7 @@ def score(out):
         def values(key):return [r[key] for r in rows if r[key]!=None]
         def median(key):return st.median(values(key)) if values(key) else None
         groups.append(dict(group=g,n=len(rows),passes=sum(values('accepted')),timeouts=sum(values('timeout')),
-            regressions=sum(values('regression')),file_s=median('file_s'),restricted_mean_s=st.mean(values('capped_s')),
+            regressions=sum(values('regression')),first_s=median('first_s'),file_s=median('file_s'),restricted_mean_s=st.mean(values('capped_s')),
             turn_s=median('turn_s'),commands=median('commands'),lines=median('lines'),
             extra_versions=sum(max(0,n-1) for n in values('versions')),
             metered=len(values('input')),input=sum(values('input')),cached=sum(values('cached')),

@@ -1,0 +1,64 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs tests.rs smoke.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > perf_local.rs <<'EOF'\nuse std::{time::Instant,hint::black_box};\nfn branch(cells:&mut [u64], ids:&[usize], amount:u64)->bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {return false;}\n    let mut seen = vec![false; cells.len()];\n    for &i in ids {\n        if !seen[i] {\n            cells[i] = cells[i].saturating_add(amount);\n            seen[i] = true;\n        }\n    }\n    true\n}\nfn select(cells:&mut [u64], ids:&[usize], amount:u64)->bool {\n    if !ids.iter().all(|&i| i < cells.len()) {return false;}\n    let mut seen = vec![false; cells.len()];\n    for &i in ids {\n        let delta = if seen[i] {0} else {amount};\n        seen[i]=true;\n        cells[i] = cells[i].saturating_add(delta);\n    }\n    true\n}\nfn dense(cells:&mut [u64], ids:&[usize], amount:u64)->bool {\n    let mut seen = vec![false; cells.len()];\n    for &i in ids {\n        let Some(slot) = seen.get_mut(i) else {return false};\n        *slot = true;\n    }\n    for (cell, &hit) in cells.iter_mut().zip(&seen) {\n        *cell = cell.saturating_add(if hit {amount} else {0});\n    }\n    true\n}\nfn increment(cells:&mut [u64], ids:&[usize], amount:u64)->bool {\n    let mut delta = vec![0u64; cells.len()];\n    for &i in ids {\n        let Some(slot) = delta.get_mut(i) else {return false};\n        *slot = amount;\n    }\n    for (cell, &d) in cells.iter_mut().zip(&delta) {\n        *cell = cell.saturating_add(d);\n    }\n    true\n}\nfn main(){\nlet mut x=42u64;\nfor n in [24000,50000,100000] {\nlet batches:Vec<Vec<usize>>=(0..16).map(|_|(0..n*3/2).map(|_|{x''^=x<<13;x''^=x>>7;x''^=x<<17;x as usize%n}).collect()).collect();\nlet mut cells=vec![1u64;n];\nfor f in [branch,select,dense,increment] {\nlet start=Instant::now();\nfor ids in batches.iter().cycle().take(256) {\nblack_box(f(black_box(&mut cells),black_box(ids),black_box(42)));\n}\nprintln!(\"{n} {:?}\",start.elapsed()/256);\n}\n}\n}\nEOF\nrustc +1.99.1 --edition=2024 -O perf_local.rs -o perf_local && ./perf_local'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply a delivery of cell IDs for one sampling interval.\n// The receiver can retransmit any sample. Return false for a bad delivery.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if ids.is_empty() {\n        return true;\n    }\n    if amount == 0 {\n        return ids.iter().all(|&i| i < cells.len());\n    }\n\n    // Mark retransmissions idempotently and validate before changing any cell.\n    let mut seen = vec\"'![false; cells.len()];\n    for &i in ids {\n        let Some(hit) = seen.get_mut(i) else {\n            return false;\n        };\n        *hit = true;\n    }\n\n    // Dense deliveries favor a sequential pass over the cells.\n    for (cell, &hit) in cells.iter_mut().zip(&seen) {\n        *cell = cell.saturating_add(if hit { amount } else { 0 });\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\ncat > local_checks.rs <<'\"'EOF'\nmod update;\nuse update::apply;\n#[test]\nfn exhaustive_small() {\n    for n in 0..=5usize {\n        let base = [0, 1, 10, u64::MAX - 2, u64::MAX];\n        for len in 0..=5 {\n            for mut code in 0..(n+1).pow(len) {\n                let mut ids = vec\"'![];\n                for _ in 0..len {\n                    ids.push(code % (n+1));\n                    code /= n+1;\n                }\n                for amount in [0,1,3,u64::MAX - 1,u64::MAX] {\n                    let mut actual = base;\n                    let mut expected = base;\n                    let valid = !ids.contains(&n);\n                    if valid {\n                        for i in 0..n {\n                            if ids.contains(&i) {\n                                expected[i] = expected[i].saturating_add(amount);\n                            }\n                        }\n                    }\n                    assert_eq!(apply(&mut actual[..n], &ids, amount), valid);\n                    assert_eq!(actual, expected);\n                }\n            }\n        }\n    }\n}\n#[test]\nfn intervals() {\n    let mut cells = [1, 0, u64::MAX - 1];\n    for amount in [0,7,u64::MAX] {\n        assert!(!apply(&mut cells,&[1,2,0,usize::MAX],amount));\n        assert_eq!(cells,[1,0,u64::MAX - 1]);\n    }\n    assert!(apply(&mut cells, &[0,2,0], 2));\n    assert!(apply(&mut cells, &[0,1,0], 4));\n    assert_eq!(cells,[7,4,u64::MAX]);\n}\nEOF\nrustc +1.99.1 --edition=2024 --test -O local_checks.rs -o local_checks && ./local_checks'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"sed -i 's/Mark retransmissions idempotently and validate before changing any cell./Record each ID once and validate the whole delivery before changing cells./' update.rs\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke && ./local_checks\nrm -f perf_local.rs perf_local local_checks.rs local_checks smoke\nls -l; cat update.rs\"",
+   null
+  ],
+  [
+   "/bin/bash -lc 'ls -l; cat update.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\np = Path(\\\"update.rs\\\")\np.write_text(p.read_text().replace(\\\"Mark retransmissions idempotently and validate before changing any cell.\\\", \\\"Record each ID once and validate the whole delivery before changing cells.\\\"))\nPY\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke && rustc +1.99.1 --edition=2024 --test -O local_checks.rs -o local_checks && ./local_checks\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\nfor name, marker in [('perf_local.rs', b'fn dense('), ('local_checks.rs', b'fn exhaustive_small()'), ('perf_local', b'perf_local.rs'), ('local_checks', b'local_checks.rs'), ('smoke', b'smoke.rs')]:\n    p = Path(name)\n    if not p.is_symlink() and marker in p.read_bytes():\n        p.unlink()\nPY\nls -l\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   44.893357128,
+   "27e9b704d3ddd5a1b75d97c4e10b283369a326261c4782d3a1be9eef6d28ad13"
+  ],
+  [
+   56.968080973,
+   "9b6333263d0a94f9743c158cc82a18b3163868d4bc1368af174bb889bc3f0a64"
+  ]
+ ],
+ "elapsed": 65.282769955,
+ "exit": 0,
+ "final": "Updated `update.rs` with a configurable saturating increment. Chose Boolean marking followed by a sequential scan based on local benchmarks. Preserved duplicate handling and atomic rejection of invalid deliveries.\n\nConsulted `ISSUE.md`, `update.rs`, `tests.rs`, and `smoke.rs`. Smoke and exhaustive small-case checks passed, including zero and maximum increments. Removed temporary files.",
+ "group": "A",
+ "id": "s28",
+ "launch": 1798142549251838347,
+ "rep": 2,
+ "sha": "9b6333263d0a94f9743c158cc82a18b3163868d4bc1368af174bb889bc3f0a64",
+ "task": "dense",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 133762,
+  "input_tokens": 141947,
+  "output_tokens": 2230,
+  "reasoning_output_tokens": 313
+ }
+}

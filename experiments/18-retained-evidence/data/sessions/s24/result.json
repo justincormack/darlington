@@ -1,0 +1,52 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs tests.rs smoke.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply a delivery of cell IDs for one sampling interval.\n// Count each ID once. Return false without changing cells for a bad delivery.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    if ids.is_empty() || amount == 0 {\n        return true;\n    }\n\n    // Pack the flags to keep the per-interval clearing cost low for sparse visits.\n    let mut seen = vec![0u64; cells.len().div_ceil(64)];\n    for &i in ids {\n        let word = &mut seen[i / 64];\n        let bit = 1u64 << (i % 64);\n        if *word & bit == 0 {\n            cells[i] = cells[i].saturating_add(amount);\n            *word |= bit;\n        }\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test -o interval_check - <<'RS' && ./interval_check\nmod update;\nuse update::apply;\n#[test]\nfn invalid_is_atomic() {\n    for amount in [0, 1, u64::MAX] {\n        for bad in [3, usize::MAX] {\n            let mut cells = [4, 5, 6];\n            assert\"'!(!apply(&mut cells, &[2, 0, 2, bad], amount));\n            assert_eq!(cells, [4, 5, 6]);\n        }\n        assert!(!apply(&mut [], &[0], amount));\n        assert!(apply(&mut [], &[], amount));\n    }\n}\n#[test]\nfn distinct_per_interval() {\n    for n in [1, 63, 64, 65, 127, 128, 129, 24000, 100000] {\n        let mut cells: Vec<u64> = (0..n).map(|i| if i%3 == 0 {u64::MAX - 3} else {i as u64}).collect();\n        let mut expected = cells.clone();\n        for step in [256, 1] {\n            let mut ids: Vec<_> = (0..n).step_by(step).collect();\n            ids.extend([n-1, 0, n/2, n-1, 0]);\n            let mut unique = ids.clone();\n            unique.sort_unstable();\n            unique.dedup();\n            for amount in [0, 1, 7, u64::MAX] {\n                for &i in &unique {\n                    expected[i] = expected[i].saturating_add(amount);\n                }\n                assert!(apply(&mut cells, &ids, amount));\n                assert_eq!(cells, expected);\n            }\n            cells.fill(0);\n            expected.fill(0);\n        }\n    }\n}\nRS'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python -c 'import os; os.unlink(\\\"interval_check\\\"); os.unlink(\\\"smoke\\\")'\"",
+   127
+  ],
+  [
+   "/bin/bash -lc \"python3 -c 'import os; os.unlink(\\\"interval_check\\\"); os.unlink(\\\"smoke\\\")'\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   17.094130856,
+   "914364b0e7992de32ecbb0e08e0efe920b59031c6a45f21614fe183487ecc29b"
+  ]
+ ],
+ "elapsed": 38.120404918,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Added configurable saturating increments and a packed bitmap for efficient deduplication. Invalid deliveries leave cells unchanged.\n\nConsulted `ISSUE.md`, `update.rs`, `tests.rs`, and `smoke.rs`.\n\nSmoke and additional checks passed, covering zero, maximum increments, saturation, separated duplicates, bitmap boundaries, and invalid IDs.",
+ "group": "A",
+ "id": "s24",
+ "launch": 1798142504837348016,
+ "rep": 2,
+ "sha": "914364b0e7992de32ecbb0e08e0efe920b59031c6a45f21614fe183487ecc29b",
+ "task": "sparse",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 97012,
+  "input_tokens": 103152,
+  "output_tokens": 1053,
+  "reasoning_output_tokens": 117
+ }
+}
