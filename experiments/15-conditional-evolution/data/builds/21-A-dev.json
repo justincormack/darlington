@@ -1,0 +1,120 @@
+{
+ "after": {
+  "available": 30921674752,
+  "cpu": [
+   734784934,
+   844,
+   129498322,
+   7315138754,
+   125267427,
+   0,
+   5041124,
+   0
+  ],
+  "load": [
+   7.09228515625,
+   6.8876953125,
+   5.24560546875
+  ],
+  "time": "2026-12-24T17:30:37.840230+00:00"
+ },
+ "arm": "A",
+ "before": {
+  "available": 31272755200,
+  "cpu": [
+   734783292,
+   844,
+   129497979,
+   7315133118,
+   125267426,
+   0,
+   5041078,
+   0
+  ],
+  "load": [
+   7.53564453125,
+   6.970703125,
+   5.26318359375
+  ],
+  "time": "2026-12-24T17:30:33.056517+00:00"
+ },
+ "bytes": 47958984,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/target-A"
+ ],
+ "crates": [
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "unicode_width",
+  "build_script_build",
+  "once_cell",
+  "encoding_rs",
+  "memchr",
+  "build_script_build",
+  "libc",
+  "textwrap",
+  "itoa",
+  "proc_macro2",
+  "thread_local",
+  "termcolor",
+  "bitflags",
+  "build_script_build",
+  "ryu",
+  "clap",
+  "crossbeam_utils",
+  "bstr",
+  "aho_corasick",
+  "grep_matcher",
+  "quote",
+  "memmap2",
+  "atty",
+  "syn",
+  "num_cpus",
+  "encoding_rs_io",
+  "regex",
+  "grep_searcher",
+  "globset",
+  "grep_regex",
+  "grep_cli",
+  "ignore",
+  "serde_derive",
+  "build_script_build",
+  "serde",
+  "serde_json",
+  "grep_printer",
+  "grep",
+  "rg"
+ ],
+ "incremental": "1",
+ "mode": "dev",
+ "rss_kib": 357296,
+ "rustc": [
+  [
+   "embed-bitcode=no",
+   "debuginfo=2",
+   "metadata=1e4f4d0cbfd00d88",
+   "extra-filename=-099e61ce7a8e5fac",
+   "incremental=$W/target-A/debug/incremental"
+  ]
+ ],
+ "sha": "4582b9bd55dbba9d03cf7fec779eb109e2dd27fe54804c6f6ace94053cd1f266",
+ "step": 21,
+ "sys": 3.14,
+ "text": 7790647,
+ "tree": "b1fe23f042550e82d3cfa91ebd264858fdb45cdd96625a2c6c3d786adbaf5400",
+ "user": 15.97,
+ "wall": 4.783059
+}

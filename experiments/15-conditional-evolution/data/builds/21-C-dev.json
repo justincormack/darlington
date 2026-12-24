@@ -1,0 +1,120 @@
+{
+ "after": {
+  "available": 30219280384,
+  "cpu": [
+   734788260,
+   844,
+   129499002,
+   7315150039,
+   125267435,
+   0,
+   5041183,
+   0
+  ],
+  "load": [
+   6.47509765625,
+   6.759765625,
+   5.22119140625
+  ],
+  "time": "2026-12-24T17:30:47.434294+00:00"
+ },
+ "arm": "C",
+ "before": {
+  "available": 30570442752,
+  "cpu": [
+   734786607,
+   844,
+   129498674,
+   7315144647,
+   125267434,
+   0,
+   5041164,
+   0
+  ],
+  "load": [
+   6.60400390625,
+   6.78955078125,
+   5.22265625
+  ],
+  "time": "2026-12-24T17:30:42.801617+00:00"
+ },
+ "bytes": 47959840,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/target-C"
+ ],
+ "crates": [
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "unicode_width",
+  "build_script_build",
+  "build_script_build",
+  "encoding_rs",
+  "memchr",
+  "once_cell",
+  "textwrap",
+  "libc",
+  "bitflags",
+  "proc_macro2",
+  "ryu",
+  "build_script_build",
+  "thread_local",
+  "itoa",
+  "termcolor",
+  "clap",
+  "crossbeam_utils",
+  "bstr",
+  "quote",
+  "aho_corasick",
+  "syn",
+  "grep_matcher",
+  "memmap2",
+  "atty",
+  "num_cpus",
+  "encoding_rs_io",
+  "grep_searcher",
+  "regex",
+  "globset",
+  "grep_regex",
+  "serde_derive",
+  "grep_cli",
+  "ignore",
+  "build_script_build",
+  "serde",
+  "serde_json",
+  "grep_printer",
+  "grep",
+  "rg"
+ ],
+ "incremental": "1",
+ "mode": "dev",
+ "rss_kib": 363180,
+ "rustc": [
+  [
+   "embed-bitcode=no",
+   "debuginfo=2",
+   "metadata=1e4f4d0cbfd00d88",
+   "extra-filename=-099e61ce7a8e5fac",
+   "incremental=$W/target-C/debug/incremental"
+  ]
+ ],
+ "sha": "d7921245b12f6037a940fcdfaf09d38634e7508663d3f82d2a5c21a4dc655c49",
+ "step": 21,
+ "sys": 3.02,
+ "text": 7790811,
+ "tree": "c1db043dec5eb071fe6baec06993e5ba5f0a2486dce35a4d63148ee78e03821c",
+ "user": 16.2,
+ "wall": 4.632001
+}

@@ -1,0 +1,120 @@
+{
+ "after": {
+  "available": 30570446848,
+  "cpu": [
+   734786599,
+   844,
+   129498669,
+   7315144490,
+   125267434,
+   0,
+   5041161,
+   0
+  ],
+  "load": [
+   6.60400390625,
+   6.78955078125,
+   5.22265625
+  ],
+  "time": "2026-12-24T17:30:42.695808+00:00"
+ },
+ "arm": "B",
+ "before": {
+  "available": 30921670656,
+  "cpu": [
+   734784941,
+   844,
+   129498327,
+   7315138911,
+   125267427,
+   0,
+   5041126,
+   0
+  ],
+  "load": [
+   7.09228515625,
+   6.8876953125,
+   5.24560546875
+  ],
+  "time": "2026-12-24T17:30:37.945921+00:00"
+ },
+ "bytes": 47959840,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/target-B"
+ ],
+ "crates": [
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "unicode_width",
+  "build_script_build",
+  "encoding_rs",
+  "memchr",
+  "once_cell",
+  "libc",
+  "textwrap",
+  "bitflags",
+  "proc_macro2",
+  "build_script_build",
+  "ryu",
+  "thread_local",
+  "itoa",
+  "termcolor",
+  "clap",
+  "crossbeam_utils",
+  "bstr",
+  "aho_corasick",
+  "quote",
+  "grep_matcher",
+  "memmap2",
+  "atty",
+  "syn",
+  "num_cpus",
+  "encoding_rs_io",
+  "regex",
+  "grep_searcher",
+  "globset",
+  "grep_regex",
+  "grep_cli",
+  "ignore",
+  "serde_derive",
+  "build_script_build",
+  "serde",
+  "serde_json",
+  "grep_printer",
+  "grep",
+  "rg"
+ ],
+ "incremental": "1",
+ "mode": "dev",
+ "rss_kib": 352180,
+ "rustc": [
+  [
+   "embed-bitcode=no",
+   "debuginfo=2",
+   "metadata=1e4f4d0cbfd00d88",
+   "extra-filename=-099e61ce7a8e5fac",
+   "incremental=$W/target-B/debug/incremental"
+  ]
+ ],
+ "sha": "15c19ff3ab3abd865f427372e414d9603727ae62c91cc78dea56072c4697adc0",
+ "step": 21,
+ "sys": 2.95,
+ "text": 7790811,
+ "tree": "8d201d74a32505541ed8127ff3f00e8eb5ab6696649875b623b0ab5de55f57ec",
+ "user": 16.0,
+ "wall": 4.749272
+}

@@ -203,3 +203,38 @@ At the unit session price, also replace both commands with two copies
 of either one, holding CLI volume constant. These are extrapolations
 from timed commands. Their query and output modes differ, so compare
 arms within each workload.
+
+### Measured compilation
+
+[Host](data/host.txt) · [Build records](data/builds/) ·
+[Each invocation](data/builds.csv) · [Totals](data/compile-summary.csv) ·
+[Repeats](data/repeats.csv) · [ELF comparisons](data/sections.json)
+
+**Aim.** Measure the build cost of maintaining and repairing the
+shortcut. On a Ryzen 7 255 running Debian 13 with Rust 1.99.1, build
+the ordinary rg binary with eight Cargo jobs. Use separate persistent
+incremental developer caches, then clean release targets at one path.
+Rotate order. Include initial cache population in totals, exclude it
+from medians over transitions. All times below are seconds.
+
+| Source | Dev wall | Dev median | Dev CPU | Clean wall | Clean median | Clean CPU |
+|---|---:|---:|---:|---:|---:|---:|
+| A upstream | 22.40 | 0.446 | 65.51 | 236.07 | 7.608 | 1689.30 |
+| B direct | 22.32 | 0.444 | 65.27 | 236.19 | 7.616 | 1688.71 |
+| C retained | 22.30 | 0.448 | 65.83 | 235.68 | 7.605 | 1688.16 |
+
+The repair at 15 rebuilt two units and took 0.49–0.51 s. The
+dependency update at 21 rebuilt 45 units in 4.63–4.78 s. Only step
+25 compiled no units in the developer build. Each arm produced 24
+distinct clean releases. Nine extra clean builds reproduced the full
+hashes. Their elapsed times differed by −59 to +86 ms from the first
+builds. The primary totals span less than 0.6 s across 62 invocations
+per arm. There is no persuasive build-cost advantage here.
+
+At 0–14 B and C matched byte for byte. At 15–30 every pair differed
+only in .note.gnu.build-id, .strtab and .symtab. All **31** pairs
+agreed on allocated sections excluding the build ID, including code
+addresses and contents. GNU size's text figure rose by 28 bytes vs
+upstream before 15 and by 412 bytes afterwards, on roughly 3.8 MB.
+C's reference was available via the common upstream build. We did
+not assume a second clean reference build for every C release.
