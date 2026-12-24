@@ -1,0 +1,194 @@
+[
+ {
+  "group": "D",
+  "id": "s01",
+  "rep": 1,
+  "task": "correction"
+ },
+ {
+  "group": "C",
+  "id": "s02",
+  "rep": 1,
+  "task": "unique"
+ },
+ {
+  "group": "A",
+  "id": "s03",
+  "rep": 1,
+  "task": "unique"
+ },
+ {
+  "group": "C",
+  "id": "s04",
+  "rep": 1,
+  "task": "correction"
+ },
+ {
+  "group": "B",
+  "id": "s05",
+  "rep": 1,
+  "task": "unique"
+ },
+ {
+  "group": "B",
+  "id": "s06",
+  "rep": 1,
+  "task": "dense"
+ },
+ {
+  "group": "A",
+  "id": "s07",
+  "rep": 1,
+  "task": "correction"
+ },
+ {
+  "group": "A",
+  "id": "s08",
+  "rep": 1,
+  "task": "dense"
+ },
+ {
+  "group": "C",
+  "id": "s09",
+  "rep": 1,
+  "task": "sparse"
+ },
+ {
+  "group": "D",
+  "id": "s10",
+  "rep": 1,
+  "task": "sparse"
+ },
+ {
+  "group": "B",
+  "id": "s11",
+  "rep": 1,
+  "task": "sparse"
+ },
+ {
+  "group": "D",
+  "id": "s12",
+  "rep": 1,
+  "task": "unique"
+ },
+ {
+  "group": "C",
+  "id": "s13",
+  "rep": 1,
+  "task": "dense"
+ },
+ {
+  "group": "D",
+  "id": "s14",
+  "rep": 1,
+  "task": "dense"
+ },
+ {
+  "group": "B",
+  "id": "s15",
+  "rep": 1,
+  "task": "correction"
+ },
+ {
+  "group": "A",
+  "id": "s16",
+  "rep": 1,
+  "task": "sparse"
+ },
+ {
+  "group": "A",
+  "id": "s17",
+  "rep": 2,
+  "task": "unique"
+ },
+ {
+  "group": "C",
+  "id": "s18",
+  "rep": 2,
+  "task": "sparse"
+ },
+ {
+  "group": "B",
+  "id": "s19",
+  "rep": 2,
+  "task": "correction"
+ },
+ {
+  "group": "D",
+  "id": "s20",
+  "rep": 2,
+  "task": "correction"
+ },
+ {
+  "group": "C",
+  "id": "s21",
+  "rep": 2,
+  "task": "dense"
+ },
+ {
+  "group": "C",
+  "id": "s22",
+  "rep": 2,
+  "task": "correction"
+ },
+ {
+  "group": "A",
+  "id": "s23",
+  "rep": 2,
+  "task": "correction"
+ },
+ {
+  "group": "A",
+  "id": "s24",
+  "rep": 2,
+  "task": "sparse"
+ },
+ {
+  "group": "D",
+  "id": "s25",
+  "rep": 2,
+  "task": "unique"
+ },
+ {
+  "group": "B",
+  "id": "s26",
+  "rep": 2,
+  "task": "dense"
+ },
+ {
+  "group": "B",
+  "id": "s27",
+  "rep": 2,
+  "task": "sparse"
+ },
+ {
+  "group": "A",
+  "id": "s28",
+  "rep": 2,
+  "task": "dense"
+ },
+ {
+  "group": "D",
+  "id": "s29",
+  "rep": 2,
+  "task": "sparse"
+ },
+ {
+  "group": "D",
+  "id": "s30",
+  "rep": 2,
+  "task": "dense"
+ },
+ {
+  "group": "B",
+  "id": "s31",
+  "rep": 2,
+  "task": "unique"
+ },
+ {
+  "group": "C",
+  "id": "s32",
+  "rep": 2,
+  "task": "unique"
+ }
+]

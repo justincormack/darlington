@@ -31,3 +31,23 @@ cells, visits, round, marked ns and snapshot ns. Exclude round zero.
 per cell. Plain snapshot writes won decisively in the latter case.
 This establishes a usable contrast without assuming a hardware cause.
 Reserve different sizes and seeds for evaluating the maintainers.
+
+## 18.2 — Separate the maintainers and the scoring
+
+**Aim.** Make each additional evidence bundle the only planned
+difference within an issue. [Packet generation](packets.py) fixes
+the issue, smoke test and files. [Hashes](data/packets.json) and
+[randomised order](data/plan.json) precede dispatch. Every maintainer
+gets the [same prompt](prompt.txt) and a new directory. Running the
+old model through Lake succeeded, including Interval.correct. Its
+theorems concern the original increment and abstract lists. They
+provide no certification of a submitted patch.
+
+**Controls.** [Hidden tests](hidden.rs) compute expected cells by
+finding the last occurrence of each ID independently. The controls
+passed before release of the tickets. Compare a reverse walk or any
+other correction repair with the snapshot, the distinct-only case
+with a plain validated loop, and uniform workloads with the pilot's
+favoured implementation. [Fixed controls and inputs](controls.py)
+and [control results](data/controls.json) are held outside the
+maintenance directories.
