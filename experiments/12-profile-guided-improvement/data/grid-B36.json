@@ -1,0 +1,18 @@
+{
+  "binary": "f3a9e54ff1fbee3da2335f2e269db5e8c0498e7f2bead4cca42fa0dc43224a12",
+  "build": {
+    "binary": "f3a9e54ff1fbee3da2335f2e269db5e8c0498e7f2bead4cca42fa0dc43224a12",
+    "cmd": "cargo rustc --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3 -- -C link-arg=-Wl,--build-id=0x101010101010101010101010101010101010101010101010101010101010101010101010",
+    "examples": [],
+    "flags": "-Cprofile-use=$W/grid-B/merged.profdata",
+    "seconds": 0.14,
+    "warnings": 0
+  },
+  "file_bytes": 523728,
+  "parent": "B",
+  "size_text": 370294,
+  "source": "d31ea6182b2857015072fec3a20388976df9db4da5e603692ce8fe50c52d648b",
+  "text": 276851,
+  "traces": 34,
+  "variant": "base"
+}

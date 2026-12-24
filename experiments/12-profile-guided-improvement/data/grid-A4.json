@@ -1,0 +1,18 @@
+{
+  "binary": "703ca590dc7186eb3151b0e683cb0baa2e2a8bed975827b39ea4d150db196eb2",
+  "build": {
+    "binary": "703ca590dc7186eb3151b0e683cb0baa2e2a8bed975827b39ea4d150db196eb2",
+    "cmd": "cargo rustc --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3 -- -C link-arg=-Wl,--build-id=0x10101010",
+    "examples": [],
+    "flags": "",
+    "seconds": 0.15,
+    "warnings": 0
+  },
+  "file_bytes": 528760,
+  "parent": "A",
+  "size_text": 374774,
+  "source": "d31ea6182b2857015072fec3a20388976df9db4da5e603692ce8fe50c52d648b",
+  "text": 279603,
+  "traces": 34,
+  "variant": "base"
+}

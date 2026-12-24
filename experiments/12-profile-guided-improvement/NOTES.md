@@ -24,3 +24,13 @@ match under primary and external fall-through under contrast. Try one
 cold_path at the start of the external arm as H to recover the first
 decision. Predict no robust gain from that hint in isolation, larger
 gains from C and a smaller incremental PGO benefit on C.
+
+## Grid freeze
+
+Score the predeclared 36 cases and weights. Retain C as joined because
+the primary gap to G was small and joined helped under contrast. Keep
+E and G for attribution. BOLT uses hfsort and ext-tsp plus splitting
+on one parent placement per compiler setting. Compare each with its
+own relocation-enabled parent and keep A/B as prerequisite controls.
+Expect C to beat A, the hint to matter little and the PGO and BOLT
+effects to depend on placement. Measure, do not choose offsets.
