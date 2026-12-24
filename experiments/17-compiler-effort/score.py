@@ -112,8 +112,11 @@ def scoring(out,apps=APPS,tag='main',profiles=BASIC):
                 summary.append([app,m,v,p,np.median(times[k]),*ratios[[1,4,7]],int(ratios[4]<=1.05),
                                 int(ratios[7]<=1.05),worst])
             draws=rng.integers(0,9,(10000,9))
+            steps_to_check=[('cheap','release'),('release','thin'),('cheap','thin')]
+            if 'middle' in profiles:
+                steps_to_check.extend([('cheap','middle'),('middle','release')])
             for v in 'ID':
-                for a,b in [('cheap','release'),('release','thin'),('cheap','thin')]:
+                for a,b in steps_to_check:
                     if a not in profiles or b not in profiles:continue
                     names=['O-'+a,'O-'+b,v+'-'+a,v+'-'+b]
                     u,w,x,y=[times[k] for k in names]

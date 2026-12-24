@@ -311,3 +311,86 @@ Raw paired rounds for [grid](data/main-grid-timing.json),
 include execution order and binary hashes. CPU 12, the sibling of
 the measurement core, registered at most three active ticks per
 application across the nine measured rounds.
+
+## 17.4 — Cheapest qualifying builds
+
+**Aim.** Choose a single source and profile that meet the same 105%
+objective in each of the three states. Minimise the sum of the
+median clean build, caller rebuild and inner rebuild. The unused
+no-op would add 15–33 ms. Count a fresh derivation each time for D.
+Prices exclude the research, test and measurement effort.
+
+O1 failed for every source in at least one state for grid and Unicode.
+The planned [O2 search](bridge.py) added 72 Cargo commands and 18
+executables. All passed the same checks. Retime those applications
+with all four profiles in new matched rounds. Use ripgrep's original
+rounds. This gives [33 configurations](data/compile.csv) and
+[99 timed builds](data/builds/) across the two stages.
+
+### Keep a single choice through both edits
+
+[Qualifying choices](data/retained.csv) · [O2 panel](data/bridge-target.csv) ·
+[Additional interactions](data/bridge-effects.csv)
+
+Each source column gives its own cheapest qualifying pipeline, in
+milliseconds. The last column compares the lowest observed price with
+ordinary release on the original. The first two costs in that comparison
+can be nearly tied.
+
+| Application | Original release | Best O | Best I | Best D | Saving |
+|---|---:|---:|---:|---:|---:|
+| Grid | 1,074 | Release 1,074 | O2 1,033 | O2 1,038 | 3.8% |
+| ripgrep | 12,844 | O1 11,149 | O1 11,146 | O1 11,229 | 13.2% |
+| Unicode | 2,426 | O2 2,410 | O2 2,369 | O2 2,397 | 2.4% |
+
+* **Grid.** This was the one observed change of required compiler
+  level. O2 on O took 106.0% of release initially, then 102.8% and
+  104.97% after edits. On I it took 81.7%, 86.6% and 78.2%. The
+  change in marginal benefit depended on the boundary. Initially O1
+  to O2 saved 23.2% on O and 31.9% on I. Raising O2 to release saved
+  5.7% on O and cost 2.0% on I. That last interaction reversed on
+  the caller edit. The grid's 5 ms price gap between I and D is
+  smaller than the observed variation across build sequences.
+* **ripgrep.** Almost all the build saving was available without
+  changing source. O1 on I and O differed by 3 ms in the summed
+  medians. In fact the three complete sequences ranged from 11.200
+  to 11.231 s on I and 11.099 to 11.192 s on O. Summing medians
+  can give a different order from timing complete sequences. Choose
+  between these implementations on runtime and maintenance grounds.
+* **Unicode.** All sources needed O2 or above. O2 on the original
+  saved only 0.7% of build time. The derived change reduced the
+  first O1 to O2 runtime saving from 15.3% to 10.7%, with interaction
+  1.052 [1.043, 1.075]. D at O1 still missed the target. The weak
+  initial I and ThinLTO interaction was unclear on this repeat.
+
+### Warm edit choices and sensitivity
+
+[Per-state choices](data/choices.csv) · [Price ranges and alternative targets](data/sensitivity.csv)
+
+| Lowest observed cost | Clean | Caller | Inner |
+|---|---:|---:|---:|
+| Grid | I O2 426 ms | O O2 207 ms | O O2 372 ms |
+| ripgrep | I O1 6,500 ms | O O1 1,980 ms | I O1 2,648 ms |
+| Unicode | I O2 1,231 ms | I O2 565 ms | I O2 572 ms |
+
+These are separate rankings. Switching sources mid-sequence might
+invalidate dependencies, so adding these particular winners would
+misstate the measured cost. Retaining one choice avoids that problem.
+
+Requiring eight of nine paired rounds to meet the objective kept
+the same three overall winners. Original ripgrep at O1 now missed
+on clean and caller builds (105.09% and 105.17% at the eighth
+observation). The direct improvement enabled cheaper compilation
+under this stricter requirement. On the grid, O at O2 after the
+inner edit also missed this test.
+
+Two additional checks were made after seeing the data.
+
+* Holding the denominator at **initial** original release throughout
+  the edit sequence left every aggregate qualification unchanged.
+* Requiring **each case** to meet 105% at its median changed two
+  decisions. Only original release passed throughout on the grid.
+  The caller's strided scan on I O2 reached 125.2%. In ripgrep
+  only D qualified at O1 across every query and copy. Its worst case
+  was 101.4%. That saved 12.6% of preparation against original
+  release, including replay. Unicode has one job and was unchanged.

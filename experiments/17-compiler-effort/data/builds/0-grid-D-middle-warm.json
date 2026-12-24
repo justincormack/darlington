@@ -1,0 +1,33 @@
+{
+ "app": "grid",
+ "command": [
+  "cargo",
+  "build",
+  "--locked",
+  "--offline",
+  "--release",
+  "--bin",
+  "activity-grid",
+  "-j8",
+  "-vv",
+  "--features",
+  "recycle",
+  "--config",
+  "profile.release.opt-level=2"
+ ],
+ "cpu": 0.01,
+ "epoch": 1798141436.8625193,
+ "flags": null,
+ "matches_first": true,
+ "mode": "warm",
+ "peak_kib": 19656,
+ "profile": "middle",
+ "sha": "5367163ae2b0f18072bce2e8fadce9fca6d75f702fa6163eb8275071419c8677",
+ "size": 502792,
+ "source": "D",
+ "text": 363234,
+ "tree": "c068944f6f42c92962c267cc6084b43bf0d45204c71e8e6325fb6ed444e39948",
+ "trial": 0,
+ "units": [],
+ "wall_ns": 15838413
+}
