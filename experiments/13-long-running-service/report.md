@@ -431,3 +431,31 @@ request, compared with N's 6.86 µs on the completed run. Changing
 the time spent in each state changes the whole-run median radically.
 Keep the distribution, timing of the transition and host observations.
 A short throughput test would miss the reason to change the socket.
+
+### Retrain after the change
+
+**Aim.** Test whether the compiler can recover the change in request
+distribution and whether that would alter the source decision. Keep
+the instrumentation executable for each unchanged source and use a new
+profile directory. Repeat the 64k/s training schedule with a two-second
+large-reply phase in the middle of six measured seconds and seed 112.
+Counted worker requests again matched 450,240 on both builds. The
+[freeze](data/freeze-refresh.json) precedes 36 runs on seeds 3001–3009.
+They use a nine-second burst trace at 128k/s. Compare old and new
+compiler choices together. No source repair was indicated.
+
+| Source | Ordinary training p99 µs | Shifted training p99 µs | Paired new / old | Paired CPU ratio |
+|---|---:|---:|---|---:|
+| Original | B 21.64 | [Y](data/train-Y.json) 21.64 | 1.007 [0.944, 12.506] | 0.999 |
+| TCP_NODELAY | P 21.10 | [Z](data/train-Z.json) 21.00 | 1.004 [0.986, 1.100] | 1.000 |
+
+[Paired results](data/refresh-pairs.csv) · [Scores](data/refresh-score.csv) ·
+[All trials](data/refresh-runs.csv) · [Class results](data/refresh-classes.csv)
+
+**Conclusion.** No repeatable saving from retraining. B exceeded 100 µs
+p99 once and Y three times. Neither P nor Z did so. In the controlled
+two-request probe [Y](data/ack-Y-0-None.json) still waited about 44 ms
+and [Z](data/ack-Z-0-None.json) about 18 µs. Preserve the socket
+decision for clients sensitive to this effect. Refreshing the profile
+would not address it. We did not establish equivalence of the two
+profiles or a benefit from carrying stale profiles across code changes.
