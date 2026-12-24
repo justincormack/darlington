@@ -94,3 +94,8 @@ LLVM_PROFILE_FILE for each new run. The raw directories must be
 empty. Do not run server trials concurrently. Capacity probes have
 different seeds and increase the offered rate in steps. They are
 diagnostics outside the nine paired trials.
+
+Run `python3 order13.py` and `python3 windows.py` after scoring
+history. The heatmap uses small-hit p99 only. Histograms give inclusive
+upper bounds on class and phase quantiles. Whole-run quantiles use
+NumPy percentiles on nanosecond values before compression.

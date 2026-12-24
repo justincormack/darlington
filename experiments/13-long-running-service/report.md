@@ -263,3 +263,68 @@ had 154 late requests on seed 1001 with a worst wait of 4.55 ms.
 A flat p99 does not guarantee a deadline. We retained every trial.
 Use the longer runs to check whether the apparent absence of slow
 windows on busy A lasts.
+
+## 13.4 — Same requests, different histories
+
+**Aim.** Check whether the application profile needs to describe the
+order of requests as well as their frequencies. Inspect recovery on
+the same process and sockets. Use [independent seeds](data/freeze-history.json)
+at 128k/s. Group trials by seed, shuffle trace order, then shuffle the
+four builds within each trace. Each experiment starts with a fresh
+preload. Keep all windows of each trial on the same 32 connections.
+
+The control stays at 1% large hits. The burst raises the middle three
+seconds to 20% then returns to 1%. The redistributed trace permutes
+immutable hits across the whole nine seconds. Each burst and redistributed
+pair contains 84,480 large hits. The [generator test](schedule_tests.rs)
+checks per-connection request equality after sorting, unchanged slots
+for misses, writes and mutable reads, version order, and identical
+control and burst prefixes and suffixes. Identical keys and values
+give the same total application payload per pair.
+
+![Small-hit latency in each second of every short run](windows.svg)
+
+The five columns show nine runs each. A row in the last three columns
+uses the same seed across all three schedules. The first two columns
+use a different set of seeds. The warm colours show that once the
+original builds start delaying small replies, they often continue
+through the end of the run. Interruptions also occur on steady traffic.
+
+| Arm | Control p99 µs | Burst p99 µs | Redistributed p99 µs | Paired burst / redistributed p99 | CPU ratio |
+|---|---:|---:|---:|---:|---:|
+| A | 16.40 | 21.73 | 21.35 | 1.082 [0.081, 13.462] | 0.997 |
+| B | 18.93 | 21.26 | 19.76 | 1.055 [0.083, 1.114] | 0.998 |
+| N | 16.69 | 21.98 | 19.54 | 1.132 [1.084, 1.226] | 0.997 |
+| P | 16.28 | 20.91 | 19.33 | 1.089 [1.061, 1.130] | 0.998 |
+
+[Runs](data/history-runs.csv) · [Scores](data/history-score.csv) ·
+[Per-class timings](data/history-classes.csv) · [Paired ordering](data/order.csv) ·
+[Summary](data/order-summary.csv) · [Histograms](data/history/)
+
+**Ordering mattered even at fixed volume.** On N and P burst p99
+exceeded redistributed p99 in all nine pairs each. The small-hit
+p99 in the middle phase rose from 17.50 to 23.25 µs on N and from
+17.00 to 21.25 µs on P. The effect survives restricting attention
+to one reply size. Median paired CPU per request changed by less
+than 0.4%. Longer jobs arriving together make a difference to
+other clients even when aggregate work is almost the same.
+The paired bands on A and B are too wide for the same attribution.
+
+**Recovery.** Require two consecutive seconds with small-hit p99
+at most the matched time control plus max(5 µs, 20% of control).
+[All nine N trials](data/recovery.csv) qualified in the first two
+seconds back. Eight P trials qualified then, one in the third.
+Two A and two B trials had not qualified after three seconds.
+This is a relative test. A on seed 2009 passed with a slow control
+and a slow final phase. The typical idle session gauge returned to
+1,056 KiB on every arm. There was no comparable persistent increase
+in median sampled RSS. The one-second samples can miss transient peaks.
+
+**Retained anomaly.** N seed 2009 had p99 of 66.28 ms in the burst
+trial and missed 105,541 deadlines. At the end of its fourth second
+9,081 requests from that second were still outstanding. Its worker's
+sibling was busy for 48 of 101 ticks and run-wide p99 send lag reached
+39.39 ms. Send-to-reply p99 also reached 35.18 ms. The joint delay is
+consistent with host contention and backlog. It cannot establish a
+specific hardware cause. This trial remains in the tables and accounts
+for almost all 107,369 late requests on N in that comparison.
