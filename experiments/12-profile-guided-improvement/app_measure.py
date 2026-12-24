@@ -49,7 +49,7 @@ def analyse(tag,pairs):
 
 def stage(tag,group,arms,pairs):
     if '--analyse' not in sys.argv:
-        if group in ('first','shift','revision'):
+        if group in ('first','shift','revision') and tag=='rg-'+group:
             assert load(group+'-freeze')=={a:dict(exe=sha(binary(a)),record=sha(DATA/('app-'+a+'.json'))) for a in arms}
         measure(tag,group,list(arms))
     analyse(tag,pairs)

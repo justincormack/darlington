@@ -97,3 +97,79 @@ status and /dev/full. The reference failed comparison with itself
 when JSON durations were included. Drop just elapsed and elapsed_total
 from the parsed statistics. Compare the other JSON values and order,
 and exact bytes on the other requests.
+
+### First reserve
+
+The [freeze](data/first-freeze.json) fixes ten builds. Each passed the
+[fixtures](data/first-edges.csv) and the four [full outputs](data/first-truth.csv).
+The [paired results](data/rg-first-score.csv) use median ratios with
+second and eighth of nine rounds in brackets. These describe variability
+on the same requests. They say little about variation across projects.
+
+| Build | Literal ms | Miss ms | Counts ms | Output ms | Weighted ms | Requests/s | GNU size text bytes | Peak KiB |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| [A original](data/app-A.json) | 12.48 | 12.46 | 21.15 | 21.67 | 16.02 | 62 | 4,870,199 | 6,640 |
+| [B original + PGO](data/app-B.json) | 12.11 | 12.04 | 20.63 | 20.80 | 15.50 | 65 | 4,754,219 | 5,612 |
+| [C both edits](data/app-C.json) | 12.04 | 12.04 | 13.55 | 14.65 | 12.85 | 78 | 4,872,075 | 6,588 |
+| [D both + PGO](data/app-D.json) | 11.67 | 11.63 | 13.04 | 13.98 | 12.35 | 81 | 4,726,155 | 5,512 |
+
+[Case times](data/rg-first-cases.csv) include process launch. Throughput
+is the reciprocal of weighted latency. [Peak RSS](data/first-memory.csv)
+uses the maximum of four separate GNU time probes. Disregard wait4 RSS
+in the [timing rows](data/rg-first.csv), which includes the Python
+launcher's high water. CPU 4's sibling 12 was idle for 834/834 ticks
+[during scoring](data/rg-first-cpu.json). Development and integration
+timing took 3.15 and 4.52 seconds, this comparison 8.35 seconds.
+Build and training costs are in the individual build records.
+
+**Result.** C/A was 0.803 [0.798, 0.809], D/B 0.797 [0.792, 0.813].
+PGO complemented the source changes. B/A was 0.968 and D/C 0.968,
+with paired interaction (D/C)/(B/A) 0.998 [0.985, 1.005]. D/A reached
+0.774 [0.767, 0.780], saving over 5% on every request. H/A was 0.828,
+I/A 0.972 and C/H 0.967. The smaller change remains worth keeping here.
+
+The counts request matched 711 files. Across A, B, C and D it made
+[5,344, 5,344, 1 and 1 readlink calls](data/first-calls.csv).
+Output printed 22,784 lines (2.65 MB) and readlink fell from 4,767 to
+one. Both retained the same statx, read and write counts. This explains
+why the priority changed from copying to path resolution. Even a short
+count per matching file paid for the path. Training [block counts](data/first-counts.csv)
+for as_hyperlink went from [85934, 0] to zeros. In [linked code](data/first-linked.csv)
+B expanded this symbol from 76 to 1,040 bytes and from_path lost its
+separate symbol, consistent with inlining. D kept a 67-byte accessor.
+PGO grew matched_dir_entry from 3,337 to over 18,800 bytes on both
+sources while shrinking total text. Symbol sizes alone cannot identify
+the cause of the 3% gain. Neither profile-use log showed mismatch warnings.
+
+**Layout.** Relinking all four with [4](data/rg-layout4-score.csv)
+and [52](data/rg-layout52-score.csv) byte build IDs gave D/A 0.769 and
+0.775. Some symbol addresses repeated, so the test only samples limited
+variation. The relocation-enabled parents Ar/A and Dr/D gave 1.008 and
+0.998. [Ab/Ar](data/app-Ab.json) gave 0.984 [0.978, 0.990] and
+[Db/Dr](data/app-Db.json) 1.004 [0.986, 1.015]. BOLT reordered blocks in
+353 and 226 functions and raised GNU text totals to 5.97 and 5.76 MB.
+Both profiles had zero trace mismatches. BOLT warned about 70 and 72
+unanalysed relocations, hash collisions and stripped debug information.
+It skipped 23 and 15 profiled functions respectively. No persuasive
+case for adding that step to D. These two parents differ in source
+and compiler profile, so we cannot isolate a source × BOLT interaction.
+
+### Reproduce the improvement session
+
+Run after 12.3. Use freeze commands only when collecting a new series.
+
+```sh
+python3 variants12.py rg H I
+python3 app_bolt.py primary A
+python3 edge12.py dev A B H I Ar Ab
+python3 app_measure.py dev
+python3 variants12.py C
+python3 -c "from app12 import *; build('D','rg-C','primary')"
+python3 app_bolt.py primary D
+python3 application.py integration
+python3 application.py first --freeze
+python3 application.py first
+python3 app_layout.py
+python3 facts12.py first first A B C D H I A4 A52 C4 C52
+python3 memory12.py first A B C D H I Ar Ab Dr Db
+```

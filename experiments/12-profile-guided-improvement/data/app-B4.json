@@ -1,0 +1,22 @@
+{
+  "base": "B",
+  "build": {
+    "binary": "0e5d53b4ae83712aca0d49dc8f1a52f8f67adbc5b35b2b5574c6fd9ae87e88db",
+    "cmd": "cargo rustc --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin rg -- -C link-arg=-Wl,--build-id=0x12121212",
+    "examples": [
+      "warning: use of deprecated constant `core::u8::MAX`: replaced by the `MAX` associated constant on this type",
+      "warning: use of deprecated constant `core::u32::MAX`: replaced by the `MAX` associated constant on this type",
+      "warning: `memchr` (lib) generated 2 warnings",
+      "warning: use of deprecated constant `core::u16::MAX`: replaced by the `MAX` associated constant on this type"
+    ],
+    "flags": "-Cprofile-use=$W/app-B/merged.profdata",
+    "seconds": 2.23,
+    "warnings": 90
+  },
+  "metrics": {
+    "binary": "0e5d53b4ae83712aca0d49dc8f1a52f8f67adbc5b35b2b5574c6fd9ae87e88db",
+    "file_bytes": 28667952,
+    "size_text": 4754203,
+    "text": 2583251
+  }
+}
