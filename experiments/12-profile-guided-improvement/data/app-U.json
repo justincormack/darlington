@@ -1,0 +1,54 @@
+{
+  "build": {
+    "binary": "5a0105dbcb4597b85af51ae52ab664fe1b13ef78ae1c3d33f3172e009134716a",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin rg",
+    "examples": [
+      "warning: use of deprecated constant `core::u8::MAX`: replaced by the `MAX` associated constant on this type",
+      "warning: use of deprecated constant `core::u32::MAX`: replaced by the `MAX` associated constant on this type",
+      "warning: use of deprecated module `std::u8`: all constants in this module replaced by associated constants on the type",
+      "warning: unexpected `cfg` condition value: `cargo-clippy`"
+    ],
+    "flags": "-Cprofile-use=$W/app-U/merged.profdata",
+    "seconds": 7.31,
+    "warnings": 90
+  },
+  "lock": "658928bef2455826a883322110547971bb4cf20302cbc79d554149dae27e18a8",
+  "metrics": {
+    "binary": "5a0105dbcb4597b85af51ae52ab664fe1b13ef78ae1c3d33f3172e009134716a",
+    "file_bytes": 28512128,
+    "size_text": 4726039,
+    "text": 2555299
+  },
+  "mix": "primary",
+  "patch": "1259e0dcf7835180f644f092813403b10ba02a9f0cf7baf8332e9dbf0fd3f6ca",
+  "src": "rg-T",
+  "training": {
+    "instrument": {
+      "binary": "6ce2d3479dc694f8dcfda5c2b346b1b6cae22059d5cbbffaca2cc194073a1d95",
+      "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin rg",
+      "examples": [
+        "warning: use of deprecated module `std::u8`: all constants in this module replaced by associated constants on the type",
+        "warning: use of deprecated constant `core::u8::MAX`: replaced by the `MAX` associated constant on this type",
+        "warning: use of deprecated constant `core::u32::MAX`: replaced by the `MAX` associated constant on this type",
+        "warning: unexpected `cfg` condition value: `cargo-clippy`"
+      ],
+      "flags": "-Cprofile-generate=$W/app-U/raw",
+      "seconds": 7.89,
+      "warnings": 90
+    },
+    "profile": "2b074b4ac649160eb04997a3320237e6691dc099e92d07fea8756a3f38064365",
+    "raw": [
+      "32ec84cd886942f510b9027d6dcfbed9a6b0ce2645f521210148a2f863393be8"
+    ],
+    "requests": 40,
+    "summary": [
+      "Functions shown: 16608",
+      "Total functions: 16608",
+      "Maximum function count: 2618560",
+      "Maximum internal block count: 7236480",
+      "Total number of blocks: 94398",
+      "Total count: 88020694"
+    ],
+    "train_seconds": 0.694
+  }
+}

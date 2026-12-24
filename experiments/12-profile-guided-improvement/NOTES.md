@@ -94,3 +94,14 @@ and counts matched 315 files. Kernel cycles for output fell from
 a larger gain than the first primary comparison, with the direction
 of the smaller retraining effects uncertain. Compare Y and Z against
 B and D respectively and retrain layout on Ar and Zr.
+
+## Revision freeze
+
+Backport just 7fa391dd8c628db7e3689267a877dbf67bf7138c onto 15.1.0
+as R. Use its standard printer as-is, including upstream's decision to
+skip canonicalisation even with debug logging. Keep the two other
+printers' guards and lazy ignore builder in T. One patch hunk conflicts.
+Predict R already avoids A's path cost on printed lines, leaving counts
+to benefit from T. Expect T/R closer to one than C/A. Regenerate S and U
+on the original primary training data. Keep the revision comparison
+to the compiler factorial after the small matched BOLT effects.

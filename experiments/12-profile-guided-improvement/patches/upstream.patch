@@ -1,0 +1,14 @@
+diff --git a/crates/printer/src/standard.rs b/crates/printer/src/standard.rs
+index 35c6e93..80e40e0 100644
+--- a/crates/printer/src/standard.rs
++++ b/crates/printer/src/standard.rs
+@@ -1457,6 +1457,9 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
+         line_number: Option<u64>,
+         column: Option<u64>,
+     ) -> io::Result<hyperlink::InterpolatorStatus> {
++        if self.config().hyperlink.format().is_empty() {
++            return Ok(hyperlink::InterpolatorStatus::inactive());
++        }
+         let Some(hyperpath) = path.as_hyperlink() else {
+             return Ok(hyperlink::InterpolatorStatus::inactive());
+         };

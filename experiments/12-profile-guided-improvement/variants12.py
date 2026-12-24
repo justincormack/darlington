@@ -1,7 +1,8 @@
 """Materialise the pinned checkout plus committed patches, with no ambient edits."""
 from app12 import *
 
-PATCHES={'H':['hyperlink'],'I':['ignore'],'C':['hyperlink','ignore']}
+PATCHES={'H':['hyperlink'],'I':['ignore'],'C':['hyperlink','ignore'],
+         'R':['upstream'],'T':['upstream','hyperlink','ignore']}
 
 
 def prepare(variant):
@@ -10,7 +11,15 @@ def prepare(variant):
     reset(d)
     run(['git','clone','-q',WORK/'rg',d])
     for patch in PATCHES[variant]:
-        run(['git','apply',HERE/'patches'/(patch+'.patch')],d)
+        path=HERE/'patches'/(patch+'.patch')
+        extra=[]
+        if variant=='T' and patch=='hyperlink':
+            # The upstream standard printer already checks the same format.
+            probe=sp.run(['git','apply','--check',path],cwd=d,env=ENV,capture_output=True,text=True)
+            assert probe.returncode and 'standard.rs' in probe.stderr
+            (DATA/'port.txt').write_text(clean(probe.stderr))
+            extra=['--exclude=crates/printer/src/standard.rs']
+        run(['git','apply',*extra,path],d)
     run(['git','diff','--check'],d)
     return src
 

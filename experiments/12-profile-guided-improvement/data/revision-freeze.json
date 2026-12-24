@@ -1,0 +1,34 @@
+{
+  "A": {
+    "exe": "674c23121a4cf323b2236fc75cb7f30e024232ae2580395f87b488bef477c8f8",
+    "record": "718655ffe90032b52a3da53adc92816485bf114a759b4890d278c0cfe637f68d"
+  },
+  "B": {
+    "exe": "3ffce6761b6819ba428cc1d11883f866226b5244cca290bf235d3ce483215582",
+    "record": "da67a2cbb59e3cfd0803ca00728c007ae6e8e58d2e4117bde1edc47e5a5e8c68"
+  },
+  "C": {
+    "exe": "b4b20c29ce746ed0f5f21335d1eb7adae4c3d827253e84d927895b4af95559c9",
+    "record": "2027b3a37ae9e9b74118c279bde8b42d8793c1dfb2880d11f741da9840ed41e1"
+  },
+  "D": {
+    "exe": "0bdbf46c63ff02b6b1fb46ed7c833f232f1da25c610f38c79c3a55405539b4e8",
+    "record": "02352c5b7a065020acb2d863e1a09b1c7d2bc835383950aff7e9db3bf40a3741"
+  },
+  "R": {
+    "exe": "6b2a0a75e8a6981b420f8ecae9631e3d0ddf1ec5ee29358adef76afc79264ee6",
+    "record": "2a95b24334aa985e968c4b3bb7075123f0a50b0f1807ff1a42c1b53a9b5c849e"
+  },
+  "S": {
+    "exe": "828c080f505843b39db26b6a208abebacc5d8cad5a0e2f7a9834405591d5ab22",
+    "record": "bd19a8524058ca49ffc275a99df67e243af0dc893462f782968cae14e8bfab0a"
+  },
+  "T": {
+    "exe": "93caea2964654de96d56aecd54c2a8869de05d70d89f28e9c1bf4c3d94082d6d",
+    "record": "75c53aa30cd6c6a8e5e809cea020705ad20e3b84d84a1e21d570d2440f6a2fb6"
+  },
+  "U": {
+    "exe": "5a0105dbcb4597b85af51ae52ab664fe1b13ef78ae1c3d33f3172e009134716a",
+    "record": "89bc918b67eb5004a30acd41ad0dcda02a15673fc9bb28ce6620d4ccce4d5be1"
+  }
+}
