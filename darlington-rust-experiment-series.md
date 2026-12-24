@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–15 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and two ripgrep replays covering [ordinary maintenance](experiments/14-software-evolution/report.md) and [a broken precondition](experiments/15-conditional-evolution/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–16 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -199,7 +199,15 @@ The [plan](experiment-14-software-evolution.md) extends Experiment 12's single b
 2. **15.3 — Follow the dependency.** Replay the history, preserve the incorrect proposal for diagnosis, check the repairs, and compare recording an actual missing path at the probe.
 3. **15.4 — Price the decision.** Compare cumulative benefit and the cost of repair against reverting. Both methods ran equivalent code. The default search retained a benefit while the relaxed search lost it.
 
-The next useful comparison would involve repeated switches between valid implementations. Measure the cost of reactivating and revalidating a prior choice against recovering it from ordinary version history.
+## Experiment 16 — Repeated implementation switches
+
+**Completed.** The [plan](experiment-16-switching.md) separates readiness from source retention. In the [results](experiments/16-switching/report.md), a Git commit and a retained patch both supported rapid activation when prepared in advance. Changing a flag on one executable gave similar readiness. A fresh run reversed the performance result. Crossing binaries and files traced the difference to the file population.
+
+1. **16.1 — Find a crossover.** Qualify buffered and mapped reads on immutable directory snapshots and freeze a workload schedule independent of releases.
+2. **16.2 — Price activation.** Measure source recovery, additional preparation, cache hits and actual fallback. Reuse verified deliveries for all methods.
+3. **16.3 — Evaluate the choices.** Compare per-period and per-job selection with fixed strategies and account for extra builds and tests.
+
+Next, compare a fixed default and a rule learned elsewhere with a short calibration on the actual deployment snapshot. Include measurement costs and reserve both new data and independent copies of identical bytes. Check how long each decision remains useful.
 
 ## Common measurement and reporting requirements
 

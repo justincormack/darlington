@@ -347,3 +347,30 @@ insufficient controls for this decision. The observed dependence
 on the file population cannot distinguish cache state, physical
 memory layout, filesystem effects or other correlated factors.
 This changes what should be retained from the experiment.
+
+## Decision and next test
+
+**Keep the ability to switch. Recheck the preference on the deployed
+files.** The existing flag supplies the choice with one executable.
+Retain the immutability requirement, the canaries, the paired
+measurements and their file provenance. Keep buffered directory
+search as the default here unless measurements on the intended
+snapshot justify mapping. File counts and sizes alone would have
+recommended switching on the second copy when it cost time.
+
+For a change that requires another binary, price preparation against
+the activation deadline and the chance of non-use. Here it moved
+about 10.9 s off the switch path for about 3.5 s more total work.
+Git history sufficed to recover this edit on unchanged lines. That
+says little about a costly repair in evolving code. A general system
+for persistent alternatives is hard to justify from this case alone.
+
+**Next experiment.** Test how cheaply a performance decision can be
+revalidated on the actual snapshot. Compare a fixed default, a rule
+trained elsewhere and a small local calibration. Reserve independent
+file populations as well as new contents. Randomise creation order
+and test repeated reads, fresh copies and hard-linked aliases.
+Hold back jobs on the same snapshot to measure how long calibration
+remains useful. Charge sampling and wrong decisions. Look for an
+observable cause of the copy sensitivity before proposing another
+classification rule.

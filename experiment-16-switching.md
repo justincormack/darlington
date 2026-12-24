@@ -1,5 +1,7 @@
 # Experiment 16 — Is it worth keeping a second implementation ready?
 
+**Completed.** [Results and decision](experiments/16-switching/report.md) · [Reproduction and audit](experiments/16-switching/reproduce.md)
+
 ## 16.1 — Establish two useful implementations
 
 Follow [15](experiments/15-conditional-evolution/report.md) with
