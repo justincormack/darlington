@@ -1,0 +1,11 @@
+arm,symbol,address,bytes,calls,session_flush
+A,"std::sys::backtrace::__rust_begin_short_backtrace::<<server::workers::Workers<protocol_memcache::text::TextProtocol, protocol_memcache::request::Request, protocol_memcache::response::Response, entrystore::segcache::Seg>>::spawn::{closure#0}, ()>",00000000002cc4d0,3448,61,
+A,<session::Session>::flush,0000000000438f70,1179,22,
+A,"<server::workers::worker::Worker<protocol_memcache::text::TextProtocol, protocol_memcache::request::Request, protocol_memcache::response::Response, entrystore::segcache::Seg>>::read",00000000002cd740,23379,213,
+B,"std::sys::backtrace::__rust_begin_short_backtrace::<<server::workers::Workers<protocol_memcache::text::TextProtocol, protocol_memcache::request::Request, protocol_memcache::response::Response, entrystore::segcache::Seg>>::spawn::{closure#0}, ()>",00000000001a8320,24911,268,1aa0be
+B,<session::Session>::flush,00000000001c2230,901,16,
+N,"std::sys::backtrace::__rust_begin_short_backtrace::<<server::workers::Workers<protocol_memcache::text::TextProtocol, protocol_memcache::request::Request, protocol_memcache::response::Response, entrystore::segcache::Seg>>::spawn::{closure#0}, ()>",00000000002cc9e0,3448,61,
+N,<session::Session>::flush,0000000000439750,1179,22,
+N,"<server::workers::worker::Worker<protocol_memcache::text::TextProtocol, protocol_memcache::request::Request, protocol_memcache::response::Response, entrystore::segcache::Seg>>::read",00000000002cdc50,23379,213,
+P,"std::sys::backtrace::__rust_begin_short_backtrace::<<server::workers::Workers<protocol_memcache::text::TextProtocol, protocol_memcache::request::Request, protocol_memcache::response::Response, entrystore::segcache::Seg>>::spawn::{closure#0}, ()>",00000000001a8380,24810,270,1aa3bb
+P,<session::Session>::flush,00000000001c34c0,901,16,

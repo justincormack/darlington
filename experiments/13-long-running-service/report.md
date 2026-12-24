@@ -174,3 +174,92 @@ cancelling a pipeline. The final fixture waits for the old session's
 buffer gauge to drop before reconnecting. All scored executables passed
 that version. Immediate reconnection remains unresolved. The timed
 traces never cancel a request or reconnect mid-run.
+
+## 13.3 — Compare at fixed offered load
+
+**Aim.** Does the change solve a recurring problem on normal data
+connections, and what does it cost when the server has no pending
+small write? Compare the same sources and training requests with
+compiler PGO off and on. Retain the CPU cost of losing batching.
+
+| Label | Source | Profile | Executable text bytes (GNU size) |
+|---|---|---|---:|
+| [A](data/build-A.json) | Original | None | 6,991,166 |
+| [B](data/build-B.json) | Original | [Ordinary](data/train-B.json) | 6,511,558 |
+| [N](data/build-N.json) | TCP_NODELAY | None | 6,993,390 |
+| [P](data/build-P.json) | TCP_NODELAY | [Own ordinary](data/train-P.json) | 6,512,058 |
+
+Each training build ran a 64k/s schedule, one second of warm-up and
+six seconds of ordinary traffic. The [worker block counts](data/profile.csv)
+include 450,240 in each, matching 2,208 preload writes, 448,000 requests
+and 32 final reads. B's instrumented run had 32 replies outstanding at
+the nominal stop, all delivered in the drain. P's had none. Shut down
+with SIGTERM, wait for a clean exit, merge the raw counters and check
+for instrumentation sections and profile warnings on the target
+builds. [Linked code](data/linked.csv) shows a separate 23,379-byte
+worker read function on A and N. On B and P it disappears and the
+worker entry wrapper grows from 3,448 to about 25,000 bytes. Session
+flush shrinks from 1,179 bytes and 22 call sites to 901 and 16. This
+is consistent with different inlining. It cannot explain individual
+timing differences on its own.
+
+[Freeze](data/freeze-steady.json) at 8ffc3d8 fixes two rates and
+nine shuffled paired runs at each. Compared with the plan we shortened
+the repeated observations to nine seconds each and retained separate
+continuous 90-second checks on A and N. This gives 432,000 or 1,152,000
+measured arrivals per trial and repeated independent initial states.
+Time to enter a slow state may exceed a trial. The short runs cannot
+establish sustained PGO behaviour. The synthetic schedule is deliberately
+regular. At a given rate each socket gets a request every 32 arrivals.
+
+### Fixed-rate results
+
+Medians of nine run quantiles in µs. The slow column counts trials
+with p99 above 100 µs, a descriptive cutoff added after seeing late
+switches in early trials. Late counts **requests** over the predeclared
+1 ms deadline, summed over nine trials. CPU is µs per request.
+
+| Rate/s | Arm | p50 | p95 | p99 | p99.9 | Slow runs | Late requests | CPU |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 48k | A | 11.77 | 13.98 | 675.65 | 676.54 | 5 | 621 | 7.64 |
+| 48k | B | 11.61 | 12.30 | 16.89 | 20.91 | 3 | 1,152 | 7.63 |
+| 48k | N | 11.74 | 12.42 | 17.08 | 22.94 | 0 | 416 | 7.73 |
+| 48k | P | 11.60 | 12.28 | 16.95 | 20.35 | 0 | 790 | 7.64 |
+| 128k | A | 11.11 | 12.92 | 16.71 | 23.59 | 0 | 0 | 6.84 |
+| 128k | B | 11.04 | 12.87 | 17.06 | 24.30 | 3 | 677 | 6.78 |
+| 128k | N | 11.11 | 12.93 | 16.82 | 24.38 | 0 | 264 | 6.85 |
+| 128k | P | 11.03 | 12.79 | 16.54 | 23.18 | 0 | 108 | 6.78 |
+
+[Scores](data/steady-score.csv) · [Paired ratios](data/steady-pairs.csv) ·
+[Individual runs](data/steady-runs.csv) · [Classes](data/steady-classes.csv) ·
+[One-second windows](data/steady-windows.csv) · [Raw 48k](data/low/) ·
+[Raw 128k](data/busy/)
+
+**Primary result.** At 128k, N/A p99 was 1.006 [0.990, 1.022] and
+P/A 0.993 [0.980, 1.034]. Brackets give the second and eighth paired
+ratios. The source edit did not materially improve primary p99.
+Large-hit A p99 was 23.75 µs against 15.50 for small hits. Every arm
+completed essentially the offered rate, with all replies checked by
+the end of the drain. Each arm served 10,368,000 measured requests at
+128k and 3,888,000 at 48k. Median sampled peak RSS ranged from 707,328
+to 707,988 KiB, including the cache. All four had 1,056 KiB of session
+buffers at idle.
+
+At 48k, N/A was 0.025 [0.025, 1.018]. The single ratio hides two
+very different outcomes. N avoided a delay near the 667 µs socket
+interval in five pairs. In the others the reference already had a
+short tail. The smaller median p99 of B compared with A is especially
+misleading. B/A's paired median was 0.972 [0.025, 40.591]. The two
+builds rarely entered the slow state in the same round. At 128k B
+entered it three times, at roughly the 250 µs socket interval, while
+A never did in this set.
+
+**CPU and risk.** PGO on N reduced median paired CPU by 1.2% and
+1.0% at low and busy rates respectively. N/A cost 1.0% and 0.2% more.
+When the baseline queued replies the CPU tradeoff could be much
+larger. Neither build with TCP_NODELAY reproduced the 40 ms drain
+in these runs, yet both missed some deadlines. For example, busy N
+had 154 late requests on seed 1001 with a worst wait of 4.55 ms.
+A flat p99 does not guarantee a deadline. We retained every trial.
+Use the longer runs to check whether the apparent absence of slow
+windows on busy A lasts.

@@ -45,3 +45,33 @@ bash next.sh
 The preliminary directory contains a first version of the two-send
 diagnostic with the same 250 µs separation. The final diagnostic adds
 single-write pairs and receiver options.
+
+## Latency and workload history
+
+Use the recorded client, host and ports. Allow several dozen minutes
+for serial trials. No builds should run while collecting them.
+The freeze commands are for new experiments. Omit them to audit the
+committed files. The manifests tie a new trial to its driver, server,
+configuration and runner. Existing complete trials are reused only
+after checking hashes.
+
+```bash
+rustc +1.99.1 -O --edition 2021 --test schedule_tests.rs -o "$W/check"
+"$W/check"
+python3 inspect13.py A B N P
+python3 campaign.py freeze steady history long
+python3 campaign.py run steady history long
+python3 score13.py steady history long
+```
+
+Each group has compressed server observations and a NumPy archive
+per trial. The latter contains the inclusive latency bin upper edges
+in ns and counts by arrival second, class (small, large, miss, set)
+and bin. The JSON includes whole-run quantiles from unbinned times,
+send lag, duration past the nominal end, the number of arrivals in
+each second still waiting at its end, and the maximum per-client-thread
+queue depth observed when reading replies. Samples start before warm-up,
+then occur after warm-up, each scored second, halfway through a one-second
+idle period and after final readback and disconnection. A separate
+admin connection stays open throughout. Latencies in result tables
+are µs unless indicated. CPU time comes from Linux thread schedstat.
