@@ -23,9 +23,10 @@ def score(tag,times,classes,mixes,comparisons):
             indiv=[median(a/b for a,b in zip(times[x,k][5:],times[y,k][5:])) for k in classes]
             pairs.append([name,x,y,round(median(averages[x])),round(median(averages[y])),
                           *band(ratios),sum(v<.95 for v in indiv),sum(v>1.05 for v in indiv),round(max(indiv),4)])
-        if set('ABCD')<=set(arms):
-            q=[(d/c)/(b/a) for a,b,c,d in zip(*(averages[k] for k in 'ABCD'))]
-            pairs.append([name,'D/C','B/A','-','-',*band(q),'-','-','-'])
+        for w,x,y,z in ('ABCD','AYCZ','RSTU'):
+            if {w,x,y,z}<=set(arms):
+                q=[(d/c)/(b/a) for a,b,c,d in zip(averages[w],averages[x],averages[y],averages[z])]
+                pairs.append([name,z+'/'+y,x+'/'+w,'-','-',*band(q),'-','-','-'])
     save(tag+'-score','mix x y x_ns y_ns ratio lo hi wins losses worst',pairs)
 
 

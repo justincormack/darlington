@@ -173,3 +173,56 @@ python3 app_layout.py
 python3 facts12.py first first A B C D H I A4 A52 C4 C52
 python3 memory12.py first A B C D H I Ar Ab Dr Db
 ```
+
+## 12.5 — Does retraining pay after a workload shift?
+
+**Aim.** Raise the output share from 15% to 60%, holding counts at 25%.
+Keep the old executables. On the new [training inputs](data/shift_train-truth.csv)
+the output request made [5,504 readlink calls](data/shift_train-syscalls.csv)
+in A and took [82 million kernel cycles](data/shift_train-stat.csv)
+against D's 49 million. The original mechanism still warranted attention.
+Keep C without repair. [Freeze](data/shift-freeze.json) Y and Z as the
+retrained counterparts to B and D. Refresh BOLT on Ar and on a new Zr.
+
+[Training counts](data/shift-counts.csv) distinguish two kinds of work.
+The accessor ran once per printed line. The totals match exactly across
+the 40 requests, 12 × 14 + 10 × 149 + 6 × 14,046 = 85,934 originally
+and 3 × 9 + 10 × 315 + 24 × 8,743 = 213,009 under shift. Both edited
+profiles recorded zero. Path resolution is cached within a file.
+Measure files with matches and depth too when deciding if this matters.
+
+| Shifted mix | Time ratio | Second to eighth | Interpretation |
+|---|---:|---:|---|
+| D/A, first reserve reweighted | 0.667 | 0.661–0.680 | Only proportions changed |
+| D/A, independent reserve | 0.739 | 0.735–0.745 | Carry forward old builds |
+| C/A | 0.771 | 0.758–0.777 | Source alone |
+| Y/B | 0.998 | 0.995–1.007 | Retrain original |
+| Z/D | 1.000 | 0.996–1.002 | Retrain edits |
+| Z/A | 0.738 | 0.731–0.745 | Both changes, fresh PGO |
+
+[New scores](data/rg-shift-score.csv) · [Original reweighted](data/rg-first-score.csv) ·
+[Requests](data/rg-shift-cases.csv) · [Memory](data/shift-memory.csv) ·
+[Fixtures](data/shift-edges.csv)
+
+**Conclusion.** A took 17.52 ms and D 12.94 ms, about 57 and 77
+requests/s. Reweighting correctly predicted a larger source benefit
+but overstated it. [New outputs](data/shift-truth.csv) had 9,994
+lines on the frequent query and 538 files for counts. A made only
+[2,622 readlink calls](data/shift-calls.csv) for output. Its supposedly
+selective literal now printed 259 lines. Class labels alone miss this
+variation. The fresh PGO interaction was 0.996 [0.981, 1.002].
+Retraining changed little even with 2.5 times as many accessor calls.
+On the same parent Ar, [new BOLT](data/app-Ab2.json) / old BOLT was
+0.997 [0.994, 1.013]. Db/Dr was 1.000 and [Zb](data/app-Zb.json)/Zr
+0.998. Their parents differ. Retain the decisions here. Recheck when
+hyperlinks are enabled, when searches mostly miss, when ignore files
+are common or when output is dominated by a slower sink.
+
+```sh
+python3 shift12.py
+python3 hotspot.py shift_train A D
+python3 application.py shift --freeze
+python3 application.py shift
+python3 facts12.py shift shift A B C D Y Z
+python3 memory12.py shift A B C D Y Z
+```
