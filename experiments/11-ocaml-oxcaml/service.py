@@ -57,6 +57,13 @@ def build(arm,store,mode='normal'):
         from policies import policy
         text=policy(text,store,arm=="C3")
         store="packed"
+    if store in ('edit','retain'):
+        from interface11 import edit
+        extended=arm=='C3'
+        text=view_source(d,text,extended,mode)
+        text,m=edit(d,text,extended,store=='retain')
+        modules.extend(['window',m])
+        store='packed'
     if store in ('view','local'):
         text=view_source(d,text,store=='local',mode)
         store='packed'

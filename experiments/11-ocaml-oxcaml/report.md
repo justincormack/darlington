@@ -249,3 +249,46 @@ gave the same SHA-256
 `4ab23e49b99a5d6de53ebbde32be8c04c9bc1c1d5d972e948f5790e23e4dbd23`.
 The consuming annotation added protection without changing those
 instructions. The handle API itself has a cost.
+
+## 11.5 — What survived the edit?
+
+Run `python3 stages.py edits`, `python3 check11.py` and
+`python3 placement.py`. The [edit](interface11.py) moves partial sums
+and the view consumer behind opaque interfaces. A callback consumes the
+fragment length immediately. The changed lifetime variant retains every
+accepted fragment from the update traversal through the next stream
+boundary. It copies the used prefix into a new byte string. Bytes.sub
+required a global argument on this switch, so all three implementations
+use create and blit. [Refill checks](refill.ml) reused a slot 100 times
+with alternating lengths and overwrote it again before comparing every
+logged byte. The ordinary API also permits the broken closure from 11.3.
+
+On dense distinct input retention cost exactly 98,340 additional managed
+words in each version. Even a local callback must pay for stable bytes.
+On the query-heavy scan, B3 rose from 783 to 1,647 words. The 288
+rectangle slices explain the extra 864 words. C3 used 790 words.
+Row outputs still need boxes. Linked C3 calls caml_apply3_RI and the
+opaque consumer still receives a local record. See [case results](data/edits-cases.csv)
+and [replay](data/edits-tests.csv).
+
+[Allocation checks](data/allocation.csv) used -O3 -zero-alloc-check all,
+with ordinary and strict annotations on copies of individual functions,
+no assumptions. Both accepted the original premarked update loop, the
+slot writer and both unboxed reductions. Both caught a returning box
+(24 bytes) and rejected an arbitrary logging callback, even though our
+scalar client needs no log allocation. Both also flagged formatting
+and constructing an exception on a negative branch. This example did
+not distinguish their exception coverage. See [errors](data/allocation.txt).
+These checks concern compiled functions with trusted builtins. They do
+not bound local stack space, off-heap allocation or the caller's marks.
+[Dynamic checks](check11.py) guard observed allocation counts separately.
+
+We shifted linked code with 0, 1 and 5 unused functions and verified
+[three Grid.apply addresses](data/layout-build.csv) per variant.
+Across these [placements](data/layout-cases.csv), A dense distinct fell
+from 2.085–2.094 to 1.832–1.838 ms with the edit. B3 rose from
+0.870–0.873 to 0.907–0.911 ms there but fell from 0.538–0.542 to
+0.504–0.505 ms on the query case. C3 tracked edited B3 within 1%.
+The combined edit includes the checked read and callback. Allocation
+savings alone did not predict whole-service time. Freeze the choices
+in [NOTES](NOTES.md) and challenge them on untouched cases.

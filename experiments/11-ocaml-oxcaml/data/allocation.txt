@@ -1,0 +1,66 @@
+C3-edit update normal
+File "resource.ml", line 7, characters 5-15:
+7 | let[@zero_alloc] update cells marks log (v : t @ local) =
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc failed on function Resource.update (camlResource__update_0_1_code).
+
+File "resource.ml", line 8, characters 2-7:
+8 |   log v;
+      ^^^^^
+Error: called function may allocate (indirect call)
+C3-edit update strict
+File "resource.ml", line 7, characters 5-15:
+7 | let[@zero_alloc strict] update cells marks log (v : t @ local) =
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc strict failed on function Resource.update (camlResource__update_0_1_code).
+
+File "resource.ml", line 8, characters 2-7:
+8 |   log v;
+      ^^^^^
+Error: called function may allocate (indirect call)
+B3-edit sum normal
+File "resource.ml", line 1, characters 5-15:
+1 | let[@zero_alloc] sum cells start len =
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc failed on function Resource.sum (camlResource__sum_0_2_code).
+
+File "resource.ml", line 4, characters 11-45:
+4 |     acc := Int64.add !acc (Cells.get cells j)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error: allocation of 24 bytes for boxed_int64
+B3-edit sum strict
+File "resource.ml", line 1, characters 5-15:
+1 | let[@zero_alloc strict] sum cells start len =
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc strict failed on function Resource.sum (camlResource__sum_0_2_code).
+
+File "resource.ml", line 4, characters 11-45:
+4 |     acc := Int64.add !acc (Cells.get cells j)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error: allocation of 24 bytes for boxed_int64
+exceptional normal
+File "resource.ml", line 1, characters 5-15:
+1 | let[@zero_alloc] exceptional x = if x < 0 then raise (Failure (string_of_int x)) else x
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc failed on function Resource.exceptional (camlResource__exceptional_0_1_code).
+
+File "stdlib.ml", line 280, characters 2-19:
+Error: called function may allocate (external call to caml_format_int) (resource.ml:1,62--79)
+
+File "resource.ml", line 1, characters 53-80:
+1 | let[@zero_alloc] exceptional x = if x < 0 then raise (Failure (string_of_int x)) else x
+                                                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error: allocation of 24 bytes
+exceptional strict
+File "resource.ml", line 1, characters 5-15:
+1 | let[@zero_alloc strict] exceptional x = if x < 0 then raise (Failure (string_of_int x)) else x
+         ^^^^^^^^^^
+Error: Annotation check for zero_alloc strict failed on function Resource.exceptional (camlResource__exceptional_0_1_code).
+
+File "stdlib.ml", line 280, characters 2-19:
+Error: called function may allocate (external call to caml_format_int) (resource.ml:1,69--86)
+
+File "resource.ml", line 1, characters 60-87:
+1 | let[@zero_alloc strict] exceptional x = if x < 0 then raise (Failure (string_of_int x)) else x
+                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Error: allocation of 24 bytes

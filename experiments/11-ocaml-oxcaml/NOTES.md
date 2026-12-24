@@ -12,3 +12,21 @@ the actual storage can cross a consuming API before attributing
 uniqueness to a wrapper. Expect the stride-one control and private
 mutation to need no extension. Retain the simplest competitive portable
 control even where OxCaml can check a stronger resource contract.
+
+## Before opening the 27 reserved cases
+
+Freeze [the seven service builds](data/frozen.csv) with verified hashes.
+Keep Bigarray, direct traversal and the Early/Required/Audit policy for A
+and B3. Include reusable Required destinations in each arm given the
+mixed results. Keep the edited service in A, B3 and C3. The latter
+uses a local view and opaque unboxed result with immediate logging.
+Compare the identical change of contract. Exclude retained logging
+because it adds a new output lifetime. Keep the ordinary consuming
+and unique API experiment separate since their text sections matched.
+
+Predict the edited C3 and B3 medians will be within 5% despite fewer
+allocations in C3. Expect a mixed change from separating modules,
+especially on queries versus heavy external updates. Predict reusable
+destinations will help A Required, with uncertain B3 results and no
+systematic gain on Early or Audit. Score medians of paired case ratios
+and individual >5% losses. Report both time scales. No post-selection.

@@ -1,0 +1,17 @@
+source,reps,mean_ns,reference,ratio,lo,hi
+A-packed-pair,1,953873.2,A-packed-pair,1.0,1.0,1.0
+A-packed-pair,16,893143.3,A-packed-pair,1.0,1.0,1.0
+B3-packed-pair,1,537951.8,B3-packed-pair,1.0,1.0,1.0
+B3-packed-pair,16,508810.1,B3-packed-pair,1.0,1.0,1.0
+A-edit-pair,1,875671.7,A-packed-pair,0.9132,0.9003,0.9273
+A-edit-pair,16,815885.8,A-packed-pair,0.9132,0.9108,0.9145
+A-retain-pair,1,890851.0,A-packed-pair,0.9314,0.9119,0.9509
+A-retain-pair,16,836002.3,A-packed-pair,0.9326,0.9262,0.9415
+B3-edit-pair,1,531673.5,B3-packed-pair,0.9926,0.972,1.0131
+B3-edit-pair,16,506075.7,B3-packed-pair,0.994,0.9918,0.9951
+B3-retain-pair,1,547846.2,B3-packed-pair,1.0147,0.9846,1.065
+B3-retain-pair,16,506001.2,B3-packed-pair,0.9953,0.9813,1.0007
+C3-edit-pair,1,536958.3,B3-packed-pair,1.0006,0.9878,1.0031
+C3-edit-pair,16,506008.7,B3-packed-pair,0.9959,0.9929,0.9981
+C3-retain-pair,1,548640.8,B3-packed-pair,1.0055,0.9886,1.0452
+C3-retain-pair,16,509003.8,B3-packed-pair,0.9976,0.9919,1.0062

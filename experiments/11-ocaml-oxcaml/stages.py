@@ -21,6 +21,11 @@ CASES['owners']=[(c,2305,4,m,0,0,'even') for c in ('early','required','audit')
                  for m in ('scan','mixed')]
 
 
+NEW['edits']=[a+'-'+t for a in ('A','B3','C3') for t in ('edit','retain')]
+SOURCES['edits']=[s+'-pair' for s in ['A-packed','B3-packed']+NEW['edits']]
+CASES['edits']=DEV
+
+
 def stage(name):
     if '--analyse' not in sys.argv:
         pairs=[s.split('-') for s in NEW[name]]
