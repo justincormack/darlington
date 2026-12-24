@@ -1,0 +1,8 @@
+{
+  "arm": "P",
+  "mode": "ordinary",
+  "rate": 224000,
+  "seed": 501,
+  "sha": "528bd5f42bf6a0fcec22ab3d0c60ede160f6e00765472b448cf23fac84941ec3",
+  "timeout": "\nthread '<unnamed>' (4010229) panicked at replay.rs:201:29:\ntimeout lane 1 thread 3 scheduled 224000 sent 80513 done 79868\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'main' (4010225) panicked at replay.rs:158:5:\na scoped thread panicked\n"
+}

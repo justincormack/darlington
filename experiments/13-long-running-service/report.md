@@ -459,3 +459,41 @@ and [Z](data/ack-Z-0-None.json) about 18 µs. Preserve the socket
 decision for clients sensitive to this effect. Refreshing the profile
 would not address it. We did not establish equivalence of the two
 profiles or a benefit from carrying stale profiles across code changes.
+
+### How much headroom remains?
+
+**Aim.** Check whether the extra CPU cost matters at higher offered
+rates. After the comparisons above, [probe](capacity.py) each build
+once per step in shuffled order with seed 501, one second of ordinary
+warm-up and three scored seconds. This is a check for overload.
+It cannot establish a sustainable peak or a safe production limit.
+
+| Mix | Offered/s | A p99 | N p99 | A within 1 ms/s | N within 1 ms/s |
+|---|---:|---:|---:|---:|---:|
+| Ordinary | 160k | 20 µs | 18 µs | 160,000 | 160,000 |
+| Ordinary | 192k | 182 µs | 521 ms | 191,989 | 167 |
+| Ordinary | 224k | 158 µs | timeout | 223,989 | — |
+| Ordinary | 256k | 139 µs | timeout | 255,989 | — |
+| Large | 128k | 26 µs | 25 µs | 128,000 | 128,000 |
+| Large | 160k | 218 µs | 337 ms | 159,989 | 2,200 |
+| Large | 192k | 21 ms | timeout | 181,319 | — |
+
+[All builds](data/capacity-score.csv) include the completion rate to
+the nominal stop and the deadline rate including the drain. Six N/P
+probes reached the one-second timeout. The individual JSON files
+preserve the reported thread counts. No percentile is assigned to
+an incomplete run.
+
+At 192k ordinary, N completed about 170k/s by the nominal stop but
+missed 575,498 of 576,000 deadlines. Its p99 send lag alone reached
+512 ms and one client thread had 910 pending requests. Server CPU
+rose from 3.84 to 5.21 µs per completed request. P also fell behind,
+as did both socket variants at 160k large. This measures the entire
+replay system under backpressure. We cannot attribute those delays
+solely to time inside the server. A and B also differed sharply at
+192k large. One observation each cannot establish a PGO advantage.
+
+**Conclusion.** The socket change can give up substantial throughput
+headroom. At 160k ordinary all four probes met every deadline, but
+only A and B continued to do so for nearly all requests at 192k.
+Retain the original policy as an option for high offered rates.

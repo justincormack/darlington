@@ -87,6 +87,7 @@ python3 campaign.py freeze refresh
 python3 campaign.py run refresh
 python3 score13.py refresh
 python3 capacity.py
+python3 capacity_score.py
 ```
 
 Refresh uses the exact original training executables, overriding
