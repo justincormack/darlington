@@ -58,3 +58,5 @@ def stage(tag,group,arms,pairs):
 if __name__=='__main__':
     if sys.argv[1]=='baseline':
         stage('baseline','train','AB',['BA'])
+    if sys.argv[1]=='dev':
+        stage('rg-dev','dev','ABHI',['BA','HA','IA','HB'])

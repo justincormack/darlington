@@ -1,0 +1,36 @@
+diff --git a/crates/ignore/src/dir.rs b/crates/ignore/src/dir.rs
+index 2591771..f23f0c5 100644
+--- a/crates/ignore/src/dir.rs
++++ b/crates/ignore/src/dir.rs
+@@ -849,9 +849,8 @@ pub(crate) fn create_gitignore<T: AsRef<OsStr>>(
+     names: &[T],
+     case_insensitive: bool,
+ ) -> (Gitignore, Option<Error>) {
+-    let mut builder = GitignoreBuilder::new(dir);
++    let mut builder = None;
+     let mut errs = PartialErrorBuilder::default();
+-    builder.case_insensitive(case_insensitive).unwrap();
+     for name in names {
+         let gipath = dir_for_ignorefile.join(name.as_ref());
+         // This check is not necessary, but is added for performance. Namely,
+@@ -867,9 +866,19 @@ pub(crate) fn create_gitignore<T: AsRef<OsStr>>(
+         //
+         // For more details: https://github.com/BurntSushi/ripgrep/pull/1381
+         if cfg!(windows) || gipath.exists() {
+-            errs.maybe_push_ignore_io(builder.add(gipath));
++            let b = builder.get_or_insert_with(|| {
++                let mut b = GitignoreBuilder::new(dir);
++                b.case_insensitive(case_insensitive).unwrap();
++                b
++            });
++            errs.maybe_push_ignore_io(b.add(gipath));
+         }
+     }
++    // These private matchers are used only for matching. An empty
++    // matcher cannot inspect the root or contribute a rule.
++    let Some(builder) = builder else {
++        return (Gitignore::empty(), None);
++    };
+     let gi = match builder.build() {
+         Ok(gi) => gi,
+         Err(err) => {

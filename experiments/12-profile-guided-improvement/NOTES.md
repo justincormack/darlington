@@ -55,3 +55,23 @@ absent rules. Retain existing probes, precedence and diagnostic paths.
 Predict H mostly helps output, I may be too small to keep. Integrate
 only if both have useful development evidence. Check output with active
 links and tests for nested ignore rules before selecting.
+
+## Integration decision
+
+Development H/A 0.904 and I/A 0.973 with no individual loss above
+5%. Try the single integration of H and I as C. Keep both ablations.
+Predict the path guard will dominate on output-heavy searches and
+the small gain from I may disappear. If C is within 5% of H without
+a material regression versus A, keep C for the factorial comparison.
+D uses the same training requests as B. Try the matched BOLT controls
+for A and D. Separately perturb C versus A and B versus D link layout.
+
+## Initial application freeze
+
+Integration C/H 0.965, C/A 0.878. Keep both changes. Predict primary
+D/A below 0.90, interaction near one and BOLT effects uncertain.
+Retain the unmodified BOLT controls and the deployment candidate D.
+For the later revision test, after developing the two patches we found
+upstream 7fa391dd8c628db7e3689267a877dbf67bf7138c independently adding
+the empty-format test to the standard printer. Isolate this three-line
+change on the pin. Expect our standard hunk to become redundant.

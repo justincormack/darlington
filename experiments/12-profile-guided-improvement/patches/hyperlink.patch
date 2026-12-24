@@ -1,0 +1,59 @@
+diff --git a/crates/printer/src/hyperlink/mod.rs b/crates/printer/src/hyperlink/mod.rs
+index 52862bf..a33f40b 100644
+--- a/crates/printer/src/hyperlink/mod.rs
++++ b/crates/printer/src/hyperlink/mod.rs
+@@ -634,6 +634,12 @@ impl Interpolator {
+         Interpolator { config: config.clone(), buf: RefCell::new(vec![]) }
+     }
+
++    /// Keep the original canonicalization diagnostics under debug logging.
++    pub(crate) fn needs_path(&self) -> bool {
++        !self.config.format().is_empty()
++            || log::max_level() >= log::LevelFilter::Debug
++    }
++
+     /// Start interpolation with the given values by writing a hyperlink
+     /// to `wtr`. Subsequent writes to `wtr`, until `Interpolator::end` is
+     /// called, are the label for the hyperlink.
+diff --git a/crates/printer/src/path.rs b/crates/printer/src/path.rs
+index 38a2c9e..b723528 100644
+--- a/crates/printer/src/path.rs
++++ b/crates/printer/src/path.rs
+@@ -167,6 +167,9 @@ impl<W: WriteColor> PathPrinter<W> {
+         &mut self,
+         path: &PrinterPath,
+     ) -> io::Result<hyperlink::InterpolatorStatus> {
++        if !self.interpolator.needs_path() {
++            return Ok(hyperlink::InterpolatorStatus::inactive());
++        }
+         let Some(hyperpath) = path.as_hyperlink() else {
+             return Ok(hyperlink::InterpolatorStatus::inactive());
+         };
+diff --git a/crates/printer/src/standard.rs b/crates/printer/src/standard.rs
+index 35c6e93..42b3d6f 100644
+--- a/crates/printer/src/standard.rs
++++ b/crates/printer/src/standard.rs
+@@ -1457,6 +1457,9 @@ impl<'a, M: Matcher, W: WriteColor> StandardImpl<'a, M, W> {
+         line_number: Option<u64>,
+         column: Option<u64>,
+     ) -> io::Result<hyperlink::InterpolatorStatus> {
++        if !self.sink.interpolator.needs_path() {
++            return Ok(hyperlink::InterpolatorStatus::inactive());
++        }
+         let Some(hyperpath) = path.as_hyperlink() else {
+             return Ok(hyperlink::InterpolatorStatus::inactive());
+         };
+diff --git a/crates/printer/src/summary.rs b/crates/printer/src/summary.rs
+index e553f8d..d711fc3 100644
+--- a/crates/printer/src/summary.rs
++++ b/crates/printer/src/summary.rs
+@@ -592,6 +592,9 @@ impl<'p, 's, M: Matcher, W: WriteColor> SummarySink<'p, 's, M, W> {
+     fn start_hyperlink(
+         &mut self,
+     ) -> io::Result<hyperlink::InterpolatorStatus> {
++        if !self.interpolator.needs_path() {
++            return Ok(hyperlink::InterpolatorStatus::inactive());
++        }
+         let Some(hyperpath) =
+             self.path.as_ref().and_then(|p| p.as_hyperlink())
+         else {

@@ -68,3 +68,32 @@ Run `python3 corpus12.py`, `python3 app12.py baseline`,
 measurements. Commands are in [corpus12.py](corpus12.py). Private
 outputs use `../../.lake/rust12`. The compiler and BOLT profiles serve
 different purposes and are regenerated separately.
+
+## 12.4 — Improve the profiled boundaries
+
+**Aim.** Remove useless work while preserving search results. Two
+individual implementations and one integration consumed three of the
+five attempts. No hints were justified.
+
+- [H](patches/hyperlink.patch) checks the interpolator's fixed format
+  before asking for the path in the standard, summary and path printers.
+  An empty format makes begin return inactive regardless of values.
+  At debug log levels preserve path construction and its possible
+  diagnostics. A non-empty format still uses the original writer checks.
+- [I](patches/ignore.patch) constructs the private ignore builder on the
+  first eligible filename. Preserve existence checks, Windows behaviour,
+  error handling and addition order. With no eligible names these matchers
+  have no rules. Gitignore.matched short-circuits on empty before using
+  the root. The substitute has an empty root, so this equivalence is
+  scoped to the internal matching callers. Revisit if exposing its path.
+
+On [development](data/rg-dev-score.csv) H/A was 0.904 and I/A 0.973.
+The [integration trial](data/rg-integration-score.csv) gave C/H 0.965,
+C/A 0.878 and D/C 0.971. Retain both. Each patch and the combination
+passed 1,165 upstream tests with three ignored. The [extra checks](edge12.py)
+run the final executable on 18 cases, including nested ignore files,
+Unicode, invalid bytes, active OSC 8 links, long lines, binary handling,
+status and /dev/full. The reference failed comparison with itself
+when JSON durations were included. Drop just elapsed and elapsed_total
+from the parsed statistics. Compare the other JSON values and order,
+and exact bytes on the other requests.
