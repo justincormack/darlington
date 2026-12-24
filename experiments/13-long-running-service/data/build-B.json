@@ -1,0 +1,23 @@
+{
+  "args": [
+    "cargo",
+    "build",
+    "--release",
+    "--target",
+    "x86_64-unknown-linux-gnu",
+    "--locked",
+    "--offline",
+    "-j8",
+    "-p",
+    "pelikan-segcache"
+  ],
+  "flags": "-Cprofile-use=$W/B.profdata",
+  "lock": "5ddcd6b2c92d4e0d8f10831580277dde6479156baf682041c03154454fc8f235",
+  "patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "pin": "cb2b7c0c4c5dc76f349736f1dfb20a8e5119dee8",
+  "profile_warnings": [],
+  "seconds": 79.92,
+  "sha": "bdee0aa1dcd2a53cef690f14cec8ea7b06bff6822d243ebd73597bab39b8c028",
+  "text": 6511558,
+  "training": "41bf5b2ab71320f2d2d3add5a3642b3e5583ce78566db7844bb32906f77a5c13"
+}

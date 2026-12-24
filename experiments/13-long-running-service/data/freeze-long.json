@@ -1,0 +1,66 @@
+{
+  "config": "47582968579543af5b301a61d85a7e27aa558abda44c284866c3dd5865ade4db",
+  "driver": "e28251e01cde3197c03a624054b99c5ae7b3f3ef744b65d106018317328dd266",
+  "jobs": [
+    [
+      "long",
+      "A",
+      128000,
+      90,
+      4101,
+      "ordinary"
+    ],
+    [
+      "long",
+      "N",
+      128000,
+      90,
+      4101,
+      "ordinary"
+    ],
+    [
+      "long",
+      "N",
+      128000,
+      90,
+      4102,
+      "shift"
+    ],
+    [
+      "long",
+      "A",
+      128000,
+      90,
+      4102,
+      "shift"
+    ],
+    [
+      "multi",
+      "A",
+      128000,
+      9,
+      4103,
+      "shift",
+      2
+    ],
+    [
+      "multi",
+      "N",
+      128000,
+      9,
+      4103,
+      "shift",
+      2
+    ]
+  ],
+  "scripts": {
+    "campaign.py": "728844f20569034afeb03f6a3c3fe491df19d022f43753ab02b0b69662f156be",
+    "record13.py": "55b636c401ef2ec418235dca6306b18b7b352204c4f4ba5f667e56c2b7625531",
+    "replay.rs": "9fc9600a87804ca3cab57775fe63fe69c1b1ffa935af88880a6cb7944da1e1fe",
+    "run13.py": "bb0e4c532745a8598ec57896adeab3401f30e1b391612b8b3b99a370d61225f6"
+  },
+  "servers": {
+    "A": "b9662b99fd5230e4d8e63beffb49d67d1504dedc861c630f81a2d31ab72eef08",
+    "N": "bb0086d9d84b1d41e1520cb6a39fbfee619aab52e84bf5be1f191d27c2137e8f"
+  }
+}

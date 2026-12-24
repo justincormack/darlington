@@ -1,0 +1,70 @@
+diff --git a/src/session/src/buffer.rs b/src/session/src/buffer.rs
+index fbca07c..b67f88a 100644
+--- a/src/session/src/buffer.rs
++++ b/src/session/src/buffer.rs
+@@ -19,6 +19,7 @@ pub struct Buffer {
+     read_offset: usize,
+     write_offset: usize,
+     target_size: usize,
++    retain_limit: usize,
+ }
+
+ unsafe impl Send for Buffer {}
+@@ -44,9 +45,16 @@ impl Buffer {
+             read_offset,
+             write_offset,
+             target_size,
++            retain_limit: target_size,
+         }
+     }
+
++    /// Permit limited reuse after draining a large response.
++    pub(crate) fn retain_up_to(mut self, bytes: usize) -> Self {
++        self.retain_limit = self.target_size.max(bytes);
++        self
++    }
++
+     /// Returns the current capacity of the buffer.
+     pub fn capacity(&self) -> usize {
+         self.cap
+@@ -97,7 +105,7 @@ impl Buffer {
+         self.write_offset = 0;
+
+         // if the buffer is oversized, shrink to the target size
+-        if self.cap > self.target_size {
++        if self.cap > self.retain_limit {
+             SESSION_BUFFER_BYTE.sub((self.cap - self.target_size) as _);
+
+             let layout = Layout::array::<u8>(self.cap).unwrap();
+@@ -249,6 +257,18 @@ mod tests {
+     use crate::*;
+     use std::borrow::Borrow;
+
++    #[test]
++    fn bounded_reuse() {
++        let mut b = Buffer::new(16).retain_up_to(64);
++        b.put_slice(&[7; 36]);
++        b.advance(36);
++        assert_eq!(b.capacity(), 64);
++        b.put_slice(&[8; 70]);
++        assert_eq!(b.chunk(), &[8; 70]);
++        b.advance(70);
++        assert_eq!(b.capacity(), 16);
++    }
++
+     #[test]
+     // test buffer initialization with various capacities
+     fn new() {
+diff --git a/src/session/src/lib.rs b/src/session/src/lib.rs
+index 1ad9d7a..e5b04d9 100644
+--- a/src/session/src/lib.rs
++++ b/src/session/src/lib.rs
+@@ -263,7 +263,7 @@ impl From<Stream> for Session {
+         Self::new(
+             other,
+             Buffer::new(TARGET_READ_SIZE),
+-            Buffer::new(TARGET_READ_SIZE),
++            Buffer::new(TARGET_READ_SIZE).retain_up_to(64 * KB),
+         )
+     }
+ }

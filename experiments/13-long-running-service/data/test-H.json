@@ -1,0 +1,33 @@
+{
+  "args": [
+    "cargo",
+    "test",
+    "--offline",
+    "--locked",
+    "-j6",
+    "-p",
+    "session",
+    "-p",
+    "protocol-memcache",
+    "-p",
+    "entrystore",
+    "-p",
+    "pelikan-segcache",
+    "--",
+    "--test-threads=1"
+  ],
+  "bound": [
+    "127.0.0.1:32992",
+    "127.0.0.1:32993"
+  ],
+  "counts": [
+    48,
+    0,
+    0
+  ],
+  "integrations": [
+    1,
+    8
+  ],
+  "source": "0a0ad759454c541447b12be5d7b3e5beb903714a59e70da91c5b7c4fa8403a19"
+}

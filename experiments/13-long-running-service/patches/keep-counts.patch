@@ -1,0 +1,33 @@
+diff --git a/src/session/src/buffer.rs b/src/session/src/buffer.rs
+index fbca07c..95a8e98 100644
+--- a/src/session/src/buffer.rs
++++ b/src/session/src/buffer.rs
+@@ -82,4 +82,6 @@ impl Buffer {
+             };
+
++            GROW13.increment();
++            GROWBYTES13.add(amt as _);
+             SESSION_BUFFER_BYTE.add(amt as _);
+
+@@ -99,4 +101,5 @@ impl Buffer {
+         // if the buffer is oversized, shrink to the target size
+         if self.cap > self.retain_limit {
++            SHRINK13.increment();
+             SESSION_BUFFER_BYTE.sub((self.cap - self.target_size) as _);
+
+diff --git a/src/session/src/lib.rs b/src/session/src/lib.rs
+index 1ad9d7a..8a9cb16 100644
+--- a/src/session/src/lib.rs
++++ b/src/session/src/lib.rs
+@@ -33,4 +33,11 @@ use std::os::unix::prelude::AsRawFd;
+ pub static SESSION_BUFFER_BYTE: Gauge = Gauge::new();
+
++#[metric(name = "grow13", description = "session growth events")]
++pub static GROW13: Counter = Counter::new();
++#[metric(name = "growbytes13", description = "additional session capacity")]
++pub static GROWBYTES13: Counter = Counter::new();
++#[metric(name = "shrink13", description = "clear shrinks")]
++pub static SHRINK13: Counter = Counter::new();
++
+ #[metric(name = "session_recv", description = "number of reads from sessions")]
+ pub static SESSION_RECV: Counter = Counter::new();

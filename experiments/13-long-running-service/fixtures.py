@@ -37,6 +37,12 @@ def check(a):
                 time.sleep(.05)
                 read(s,result*80+b'STORED\r\nVALUE x 4 3\r\nnew\r\nEND\r\n')
                 s.sendall(b'get short\r\n'*100)
+            # Make the end of the deliberately cancelled request observable.
+            with socket.create_connection(('127.0.0.1',31993),2) as admin:
+                for _ in range(200):
+                    if stats(admin)['session_buffer_byte']==32768:break
+                    time.sleep(.005)
+                else:raise AssertionError('session still live')
             with client() as s:
                 s.sendall(b'get x\r\n')
                 read(s,b'VALUE x 4 3\r\nnew\r\nEND\r\n')

@@ -19,3 +19,30 @@ Use per-connection shuffled blocks with 100 requests, seed 101 for
 calibration, 107 for samples, 111 for ordinary training and 112 for
 shifted training. Development uses 201–299. Separate evaluation seeds
 start at 1001 for ordinary, 2001 for histories and 3001 for retraining.
+
+## Freeze before evaluation
+
+Select N, the socket policy alone. H eliminated the conditions for
+repeated resizes but the 1.5 MiB extra idle capacity brought no
+development gain, even integrated. The controlled two-command
+case predicts that N will prevent a high latency mode on ordinary
+traffic. It may cost CPU when A combines queued replies. Expect
+a smaller PGO effect on request time and no major retraining gain.
+
+Use 48k and 128k/s. The first second already fills every session
+buffer in H. Each second of busy traffic has 128,000 scheduled
+arrival slots and about 1,280 observations in the top percentile.
+Use nine fresh nine-second blocks per comparison, retaining full
+one-second histograms. This changes the proposed 90 seconds per
+round to prioritise repeated restarts and aligned 3 s phases. Keep
+90 s continuous A/N comparisons for both ordinary and changing
+traffic to test how much the shorter runs miss. Treat these as
+single paired checks. Do not infer long-run performance of PGO
+from short trials. Also try two workers on the same shift.
+
+Use seeds 1001–1009 for ordinary fixed-rate runs and 2001–2009 for
+the three histories. Compare within the same round. Look for a
+return of small-hit p99 to within max(5 µs, 20%) of the corresponding
+time control for at least two consecutive one-second windows. Report
+the full window series when modes switch. Use independent shifted
+training, then 3001–3009 for testing the effect of retraining.

@@ -1,0 +1,18 @@
+diff --git a/src/core/server/src/listener.rs b/src/core/server/src/listener.rs
+index 7687742..90af96b 100644
+--- a/src/core/server/src/listener.rs
++++ b/src/core/server/src/listener.rs
+@@ -142,7 +142,12 @@ impl Listener {
+     /// Accept new sessions
+     fn accept(&mut self) {
+         for _ in 0..ACCEPT_BATCH {
+-            if let Ok(mut session) = self.listener.accept().map(Session::from) {
++            if let Ok(mut session) = self.listener.accept().map(|mut stream| {
++                // A small reply should not wait for a later request to carry an ACK.
++                // A failed socket option leaves the previous behaviour available.
++                let _ = stream.set_nodelay(true);
++                Session::from(stream)
++            }) {
+                 if session.is_handshaking() {
+                     let s = self.sessions.vacant_entry();
+                     let interest = session.interest();

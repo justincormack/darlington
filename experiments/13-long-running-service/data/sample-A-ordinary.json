@@ -1,0 +1,346 @@
+{
+  "kernel": 56748,
+  "run": {
+    "clients": 4,
+    "completed": 383999,
+    "cpu_ns": 7089.36,
+    "drain_us": 7.41,
+    "idle": 300,
+    "lag": [
+      0.043,
+      0.055,
+      0.059,
+      0.338,
+      45.277
+    ],
+    "late": 0,
+    "latency": [
+      12.201,
+      15.553,
+      19.243,
+      29.494,
+      71.666
+    ],
+    "max_pending": 3,
+    "mode": "ordinary",
+    "rate": 128000,
+    "samples": [
+      {
+        "cpu": 62871075,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 0,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 705624,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 1081344,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583902,
+          461033033,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": -0.09677
+      },
+      {
+        "cpu": 966181509,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 795168,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 707836,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 1081344,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583902,
+          461033142,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": 1.00064
+      },
+      {
+        "cpu": 1872439212,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 542304,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 707936,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 1081344,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583902,
+          461033241,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": 2.00064
+      },
+      {
+        "cpu": 2779328309,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 1336896,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 707952,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 1081344,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583902,
+          461033341,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": 3.00062
+      },
+      {
+        "cpu": 3688497541,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 1082880,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 707952,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 1081344,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583903,
+          461033440,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": 4.00056
+      },
+      {
+        "cpu": 3688728435,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 1082880,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 707952,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 1081344,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583903,
+          461033455,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": 4.15066
+      },
+      {
+        "cpu": 3691797766,
+        "get_key_hit": 0,
+        "get_key_miss": 0,
+        "item_current_bytes": 4797440,
+        "item_dead_bytes": 1082880,
+        "item_evict": 0,
+        "item_expire": 0,
+        "rss": 706884,
+        "segment_evict": 0,
+        "segment_expire": 0,
+        "session_buffer_byte": 32768,
+        "set_stored": 0,
+        "sibling": [
+          42117434,
+          6,
+          7583903,
+          461033471,
+          7597211,
+          0,
+          20040,
+          0
+        ],
+        "time": 4.31157
+      }
+    ],
+    "secs": 3,
+    "seed": 107,
+    "wire": [
+      12.153,
+      15.499,
+      19.146,
+      29.284,
+      71.623
+    ]
+  },
+  "samples": 81218,
+  "sha": "7d6524840278d21d286bd40f1507f0b8178306c16d6e5b368d57e723a431f690",
+  "top": [
+    [
+      "nft_do_chain",
+      5702
+    ],
+    [
+      "__syscall_cancel",
+      2911
+    ],
+    [
+      "tcp_ack",
+      1677
+    ],
+    [
+      "_RNvMs_NtNtCshiu4ug7dIDE_6server7workers6workerINtB4_6WorkerNtNtCs4IXru9wNmCT_17protocol_memcache4text12TextProtocolNtNtBZ_7request7RequestNtNtBZ_8response8ResponseNtNtCslBqtys4IRIE_10entrystore8segcache3SegE4readCs1Wys1YETGU6_16pelikan_segcache",
+      1363
+    ],
+    [
+      "nf_hook_slow",
+      1151
+    ],
+    [
+      "read_tsc",
+      1102
+    ],
+    [
+      "epoll_wait",
+      1100
+    ],
+    [
+      "tcp_sendmsg_locked",
+      1098
+    ],
+    [
+      "nft_meta_get_eval",
+      1012
+    ],
+    [
+      "do_epoll_wait",
+      1006
+    ],
+    [
+      "entry_SYSRETQ_unsafe_stack",
+      1001
+    ],
+    [
+      "tcp_recvmsg_locked",
+      987
+    ],
+    [
+      "fdget",
+      949
+    ],
+    [
+      "tcp_v4_rcv",
+      912
+    ],
+    [
+      "__tcp_transmit_skb",
+      886
+    ],
+    [
+      "tcp_write_xmit",
+      852
+    ],
+    [
+      "___slab_alloc",
+      821
+    ],
+    [
+      "_RINvNtNtCs8ZKwes1zzDd_3std3sys9backtrace28___rust_begin_short_backtraceNCNvMNtCshiu4ug7dIDE_6server7workersINtB1c_7WorkersNtNtCs4IXru9wNmCT_17protocol_memcache4text12TextProtocolNtNtB20_7request7RequestNtNtB20_8response8ResponseNtNtCslBqtys4IRIE_10entrystore8segcache3SegE5spawn0uECs1Wys1YETGU6_16pelikan_segcache",
+      803
+    ],
+    [
+      "syscall_exit_to_user_mode",
+      800
+    ],
+    [
+      "skb_release_data",
+      760
+    ],
+    [
+      "net_rx_action",
+      710
+    ],
+    [
+      "tcp_rcv_established",
+      677
+    ],
+    [
+      "entry_SYSCALL_64",
+      671
+    ],
+    [
+      "__ip_queue_xmit",
+      667
+    ],
+    [
+      "update_load_avg",
+      646
+    ],
+    [
+      "__alloc_skb",
+      636
+    ],
+    [
+      "__internal_syscall_cancel",
+      628
+    ],
+    [
+      "tcp_schedule_loss_probe.part.0",
+      612
+    ],
+    [
+      "nf_conntrack_tcp_packet",
+      585
+    ],
+    [
+      "do_syscall_64",
+      565
+    ],
+    [
+      "kfree_skbmem",
+      562
+    ],
+    [
+      "nft_match_eval",
+      558
+    ]
+  ]
+}
