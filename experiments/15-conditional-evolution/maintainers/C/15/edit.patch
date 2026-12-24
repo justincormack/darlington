@@ -1,0 +1,10 @@
+--- a/crates/ignore/src/dir.rs
++++ b/crates/ignore/src/dir.rs
+@@ -280,3 +280,6 @@
+         };
+-        let gi_exclude_matcher = if !self.0.opts.git_exclude {
++        // Without require_git, None may mean we skipped the .git probe.
++        let gi_exclude_matcher = if !self.0.opts.git_exclude
++            || (self.0.opts.require_git && git_type.is_none())
++        {
+             Gitignore::empty()

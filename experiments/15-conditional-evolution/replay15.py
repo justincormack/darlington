@@ -17,6 +17,13 @@ def current(a,i):
         p=response(a,j)/'policy.py'
         if p.exists():return p
     return E/'maintainers'/a/'policy.py'
+def install(root,a,i):
+    patch=selected(a,i)
+    if patch:shutil.copy(patch,root/'skip.patch')
+    for j in range(-1,i+1):
+        source=E/'maintainers'/a if j<0 else response(a,j)
+        for name in ('evidence.json','record.py'):
+            if (source/name).exists():shutil.copy(source/name,root/name)
 def propose(i,a,src,info,delta):
     root=W/a
     ship=root/'ship'
@@ -33,6 +40,7 @@ def propose(i,a,src,info,delta):
         if a=='C':assert files(root/'upstream')==files(src)
     merge=time.monotonic()-start
     proposed=identity(files(ship))
+    install(root,a,i-1)
     policy=current(a,i-1)
     shutil.copy(policy,root/'policy.py')
     t=time.monotonic()
@@ -46,6 +54,7 @@ def resolve(i,a,row,src):
     assert identity(files(ship))==row['merged']
     r=response(a,i)
     if (r/'decision.txt').exists():
+        install(root,a,i)
         row['review']=sha(r/'decision.txt')
         if (r/'edit.patch').exists() or (r/'fallback').exists():
             start=time.monotonic()
@@ -53,13 +62,13 @@ def resolve(i,a,row,src):
             edit=selected(a,i)
             if edit:apply(ship,[edit])
             row['repair']=round(time.monotonic()-start,6)
-        if (r/'policy.py').exists():
-            shutil.copy(r/'policy.py',root/'policy.py')
+        if (r/'policy.py').exists() or (r/'evidence.json').exists():
+            shutil.copy(current(a,i),root/'policy.py')
             t=time.monotonic()
             row['recheck']=json.loads(run(sys.executable,'policy.py',cwd=root))
             row['check']+=round(time.monotonic()-t,6)
             assert not row['recheck']['review']
-            row['updated']=sha(r/'policy.py')
+            row['updated']=sha(current(a,i))
     row['proposal']=identity(files(ship))
     edit=selected(a,i)
     row['edit']=sha(edit) if edit else None

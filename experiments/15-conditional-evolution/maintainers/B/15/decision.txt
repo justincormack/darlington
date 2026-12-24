@@ -1,0 +1,16 @@
+Repair. Step 15 gates .git metadata on require_git. With --no-require-git,
+git_type is None even if .git/info/exclude exists. For example, an exclude
+rule for a file named local.txt would be missed by the old guard, making
+that file visible to rg --files --no-require-git. Upstream still resolves
+None to dir/.git and tries info/exclude.
+
+With excludes enabled and require_git true the probe still runs, so only
+then can None safely eliminate that nested lookup under the brief's tree
+assumptions. Preserve the default savings. For --no-require-git keep the
+upstream path including its saved metadata probe, without a local saving.
+The disabled case and all present probe results remain unchanged.
+
+Reviewed both changed fingerprints, which cover the new probe and its
+let git_type line. Updated the expected diff and checks accordingly.
+Applied the patch to a private copy, checked the policy accepts the
+repair and flags the original merged guard. Three tool calls, no builds.

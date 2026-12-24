@@ -78,3 +78,58 @@ whole rounds within each state. Use the original validation on current
 CLI output, including error status. Compare [explicit NotFound](preventive.py)
 at 0, 14, 15 and 30. Check code placement at 0, 15 and 30 with the same
 16- and 48-byte section shifts as in 14. These are extra diagnostics.
+
+## 15.3 — A clean merge that gives a wrong answer
+
+**Aim.** Can maintainers identify the first loss of the precondition,
+and can ordinary tests detect it without either policy?
+
+The first 14 changes triggered no review. At [transition 15](data/steps/15.json),
+[upstream](https://github.com/BurntSushi/ripgrep/commit/009dda1488ac6a01725b3e49ec9b81a1edf8036d)
+stopped asking for .git metadata under --no-require-git. That is
+compatible with still looking for .git/info/exclude. The two proposals
+merged without conflicts and matched the unchanged shortcut byte for
+byte. **Both policies stopped before the shared tests.** B flagged
+the changed probe. C asked to recheck probe and local exclusions.
+
+| Policy | Probe enabled given local excludes | Meaning of no file type | Safe action |
+|---|---|---|---|
+| Before 15 | Always | No accessible .git under our assumptions | Skip nested lookup |
+| From 15, default | Yes | Same | Skip nested lookup |
+| From 15, --no-require-git | No | Unknown | Retain upstream lookup |
+
+[Decision B](maintainers/B/15/decision.txt) changed the direct
+[guard](maintainers/B/15/edit.patch) and refreshed its policy.
+[Decision C](maintainers/C/15/decision.txt) restricted the
+[patch](maintainers/C/15/edit.patch) and refreshed its evidence.
+The two edits differ by a word in a comment. Each kept the
+optimisation when require_git holds. Neither added a new probe. The
+recorded review windows from the same automatic stop to each written
+decision were 43 and 36 seconds. They include different dispatch
+delays. A seven-second difference cannot reliably rank the methods.
+
+### A minimal counterexample
+
+Both src/local and src/public contain hit. The file
+src/.git/info/exclude contains the line local. Ask for files with
+matches with --no-require-git on the directory. All builds exited
+successfully with empty stderr.
+
+| Build at 15 | Stdout lines in order | Workspace tests | Reused CLI fixtures |
+|---|---|---|---|
+| Upstream | src/public | 912 passed | Reference |
+| Unchanged shortcut | src/local, src/public | 912 passed | Failed 1 of 13 |
+| B and C repaired | src/public | 912 passed each | Both matched |
+
+The [old fixture](../14-software-evolution/fixtures.py) already
+combined relaxed detection with a local exclude. The smaller example
+made it clear why one extra filename appeared. A stale guard would
+have survived compilation and the ordinary test suite. The common
+differential gate was sufficient on its own at this step. Both
+policies gave earlier notice. Neither can claim an escaped defect
+prevented relative to the other.
+
+The decisions were sealed before testing. All four debug gates took
+about 18 s together, including first population of B and C's test
+caches. The stale build is a diagnostic only. Prior to this step the
+same source covered the stale diagnostic and both edited branches.

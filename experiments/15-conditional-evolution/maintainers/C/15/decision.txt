@@ -1,0 +1,7 @@
+Repair with edit.patch and install the updated evidence.json. Existing policy.py remains applicable.
+
+Step 15 supersedes the first premise of the setup rationale. Enabled local excludes imply a .git metadata probe only when require_git is true. With --no-require-git, a None type can now coexist with a valid .git/info/exclude. Upstream resolves that local path and can use it during matching. The old patch could therefore return excluded files or suppress a parse error.
+
+The extra shortcut now requires require_git and None. For enabled excludes this establishes the probe, and under the stable Linux assumptions the prior absence argument still holds. Disabled excludes, known types, and unprobed paths all retain upstream behavior. This keeps the expected saving in default mode and upstream's probe reduction in the other mode without adding a syscall.
+
+Only the producer condition changed among the source witnesses. Updated that witness and the full patch evidence for subsequent checks. Ordinary git apply on a private copy produced exactly the intended file and policy.check accepted it. No builds or new timings. Step 15 used 4 tool calls including this record.
