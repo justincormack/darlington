@@ -23,3 +23,26 @@ against the original. Retain it if valid and faster on the enabled
 development bundle in at least seven of nine pairs with at least 1%
 median saving. Use the conservative observed-NotFound approach from
 14 as a separate control even if neither maintainer selects it.
+
+## 15.2 — Establish the edit and keep the decisions separate
+
+**Aim.** Is skipping the nested lookup useful on revision zero, and
+where is it valid? A nonempty file type still takes the original
+worktree and directory routes. With local exclusions enabled the
+initial producer always calls metadata. Under the stated filesystem
+conditions a missing type rules out an accessible nested exclude file.
+
+[Development](data/dev.json) passed the same 912 tests, the 13
+[previous fixtures](../14-software-evolution/fixtures.py), the targeted
+witness and exact command comparisons. The enabled searches saved a
+median 3.98% together in eight of nine shuffled pairs. The default
+case saved 3.78%, the relaxed case 4.48%. Both reduced statx from
+2,381 to 1,911. With excludes switched off both made 1,909 calls.
+The disabled control's apparent 6.51% saving had just six favourable
+pairs. Treat it as a warning about noise and placement.
+
+**Decision.** Start both maintainers with exactly this one edit, a
+[common brief](brief.txt), separate initial trees and the current
+upstream. Give B direct integration and C a runnable reference plus
+the independent patch. Both can request review, repair or roll back.
+The independent two-file witness is evaluated after their decisions.
