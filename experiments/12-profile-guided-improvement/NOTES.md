@@ -46,3 +46,12 @@ literal class. A training cycle is 40 requests. Freeze the corpus and
 commands before sampling. Use default traversal, a warm page cache and
 single-threaded, block-buffered non-terminal output to /dev/null for
 timing. Separately collect complete output through a pipe.
+
+## Improvement session
+
+Try H, a guard before constructing printer hyperlinks, using the exact
+empty-format condition, and I, lazy creation of ignore matchers for
+absent rules. Retain existing probes, precedence and diagnostic paths.
+Predict H mostly helps output, I may be too small to keep. Integrate
+only if both have useful development evidence. Check output with active
+links and tests for nested ignore rules before selecting.
