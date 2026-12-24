@@ -1,0 +1,10 @@
+--- a/crates/core/args.rs
++++ b/crates/core/args.rs
+@@ -1208,3 +1208,6 @@
+-        } else if self.is_present("mmap") {
++        } else if self.is_present("mmap")
++            // Dedicated job on an immutable text snapshot. Preserve --no-mmap.
++            || (self.is_present("text") && paths.len() == 1 && paths[0].is_dir())
++        {
+             maybe
+         } else if paths.len() <= 10 && paths.iter().all(|p| p.is_file()) {

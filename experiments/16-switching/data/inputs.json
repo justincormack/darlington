@@ -1,0 +1,50 @@
+{
+ "hold1/large": {
+  "bytes": 77129856,
+  "hash": "13dbfdff9f59d0e85ff55b761791afefc84162f8edc106917d90914bd5d178b9",
+  "lines": 53000,
+  "n": 9,
+  "output": "7d29c3baa41802d74f24e83ce95b92a359f21ecd72e563b23e367bf04b41fde2",
+  "seed": 16004
+ },
+ "hold1/small": {
+  "bytes": 2968064,
+  "hash": "41afd7578a62901fb8ca2703e4e65220b35d0f27dcf7226d3caa1d0af81d3f07",
+  "lines": 11,
+  "n": 1720,
+  "output": "10ef345351a3f35eee7ea511724ccabadf93ff190012e2523deb2f919f46c242",
+  "seed": 16003
+ },
+ "hold2/large": {
+  "bytes": 85843200,
+  "hash": "9fdaccdfc8fcfac2a4d4cff1eb89462a564204b706b3487862e55691d610d991",
+  "lines": 135000,
+  "n": 4,
+  "output": "98b60d84820b8f0e5af159397a68855b8108c7da5ae5c33d2619f6b97fb14327",
+  "seed": 16006
+ },
+ "hold2/small": {
+  "bytes": 1901440,
+  "hash": "b2989f639c7cfe99b2c23d9f758caeb36a7b2e503154fe198978ea8bb64a9688",
+  "lines": 6,
+  "n": 1980,
+  "output": "13413da75f189a1f1bcf34a5a2e286b05539017a4b19daadbbf69a903498fac6",
+  "seed": 16005
+ },
+ "train/large": {
+  "bytes": 62971776,
+  "hash": "0a0e2cb98d0ed534c22015bf1935551929f0aee7db9c8c0397e8b727fda09962",
+  "lines": 65536,
+  "n": 6,
+  "output": "8c79f01469e1f21715a18b7ecc6b59d8610643d336dc91f3a4b40676b2761c6d",
+  "seed": 16002
+ },
+ "train/small": {
+  "bytes": 1784320,
+  "hash": "3b3f8c0eb089d22c45063da59017864d71a5d11080e152d103a40cd40581cb71",
+  "lines": 8,
+  "n": 1400,
+  "output": "dd7f0f259f9e8f7779325e0368c4c81a59ba14efd48a2140ff738f563e5c0bbb",
+  "seed": 16001
+ }
+}
