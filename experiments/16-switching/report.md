@@ -167,3 +167,93 @@ restarting a service.
 Build and retest policy explained most of the difference. A patch and
 a commit ID carried the same edit successfully. Keep D in the runtime
 comparison because it also avoided the second build and test suite.
+
+## 16.3 — Did switching pay?
+
+[Inputs](corpus.py) · [Raw trials](data/timings.json) ·
+[Per class](data/cells.csv) · [By period](data/epochs.csv) ·
+[Scoring](score.py) · [History totals](data/benefit.csv)
+
+**Aim.** Measure the value of changing the read strategy. Each
+CLI invocation counts lines containing MARKER and sorts by path.
+The generator independently computes the expected filename and
+count output. All three ways of invoking ripgrep matched those bytes,
+exit status and empty stderr for all 20 release/input pairs.
+Sibling CPU 12 was active for 3 of 837 ticks in timed rounds.
+
+For a job drawn from each of the 18 announced mixes, sum expected
+time across the history. These totals weight per-class medians on
+the two reserve pairs. Positive savings favour the proposed choice.
+
+| Choice | Total ms | Saving vs R | Saved ms [95% paired interval] |
+|---|---:|---:|---:|
+| Always upstream R | 257.74 | — | — |
+| Always mapped M | 287.66 | −11.61% | −29.92 [−34.16, −27.27] |
+| Always mapped via flag F | 287.45 | −11.53% | −29.71 [−33.56, −27.63] |
+| Switch source by period | 242.45 | 5.93% | 15.30 [13.20, 16.48] |
+| Switch flag by period | 241.68 | 6.23% | 16.06 [13.85, 16.87] |
+| Choose flag per job given its class | 235.97 | 8.45% | 21.77 [19.38, 22.59] |
+
+The flag saved 0.77 ms [−0.86, 1.79] relative to source switching.
+This cannot establish a speed difference. The intervals resample
+paired rounds within each release and input 5,000 times, using
+the same draw for repeated periods. They cover measurement noise
+on these snapshots only.
+
+**Decision quality.** The selector agreed with the faster of R and
+M, and separately R and F, on all 18 period estimates. Several
+reused the same measurements. Most mixes were deliberately far
+from the crossover. At 80% large jobs the pilot predicted M/R of
+1.004. The rule held M because the difference was too small to
+trigger a change. The reserved ratio was 0.954. Starting in R
+instead would have missed this saving. An accurate estimate of
+the decision boundary remains an open question.
+
+![Choice by workload and costs before and during switches](switches.svg)
+
+### Does a real mixed batch support the model?
+
+After seeing the individual trials we ran a [supplementary batch](mixed.py)
+at the borderline period, step 15. In each round we shuffled 16 large
+and four small jobs, equally split across the two reserve pairs, and
+ran the same sequence with all four policies. The caller's timer
+included choosing a flag from the already known class. It paid no
+cost to inspect a tree to discover its class. Sibling activity was
+7 of 988 ticks. See the [raw batch](data/mixed.json) and [paired
+ratios](data/batch.csv).
+
+| Policy | Median batch ms | Median paired saving vs R | Faster pairs |
+|---|---:|---:|---:|
+| R | 285.56 | — | — |
+| M | 278.30 | 3.00% | 8/9 |
+| F | 278.95 | 2.19% | 9/9 |
+| F only for large jobs | 253.04 | 11.41% | 9/9 |
+
+The mixed run supported the ranking. The 4.6% estimated source
+saving shrank to 3.0% on this run. At the scale of the whole
+history, per-job choice saved about 5.71 ms more than the period
+flag for 18 searches. That leaves roughly 0.32 ms per invocation
+for extra classification work before losing the advantage.
+
+### How many jobs recover the extra work?
+
+[Payback scenarios](data/payback.csv) use equal jobs per period,
+the median policy total above A and the measured saving over 18
+periods. Include all nine switches. The pilot sensitivity adds
+0.704 s of measured training invocations including warm-up.
+It excludes workload construction, the exploratory run, authoring
+and human or agent time. Neither column estimates total project cost.
+
+| Method | Extra s | Jobs per period | With pilot | Net s at 1,000 jobs per period |
+|---|---:|---:|---:|---:|
+| B Git on demand | 14.66 | 959 | 1,005 | +0.63 |
+| C patch in advance | 18.16 | 1,188 | 1,234 | −2.87 |
+| L patch on demand | 14.58 | 954 | 1,000 | +0.71 |
+| G Git in advance | 18.19 | 1,190 | 1,236 | −2.89 |
+| D caller flag | 0.31 | 20 | 64 | +15.75 |
+
+Net time excludes the pilot. At 1,000 jobs the measured B and L
+margins are smaller than timing uncertainty. At 100 jobs only D
+recovers the measured costs. At 10,000 jobs all five do. These are
+volume scenarios. A strict activation deadline could justify
+preparation even where it consumes more total machine time.
