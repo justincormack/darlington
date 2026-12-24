@@ -81,3 +81,35 @@ The output contract survived a change in the internal observation.
 **Decision.** Test whether doing about 3.6 s of extra preparation
 per release ahead of time buys enough at activation. Include the
 roughly 30 ms flag check per release in the comparison.
+
+### Cost convention and reserve protocol
+
+[Integration and activation](switch.py) · [Five replays](data/runs/) ·
+[Timing protocol](timed.py)
+
+B commits the edit once, later reverting or cherry-picking the same
+commit. C holds upstream and a separately applicable patch. At
+release boundaries C prepares both versions. L uses the same patch
+on demand, so it separates retaining the choice from preparing it
+early. D verifies the flag on upstream once per release. Give all
+policies the same cache keyed by source and release, the same
+upstream fallback, and a fresh canary on each actual deployment.
+Initial Git checkout and the experiment's source comparisons are
+outside the clock. Count merges, patch applications, Git updates,
+hashing the selected binary, running the canary and atomic manifest
+replacement. No restart of a running service is involved. Rehearse
+a stale delivery separately at the end of each replay.
+
+Take medians of replay totals. Charge the additional build and
+validation once to the period where each method needs them. Count
+actual foreground switch work separately from work at releases.
+The common upstream costs cancel. Include pilot cost separately as
+a shared discovery sensitivity. No labour price is inferred.
+
+Compare each distinct executable and flag combination on the same
+two reserve pairs. Use one warm-up and nine shuffled paired rounds
+per release and input, pinned to CPU 4 with warm files. Score each
+period by weighting the median per job by its announced case share
+and giving the two reserves equal weight. Vary jobs per period.
+Compare with both fixed choices and a caller using the class of
+each job. Keep any discrepancy between training and evaluation.

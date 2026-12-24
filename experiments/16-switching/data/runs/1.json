@@ -1,0 +1,1113 @@
+{
+ "drill": [
+  {
+   "back": {
+    "accepted": true,
+    "flags": [],
+    "mode": "R",
+    "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+    "step": 30
+   },
+   "failed": {
+    "accepted": false,
+    "expected": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+    "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a"
+   },
+   "policy": "L",
+   "recover_s": 0.017578378319740295,
+   "reject_s": 0.014878319576382637
+  },
+  {
+   "back": {
+    "accepted": true,
+    "flags": [],
+    "mode": "R",
+    "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+    "step": 30
+   },
+   "failed": {
+    "accepted": false,
+    "expected": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+    "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a"
+   },
+   "policy": "B",
+   "recover_s": 0.0179981654509902,
+   "reject_s": 0.015009431168437004
+  },
+  {
+   "back": {
+    "accepted": true,
+    "flags": [],
+    "mode": "R",
+    "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+    "step": 30
+   },
+   "failed": {
+    "accepted": false,
+    "expected": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+    "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a"
+   },
+   "policy": "C",
+   "recover_s": 0.01761359255760908,
+   "reject_s": 0.01512730959802866
+  },
+  {
+   "back": {
+    "accepted": true,
+    "flags": [],
+    "mode": "R",
+    "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+    "step": 30
+   },
+   "failed": {
+    "accepted": false,
+    "expected": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+    "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7"
+   },
+   "policy": "D",
+   "recover_s": 0.018054488115012646,
+   "reject_s": 0.01575545221567154
+  }
+ ],
+ "events": [
+  {
+   "actions": [],
+   "activate_s": 0.02058814000338316,
+   "epoch": 0,
+   "git_tree": "b2e80e3b5c77bd43185a3f2f9658f045a58fcaa6",
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "state": "R",
+   "step": 0
+  },
+  {
+   "activate_s": 0.018655039370059967,
+   "epoch": 0,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "actions": [
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.01802261918783188,
+   "epoch": 0,
+   "git_tree": "a8fc0bbc8c26baaa312cefe6d0ed501cb5fed164",
+   "mode": "R",
+   "policy": "C",
+   "prepare": true,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0.008304092101752758,
+   "state": "M",
+   "step": 0
+  },
+  {
+   "activate_s": 0.017942522652447224,
+   "epoch": 0,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "actions": [],
+   "activate_s": 0.018913288600742817,
+   "epoch": 0,
+   "git_tree": "b2e80e3b5c77bd43185a3f2f9658f045a58fcaa6",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "state": "R",
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 1,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0.018236837349832058,
+   "epoch": 1,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0.018728746101260185,
+   "epoch": 1,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "actions": [
+    "apply --index mapped.patch",
+    "commit -qm Map immutable text directories",
+    "rev-parse HEAD"
+   ],
+   "activate_s": 0.018193896859884262,
+   "epoch": 1,
+   "git_tree": "a8fc0bbc8c26baaa312cefe6d0ed501cb5fed164",
+   "mode": "M",
+   "policy": "B",
+   "prepare": true,
+   "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+   "source_s": 0.021490007638931274,
+   "state": "M",
+   "step": 0
+  },
+  {
+   "actions": [
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.017955143004655838,
+   "epoch": 1,
+   "git_tree": "a8fc0bbc8c26baaa312cefe6d0ed501cb5fed164",
+   "mode": "M",
+   "policy": "L",
+   "prepare": true,
+   "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+   "source_s": 0.008950887247920036,
+   "state": "M",
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 2,
+   "mode": "M",
+   "policy": "B",
+   "prepare": false,
+   "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 2,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 2,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 2,
+   "mode": "M",
+   "policy": "L",
+   "prepare": false,
+   "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 2,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0.017912616953253746,
+   "epoch": 3,
+   "mode": "R",
+   "policy": "C",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0.01796730700880289,
+   "epoch": 3,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0,
+   "epoch": 3,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "actions": [
+    "revert --no-edit 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.017829894088208675,
+   "epoch": 3,
+   "git_tree": "b2e80e3b5c77bd43185a3f2f9658f045a58fcaa6",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0.014793060719966888,
+   "state": "R",
+   "step": 0
+  },
+  {
+   "activate_s": 0.01792218256741762,
+   "epoch": 3,
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+   "source_s": 0,
+   "step": 0
+  },
+  {
+   "activate_s": 0.018066721968352795,
+   "epoch": 4,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach fdfc418be55ff91e0c2efad6a3e27db054cb5534"
+   ],
+   "activate_s": 0.019123238511383533,
+   "epoch": 4,
+   "git_tree": "d05c514dfd5fc2195845c206174765434f990ac5",
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0.014065434224903584,
+   "state": "R",
+   "step": 2
+  },
+  {
+   "activate_s": 0.018055599182844162,
+   "epoch": 4,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "actions": [
+    "merge -q --no-edit fdfc418be55ff91e0c2efad6a3e27db054cb5534"
+   ],
+   "activate_s": 0.01931862812489271,
+   "epoch": 4,
+   "git_tree": "d05c514dfd5fc2195845c206174765434f990ac5",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0.01985576283186674,
+   "state": "R",
+   "step": 2
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach fdfc418be55ff91e0c2efad6a3e27db054cb5534",
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.019743544049561024,
+   "epoch": 4,
+   "git_tree": "b1f460ab42a0cd40c5fe1ad1e89ba3a6ac4a9677",
+   "mode": "R",
+   "policy": "C",
+   "prepare": true,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0.023177572526037693,
+   "state": "M",
+   "step": 2
+  },
+  {
+   "activate_s": 0,
+   "epoch": 5,
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "activate_s": 0,
+   "epoch": 5,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "activate_s": 0,
+   "epoch": 5,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "activate_s": 0,
+   "epoch": 5,
+   "mode": "R",
+   "policy": "C",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "activate_s": 0,
+   "epoch": 5,
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+   "source_s": 0,
+   "step": 2
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach 009dda1488ac6a01725b3e49ec9b81a1edf8036d",
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.019404989667236805,
+   "epoch": 6,
+   "git_tree": "bf090ad372002a1982fa7d6759729eefd56b900b",
+   "mode": "R",
+   "policy": "C",
+   "prepare": true,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0.021681783720850945,
+   "state": "M",
+   "step": 15
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach 009dda1488ac6a01725b3e49ec9b81a1edf8036d"
+   ],
+   "activate_s": 0.019763040356338024,
+   "epoch": 6,
+   "git_tree": "caa3c0147335a68552fdb6d4ba663a65e384429a",
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0.014026242308318615,
+   "state": "R",
+   "step": 15
+  },
+  {
+   "actions": [
+    "merge -q --no-edit 009dda1488ac6a01725b3e49ec9b81a1edf8036d"
+   ],
+   "activate_s": 0.017814413644373417,
+   "epoch": 6,
+   "git_tree": "caa3c0147335a68552fdb6d4ba663a65e384429a",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0.013865185901522636,
+   "state": "R",
+   "step": 15
+  },
+  {
+   "activate_s": 0.01980121247470379,
+   "epoch": 6,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.017530026845633984,
+   "epoch": 6,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 7,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "actions": [
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.01945569273084402,
+   "epoch": 7,
+   "git_tree": "bf090ad372002a1982fa7d6759729eefd56b900b",
+   "mode": "M",
+   "policy": "L",
+   "prepare": true,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0.0029526054859161377,
+   "state": "M",
+   "step": 15
+  },
+  {
+   "actions": [
+    "cherry-pick 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.018840293399989605,
+   "epoch": 7,
+   "git_tree": "bf090ad372002a1982fa7d6759729eefd56b900b",
+   "mode": "M",
+   "policy": "B",
+   "prepare": true,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0.00659889355301857,
+   "state": "M",
+   "step": 15
+  },
+  {
+   "activate_s": 0.01804924849420786,
+   "epoch": 7,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.017980911768972874,
+   "epoch": 7,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 8,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 8,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 8,
+   "mode": "M",
+   "policy": "L",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 8,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 8,
+   "mode": "M",
+   "policy": "B",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 9,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.017827940173447132,
+   "epoch": 9,
+   "mode": "R",
+   "policy": "C",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "actions": [
+    "revert --no-edit 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.01774886343628168,
+   "epoch": 9,
+   "git_tree": "caa3c0147335a68552fdb6d4ba663a65e384429a",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0.006669625639915466,
+   "state": "R",
+   "step": 15
+  },
+  {
+   "activate_s": 0.01865321584045887,
+   "epoch": 9,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.017562546767294407,
+   "epoch": 9,
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.017826608382165432,
+   "epoch": 10,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.017999425530433655,
+   "epoch": 10,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0,
+   "epoch": 10,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "activate_s": 0.01789741963148117,
+   "epoch": 10,
+   "mode": "M",
+   "policy": "L",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0,
+   "step": 15
+  },
+  {
+   "actions": [
+    "cherry-pick 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.019074605777859688,
+   "epoch": 10,
+   "git_tree": "bf090ad372002a1982fa7d6759729eefd56b900b",
+   "mode": "M",
+   "policy": "B",
+   "prepare": false,
+   "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+   "source_s": 0.005678120069205761,
+   "state": "M",
+   "step": 15
+  },
+  {
+   "activate_s": 0.018001532182097435,
+   "epoch": 11,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach 191315a2ea2cc2d7ba7e82d11fd49f713d7653da",
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.018754624761641026,
+   "epoch": 11,
+   "git_tree": "7fe43d103fa2fcd5090a5a0eae46eaf4a948e31a",
+   "mode": "M",
+   "policy": "C",
+   "prepare": true,
+   "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+   "source_s": 0.016726039350032806,
+   "state": "M",
+   "step": 21
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach 191315a2ea2cc2d7ba7e82d11fd49f713d7653da",
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.018206270411610603,
+   "epoch": 11,
+   "git_tree": "7fe43d103fa2fcd5090a5a0eae46eaf4a948e31a",
+   "mode": "M",
+   "policy": "L",
+   "prepare": true,
+   "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+   "source_s": 0.007443316280841827,
+   "state": "M",
+   "step": 21
+  },
+  {
+   "activate_s": 0.01929954346269369,
+   "epoch": 11,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "actions": [
+    "merge -q --no-edit 191315a2ea2cc2d7ba7e82d11fd49f713d7653da"
+   ],
+   "activate_s": 0.017645051702857018,
+   "epoch": 11,
+   "git_tree": "7fe43d103fa2fcd5090a5a0eae46eaf4a948e31a",
+   "mode": "M",
+   "policy": "B",
+   "prepare": true,
+   "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+   "source_s": 0.012408838607370853,
+   "state": "M",
+   "step": 21
+  },
+  {
+   "activate_s": 0,
+   "epoch": 12,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0,
+   "epoch": 12,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0,
+   "epoch": 12,
+   "mode": "M",
+   "policy": "B",
+   "prepare": false,
+   "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0,
+   "epoch": 12,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0,
+   "epoch": 12,
+   "mode": "M",
+   "policy": "L",
+   "prepare": false,
+   "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0,
+   "epoch": 13,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0.01800574641674757,
+   "epoch": 13,
+   "mode": "R",
+   "policy": "C",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "actions": [
+    "revert --no-edit 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.017917575314641,
+   "epoch": 13,
+   "git_tree": "4c023ee3ba54d57e02e6d8cf3924e951b6b8abdc",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0.0055491309612989426,
+   "state": "R",
+   "step": 21
+  },
+  {
+   "activate_s": 0.017972656525671482,
+   "epoch": 13,
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0.017873695120215416,
+   "epoch": 13,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+   "source_s": 0,
+   "step": 21
+  },
+  {
+   "activate_s": 0.01804587058722973,
+   "epoch": 14,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach 985394a19edbe878449bff0086c831a46c79e7af"
+   ],
+   "activate_s": 0.017922756262123585,
+   "epoch": 14,
+   "git_tree": "8ec1d816df072d754b237809d2cb3869a36c4323",
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0.004926418885588646,
+   "state": "R",
+   "step": 30
+  },
+  {
+   "activate_s": 0.01911284774541855,
+   "epoch": 14,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "actions": [
+    "checkout -q -f --detach 985394a19edbe878449bff0086c831a46c79e7af",
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.017901775427162647,
+   "epoch": 14,
+   "git_tree": "4c809ba811d72d7aa8e3dea18cc3bac70620c4b5",
+   "mode": "R",
+   "policy": "C",
+   "prepare": true,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0.00852285698056221,
+   "state": "M",
+   "step": 30
+  },
+  {
+   "actions": [
+    "merge -q --no-edit 985394a19edbe878449bff0086c831a46c79e7af"
+   ],
+   "activate_s": 0.017740747891366482,
+   "epoch": 14,
+   "git_tree": "8ec1d816df072d754b237809d2cb3869a36c4323",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0.01207253523170948,
+   "state": "R",
+   "step": 30
+  },
+  {
+   "actions": [
+    "cherry-pick 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.018159102648496628,
+   "epoch": 15,
+   "git_tree": "4c809ba811d72d7aa8e3dea18cc3bac70620c4b5",
+   "mode": "M",
+   "policy": "B",
+   "prepare": true,
+   "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+   "source_s": 0.006700621917843819,
+   "state": "M",
+   "step": 30
+  },
+  {
+   "actions": [
+    "apply --index mapped.patch"
+   ],
+   "activate_s": 0.017923074774444103,
+   "epoch": 15,
+   "git_tree": "4c809ba811d72d7aa8e3dea18cc3bac70620c4b5",
+   "mode": "M",
+   "policy": "L",
+   "prepare": true,
+   "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+   "source_s": 0.0035780128091573715,
+   "state": "M",
+   "step": 30
+  },
+  {
+   "activate_s": 0,
+   "epoch": 15,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.017837347462773323,
+   "epoch": 15,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.017924548126757145,
+   "epoch": 15,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0,
+   "epoch": 16,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.018289873376488686,
+   "epoch": 16,
+   "mode": "R",
+   "policy": "C",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.01873639225959778,
+   "epoch": 16,
+   "mode": "R",
+   "policy": "D",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "actions": [
+    "revert --no-edit 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.017962959595024586,
+   "epoch": 16,
+   "git_tree": "8ec1d816df072d754b237809d2cb3869a36c4323",
+   "mode": "R",
+   "policy": "B",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0.005887958221137524,
+   "state": "R",
+   "step": 30
+  },
+  {
+   "activate_s": 0.01858198456466198,
+   "epoch": 16,
+   "mode": "R",
+   "policy": "L",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.017809645272791386,
+   "epoch": 17,
+   "mode": "M",
+   "policy": "L",
+   "prepare": false,
+   "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.01799312513321638,
+   "epoch": 17,
+   "mode": "M",
+   "policy": "C",
+   "prepare": false,
+   "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0,
+   "epoch": 17,
+   "mode": "R",
+   "policy": "A",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "activate_s": 0.017805898562073708,
+   "epoch": 17,
+   "mode": "F",
+   "policy": "D",
+   "prepare": false,
+   "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+   "source_s": 0,
+   "step": 30
+  },
+  {
+   "actions": [
+    "cherry-pick 448af61b612474082a6aa9685bae6df37cb54656"
+   ],
+   "activate_s": 0.018133162520825863,
+   "epoch": 17,
+   "git_tree": "4c809ba811d72d7aa8e3dea18cc3bac70620c4b5",
+   "mode": "M",
+   "policy": "B",
+   "prepare": false,
+   "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+   "source_s": 0.006445230916142464,
+   "state": "M",
+   "step": 30
+  }
+ ],
+ "rep": 1
+}
