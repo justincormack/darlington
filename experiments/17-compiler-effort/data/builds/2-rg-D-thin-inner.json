@@ -1,0 +1,40 @@
+{
+ "app": "rg",
+ "command": [
+  "cargo",
+  "build",
+  "--locked",
+  "--offline",
+  "--release",
+  "--bin",
+  "rg",
+  "-j8",
+  "-vv",
+  "--config",
+  "profile.release.lto=\"thin\""
+ ],
+ "cpu": 34.63,
+ "epoch": 1798141131.873178,
+ "flags": [
+  "opt-level=3",
+  "lto=thin",
+  "debuginfo=1",
+  "metadata=327963cfc5a158ce",
+  "extra-filename=-a0d623b0d4b02e94"
+ ],
+ "matches_first": true,
+ "mode": "inner",
+ "peak_kib": 598832,
+ "profile": "thin",
+ "sha": "85b207ba367ccdbf42267a3baf229cd72f2fd5081d9ab5d0e098f16bdd5aa4f2",
+ "size": 28141032,
+ "source": "D",
+ "text": 4937423,
+ "tree": "b0f991ed1890f4421c7fc966e713bfac141a6fa6be3974056005290cdd27baed",
+ "trial": 2,
+ "units": [
+  "ignore",
+  "rg"
+ ],
+ "wall_ns": 5456727997
+}

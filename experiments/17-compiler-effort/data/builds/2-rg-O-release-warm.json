@@ -1,0 +1,29 @@
+{
+ "app": "rg",
+ "command": [
+  "cargo",
+  "build",
+  "--locked",
+  "--offline",
+  "--release",
+  "--bin",
+  "rg",
+  "-j8",
+  "-vv"
+ ],
+ "cpu": 0.03,
+ "epoch": 1798141189.042753,
+ "flags": null,
+ "matches_first": true,
+ "mode": "warm",
+ "peak_kib": 28744,
+ "profile": "release",
+ "sha": "123d809a9c8924f466b2361bdf7ae32114f2123cdc52adcc6b9cdaf05a890b92",
+ "size": 30377992,
+ "source": "O",
+ "text": 4868523,
+ "tree": "bc384ee90552f0e79cb9af4fa942ab6cd7d53ca6ea1bb1bbfeb727679776845b",
+ "trial": 2,
+ "units": [],
+ "wall_ns": 31984196
+}

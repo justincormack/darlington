@@ -1,0 +1,39 @@
+{
+ "app": "unicode",
+ "command": [
+  "cargo",
+  "build",
+  "--locked",
+  "--offline",
+  "--release",
+  "--bin",
+  "unicode-table-generator",
+  "-j8",
+  "-vv",
+  "--config",
+  "profile.release.lto=\"thin\""
+ ],
+ "cpu": 6.28,
+ "epoch": 1798140824.0679023,
+ "flags": [
+  "opt-level=3",
+  "lto=thin",
+  "metadata=cbcf6499e60191dd",
+  "extra-filename=-7a4c3383a1543973",
+  "strip=debuginfo"
+ ],
+ "matches_first": true,
+ "mode": "caller",
+ "peak_kib": 328340,
+ "profile": "thin",
+ "sha": "59b0003208749af411baf047c703bae23ab81d876358f96d397e4ef6a15aee8c",
+ "size": 948936,
+ "source": "O",
+ "text": 707224,
+ "tree": "8e3a14e93fcc78783e34db8dfe86d10b20573c17deb19c5f00604547f2c8a120",
+ "trial": 0,
+ "units": [
+  "unicode_table_generator"
+ ],
+ "wall_ns": 1955257272
+}

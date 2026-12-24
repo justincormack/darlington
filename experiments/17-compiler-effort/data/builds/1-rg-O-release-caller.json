@@ -1,0 +1,37 @@
+{
+ "app": "rg",
+ "command": [
+  "cargo",
+  "build",
+  "--locked",
+  "--offline",
+  "--release",
+  "--bin",
+  "rg",
+  "-j8",
+  "-vv"
+ ],
+ "cpu": 12.33,
+ "epoch": 1798141035.974997,
+ "flags": [
+  "opt-level=3",
+  "embed-bitcode=no",
+  "debuginfo=1",
+  "metadata=68251c25b047f03b",
+  "extra-filename=-ce871627e018ca04"
+ ],
+ "matches_first": true,
+ "mode": "caller",
+ "peak_kib": 511184,
+ "profile": "release",
+ "sha": "abcdcc90573611e02ed12e74d699ca17ef4a9d63ae2a1179e84cb5b7f4ce92bc",
+ "size": 30389408,
+ "source": "O",
+ "text": 4869787,
+ "tree": "6f8344346e92f96062b6ec6e3259e75efc2786eb2fdad55942524a38447d5b04",
+ "trial": 1,
+ "units": [
+  "rg"
+ ],
+ "wall_ns": 2337164779
+}

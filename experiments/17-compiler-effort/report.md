@@ -162,3 +162,38 @@ ThinLTO and none at the other two levels. Out-of-line routines are
 outside that count. Symbol boundaries and code placement varied.
 These observations identify changes in lowering. They cannot
 establish a cause for timing differences.
+
+### Rebuild prices
+
+[All medians and ranges](data/compile.csv) · [Individual invocations](data/builds/) ·
+[Linked sizes and instructions](data/linked.csv)
+
+The primary matrix used 324 Cargo commands. The three builds of each
+source, profile and state produced identical binary hashes. All 81
+unchanged commands compiled zero units. The table gives median wall
+milliseconds on O, excluding setup and tests.
+
+| Application | Profile | Clean | Unchanged | Caller | Inner |
+|---|---|---:|---:|---:|---:|
+| Grid | O1 | 394 | 15 | 189 | 347 |
+| | Release | 447 | 15 | 212 | 415 |
+| | ThinLTO | 1,518 | 15 | 1,356 | 1,469 |
+| ripgrep | O1 | 6,518 | 33 | 1,980 | 2,652 |
+| | Release | 7,484 | 32 | 2,319 | 3,040 |
+| | ThinLTO | 8,592 | 33 | 4,896 | 5,424 |
+| Unicode | O1 | 1,067 | 16 | 474 | 481 |
+| | Release | 1,260 | 15 | 582 | 585 |
+| | ThinLTO | 2,510 | 16 | 1,944 | 1,940 |
+
+ThinLTO cost ripgrep 15% extra wall time on a clean build and 111%
+extra on a caller edit. That edit compiled one unit in both cases
+but consumed 33.1 CPU seconds with ThinLTO against 12.25 at release.
+Cache hits alone give little information about iteration cost.
+
+Comparing I and D separately with O at fixed compiler settings,
+only the two grid results above moved median Cargo wall time by
+over 5% across 54 comparisons (three applications, three profiles,
+three builds that do work and two alternative sources). With three
+repeats, small differences in price are weak evidence for ranking
+alternatives. The dominant build decision here was the compiler
+configuration.

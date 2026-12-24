@@ -1,0 +1,40 @@
+{
+ "app": "grid",
+ "command": [
+  "cargo",
+  "build",
+  "--locked",
+  "--offline",
+  "--release",
+  "--bin",
+  "activity-grid",
+  "-j8",
+  "-vv",
+  "--features",
+  "recycle"
+ ],
+ "cpu": 0.53,
+ "epoch": 1798140910.5958493,
+ "flags": [
+  "opt-level=3",
+  "embed-bitcode=no",
+  "metadata=a31352644ce66a32",
+  "extra-filename=-b23db467c8d43f68",
+  "strip=debuginfo"
+ ],
+ "matches_first": true,
+ "mode": "inner",
+ "peak_kib": 180356,
+ "profile": "release",
+ "sha": "883b6ee1b63fab3cb6140178e81f95164d03e4ce07b580214448da895fdafaf2",
+ "size": 504496,
+ "source": "D",
+ "text": 365538,
+ "tree": "7aeab86efe04eeccda329c544ac4c7d53bf61ec1a3d5554db84d82c5c12f727f",
+ "trial": 1,
+ "units": [
+  "activity_grid",
+  "activity_grid"
+ ],
+ "wall_ns": 391824427
+}
