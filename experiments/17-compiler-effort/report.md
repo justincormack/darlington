@@ -131,3 +131,34 @@ The grid just clears the 3% complementarity threshold before rounding.
 In ripgrep, both changes helped and their proportional interaction
 was small. The effect of a particular PGO application need not predict
 the effect of raising the optimisation level or adding link-time work.
+
+## 17.2 — What does extra compiler work cost?
+
+**Aim.** Compare measured preparation and inspect representative
+regions of the linked code. An unchanged command, caller edit and
+implementation edit follow every clean build.
+
+### A source change can raise or lower compilation cost
+
+For the grid library edit, the derived source took 379–383 ms at
+O1 across three trials, against 346–347 ms on O. The median penalty
+was 10.4%. At ordinary release it took 391–394 ms against 415–416 ms
+on O, a median saving of 5.7%. At ThinLTO the two ranges overlapped.
+This comparison excludes the extra millisecond for deriving D.
+In the same experiment the caller edit rebuilt just the binary.
+The extra cost depended on the invalidated code as well as the source.
+
+The [linked checks](linked.py) inspect symbol ranges with nm and
+objdump, directly on the binaries used for runtime. At ordinary
+release the Unicode merge went from 898 to 239 bytes and from
+nine to five static calls. With O1 it shrank from 993 to 209 bytes.
+At ordinary release ripgrep's add_child_path grew from 8,596 bytes
+on O and I to 9,207 on D. A branch can save work by skipping
+construction even if the enclosing function grows.
+
+In the grid the non-tracing stream on I and D had the same size
+within each profile. Each contained eight packed quadword adds at
+ThinLTO and none at the other two levels. Out-of-line routines are
+outside that count. Symbol boundaries and code placement varied.
+These observations identify changes in lowering. They cannot
+establish a cause for timing differences.
