@@ -1,0 +1,52 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs tests.rs smoke.rs history.md properties.md; ls proof'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n/// Apply one interval of distinct cell IDs. An invalid ID rejects the\n/// entire delivery without changing any cells.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    // Each ID occurs once, so its cell still holds the interval'\"'s starting value.\n    for &i in ids {\n        cells[i] = cells[i].saturating_add(amount);\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test - -o interval_check <<'EOF'\nmod update;\n#[test]\nfn compare_snapshot() {\n    for n in 0..=5 {\n        let initial = [0, u64::MAX, 8, u64::MAX-1, 1][..n].to_vec();\n        for amount in [0, 1, 7, u64::MAX-1, u64::MAX] {\n            for mask in 0..1usize << (n+1) {\n                let mut ids: Vec<_> = (0..=n).filter(|i| mask & (1 << i) \"'!= 0).collect();\n                for _ in 0..2 {\n                    let mut got = initial.clone();\n                    let mut want = initial.clone();\n                    let valid = !ids.contains(&n);\n                    if valid {\n                        for &i in &ids {\n                            want[i] = (initial[i] as u128 + amount as u128).min(u64::MAX as u128) as u64;\n                        }\n                    }\n                    assert_eq!(update::apply(&mut got, &ids, amount), valid);\n                    assert_eq!(got, want);\n                    ids.reverse();\n                }\n            }\n        }\n    }\n}\n#[test]\nfn late_invalid() {\n    let mut c = [5, 0, 3];\n    assert!(!update::apply(&mut c, &[2,0,usize::MAX], u64::MAX));\n    assert_eq!(c, [5,0,3]);\n}\nEOF\n./interval_check\ncat update.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python -c 'import os; os.unlink(\\\"smoke\\\"); os.unlink(\\\"interval_check\\\")'\"",
+   127
+  ],
+  [
+   "/bin/bash -lc \"python3 -c 'import os; os.unlink(\\\"smoke\\\"); os.unlink(\\\"interval_check\\\")'\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   12.704450763,
+   "f1c13402927213470c5e18378c41f14193e7b575626b907aa34f40c44d1bd613"
+  ]
+ ],
+ "elapsed": 30.980733109,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Distinct IDs allow allocation-free, saturating increments after full bounds validation, preserving atomic rejection.\n\nConsulted `ISSUE.md`, `update.rs`, `reference.rs`, `tests.rs`, `smoke.rs`, `history.md`, and `properties.md`.\n\nSmoke and additional snapshot-comparison tests passed, covering zero, maximum increments, saturation, empty inputs, and invalid IDs.",
+ "group": "D",
+ "id": "s12",
+ "launch": 1798142288403813483,
+ "rep": 1,
+ "sha": "f1c13402927213470c5e18378c41f14193e7b575626b907aa34f40c44d1bd613",
+ "task": "unique",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 99717,
+  "input_tokens": 106485,
+  "output_tokens": 819,
+  "reasoning_output_tokens": 20
+ }
+}

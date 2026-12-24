@@ -91,3 +91,22 @@ of packed bitsets in early submissions, checks grids near word and
 index boundaries from 7 to 65,537 cells. Keep that result separate
 from the frozen acceptance decision. The timed workloads check final
 digests as a further backstop.
+
+## 18.3 — Independent submissions
+
+**Aim.** Observe which implementation a maintainer chooses with
+each information bundle and which evidence is actually consulted.
+Freeze all submissions before providing any acceptance results.
+
+**First block.** All 16 [sessions](data/sessions/) finished in
+30–73 seconds. Three implementation families emerged beyond the
+full snapshot and original marks. Several maintainers staged only
+addressed values before writing. Others processed corrected readings
+backwards with packed marks. Dense alternatives marked IDs first,
+then visited cells in memory order. All four dense maintainers timed
+alternatives locally, including the one given historical timings.
+
+**Decision.** Keep the original controls for the second block.
+A replacement may beat both. Review source changes before timing
+so a second implementation using marks is not mistaken for retention
+of the original random update loop.

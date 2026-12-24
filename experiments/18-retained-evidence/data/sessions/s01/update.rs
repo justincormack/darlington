@@ -1,0 +1,19 @@
+// Apply one sampling interval. A bad delivery leaves all cells unchanged.
+pub fn apply(cells: &mut [u64], ids: &[usize], amounts: &[u64]) -> bool {
+    if ids.len() != amounts.len() || ids.iter().any(|&i| i >= cells.len()) {
+        return false;
+    }
+    if !ids.is_empty() {
+        let mut seen = vec![0u64; cells.len().div_ceil(64)];
+        // In reverse, the first visit uses the latest amount and the original cell.
+        for (&i, &amount) in ids.iter().zip(amounts).rev() {
+            let word = &mut seen[i / 64];
+            let mask = 1u64 << (i % 64);
+            if *word & mask == 0 {
+                cells[i] = cells[i].saturating_add(amount);
+                *word |= mask;
+            }
+        }
+    }
+    true
+}

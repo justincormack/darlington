@@ -1,0 +1,48 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs properties.md reference.rs tests.rs smoke.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > update.rs <<'EOF'\n// Apply one sampling interval. Validate the whole delivery before any writes.\npub fn apply(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {\n        return false;\n    }\n    // The producer guarantees distinct IDs, so each read sees the starting value.\n    for &i in ids {\n        cells[i] = cells[i].saturating_add(amount);\n    }\n    true\n}\nEOF\nrustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test - -o interval_check <<'EOF' && ./interval_check\nmod update;\n#[test]\nfn compare_to_snapshot() {\n    for n in 0..=5 {\n        let start = &[0, 1, u64::MAX - 2, u64::MAX, 37][..n];\n        let mut candidates: Vec<_> = (0..=n).collect();\n        candidates.push(usize::MAX);\n        check(start, &mut vec\"'![], &candidates);\n    }\n}\nfn check(start: &[u64], ids: &mut Vec<usize>, candidates: &[usize]) {\n    for amount in [0, 1, 2, 3, u64::MAX - 1, u64::MAX] {\n        let mut actual = start.to_vec();\n        let mut expected = start.to_vec();\n        let valid = ids.iter().all(|&i| i < start.len());\n        if valid {\n            for &i in ids.iter() {\n                expected[i] = (start[i] as u128 + amount as u128).min(u64::MAX as u128) as u64;\n            }\n        }\n        assert_eq!(update::apply(&mut actual, ids, amount), valid);\n        assert_eq!(actual, expected);\n    }\n    for &i in candidates {\n        if !ids.contains(&i) {\n            ids.push(i);\n            check(start, ids, candidates);\n            ids.pop();\n        }\n    }\n}\nEOF\ncat update.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'rm -- smoke interval_check'",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   15.850872782,
+   "256e0c9d6290047898b45f606e646167c0cdc168b67e711ba7e0046734ff1fa9"
+  ]
+ ],
+ "elapsed": 30.30487489,
+ "exit": 0,
+ "final": "Updated `update.rs` with allocation-free, two-pass validation and saturating increments, relying on guaranteed distinct IDs. Invalid deliveries leave cells unchanged.\n\nConsulted `ISSUE.md`, `properties.md`, `reference.rs`, `update.rs`, `tests.rs`, and `smoke.rs`.\n\nPassed the supplied smoke test and exhaustive small-input checks covering zero, saturation, maximum increments, and invalid IDs.",
+ "group": "C",
+ "id": "s02",
+ "launch": 1798142120069041284,
+ "rep": 1,
+ "sha": "256e0c9d6290047898b45f606e646167c0cdc168b67e711ba7e0046734ff1fa9",
+ "task": "unique",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 82224,
+  "input_tokens": 88320,
+  "output_tokens": 745,
+  "reasoning_output_tokens": 23
+ }
+}

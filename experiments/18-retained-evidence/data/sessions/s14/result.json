@@ -1,0 +1,56 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'ls -la; cat ISSUE.md'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat update.rs reference.rs tests.rs smoke.rs properties.md history.md; ls -R proof'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'cat proof/Updates.lean'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat > compare.rs <<'RS'\nuse std::{hint::black_box, time::Instant};\nfn snapshot(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if \"'!ids.iter().all(|&i| i < cells.len()) {return false;}\n    if !ids.is_empty() && amount != 0 {\n        let start = cells.to_vec();\n        for &i in ids {\n            cells[i] = start[i].saturating_add(amount);\n        }\n    }\n    true\n}\nfn linear(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if ids.is_empty() {return true;}\n    if amount == 0 {return ids.iter().all(|&i| i < cells.len());}\n    let mut seen = vec![false; cells.len()];\n    for &i in ids {\n        let Some(mark) = seen.get_mut(i) else {return false};\n        *mark = true;\n    }\n    for (cell, visited) in cells.iter_mut().zip(seen) {\n        *cell = cell.saturating_add(if visited { amount } else { 0 });\n    }\n    true\n}\nfn main(){\n    let mut seed=7128545u64;\n    for n in [24000,32768,65536,100000] {\n        let samples:Vec<Vec<usize>>=(0..16).map(|_|(0..n*3/2).map(|_|{\n            seed=seed.wrapping_mul(6364136223846793005).wrapping_add(1);\n            (seed>>24) as usize%n\n        }).collect()).collect();\n        let mut c=vec![99;n];\n        for f in [snapshot, linear] {\n            let mut ts=vec![];\n            for _ in 0..7 {\n                let t=Instant::now();\n                for _ in 0..4 {\n                    for s in &samples {\n                        assert!(black_box(f)(&mut c,s,79));\n                        black_box(&c);\n                    }\n                }\n                ts.push(t.elapsed().as_nanos()/64);\n            }\n            ts.sort();\n            print!(\"{} {}   \",n,ts[3]);\n        }\n        println!();\n    }\n}\nRS\nrustc +1.99.1 --edition=2024 -O compare.rs -o compare && ./compare'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\np=Path(\\\"compare.rs\\\")\ns=p.read_text()\ns=s.replace(\\\"fn main()\\\", \\\"\\\"\\\"fn increments(cells: &mut [u64], ids: &[usize], amount: u64) -> bool {\n    if ids.is_empty() {return true;}\n    if amount == 0 {return ids.iter().all(|&i| i < cells.len());}\n    let mut increments = vec\"'![0; cells.len()];\n    for &i in ids {\n        let Some(delta) = increments.get_mut(i) else {return false};\n        *delta = amount;\n    }\n    for (cell, delta) in cells.iter_mut().zip(increments) {\n        *cell = cell.saturating_add(delta);\n    }\n    true\n}\nfn main()\"\"\").replace(\"[snapshot, linear]\", \"[snapshot, linear, increments]\")\np.write_text(s)\nPY\nrustc +1.99.1 --edition=2024 -O compare.rs -o compare && ./compare'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"rustc +1.99.1 --edition=2024 --test smoke.rs -o smoke && ./smoke\ncat > verify.rs <<'RS'\nmod update;\n#[test]\nfn exhaustive() {\n    for n in 0..=4usize {\n        let start = &[0,1,u64::MAX-3,u64::MAX][..n];\n        for len in 0..=6 {\n            for mut code in 0..(n+2).pow(len) {\n                let ids: Vec<_>=(0..len).map(|_|{\n                    let i=code%(n+2);\n                    code/=n+2;\n                    if i==n+1 {usize::MAX} else {i}\n                }).collect();\n                for amount in [0,1,3,4,u64::MAX-1,u64::MAX] {\n                    let mut actual=start.to_vec();\n                    let ok = ids.iter().all(|&i| i<n);\n                    let mut expected=start.to_vec();\n                    if ok {\n                        for &i in &ids {\n                            expected[i] = start[i].saturating_add(amount);\n                        }\n                    }\n                    assert_eq\"'!(update::apply(&mut actual,&ids,amount),ok);\n                    assert_eq!(actual,expected);\n                }\n            }\n        }\n    }\n}\n#[test]\nfn intervals() {\n    let mut c=[1,0,99];\n    assert!(update::apply(&mut c,&[0,1,0],8));\n    assert!(!update::apply(&mut c,&[2,2,3],3));\n    assert!(update::apply(&mut c,&[0,2,0],1));\n    assert_eq!(c,[10,8,100]);\n}\nRS\nrustc +1.99.1 --edition=2024 --test -O verify.rs -o verify && ./verify\ncat update.rs'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\nfor name in ['smoke','verify','verify.rs','compare','compare.rs']:\n    Path(name).unlink()\nPY\nls\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   42.412737639,
+   "5908d3c4c41dd0237e0afbbff21ad8e9797962ebcdbff0c6b8b281c0b5515056"
+  ]
+ ],
+ "elapsed": 60.482037887,
+ "exit": 0,
+ "final": "Updated only `update.rs`. Chose byte marks with a sequential saturating update, preserving retry handling and atomic rejection.\n\nConsulted `ISSUE.md`, `update.rs`, `reference.rs`, `tests.rs`, `smoke.rs`, `properties.md`, `history.md`, and `proof/Updates.lean`.\n\nSmoke and exhaustive edge-case checks passed. Dense-workload benchmarks confirmed the approach outperformed snapshots.",
+ "group": "D",
+ "id": "s14",
+ "launch": 1798142296908698002,
+ "rep": 1,
+ "sha": "5908d3c4c41dd0237e0afbbff21ad8e9797962ebcdbff0c6b8b281c0b5515056",
+ "task": "dense",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 147192,
+  "input_tokens": 158114,
+  "output_tokens": 1978,
+  "reasoning_output_tokens": 131
+ }
+}
