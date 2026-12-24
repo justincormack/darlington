@@ -328,3 +328,50 @@ sibling was busy for 48 of 101 ticks and run-wide p99 send lag reached
 consistent with host contention and backlog. It cannot establish a
 specific hardware cause. This trial remains in the tables and accounts
 for almost all 107,369 late requests on N in that comparison.
+
+### Sustained operation and a second worker
+
+Each long run held the same 32 sockets open for 90 measured seconds
+at 128k/s. Each row is one observation of 11.52 million requests.
+The shifted pair used 30 seconds per phase. Keep these separate
+from the nine-round medians.
+
+| Traffic | Build | p50 µs | p99 µs | Seconds with p99 >100 µs | CPU µs/request | Missed 1 ms |
+|---|---|---:|---:|---:|---:|---:|
+| Ordinary | A | 259.46 | 268.11 | 58 | 5.68 | 58,869 |
+| Ordinary | N | 11.11 | 16.73 | 0 | 6.86 | 693 |
+| Burst | A | 261.31 | 265.03 | 82 | 4.89 | 1,001 |
+| Burst | N | 11.38 | 23.16 | 0 | 7.04 | 146 |
+
+[Times](data/long-score.csv) · [Per-second observations](data/long-windows.csv) ·
+[By phase](data/long-phases.csv) · [Histograms](data/long/)
+
+**Duration changed the conclusion.** Ordinary A stayed fast for 32
+seconds, longer than every short trial. Burst A changed after eight
+seconds, well before the large phase began. Both stayed slow until
+disconnection. The burst cannot be necessary to trigger this behaviour.
+N's small-hit p99 across the three burst phases was 15.75, 25.75 and
+16.00 µs. All four idle gauges were 1,056 KiB. We saw no steady
+growth of session capacity over these intervals.
+
+In the burst pair the worker sibling was active for 0.12% and 0.41%
+of ticks. The socket change spent **44% more CPU per request** in
+that pair. More immediate sends can mean less batching. The rate
+was fixed, so this CPU penalty need not imply a capacity loss of
+the same size. With [two workers](data/multi/) and one nine-second
+burst pair, both stayed fast (18.84 and 18.59 µs p99) and used about
+7.34 µs of aggregate server CPU per request. Sampled peak RSS rose
+from about 708,000 to 792,000 KiB. That short pair cannot establish
+a scaling curve.
+
+**Interference.** The first ordinary A had 9% sibling activity,
+including 71% over seconds 76–80. Its late count needs particular
+caution. The first two N attempts then hit the one-second client
+timeout during concurrent work on the host. [Partial counts](data/long/aborted.txt)
+including warm-up record 11,333,557 and 3,082,492 checked responses
+respectively out of 11,648,000 scheduled each. We observed 2,013
+and 1,438 more writes than complete replies at abort. Remaining
+arrivals were unsent. Those attempts failed. They provide no complete
+quantile. After the other workload exited we waited for sustained low
+pressure and used the same frozen job again. The table shows the
+completed run. Its sibling was active for 0.25% of ticks.

@@ -99,3 +99,9 @@ Run `python3 order13.py` and `python3 windows.py` after scoring
 history. The heatmap uses small-hit p99 only. Histograms give inclusive
 upper bounds on class and phase quantiles. Whole-run quantiles use
 NumPy percentiles on nanosecond values before compression.
+
+For an interrupted comparison `python3 resume13.py long` checks for low
+host pressure and absence of the concurrent test job before launching
+each missing trial. It reuses completed records after verifying the
+manifest. Save any aborted run's partial client counters separately.
+The two timed-out attempts are retained in data/long/aborted.txt.
