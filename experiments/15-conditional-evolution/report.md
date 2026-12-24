@@ -1,6 +1,20 @@
 # Experiment 15 — When a caller stops establishing a precondition
 
-[Design](../../experiment-15-conditional-evolution.md)
+[Design](../../experiment-15-conditional-evolution.md) · [Reproduce or audit](reproduce.md) · [Decision](#decision-and-next-test)
+
+**Result.** At step 15 of a 30-change ripgrep replay, a missing
+file type could mean the caller never asked. A shortcut that had
+correctly skipped a filesystem lookup now exposed an excluded file.
+Both independent maintainers caught the change before testing and
+made the same repair. The stale version passed every upstream test
+in the measured suite and failed a small existing CLI comparison
+at all 16 affected states.
+
+The direct edit and retained alternative ran the same code.
+Both saved about **3.3%** across the reserved workload. Keeping
+a separate alternative earned no extra runtime benefit. Capturing
+the actual NotFound result at the probe kept the benefit without
+requiring a new semantic guard when the caller changed.
 
 ## 15.1 — Freeze the case
 
@@ -347,3 +361,80 @@ mode at 15 reproduced the two-file error. Upstream and both repaired
 releases gave the expected results. The [standalone check](reproduce.md#reproduce-the-first-failure-alone)
 exits unsuccessfully for the stale executable even though every
 ripgrep process exits successfully.
+
+## 15.4 — When is repairing the optimisation worthwhile?
+
+[Costs and volumes](data/payback.csv) · [Workload and validation sensitivity](data/exposure.csv) ·
+[History](data/cumulative.csv) · [Calculation](score15.py)
+
+**Aim.** Compare maintaining the optimisation with shipping upstream,
+and repairing it with reverting at the first loss of its condition.
+One deployment per state and a uniform number of four-search bundles
+per deployment are modelling choices. Charge one machine second per
+second of elapsed agent time in the central scenario. Include the
+measured build deltas and automated branch costs. The table gives
+break-even **bundles per deployed state**, rounded up.
+
+| Scenario | B direct | C retained |
+|---|---:|---:|
+| Whole history, elapsed sessions free | 29 | 24 |
+| Whole history, one for one | 1,424 | 1,789 |
+| Whole history, ten for one | 13,980 | 17,675 |
+| Whole history, one for one and extra validation | 2,463 | 2,845 |
+| Repair vs free rollback, 15–30 only, one for one | 1,822 | 1,505 |
+| Repair vs free rollback, only default calls | 917 | 694 |
+| Repair vs free rollback, only relaxed calls | No credible gain | No credible gain |
+
+![Paired speed changes by command and cumulative net saving with a free rollback at 15](history.svg)
+
+**Across the history.** B cost 104.10 s above A, including 102 s of
+session time. C cost 128.68 s, including 127 s of session time.
+With 1,000 bundles per state, B's 73.11 s and C's 71.95 s of
+observed savings left deficits of 30.99 s and 56.73 s. At 2,000
+both would be ahead, by about 42 and 15 s. Charging roughly 76 s
+for an additional edited suite in each arm changes that decision.
+The free-session estimates are particularly sensitive to build noise.
+
+**At the decision point.** Rolling back for free would forgo about
+24–25 s over the last 16 deployments at 1,000 bundles each. At
+that volume the model favours rollback over spending another 44.38 s
+for B or 37.02 s for C. A default-only workload reverses the choice
+for both. A relaxed-only workload has essentially zero remaining
+saving. The raw B estimate of 67,406 bundles there divides by a tiny
+positive estimate whose interval crosses zero. C's estimate has the
+opposite sign. Neither supports a planning threshold.
+
+**C versus B.** C spent an additional 32 s at setup and used a 7 s
+shorter review window. Together with the automatic and compilation
+deltas, this gives 24.58 s extra at equal prices. We assign zero
+incremental runtime benefit to the equivalent code. No amount of
+use repays that difference here. These elapsed spans include dispatch
+delays and represent one pair of agents. No inference about human
+hours, token prices or a typical project follows.
+
+## Decision and next test
+
+Keep the check that actually observes absence and the two-file
+regression test. Keep a short record naming the producer, the
+consumer, the filesystem assumptions and the workload that benefits.
+A clean merge and an all-green upstream suite missed the failure.
+A small test from the previous experiment caught it even without
+either maintainer's policy.
+
+For this edit, direct integration with an explicit check of its
+dependencies was sufficient. Both maintainers had access to the
+same current oracle. The comparison tests the extra value of
+retaining a separately selectable implementation when the direct
+maintainer is also allowed to keep evidence. It cannot tell us how
+often an unaided maintainer would overlook the dependency. There
+was one targeted failure, one repair per method, and no need to
+select a different implementation again.
+
+For the next study choose a case with **repeated changes of the
+preferred implementation**. Keep two valid alternatives, change
+the workload mix or deployment target independently of the release
+schedule, and price the actual retest, switching and fallback work.
+Give the direct maintainer ordinary Git history and the same tests.
+Measure how often the previous implementation can be restored
+unchanged. A second one-off repair would tell us little about the
+value of keeping an alternative ready to run.

@@ -1,5 +1,7 @@
 # Experiment 15 — When a caller stops establishing a precondition
 
+**Completed.** [Results and decision](experiments/15-conditional-evolution/report.md) · [Reproduction and audit](experiments/15-conditional-evolution/reproduce.md)
+
 ## Question
 
 [Experiment 14](experiments/14-software-evolution/report.md) found no

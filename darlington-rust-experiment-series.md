@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–14 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and [ripgrep history replay](experiments/14-software-evolution/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–15 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and two ripgrep replays covering [ordinary maintenance](experiments/14-software-evolution/report.md) and [a broken precondition](experiments/15-conditional-evolution/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -183,13 +183,23 @@ The [plan](experiment-13-long-running-service.md) carries the source and compile
 
 ## Experiment 14 — Replay real software evolution
 
-**Completed.** In the [results](experiments/14-software-evolution/report.md), both policies kept both edits and shipped identical executables throughout. C avoided two reviews, paid more to set up and had to update a source check once. Only three upstream changes touched the edited files. A future replay should test a conditional implementation whose caller can stop establishing its precondition, in a separately frozen history.
+**Completed.** In the [results](experiments/14-software-evolution/report.md), both policies kept both edits and shipped identical executables throughout. C avoided two reviews, paid more to set up and had to update a source check once. Only three upstream changes touched the edited files. Experiment 15 follows up in a separately frozen history where a caller stops establishing a precondition.
 
 The [plan](experiment-14-software-evolution.md) extends Experiment 12's single backport into a chronological ripgrep replay. The main question is whether retaining executable alternatives and their supporting evidence earns back the extra work compared with maintaining successful edits directly.
 
 1. **14.1–14.2 — Establish the comparison.** Freeze the history, workloads and budgets. Give both methods the same initial improvements. Keep future changes and reserve scores out of maintenance decisions.
 2. **14.3 — Maintain the branches.** Advance upstream and both edited branches through 50 first-parent transitions. Track which code, assumptions and evidence survive, when upstream absorbs the work and which failures escape detection.
 3. **14.4–14.5 — Account for the history.** Measure actual builds and reserved workloads at every revision. Report cumulative savings, effort, correctness and break-even execution volumes against upstream and between methods.
+
+## Experiment 15 — When a caller stops establishing a precondition
+
+**Completed.** The [plan](experiment-15-conditional-evolution.md) selects 30 other ripgrep changes around a real change to the metadata probe. In the [results](experiments/15-conditional-evolution/report.md), both maintainers recognised the broken assumption on a clean merge. The ordinary test suite passed on the wrong implementation. A reused differential check caught it at every affected state.
+
+1. **15.1–15.2 — Qualify the shortcut.** Establish the local filesystem contract and measure the avoided calls. Give the two maintainers the same starting edit and separate evidence records.
+2. **15.3 — Follow the dependency.** Replay the history, preserve the incorrect proposal for diagnosis, check the repairs, and compare recording an actual missing path at the probe.
+3. **15.4 — Price the decision.** Compare cumulative benefit and the cost of repair against reverting. Both methods ran equivalent code. The default search retained a benefit while the relaxed search lost it.
+
+The next useful comparison would involve repeated switches between valid implementations. Measure the cost of reactivating and revalidating a prior choice against recovering it from ordinary version history.
 
 ## Common measurement and reporting requirements
 
