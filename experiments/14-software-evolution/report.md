@@ -215,3 +215,22 @@ The records exclude feeder copying and history storage for both.
 No elapsed amount is a measured developer salary or agent invoice.
 The critical assumptions faced limited stress. No basis for inferring
 a typical lifetime from these 50 transitions alone.
+
+## 14.4 — Measure every delivery
+
+**Aim.** Measure actual compiler work and sealed runtime at every
+state. Does either representation change the cost of the build a
+developer runs or the release they ship? Keep repeated measurement
+separate from one build per delivery. [Reproduction](reproduce.md)
+includes the [host](data/host.txt), flags and validation boundaries.
+
+A first parser counted only 24 rustc invocations because Cargo crate
+descriptions can cross line boundaries. This omitted rg itself.
+Stopped at zero, discarded five records and restarted the matrix with
+fresh targets. The corrected parser found 39 units at zero. The binary
+crate used opt-level=3 and debuginfo=1 in release and incremental
+compilation with debuginfo=2 for developer builds. A clean developer
+cache cost 4.63/4.44/4.49 s on A/B/C. The first actual change rebuilt
+the build script and binary. At zero the two edited releases matched
+byte for byte on both builds. This supports using cross-arm differences
+as a noise check when the same identity holds later.

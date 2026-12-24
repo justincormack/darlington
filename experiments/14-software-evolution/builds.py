@@ -20,10 +20,10 @@ def hardware():
 def options(log):
     commands=[]
     for line in log.splitlines():
-        if ' Running ' not in line or ' --crate-name ' not in line:continue
-        args=shlex.split(line.strip().split('`',1)[1].rstrip('`'))
+        if ' --crate-name ' not in line or 'rustc --crate-name' not in line:continue
+        args=shlex.split(line.split('rustc --crate-name ',1)[1].rstrip(chr(96)))
         opts=[args[j+1] for j,arg in enumerate(args) if arg=='-C']
-        commands.append((args[args.index('--crate-name')+1],opts))
+        commands.append((args[0],opts))
     return commands
 def build(i,a,mode):
     dev=mode=='dev'
@@ -50,7 +50,7 @@ def build(i,a,mode):
     compiled=options(log)
     exe=target/('debug' if dev else 'release')/'rg'
     if not dev:
-        assert len(compiled)>10
+        assert len(compiled)>10 and any(n=='rg' for n,_ in compiled)
         shutil.copy2(exe,binary(i,a,mode))
     sections=run('size',exe).decode().splitlines()[-1].split()
     actual=[opts for crate,opts in compiled if crate=='rg']
