@@ -133,3 +133,20 @@ The decisions were sealed before testing. All four debug gates took
 about 18 s together, including first population of B and C's test
 caches. The stale build is a diagnostic only. Prior to this step the
 same source covered the stale diagnostic and both edited branches.
+
+### Cost conventions
+
+Use the [same unit of account](score15.py) as in 14. Sum the median
+bundle times across deployments. Resample nine paired rounds within
+each step 5,000 times. Report 2.5% and 97.5% quantiles for cumulative
+saved time. This covers sampling variability on this history only.
+
+Count one developer build per step, including initial population,
+and one clean release per deployment. Charge branch-specific merge,
+policy and automatic repair costs, plus 0, 1 or 10 machine seconds
+per elapsed proxy second. Keep common validation visible separately.
+Compare deploying every state with reverting to upstream from 15.
+The latter charges the entire review window to repair and assumes
+free rollback. It is favourable to rollback. Use A's observed build
+costs as its proxy, since no persistent cache actually switched back.
+Identical binaries receive no incremental speed credit over one another.
