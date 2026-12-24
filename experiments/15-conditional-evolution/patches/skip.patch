@@ -1,0 +1,8 @@
+--- a/crates/ignore/src/dir.rs
++++ b/crates/ignore/src/dir.rs
+@@ -278,2 +278,4 @@
+-        let gi_exclude_matcher = if !self.0.opts.git_exclude {
++        // When excludes are enabled this routine has probed .git.
++        let gi_exclude_matcher = if !self.0.opts.git_exclude || git_type.is_none()
++        {
+             Gitignore::empty()

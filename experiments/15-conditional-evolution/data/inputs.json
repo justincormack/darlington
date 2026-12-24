@@ -1,0 +1,17 @@
+{
+ "dev": {
+  "hash": "10f05866e19415e5853b950787b6fb5c9f6e610d31ff80c62c75340cacda54f9",
+  "n": 420,
+  "seed": 15001
+ },
+ "reserve": {
+  "hash": "aa2f18d7d016fe845b4d8e193914c64a1369c95d7f1e8a0d588b6252f1658860",
+  "n": 680,
+  "seed": 15002
+ },
+ "reserve2": {
+  "hash": "20692e54fd58810e1b1ce246ccd456f6d4791ace41a7463bbc9835b359bc7201",
+  "n": 920,
+  "seed": 15003
+ }
+}
