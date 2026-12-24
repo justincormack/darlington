@@ -1,0 +1,90 @@
+{
+  "A": {
+    "binary": "fc207188aed1397f1dcd495763bd3aff9fa48a509ae6ea92c4fc5a303a881363",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": " -Cremark=loop-vectorize -Cdebuginfo=1",
+    "messages": [
+      "note: $W/source-base/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: Cannot vectorize early exit loop",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: Cannot vectorize uncountable loop",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-base/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator",
+      "note: $W/source-base/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized"
+    ],
+    "seconds": 0.28,
+    "warnings": 0
+  },
+  "B": {
+    "binary": "e975a04d363939bdb7ea30a7afeb351748a390774f50618f631909340abd5bd6",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": "-Cprofile-use=$W/grid-B/merged.profdata -Cremark=loop-vectorize -Cdebuginfo=1",
+    "messages": [
+      "note: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:28:9 loop-vectorize (success): vectorized loop (vectorization width: 2, interleaved count: 2)",
+      "note: $W/source-base/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: Cannot vectorize early exit loop",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations",
+      "note: $W/source-base/src/idiomatic.rs:27:5 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: Cannot vectorize uncountable loop",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations",
+      "note: $W/source-base/src/idiomatic.rs:18:18 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-base/src/idiomatic.rs:27:14 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator"
+    ],
+    "seconds": 0.29,
+    "warnings": 0
+  },
+  "C": {
+    "binary": "43406256821e3bc071394d0e26bd7f9d432914669fb5ab6e2ce399f931537a7f",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": " -Cremark=loop-vectorize -Cdebuginfo=1",
+    "messages": [
+      "note: $W/source-joined/src/borrowed.rs:147:17 loop-vectorize (analysis): loop not vectorized: Early exit loop with store but no supported condition load",
+      "note: $W/source-joined/src/borrowed.rs:148:17 loop-vectorize (analysis): loop not vectorized: unsafe dependent memory operations in loop. Use #pragma clang loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop",
+      "note: $W/source-joined/src/borrowed.rs:147:17 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: Cannot vectorize uncountable loop",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-joined/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator",
+      "note: $W/source-joined/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized",
+      "note: $W/source-joined/src/idiomatic.rs:35:5 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-joined/src/idiomatic.rs:35:5 loop-vectorize (analysis): loop not vectorized: Cannot vectorize early exit loop"
+    ],
+    "seconds": 0.3,
+    "warnings": 0
+  },
+  "D": {
+    "binary": "0ac5dd489d7c8cb77b11073f5321c6eff706b32a9bbb444fc137fb09f1305029",
+    "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin activity-grid --features recycle --config profile.release.lto=\"off\" --config profile.release.codegen-units=16 --config profile.release.opt-level=3",
+    "examples": [],
+    "flags": "-Cprofile-use=$W/grid-D/merged.profdata -Cremark=loop-vectorize -Cdebuginfo=1",
+    "messages": [
+      "note: $W/source-joined/src/borrowed.rs:147:17 loop-vectorize (analysis): loop not vectorized: Early exit loop with store but no supported condition load",
+      "note: $W/source-joined/src/borrowed.rs:148:17 loop-vectorize (analysis): loop not vectorized: unsafe dependent memory operations in loop. Use #pragma clang loop distribute(enable) to allow loop distribution to attempt to isolate the offending operations into a separate loop",
+      "note: $W/source-joined/src/borrowed.rs:147:17 loop-vectorize (missed): loop not vectorized",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: value that could not be identified as reduction is used outside the loop",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: Cannot vectorize uncountable loop",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (analysis): loop not vectorized: could not determine number of loop iterations",
+      "note: $W/source-joined/src/idiomatic.rs:26:18 loop-vectorize (missed): loop not vectorized",
+      "note: /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library/core/src/slice/iter/macros.rs:279:24 loop-vectorize (success): vectorized loop (vectorization width: 2, interleaved count: 2)",
+      "note: $W/source-joined/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: Loop contains an unsupported terminator",
+      "note: $W/source-joined/src/idiomatic.rs:35:14 loop-vectorize (analysis): loop not vectorized: instruction return type cannot be vectorized",
+      "note: $W/source-joined/src/idiomatic.rs:35:5 loop-vectorize (analysis): loop not vectorized: loop induction variable could not be identified"
+    ],
+    "seconds": 0.28,
+    "warnings": 0
+  }
+}

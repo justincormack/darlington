@@ -76,6 +76,6 @@ if __name__=='__main__':
     else:
         if '--analyse' not in sys.argv:
             assert load('grid-freeze')=={a:sha(DATA/('grid-'+a+'.json')) for a in ARMS}
-            inspect(ARMS)
+            inspect(list('ABCDXEGH'))
             sample('grid',ARMS.copy(),list(cases(FRESH)))
         analyse('grid')
