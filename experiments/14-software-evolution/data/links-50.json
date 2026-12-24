@@ -1,0 +1,36 @@
+{
+ "A": {
+  "addr": 3209872,
+  "base": "A",
+  "sha": "fab2d83cc99ffb2d6a202cc8e4d63b3b797f24d687c45d2943350f18b1436507"
+ },
+ "A4": {
+  "addr": 3209872,
+  "base": "A",
+  "option": "link-arg=-Wl,--build-id=0x14141414",
+  "sha": "b7d17d918a5c827e2dbcf7f2bf51775ab95909ed2c50dc4dc20a5eea45570502"
+ },
+ "A52": {
+  "addr": 3209872,
+  "base": "A",
+  "option": "link-arg=-Wl,--build-id=0x14141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414",
+  "sha": "2ca0aaa6f76fe9ee2e822d47b67a71d8e81eb86a4a33781cb096c5f75fdb44e6"
+ },
+ "B": {
+  "addr": 3209952,
+  "base": "B",
+  "sha": "15aebd9f82e571ff27d9eb5d6faddbafe7ee5b4cb905e42ddc2338beed88be46"
+ },
+ "B4": {
+  "addr": 3209952,
+  "base": "B",
+  "option": "link-arg=-Wl,--build-id=0x14141414",
+  "sha": "79589c83916edd77b6db04d7302933fc567549981be5741bc57db11a756c12bb"
+ },
+ "B52": {
+  "addr": 3209952,
+  "base": "B",
+  "option": "link-arg=-Wl,--build-id=0x14141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414",
+  "sha": "ef0aef0cc94d795e293a082cd75f6595c2126009dab2100eeab8c45367fe19bb"
+ }
+}

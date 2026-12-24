@@ -324,3 +324,13 @@ printed the trailing context line twice through 20 and once from 21
 onwards. A fixed oracle from zero would have rejected 30 correct
 later states per edited branch. Tests establish agreement on these
 inputs, without proving general equivalence.
+
+### What changed with the link layout?
+
+The [build-ID controls](data/placement.csv) reproduced the saving.
+They failed to vary the low six address bits of the inspected builder
+on either source. At step 25 the shorter note moved it back by 64
+bytes. At 0 and 50 even the full addresses stayed the same. The
+[raw timings](data/placement/) are useful as repeats only. Use a
+supplementary [explicit section offset](offset.py) instead and check
+the actual function address before accepting each measurement.
