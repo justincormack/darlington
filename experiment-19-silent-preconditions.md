@@ -1,5 +1,8 @@
 # Experiment 19 — When a caller quietly stops supplying a guarantee
 
+**Completed.** [Results and recommendations](experiments/19-silent-preconditions/report.md) ·
+[Reproduction and audit](experiments/19-silent-preconditions/reproduce.md)
+
 ## Aim
 
 Experiment 18 disclosed each change of contract. This time the issue

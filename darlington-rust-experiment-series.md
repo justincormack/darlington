@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–18 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). The [compiler effort study](experiments/17-compiler-effort/report.md) compares the grid, ripgrep and Unicode table generation. The [retained evidence study](experiments/18-retained-evidence/report.md) tests maintenance with fresh agent sessions. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–19 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). The [compiler effort study](experiments/17-compiler-effort/report.md) compares the grid, ripgrep and Unicode table generation. The [retained evidence study](experiments/18-retained-evidence/report.md) tests maintenance with fresh agent sessions. The [caller guarantee study](experiments/19-silent-preconditions/report.md) separates summaries, proof source and on-demand access. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -227,7 +227,18 @@ An open question is how to compare a fixed default and a rule learned elsewhere 
 3. **18.3 — Collect independent submissions.** Run two randomised blocks of fresh sessions. Check what each maintainer actually opened.
 4. **18.4 — Measure value.** Grade all patches and recover intermediate drafts. Separate time to correctness, further work, inference use and runtime.
 
-Next, distinguish concise assumption summaries from linked proofs on a harder change involving a silent breach of a caller guarantee. Compare immediate access with retrieval on demand.
+Experiment 19 follows up with a caller change that the maintenance issue leaves implicit.
+
+## Experiment 19 — When a caller quietly stops supplying a guarantee
+
+**Completed.** The [plan](experiment-19-silent-preconditions.md) holds the release reference fixed while varying the evidence available. The [results](experiments/19-silent-preconditions/report.md) show that all 20 maintainers preserved both correctness and useful savings. All used a direct source comparison. None requested optional evidence.
+
+1. **19.1 — Calibrate.** Check the time budget on two separate grid upgrades.
+2. **19.2 — Validate the task.** Reproduce a faulty shortcut that passes ordinary tests and fails eight hidden comparisons. Check a similar release that preserves the assumption.
+3. **19.3 — Observe evidence use.** Run two randomised blocks crossing the assumption note with the Lean source and add a retrieval group.
+4. **19.4 — Measure maintenance.** Compare final submissions, rebuild intermediate drafts and trace filesystem work on a larger tree.
+
+Next, test how much the ability to compare implementations line by line contributes. Vary reference structure and the availability of a short assumption note on a change farther from the affected consumer. Defer further retrieval tooling until the evidence shows a need.
 
 ## Common measurement and reporting requirements
 
