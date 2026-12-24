@@ -46,3 +46,23 @@ pairs. Treat it as a warning about noise and placement.
 upstream. Give B direct integration and C a runnable reference plus
 the independent patch. Both can request review, repair or roll back.
 The independent two-file witness is evaluated after their decisions.
+
+### Maintenance budgets and separation
+
+New independent agents used the same model with fresh contexts, with
+access by instruction only to their own workspace. Neither saw the
+window or the other policy. This is procedural separation on a shared
+machine. The feeder alone retrieves dependencies. No network sandbox
+was used. B picked [source section hashes](maintainers/B/policy.py).
+C retained [reviewed source fragments](maintainers/C/evidence.json)
+and [checked](maintainers/C/policy.py) the standalone patch against
+the current reference. See the [direct](maintainers/B/rationale.md)
+and [retained](maintainers/C/rationale.md) decisions. Both can fail
+on benign changes and both can miss indirect ones.
+
+[Elapsed proxies](data/effort.csv) run from the host timestamp just
+before dispatch to the written record, rounded up to whole seconds.
+Setup started at 17:14:18 UTC. B used six reported tool calls and C
+nine. Tool calls measure neither tokens nor human work. The shared
+discovery is prior work in this targeted test. Do not charge it again
+or infer the cost of discovering the opportunity from this replay.
