@@ -1,0 +1,18 @@
+daemonize = false
+[admin]
+host = "127.0.0.1"
+port = "31993"
+http_enabled = false
+[server]
+host = "127.0.0.1"
+port = "31992"
+[worker]
+threads = 1
+[seg]
+hash_power = 18
+heap_size = "512MB"
+segment_size = "1MB"
+[debug]
+log_level = "error"
+[klog]
+sample = 0

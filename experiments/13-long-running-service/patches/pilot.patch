@@ -1,0 +1,24 @@
+--- a/replay.rs
++++ b/replay.rs
+@@ -174,7 +174,7 @@
+                 let base=*start.get().unwrap();
+                 let due=|i:usize|base+((i*nthreads+t) as u64*NS)/rate as u64;
+                 while done<len{
+-                    while sent<len&&now()>=due(sent){
++                    if sent<len&&now()>=due(sent){
+                         let l=&mut lanes[sent%m];
+                         if l.sent-l.done<128{
+                             let job=l.jobs[l.sent];
+@@ -188,10 +188,10 @@
+                                     rows[sent][1]=(when-due(sent)).try_into().unwrap();
+                                     l.sent+=1;sent+=1
+                                 },
+-                                Err(e) if e.kind()==ErrorKind::WouldBlock=>break,
++                                Err(e) if e.kind()==ErrorKind::WouldBlock=>(),
+                                 other=>panic!("write {other:?}")
+                             }
+-                        } else {break}
++                        }
+                     }
+                     if done==sent {continue}
+                     for (j,l) in lanes.iter_mut().enumerate(){

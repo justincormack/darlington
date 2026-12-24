@@ -1,0 +1,39 @@
+Linux 6.12.113+deb13-amd64 x86_64
+CPU(s):                                  16
+Model name:                              AMD Ryzen 7 255 w/ Radeon 780M Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+CPU(s) scaling MHz:                      44%
+CPU CORE
+  0    0
+  1    1
+  2    2
+  3    3
+  4    4
+  5    5
+  6    6
+  7    7
+  8    0
+  9    1
+ 10    2
+ 11    3
+ 12    4
+ 13    5
+ 14    6
+ 15    7
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+cargo 1.99.1 (5f94df478 2026-08-27)
+perf version 6.12.121
+ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
+3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0] 2.2.4
+cb2b7c0c4c5dc76f349736f1dfb20a8e5119dee8
+5ddcd6b2c92d4e0d8f10831580277dde6479156baf682041c03154454fc8f235  ../../.lake/rust13/src/Cargo.lock
+47582968579543af5b301a61d85a7e27aa558abda44c284866c3dd5865ade4db  service.toml
+9fc9600a87804ca3cab57775fe63fe69c1b1ffa935af88880a6cb7944da1e1fe  replay.rs
+e28251e01cde3197c03a624054b99c5ae7b3f3ef744b65d106018317328dd266  ../../.lake/rust13/replay
