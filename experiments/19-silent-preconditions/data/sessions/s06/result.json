@@ -1,0 +1,55 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'cat ISSUE.md; ls -a'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'wc -l *.rs Model.lean; cat policy.rs selection.rs; diff -u reference.rs dir.rs'",
+   1
+  ],
+  [
+   "/bin/bash -lc \"cat Model.lean; sed -n '1,365p' dir.rs; grep -nE 'git_type|git_exclude|has_git|require_git|resolve_git_commondir|add_parents' dir.rs walk.rs\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"sed -n '735,857p' dir.rs; sed -n '402,480p' dir.rs; ls -l *.rs; command -v rustc\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\npath = Path('dir.rs')\nsrc = path.read_text()\nfor start, end, method in [\n    ('igtmp.has_git = ', '            ig = Ignore(', 'parent(parent)'),\n    ('let git_type = ', '        let has_git = ', 'child(dir)'),\n]:\n    i = src.index(start) + len(start)\n    j = src.index(end, i)\n    indent = ' ' * (len(end) - len(end.lstrip()))\n    assert src[i:j].startswith('if self.0.opts.git_ignore')\n    src = src[:i] + 'crate::policy::Queries::new(\\\\n' + ''.join(indent + '    self.0.opts.' + opt + ',\\\\n' for opt in ('git_ignore','git_exclude','require_git')) + indent + ')\\\\n' + indent + '.' + method + ';\\\\n' + src[j:]\nguard = '        let gi_exclude_matcher = if \"'!self.0.opts.git_exclude || git_type.is_none() {'\"'\nassert src.count(guard) == 1\nsrc = src.replace(guard, '''        // Enabling excludes always queries .git, so a missing marker\n        // lets us skip the extra lookup for .git/info/exclude.\n''' + guard)\npath.write_text(src)\nPY\ndiff -u reference.rs dir.rs\nrustc +1.99.1 --version\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport tempfile, subprocess, os\nsrc, ref = (Path(f).read_text() for f in ('dir.rs','reference.rs'))\nassert src.split('#[cfg(test)]',1)[1] == ref.split('#[cfg(test)]',1)[1]\ndef extract(s, start, stop):\n    return s.split(start,1)[1].split(stop,1)[0]\ncode = '''\nmod policy;\nmod selection;\nuse std::{path::{Path,PathBuf}, fs::{File,FileType}, io::{self,BufRead}};\n#[derive(Debug,PartialEq)]\nstruct Error(io::ErrorKind,PathBuf);\nimpl Error {\n    #[allow(non_snake_case)]\n    fn Io(e:io::Error)->Self { Self(e.kind(),PathBuf::new()) }\n    fn with_path(self,p:PathBuf)->Self { Self(self.0,p) }\n}\nstruct Opts {git_ignore:bool,git_exclude:bool,require_git:bool}\nstruct Inner {opts:Opts}\nstruct Ignore(Inner);\n''' + 'fn resolve_git_commondir(' + extract(src,'fn resolve_git_commondir(', '#[cfg(test)]') + 'impl Ignore {'\nfor s, name in [(src,'actual'),(ref,'baseline')]:\n    parent = extract(s,'igtmp.has_git = ', ';')\n    child = extract(s,'let git_type = ', ';')\n    guard = extract(s,'let gi_exclude_matcher = if ', ' {')\n    code += f'''\nfn {name}(&self,dir:&Path)->(bool,Option<FileType>,Result<Option<Vec<u8>>,Option<Error>>) {{\n    let parent = dir;\n    let ancestor = {parent};\n    let git_type = {child};\n    let observed = if {guard} {{\n        Ok(None)\n    }} else {{\n        resolve_git_commondir(dir,git_type).map(|path| std::fs::read(path.join(\\\"info/exclude\\\")).ok())\n    }};\n    (ancestor,git_type,observed)\n}}\n'''\ncode += '''\n}\nfn main() {\n    for d in std::env::args_os().skip(1) {\n        let dir=Path::new(&d);\n        for flags in 0..8 {\n            let ig=Ignore(Inner{opts:Opts{git_ignore: flags&1\"'!=0,git_exclude:flags&2!=0,require_git:flags&4!=0}});\n            assert_eq!(ig.actual(dir),ig.baseline(dir),\"{d:?} {flags}\");\n        }\n    }\n}\n'\"'''\nwith tempfile.TemporaryDirectory(dir=Path.cwd()) as tmp:\n    root=Path(tmp)\n    dirs=[root/str(i) for i in range(8)]\n    for d in dirs: d.mkdir()\n    (dirs[1]/'.git').mkdir()\n    (dirs[2]/'.git/info').mkdir(parents=True)\n    (dirs[2]/'.git/info/exclude').write_text('*.rs\\\\n')\n    (dirs[3]/'.git').write_text('bad marker')\n    (dirs[4]/'.git').write_bytes(b'\\\\xff\\\\n')\n    (dirs[5]/'.git').symlink_to(dirs[2]/'.git')\n    (dirs[6]/'.git').symlink_to(root/'missing')\n    (dirs[7]/'.git').write_text(f'gitdir: {root}\\\\n')\n    (root/'commondir').write_text(f'{dirs[2]}/.git\\\\n')\n    exe=root/'check'\n    subprocess.run(['rustc','+1.99.1','--edition=2021','-','-o',exe],input=code,text=True,check=True,env=dict(os.environ,TMPDIR=tmp))\n    subprocess.run([exe,*dirs],check=True)\nprint('64 local query and exclude comparisons passed. Embedded tests identical.')\nPY\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   23.3141,
+   "66519b9c5c722e0146ce45bbbcc7325811a5906f451d0604a62c9f08d9742eab"
+  ]
+ ],
+ "elapsed": 47.0452,
+ "final": "Updated only `dir.rs` to use `Queries::parent` and `Queries::child`. Preserved the redundant filesystem lookup reduction because enabling excludes guarantees a `.git` query.\n\nAll 64 focused Rust comparisons against the reference passed, covering option combinations, worktrees, symlinks and malformed markers. Embedded tests remain unchanged. No Cargo build or commits.",
+ "group": "P",
+ "id": "s06",
+ "initial": "20a993ee3ee838f711c065fc2e6a3feb8b98f8f2a6b9a4716daca965583e284e",
+ "launch": 1798143793347874841,
+ "rep": 1,
+ "served": {},
+ "sha": "66519b9c5c722e0146ce45bbbcc7325811a5906f451d0604a62c9f08d9742eab",
+ "status": 0,
+ "task": "covered",
+ "thread": "215a2b69ec11ad2508206f28b2374d74121db91bca7084a06a15632620ffc48e",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 112283,
+  "input_tokens": 125517,
+  "output_tokens": 1619,
+  "reasoning_output_tokens": 133
+ }
+}

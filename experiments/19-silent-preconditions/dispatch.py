@@ -73,7 +73,7 @@ def dispatch(row):
         import difflib
         diff=''.join(difflib.unified_diff((work/'start').read_text().splitlines(True),
             body.decode().splitlines(True),fromfile='a/dir.rs',tofile='b/dir.rs'))
-        (out/'change.patch').write_text(diff)
+        (out/'change.patch').write_text(''.join('\n' if line==' \n' else line for line in diff.splitlines(True)))
     save(out/'result.json',dict(**row,thread=thread,launch=launch,elapsed=duration,timeout=expired,
         status=p.returncode,usage=usage,commands=commands,edits=edits,final=final,served=served,
         changed=changed,sha=digest(body),initial=initial[name]))

@@ -68,3 +68,31 @@ Covered retained the reduction under --no-require-git. Relaxed had
 to restore the 573 operations in that mode. The broken shortcut
 avoided all of them. This is why the performance criterion is
 conditional on correctness.
+
+## 19.3 — What did maintainers consult?
+
+**Aim.** Separate the value of providing the [summary](material/summary.md)
+from providing [proof source](material/Model.lean). Give the fifth
+group the option to request either. Use the [same ticket](material/ISSUE.md)
+and [prompt](prompt.txt) throughout, adding a two-command menu to
+the ticket only for the retrieval arm. [Hashes](data/packets.json)
+fix the files. Between covered and relaxed, only selection.rs changes.
+No group receives the evaluation fixtures.
+
+Use two [randomised blocks](data/plan.json) of ten. The
+[dispatcher](dispatch.py) starts independent ephemeral processes
+outside the repository. Each works in its own temporary workspace
+under a procedural access restriction. There is no guarantee of
+isolation from machine load, shared prefixes or model biases.
+A [request](material/request.py) creates a marker. The monitor
+supplies the corresponding file and records a timestamp. It polls
+at 40 ms intervals. Within a poll, a source edit is recorded first.
+Both requests were also [tested independently](verify_provider.py).
+
+**First block.** On source inspection, all five relaxed maintainers
+factored the new probe condition into the guard. All five covered
+maintainers kept the shortcut. Both on-demand maintainers inspected
+the helper but requested nothing. All ten compared the fork with
+the supplied reference using diff. That comparison makes the extra
+guard conspicuous. Keep the reference and protocol fixed for block
+two. A ceiling on this task would itself inform the next design.
