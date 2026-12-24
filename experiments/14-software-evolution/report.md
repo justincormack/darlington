@@ -134,3 +134,18 @@ specific guard. [Elapsed effort proxies](data/effort.csv) are coarse.
 The feeder reran gates on resuming these steps, including one extra
 early retry at 10. Final records count one completed gate per distinct
 tree. These duplicate evaluator runs are outside branch costs.
+
+### Reformatting and a real behaviour change
+
+**Aim.** Check a clean merge after a language edition change and a
+reformat. The tree switched to Rust 2024 at [20](data/steps/20.json).
+The 40-file reformat at [25](data/steps/25.json) touched both edited
+files. [B](data/reviews/25-B.txt) checked both edits after a broad
+keyword match. Only imports changed in the relevant files. C's checks
+passed. Both kept the same code. File overlap alone overstated exposure.
+
+At [21](data/steps/21.json) upstream moved the match limit into the
+searcher. A separate two-line match with one trailing context line
+reproduced a duplicated line on revision zero and a single line on the
+newer upstream. Add this [example](semantics.py) to the retrospective
+checks of the measured binaries. Compare against that step's upstream.

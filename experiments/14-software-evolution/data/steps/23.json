@@ -1,0 +1,71 @@
+{
+ "A": {
+  "gate": {
+   "binary": "c0b1b3641c7d7b85cd38b3ce5a9d78c0073a9f25c3b151f5518873870a0e50fe",
+   "counts": [
+    1129,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.98956
+  },
+  "proposal": "46ef3a68d106bf198be7d24eff48c860b5cf98f03e345e88cef9598508e7c5e7"
+ },
+ "B": {
+  "check": 0.016542,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "43fe260e3a409f97a7ea958ba60d604513bc42c669e7dfbe2f330690b07cdc84",
+   "counts": [
+    1129,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.98018
+  },
+  "merge": 0.054798,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "19ffb63f959b7e62df2a4730dff0391a4bdb7efa882099988f3e2ec02f37de89",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.023185,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; dependency touched, recheck CLI vs upstream",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; dependency touched, recheck CLI vs upstream",
+   "review": false
+  },
+  "gate": {
+   "binary": "43fe260e3a409f97a7ea958ba60d604513bc42c669e7dfbe2f330690b07cdc84",
+   "counts": [
+    1129,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.98018
+  },
+  "merge": 0.045975,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "19ffb63f959b7e62df2a4730dff0391a4bdb7efa882099988f3e2ec02f37de89"
+ },
+ "delta": "83a6dbfcdab2b1ebb4af93bce327157fd47155b983421be3e4fcbc5098d2bb9d",
+ "input": "073b1287564433643bb26fbdb4b13f5ac4d8396e26e9ef0e4cfdd7aa1a3cc8f6",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "CB",
+ "parent": "556623684e99fade287f265c5f513321487dd35a",
+ "paths": [
+  "crates/globset/src/glob.rs",
+  "crates/ignore/src/gitignore.rs",
+  "crates/ignore/src/overrides.rs",
+  "tests/regression.rs"
+ ],
+ "rev": "f596a5d8750a6a6db1b87ad95a78667322c06cbd",
+ "step": 23
+}

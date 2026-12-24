@@ -1,0 +1,81 @@
+{
+ "A": {
+  "gate": {
+   "binary": "1f41aab20775b1b241ec93b1594ebc8fe9a04e23eb3df1777ba6ad268c7fecb2",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 4.6242
+  },
+  "proposal": "6b128d7aefb16d8e40b1cb9f895d56a420a79600f589b9e012de73de952a69fe"
+ },
+ "B": {
+  "check": 0.01715,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "acae7e9a0eb5735e42c9f1a19ccde7a339541728347d75fdb4a0135ea7bd477d",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 4.60619
+  },
+  "merge": 0.050998,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "05e56c3537911b08604ab622abbd02d806f1630ee650137931797d07abf3e872"
+ },
+ "C": {
+  "check": 0.022741,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "acae7e9a0eb5735e42c9f1a19ccde7a339541728347d75fdb4a0135ea7bd477d",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 4.60619
+  },
+  "merge": 0.044,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "05e56c3537911b08604ab622abbd02d806f1630ee650137931797d07abf3e872",
+  "shared": "B"
+ },
+ "delta": "7e2aee1cb68e65709304d8217acc271cff9a5a629f94be7c9778b0bff4d3f88e",
+ "input": "8774fba6870cb48ab75d655660feeac25bed7c0adea92446d94befb840c5f327",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "BC",
+ "parent": "3f565b58cc85a655b552ddcfad1e31b60bdc374f",
+ "paths": [
+  "Cargo.toml",
+  "crates/cli/Cargo.toml",
+  "crates/core/flags/hiargs.rs",
+  "crates/globset/Cargo.toml",
+  "crates/grep/Cargo.toml",
+  "crates/ignore/Cargo.toml",
+  "crates/matcher/Cargo.toml",
+  "crates/pcre2/Cargo.toml",
+  "crates/printer/Cargo.toml",
+  "crates/printer/src/hyperlink/mod.rs",
+  "crates/regex/Cargo.toml",
+  "crates/regex/src/ban.rs",
+  "crates/searcher/Cargo.toml",
+  "fuzz/Cargo.toml"
+ ],
+ "rev": "a60e62d9ac559b1468d4dd27b80a7b662a600e0c",
+ "step": 20
+}

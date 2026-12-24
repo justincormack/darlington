@@ -1,0 +1,108 @@
+{
+ "A": {
+  "gate": {
+   "binary": "b1a436730ef6b86bb20172bd9aef8c149a4b52806699eba39db73bd946fabacc",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.50872
+  },
+  "proposal": "267d176259f9d0e63a3d8acd8fc871d5b7303430f6215aafe90f6506121be823"
+ },
+ "B": {
+  "check": 0.018811,
+  "decision": {
+   "exclude": "Check missing-path resolution, errors and visibility of the empty matcher.",
+   "pool": "Inspect matcher changes for empty-set access and lost allocation savings.",
+   "review": true
+  },
+  "gate": {
+   "binary": "62949a39c00fd4864fcd1261f2b422d770d03b2b6c0145e3fe42340b31883994",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.52082
+  },
+  "merge": 0.053823,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "13e004597ae78b5f481509aecc88168d074acc95e07ee1ded4203a826049a6f8",
+  "review": "f4c6ade8975c831c5fcc83a6d725fc76013e6b5910d0542cb809438fbb485837",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.022842,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; dependency touched, recheck CLI vs upstream",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; dependency touched, recheck CLI vs upstream",
+   "review": false
+  },
+  "gate": {
+   "binary": "62949a39c00fd4864fcd1261f2b422d770d03b2b6c0145e3fe42340b31883994",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.52082
+  },
+  "merge": 0.042484,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "13e004597ae78b5f481509aecc88168d074acc95e07ee1ded4203a826049a6f8"
+ },
+ "delta": "2fd9d2ed185e90ec1a3f8f84ea58308f988f0db5565e6c694a05a40ff82e7ede",
+ "input": "cf535e6165f94e27e58eff9831ddeadb13938b509fe35d220eaf5018c6d25138",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "CB",
+ "parent": "64174b8e68b59e560ad459f3c11cc9c4f00964bd",
+ "paths": [
+  "crates/cli/src/hostname.rs",
+  "crates/cli/src/lib.rs",
+  "crates/core/flags/complete/fish.rs",
+  "crates/core/flags/complete/powershell.rs",
+  "crates/core/flags/config.rs",
+  "crates/core/flags/defs.rs",
+  "crates/core/flags/doc/help.rs",
+  "crates/core/flags/doc/man.rs",
+  "crates/core/flags/doc/version.rs",
+  "crates/core/flags/hiargs.rs",
+  "crates/core/flags/mod.rs",
+  "crates/core/flags/parse.rs",
+  "crates/globset/src/glob.rs",
+  "crates/globset/src/lib.rs",
+  "crates/globset/src/pathutil.rs",
+  "crates/ignore/src/dir.rs",
+  "crates/ignore/src/gitignore.rs",
+  "crates/ignore/src/lib.rs",
+  "crates/ignore/src/overrides.rs",
+  "crates/ignore/src/types.rs",
+  "crates/ignore/src/walk.rs",
+  "crates/ignore/tests/gitignore_matched_path_or_any_parents_tests.rs",
+  "crates/matcher/src/interpolate.rs",
+  "crates/printer/src/json.rs",
+  "crates/printer/src/lib.rs",
+  "crates/printer/src/standard.rs",
+  "crates/printer/src/summary.rs",
+  "crates/printer/src/util.rs",
+  "crates/regex/src/config.rs",
+  "crates/regex/src/literal.rs",
+  "crates/regex/src/matcher.rs",
+  "crates/regex/src/strip.rs",
+  "crates/searcher/examples/search-stdin.rs",
+  "crates/searcher/src/lib.rs",
+  "crates/searcher/src/searcher/glue.rs",
+  "crates/searcher/src/searcher/mod.rs",
+  "rustfmt.toml",
+  "tests/feature.rs",
+  "tests/misc.rs",
+  "tests/regression.rs"
+ ],
+ "rev": "bb8172fe9baa450ede7ff84677ab45048675fd02",
+ "step": 25
+}

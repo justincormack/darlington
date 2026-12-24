@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "4b2ea377f134df2bccfcd612dcbeebcbf7e1c0bf3b5977f468f706e6ca38d7e5",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.86047
+  },
+  "proposal": "52825e37456593f1dd62f8913130a0183ec63ba51d31511a1ed06e54d0e8ef9c"
+ },
+ "B": {
+  "check": 0.017004,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "21b390a143f3152a0fa3470c52c85e30bf4d6ec98a1edbdf125107e78e70c4d8",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.84369
+  },
+  "merge": 0.050462,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "97af611f293453de7cb25c6ae37fed8cddfeadc3f943c1f9f45db172d0d2ea32"
+ },
+ "C": {
+  "check": 0.022845,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "21b390a143f3152a0fa3470c52c85e30bf4d6ec98a1edbdf125107e78e70c4d8",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.84369
+  },
+  "merge": 0.042536,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "97af611f293453de7cb25c6ae37fed8cddfeadc3f943c1f9f45db172d0d2ea32",
+  "shared": "B"
+ },
+ "delta": "a989ca6735bd9828f60e487bdec5aa9c12161eda55fcc34bca9a7567d51e1853",
+ "input": "cf7ca9f2e223b430659718473094521e557287483b88e064c293d3ab8d893cd3",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "BC",
+ "parent": "c03731005020a4fef8016e46c1ba9fdab8d7df4c",
+ "paths": [
+  "README.md"
+ ],
+ "rev": "fdfda9ae73bded4e1c2fc0103439a5a357c1f271",
+ "step": 14
+}

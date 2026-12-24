@@ -1,0 +1,70 @@
+{
+ "A": {
+  "gate": {
+   "binary": "cd66b98c05cb8007ebdb6d38234923e588cb8bf74fb31c2cf271c8c24a2390c6",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.0867
+  },
+  "proposal": "ff8ba999eed8f038f5e5afe84b520f66792af5c474bf4fd87ab395500244e2c4"
+ },
+ "B": {
+  "check": 0.017132,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "ac1d261c6c258c7333a86cf44f379dd3267e73cf515231bc019517e8bede71dc",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.0958
+  },
+  "merge": 0.050107,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "50b6be5c2711365258590bea9103951e372b79d8650c859b87e09bfb1193f34d"
+ },
+ "C": {
+  "check": 0.022219,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "ac1d261c6c258c7333a86cf44f379dd3267e73cf515231bc019517e8bede71dc",
+   "counts": [
+    1115,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.0958
+  },
+  "merge": 0.042592,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "50b6be5c2711365258590bea9103951e372b79d8650c859b87e09bfb1193f34d",
+  "shared": "B"
+ },
+ "delta": "643c0f677574e551d9fec91fc8442159bfed2a89ff4c23038bdd98707b204341",
+ "input": "3f49046e490d2fa098cfd356c0c86f18c180e5c2f07b5adb525628ef4cc74586",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "BC",
+ "parent": "78383de9b29a67c64bc21047caf57559f7061e26",
+ "paths": [
+  "CHANGELOG.md",
+  "crates/core/flags/defs.rs",
+  "crates/core/flags/doc/man.rs"
+ ],
+ "rev": "74959a14cbcce19e2471b0d281ea5cdbd248527d",
+ "step": 18
+}
