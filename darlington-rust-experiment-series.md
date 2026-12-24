@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–13 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md) and [long-running cache service](experiments/13-long-running-service/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–13 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md) and [long-running cache service](experiments/13-long-running-service/report.md). The next priority is [Experiment 14](experiment-14-software-evolution.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -180,6 +180,14 @@ The [plan](experiment-13-long-running-service.md) carries the source and compile
 1. **13.1 — Establish the service.** Calibrate a replayable open-loop workload and check replies, final state and client headroom.
 2. **13.2–13.3 — Profile and improve.** Test at most two source opportunities. Compare the original and edited server with and without compiler PGO at common offered rates. Report client latency distributions, useful throughput and server memory.
 3. **13.4 — Change the traffic.** Compare a burst with the same reads redistributed over time. Measure recovery on the same connections, then isolate the effects of retraining and any source repair.
+
+## Experiment 14 — Replay real software evolution
+
+The [plan](experiment-14-software-evolution.md) extends Experiment 12's single backport into a chronological ripgrep replay. The main question is whether retaining executable alternatives and their supporting evidence earns back the extra work compared with maintaining successful edits directly.
+
+1. **14.1–14.2 — Establish the comparison.** Freeze the history, workloads and budgets. Give both methods the same initial improvements. Keep future changes and reserve scores out of maintenance decisions.
+2. **14.3 — Maintain the branches.** Advance upstream and both edited branches through 50 first-parent transitions. Track which code, assumptions and evidence survive, when upstream absorbs the work and which failures escape detection.
+3. **14.4–14.5 — Account for the history.** Measure actual builds and reserved workloads at every revision. Report cumulative savings, effort, correctness and break-even execution volumes against upstream and between methods.
 
 ## Common measurement and reporting requirements
 
