@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–10 are complete. Start future work from the [Experiment 10 conclusions](experiments/10-rust-compiler-optimisations/report.md#what-the-evidence-supports). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–10 are complete. After the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), resume Rust work with [Experiment 12](experiment-12-profile-guided-improvement.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -160,6 +160,14 @@ The [detailed plan](experiment-10-rust-compiler-optimisations.md) asks whether k
 6. **10.6 — Robustness.** Challenge promising reconstructions with equivalent edits and reserved workloads. Compare runtime, code size and maintenance effort with the original.
 
 Report source expressibility and lowering reliability separately. Require a demonstrably better implementation under comparable conditions before concluding that Rust lacks a necessary mechanism. Record when the original source remains the best choice.
+
+## Experiment 12 — Profile-guided improvement and code layout
+
+The [detailed plan](experiment-12-profile-guided-improvement.md) asks whether profiles change where we spend effort and which decisions survive subsequent changes. Compare original and improved source with compiler PGO off and on. Keep post-link layout as a separate comparison.
+
+1. **12.1–12.2 — Grid pilot.** Use the [known safe alternatives](experiments/10-rust-compiler-optimisations/report.md#what-the-evidence-supports) to calibrate profiling and investigate placement. Try BOLT if feasible. Report this pilot independently.
+2. **12.3–12.4 — Existing application.** Profile ripgrep, bound the improvement session and score the frozen choices on independent requests. Record what we would have tried without profiling.
+3. **12.5–12.6 — Durability.** Change workload and source separately. Identify the cost of stale choices, the benefit of retraining and the effort needed to preserve the useful source decisions.
 
 ## Common measurement and reporting requirements
 
