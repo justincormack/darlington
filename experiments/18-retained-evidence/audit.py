@@ -3,6 +3,7 @@ import tempfile
 from score import *
 from review import review
 from drafts import recover
+from placement import compare
 from packets import fill,schedule
 
 def audit():
@@ -53,6 +54,7 @@ def audit():
                     assert min(block['draft'],block['final'])>0
                     assert block['digest']==next(r['hash'] for r in load(D/'times.json')
                         if r['task']==x['task'] and r['geometry']==block['geometry'])
+        assert len(list(compare()))==8
         score(out)
         review(out)
         for f in out.glob('*.csv'):

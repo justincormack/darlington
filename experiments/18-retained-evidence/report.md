@@ -157,3 +157,120 @@ We did not inspect private reasoning.
 Thirteen maintainers wrote local timings using Instant, six for
 sparse and seven for dense traffic. That includes three of the four
 D sessions on those tasks. History seldom displaced fresh measurement.
+
+## 18.4 — What improved?
+
+**Aim.** Compare time to a correct file, inference use, unnecessary
+work and performance on identical reserved workloads. Keep the two
+repetitions visible. A lower time is better within each issue.
+
+![Both sessions per issue and information condition](evidence.svg)
+
+### Acceptance, effort and rework
+
+[All attempts](data/attempts.csv) · [Group totals](data/groups.csv) ·
+[Hidden checks](data/checks.json) · [Boundary checks](data/extra.json)
+
+All **32 of 32** final submissions passed, including 560,888 frozen
+test cases across submissions. All separately passed the boundary
+checks. No maintainer incorrectly kept first-in-order handling of
+nonidentical corrections. None retained duplicate bookkeeping under
+the distinct-ID guarantee. No agent timed out. The issues explicitly
+provided the changed contracts. There was no test of independently
+discovering a silent producer change here.
+
+Times are seconds. First is median time to the first observed file
+that passed, including recovered drafts. Final is the mean time to
+the submitted file, with failures charged 110 s. Turn is median
+elapsed time including checks and the final answer. Token counts
+are totals over eight sessions per group.
+
+| Available evidence | Passed | First | Final | Turn | Cached input | Uncached input | Output |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| A · source and tests | 8/8 | 21.5 | 25.6 | 48.4 | 898,521 | 55,355 | 11,586 |
+| B · add reference | 8/8 | 21.0 | 31.2 | 39.7 | 753,137 | 55,604 | 11,660 |
+| C · add properties and proofs | 8/8 | 27.7 | 28.1 | 51.7 | 1,079,332 | 84,774 | 12,431 |
+| D · add history and timings | 8/8 | 21.2 | 28.8 | 45.5 | 964,621 | 76,043 | 12,022 |
+
+Median final file times equalled median first times in each group.
+Means expose the cost of later revisions. B's mean rose from 22.1
+to 31.2 s. The largest time differences across conditions were on
+the sparse task. Both A and B first drafts arrived in 17–23 s there,
+compared with 32–58 s in C and D. All four C and D sessions read
+Lean source and timed variants. These are observed associations
+across four attempts on each side.
+
+Group B used almost the same uncached input and output as A. Adding
+the property and proof bundle in C coincided with **52% more uncached
+input** than B, and 6.6% more output. D used less than C despite
+receiving more information. Neither time nor token use followed a
+consistent ordering across tasks. All sessions together consumed
+271,776 uncached input, 3,695,611 cached input and 47,699 output
+tokens. These are inference counts, with no conversion to money.
+
+Median added plus removed lines were 24, 19.5, 21 and 19.5 for A
+through D. Only three sessions rewrote the submitted module after
+their first observed version. [Recovering the four intermediate
+drafts](data/drafts.json) by hash revealed that every first version
+already passed. Separate paired tests of the revisions found the
+following.
+
+* [B, dense](data/sessions/s26/result.json) replaced packed bit
+  enumeration with a sequential cell scan. The final version arrived
+  34.6 s later and saved 27% and 14% against the draft on the two sizes.
+* [B, sparse](data/sessions/s27/result.json) changed a push loop to
+  validation followed by collection, then adjusted formatting. The
+  final version arrived 38.9 s later and saved 24% and 28% against
+  the first draft. The formatting step made less than 1% difference.
+* [A, dense](data/sessions/s28/result.json) edited a comment. The
+  second write was 12.1 s later and the linked binary was identical.
+
+The last two cosmetic changes delivered no clear runtime benefit.
+The intervals between writes include checking time. Charging them
+entirely as avoidable effort would exaggerate waste. Both substantive
+rewrites improved performance. No extra delivered versions in C or D
+does not rule out exploration in temporary programs.
+
+### Performance and incorrect retention
+
+[Paired observations](data/times.json) · [Per-implementation results](data/performance.csv)
+
+Each range below spans the paired median ratios of all eight
+submissions on two sizes. Compare rows only with their named control.
+The measured CPU's sibling recorded zero active ticks out of 613.
+The grid inputs in these comparisons were generated independently
+of the development pilot.
+
+| Change | Control | Submission time / control | What happened |
+|---|---|---:|---|
+| Sparse uniform | Original byte marks with new amount | 0.395–0.531 | Four staged values and four packed the marks |
+| Corrected readings | Full snapshot, latest wins | 0.035–0.049 | Five walked backwards and three staged values |
+| Distinct IDs | Validated direct loop | 0.995–1.032 | All eight removed scratch storage |
+| Dense uniform | Full snapshot with new amount | 0.418–0.858 | Six marked then scanned, one enumerated bits, one copied |
+
+**No submission regressed against its frozen control** under the
+10% and seven-of-nine rule. A full copy took 11–12 times the original
+marks on the two sparse workloads. On the dense workloads the original
+marks took 1.95 and 1.89 times the copy. The reversal survived the
+change to a configurable increment. Retaining the old marks on the
+distinct workload would have cost about 3.8 times the direct loop.
+
+The frozen controls are useful baselines but weak estimates of what
+a maintainer can achieve. The most informative example is the two D
+sessions on dense traffic. [s30](data/sessions/s30/update.rs) adopted
+the recorded snapshot alternative in 20.7 s. [s14](data/sessions/s14/update.rs)
+ran a local comparison and delivered a mark-then-scan implementation
+in 42.4 s. Both improved the old code. The faster-to-deliver alternative
+took longer to run.
+
+**Placement check.** Repeat those two deliveries, the other dense
+control programs and [s28](data/sessions/s28/update.rs) with four
+linker build ID lengths. Across the eight size and placement pairs
+s30 took **1.48–1.71 times** s14. Its ratio to the snapshot control
+itself ranged from 0.85 to 1.01. The small advantage over that
+control depended on placement. Within each executable variant the
+normalised instructions matched at all four placements in main and
+in apply where separately emitted. See [linked identities and raw
+measurements](data/layout.json) and the [check](placement.py).
+This is a follow-up prompted by the results. Nothing establishes
+that the historical notes caused either choice.

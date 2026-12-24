@@ -29,6 +29,7 @@ free, or adjust the timing script for a different host.
 ```sh
 python3 evaluate.py time
 python3 drafts.py
+python3 placement.py
 python3 score.py
 ```
 
@@ -119,3 +120,13 @@ A fresh session using a different editing method may require manual
 draft recovery. Keep first passing content and final passing content
 times distinct. The paired draft checks were added after observing
 multiple versions and are outside the primary runtime comparison.
+
+The [layout follow-up](placement.py) is specific to the archived
+submissions. On a fresh trial choose applicable implementations
+before running that separate diagnostic. It changes only the linker
+build ID length, using 4, 20, 36 and 52 bytes. The analysis removes
+instruction addresses, displacements of RIP-relative references
+and numeric addresses before symbolic targets in disassembly.
+A digest covers the named region, including compiler-generated
+code within its boundaries. The script reports the median paired
+time for s30 divided by the time for each named implementation.
