@@ -21,7 +21,7 @@ The aim is **not just faster compilation**. It is an environment in which engine
 5. **Selective application of effort.** How many builds or executions does it take to recover the cost of discovering, verifying and maintaining an alternative? How often do changes invalidate it before then?
 6. **Incremental improvement.** Preserve useful derived code and evidence across changes to the original source. Detect invalidated assumptions, repair implementations where economical, and regenerate or retire others.
 7. **Extensibility.** Make the tools for transformation, inspection, benchmarking, verification and selection available to both agents and developers. Allow new tools and techniques to emerge from experiments rather than designing all of them up front.
-8. **Language independence.** Start with Lean, then extend to Rust. The long-term environment should not depend on a single compiler or source language, although Lean may serve as a common language for specifications, properties and proofs.
+8. **Language independence.** Start with Lean, then extend to Rust. Compare OCaml and OxCaml to test which optimisation decisions can be enforced across module boundaries. The long-term environment should not depend on a single compiler or source language, although Lean may serve as a common language for specifications, properties and proofs.
 
 ## The programming model
 
@@ -133,6 +133,10 @@ Initial integration can use source generation, normal Rust functions/traits and 
 
 We may use Lean for specifications of Rust implementations and for proofs against suitable models of their semantics. We must not confuse a proof about a Lean model with a verified correspondence to Rust code: that correspondence is a separate obligation with language-specific trusted assumptions.
 
+### OCaml and OxCaml
+
+The [proposed comparison](experiment-11-ocaml-oxcaml.md) uses the same portable OCaml source with both native compilers, then introduces OxCaml features individually. This lets us distinguish improvements due to the toolchain from those gained by expressing representation, lifetime or ownership requirements in source. A useful interface may catch a costly caller mistake even when both implementations produce identical machine code.
+
 ## The improvement loop
 
 The environment should make it easy to:
@@ -194,6 +198,7 @@ Compare original and transformed source with fixed compiler settings, then vary 
 8. **[Lean specifications and Rust correspondence](experiments/08-rust-correspondence/report.md).** Lean proved ordered decoder equivalence and atomic first-occurrence updates for the models. Three Rust implementations agreed with the specified observations on 7,500 batches. Swapping fragments in a faulty build changed decoded order in 4,307 batches while leaving every grid unchanged.
 9. **[Rust compilation and application evolution](experiments/09-rust-evolution/report.md).** Recycling receive buffers preserved the Lean proofs and executable oracle. Partial borrowing with explicit O3 gave the cheapest qualifying build. Ordinary release with partial borrowing ran fastest on the reserved workload. Code placement and delivery size changed individual rankings.
 10. **[Reconstructing compiler optimisations in Rust](experiments/10-rust-compiler-optimisations/report.md).** Separate fragment loops, equal-length slices and a stride-one scan reduced mean stream time across four placements on the [reserved mix](experiments/10-rust-compiler-optimisations/report.md#reserved-evaluation). Paired savings were 9–18% at explicit O3 and 2–9% in ordinary release. Individual cases lost up to 27%.
+11. **[Optimisation in OCaml and OxCaml](experiment-11-ocaml-oxcaml.md).** Test whether unboxed arithmetic, temporary packet views and safe grid reuse survive separate compilation and caller changes. Compare what each interface can enforce with the costs observed in the complete service.
 
 Use performance models to propose source changes and choose between eligible implementations. Judge those choices by measured costs across the complete pipeline. Let repeated findings determine which tooling to build.
 
