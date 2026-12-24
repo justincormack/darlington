@@ -1,0 +1,19 @@
+{
+  "binary": "674c23121a4cf323b2236fc75cb7f30e024232ae2580395f87b488bef477c8f8",
+  "cmd": "cargo build --release --locked --offline --target x86_64-unknown-linux-gnu -j 8 -vv --bin rg",
+  "examples": [
+    "warning: use of deprecated constant `core::u8::MAX`: replaced by the `MAX` associated constant on this type",
+    "warning: use of deprecated constant `core::u32::MAX`: replaced by the `MAX` associated constant on this type",
+    "warning: unexpected `cfg` condition value: `cargo-clippy`",
+    "warning: unexpected `cfg` condition value: `cargo-clippy`"
+  ],
+  "flags": "",
+  "metrics": {
+    "binary": "674c23121a4cf323b2236fc75cb7f30e024232ae2580395f87b488bef477c8f8",
+    "file_bytes": 30378368,
+    "size_text": 4870199,
+    "text": 2722835
+  },
+  "seconds": 7.44,
+  "warnings": 90
+}

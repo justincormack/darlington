@@ -1,0 +1,149 @@
+{
+  "archive": "ff4d794646745861866beaefe244f5537e66e1143cba1af0316fc1eb467dee6b",
+  "groups": {
+    "dev": {
+      "bytes": 5170977,
+      "files": 799,
+      "queries": [
+        [
+          "-F",
+          "HashSet"
+        ],
+        [
+          "-F",
+          "DarlingtonAbsentdev"
+        ],
+        [
+          "-c",
+          "(pub|unsafe) fn "
+        ],
+        [
+          "-F",
+          "use "
+        ]
+      ]
+    },
+    "first": {
+      "bytes": 5510982,
+      "files": 799,
+      "queries": [
+        [
+          "-F",
+          "BTreeMap"
+        ],
+        [
+          "-F",
+          "DarlingtonAbsentfirst"
+        ],
+        [
+          "-c",
+          "(fn|struct) [a-zA-Z_]+"
+        ],
+        [
+          "-F",
+          "::"
+        ]
+      ]
+    },
+    "revision": {
+      "bytes": 5482911,
+      "files": 799,
+      "queries": [
+        [
+          "-F",
+          "Box::new"
+        ],
+        [
+          "-F",
+          "DarlingtonAbsentrevision"
+        ],
+        [
+          "-c",
+          "(enum|struct|trait) [A-Z]"
+        ],
+        [
+          "-F",
+          " = "
+        ]
+      ]
+    },
+    "shift": {
+      "bytes": 5515228,
+      "files": 799,
+      "queries": [
+        [
+          "-F",
+          "HashMap"
+        ],
+        [
+          "-F",
+          "DarlingtonAbsentshift"
+        ],
+        [
+          "-c",
+          "(let|const) [a-zA-Z_]+"
+        ],
+        [
+          "-F",
+          "self"
+        ]
+      ]
+    },
+    "shift_train": {
+      "bytes": 5513637,
+      "files": 799,
+      "queries": [
+        [
+          "-F",
+          "BTreeSet"
+        ],
+        [
+          "-F",
+          "DarlingtonAbsentshift_train"
+        ],
+        [
+          "-c",
+          "(impl|trait) [A-Z]"
+        ],
+        [
+          "-F",
+          "fn "
+        ]
+      ]
+    },
+    "train": {
+      "bytes": 5480790,
+      "files": 799,
+      "queries": [
+        [
+          "-F",
+          "VecDeque"
+        ],
+        [
+          "-F",
+          "DarlingtonAbsenttrain"
+        ],
+        [
+          "-c",
+          "pub (struct|enum) "
+        ],
+        [
+          "-F",
+          "let "
+        ]
+      ]
+    }
+  },
+  "weights": {
+    "primary": [
+      12,
+      5,
+      3
+    ],
+    "shift": [
+      3,
+      5,
+      12
+    ]
+  }
+}

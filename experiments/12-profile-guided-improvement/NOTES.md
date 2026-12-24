@@ -34,3 +34,15 @@ on one parent placement per compiler setting. Compare each with its
 own relocation-enabled parent and keep A/B as prerequisite controls.
 Expect C to beat A, the hint to matter little and the PGO and BOLT
 effects to depend on placement. Measure, do not choose offsets.
+
+## Ripgrep inputs
+
+Use regular Rust files from leaf directories of compiler, library and
+src. Exclude symlinks, empty files and repeat byte sequences. Partition
+whole surviving directories greedily, balancing file and byte counts.
+Two training partitions plus development and three reserves have
+799 files apiece. Treat hit and deliberate miss equally within the
+literal class. A training cycle is 40 requests. Freeze the corpus and
+commands before sampling. Use default traversal, a warm page cache and
+single-threaded, block-buffered non-terminal output to /dev/null for
+timing. Separately collect complete output through a pipe.
