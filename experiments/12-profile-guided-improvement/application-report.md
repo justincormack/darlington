@@ -136,7 +136,11 @@ why the priority changed from copying to path resolution. Even a short
 count per matching file paid for the path. Training [block counts](data/first-counts.csv)
 for as_hyperlink went from [85934, 0] to zeros. In [linked code](data/first-linked.csv)
 B expanded this symbol from 76 to 1,040 bytes and from_path lost its
-separate symbol, consistent with inlining. D kept a 67-byte accessor.
+separate symbol. In the timed B, objdump -Cd shows the call at
+0x236cac inside as_hyperlink. Its slot 0x4ed1c8 resolves via readelf
+-rW to 0x237060, std::sys::fs::canonicalize in nm -C. A instead calls
+OnceCell::try_init at 0x2f534e. D kept a 67-byte accessor with the
+helper call at 0x35f5ee.
 PGO grew matched_dir_entry from 3,337 to over 18,800 bytes on both
 sources while shrinking total text. Symbol sizes alone cannot identify
 the cause of the 3% gain. Neither profile-use log showed mismatch warnings.
@@ -225,4 +229,64 @@ python3 application.py shift --freeze
 python3 application.py shift
 python3 facts12.py shift shift A B C D Y Z
 python3 memory12.py shift A B C D Y Z
+```
+
+## 12.6 — When an upstream change overlaps our patch
+
+**Aim.** Test how much of the decision survives when the application
+already addresses part of the cost. After developing H, we found
+[mx's upstream change](https://github.com/BurntSushi/ripgrep/commit/7fa391dd8c628db7e3689267a877dbf67bf7138c).
+R is its [three-line backport](patches/upstream.patch) onto the pin.
+This isolates a real change in the standard printer. Results apply to
+that backport, with no claim about the entire later release or novelty.
+
+One [conflict](data/port.txt), one [repair](variants12.py). Drop H's
+standard printer hunk, keep upstream's guard, reapply the other two
+printer edits and I as T. Upstream also skips path diagnostics for an
+empty format under debug logging. Preserve that decision for R and T.
+The tested output contract excludes debug logs. R and T each passed
+[1,165](data/tests-rg-R.json) [tests](data/tests-rg-T.json) with three
+ignored. All eight [frozen builds](data/revision-freeze.json) passed
+the [same fixtures](data/revision-edges.csv) and agreed on all four
+[search outputs](data/revision-truth.csv). No new fixture was needed.
+
+Regenerate S from R and U from T on the same primary training data.
+The two instrumented builds took 7.87 and 7.89 s, training 0.72 and
+0.69 s and final builds 7.34 and 7.31 s. These are local build times
+with caches. The comparison took 5.96 s. Discard the old binary layout
+for the new builds. Given the previous matched comparisons, stop the
+post-link investigation here.
+
+| Build | Counts ms | Output ms | Primary ms | GNU size text bytes | Peak KiB |
+|---|---:|---:|---:|---:|---:|
+| [R backport](data/app-R.json) | 15.75 | 14.19 | 13.30 | 4,870,583 | 6,588 |
+| [S backport + PGO](data/app-S.json) | 15.42 | 13.67 | 12.95 | 4,750,183 | 5,720 |
+| [T port](data/app-T.json) | 12.45 | 13.80 | 12.25 | 4,871,883 | 6,588 |
+| [U port + PGO](data/app-U.json) | 12.18 | 13.09 | 11.74 | 4,726,039 | 5,504 |
+
+[Paired scores](data/rg-revision-score.csv) · [Case times](data/rg-revision-cases.csv) ·
+[Memory](data/revision-memory.csv) · [Linked symbols](data/revision-linked.csv)
+
+**Conclusion.** On this new primary reserve C/A was 0.855. R/A was
+0.926 and the incremental T/R 0.920 [0.902, 0.929]. T/C was 1.003.
+The improvement shrank because the baseline caught up. R already cut
+[readlink calls](data/revision-calls.csv) on printed lines from 4,317
+to one. T still took counts from 2,145 calls to one. The corresponding
+[training counts](data/revision-counts.csv) for the accessor in S were
+exactly 10 × 149, all from the summary printer. U had zero. The path
+printer has fixture coverage but no separate performance claim.
+
+S/R was 0.971, U/T 0.964, U/S 0.912 and U/R 0.887 [0.876, 0.890].
+Interaction was 1.003 [0.980, 1.007]. U and the old D were close
+(U/D 1.003). Reuse the traffic description and tests, review callers
+individually and measure the remaining opportunity against the current
+baseline. A patch conflict here was useful evidence of work to delete.
+
+```sh
+python3 variants12.py R T
+python3 -c "from app12 import *; build('S','rg-R','primary'); build('U','rg-T','primary')"
+python3 application.py revision --freeze
+python3 application.py revision
+python3 facts12.py revision revision A B C D R S T U
+python3 memory12.py revision A B C D R S T U
 ```
