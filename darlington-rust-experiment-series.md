@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–13 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md) and [long-running cache service](experiments/13-long-running-service/report.md). The next priority is [Experiment 14](experiment-14-software-evolution.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–14 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and [ripgrep history replay](experiments/14-software-evolution/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -182,6 +182,8 @@ The [plan](experiment-13-long-running-service.md) carries the source and compile
 3. **13.4 — Change the traffic.** Compare a burst with the same reads redistributed over time. Measure recovery on the same connections, then isolate the effects of retraining and any source repair.
 
 ## Experiment 14 — Replay real software evolution
+
+**Completed.** In the [results](experiments/14-software-evolution/report.md), both policies kept both edits and shipped identical executables throughout. C avoided two reviews, paid more to set up and had to update a source check once. Only three upstream changes touched the edited files. A future replay should test a conditional implementation whose caller can stop establishing its precondition, in a separately frozen history.
 
 The [plan](experiment-14-software-evolution.md) extends Experiment 12's single backport into a chronological ripgrep replay. The main question is whether retaining executable alternatives and their supporting evidence earns back the extra work compared with maintaining successful edits directly.
 

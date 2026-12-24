@@ -4,7 +4,7 @@
 
 **The edits paid off at sufficient volume. Keeping separate alternatives
 did not improve the outcome here.** Two small ripgrep changes saved
-about 4.5% on the reserved workload across 50 upstream transitions.
+about 4.5% of runtime on the reserved workload across 50 upstream transitions.
 The direct and retained branches shipped identical executables at
 every step. The retained version prompted fewer reviews but took
 longer to set up. Only three upstream changes touched the edited files.
@@ -215,8 +215,8 @@ lockfiles were used.
 | Application and tree checks | 2.55 s | 2.18 s |
 
 **Conclusion.** C needed fewer reviews, but its 90 s of additional
-setup outweighed the approximate 7 s review saving. These order-of-
-magnitude proxies depend on dispatch, reporting and the agents'
+setup outweighed the approximate 7 s review saving. These rough
+proxies depend on dispatch, reporting and the agents'
 particular choices. They cannot resolve a small labour difference.
 Both wrote automation. The comparison is between these policies,
 with a common feeder, rather than all direct and retained approaches.
@@ -351,3 +351,60 @@ were between 0.944 and 0.959. All eighth ratios stayed below one.
 All [checked outputs](data/offset/) agreed. The gain survived these
 shifts. This control changes the linked layout more broadly and cannot
 isolate the contribution of any one function.
+
+## 14.5 — Did the extra work pay back?
+
+**Aim.** Compare cumulative time saved with the work required to
+obtain it. The [scenario table](data/payback.csv) uses AB for B over
+A, AC for C over A and BC for C over B. The [history](data/progress.csv)
+keeps each cost separate. All counts below are bundles **per deployed
+revision**, rounded up. Five searches make one primary bundle. The
+printing scenario gives the fourth search five times its original
+weight, for nine searches per bundle.
+
+| Scenario | Direct vs upstream | Retained vs upstream | Retained vs direct |
+|---|---:|---:|---|
+| Every step, one second per elapsed second | 1,120 | 1,461 | No payback |
+| Every fifth step, same price | 5,386 | 7,106 | No payback |
+| Every step, ten seconds per elapsed second | 11,087 | 14,496 | No payback |
+| Every step, printing mix, one for one | 612 | 803 | No payback |
+
+![Cumulative savings with and without setup, maintenance and builds](cumulative.svg)
+
+**How to read the crossover.** At equal prices, B spent 144 shared
+discovery seconds, 72 setup and 45 review seconds, plus 3.41 automatic
+seconds and a measured 0.56 s build saving. That comes to 263.85 s.
+At 1,000 primary bundles per revision, B recovered about 236 s and C
+238 s. Neither broke even. At 2,000, B crossed at transition 28 and
+C at 38. Both stayed ahead thereafter. At 1,000 with heavier printing,
+the estimated net gains were 168 and 86 s. Deployment frequency and
+the number of commands matter even when the implementation survives.
+
+**C versus B.** The edited executables delivered the same computation.
+C reduced reviews from three to one, but required extra setup and one
+change to its evidence. The approximate 83 s additional effort had no
+incremental runtime saving to repay it. Giving the 1.84 ms measured
+difference causal credit would manufacture a crossover near 45,000
+bundles per revision. With zero charge for agent sessions, the methods
+were practically tied. The automatic and build deltas between B and C
+were much smaller than the repeat sensitivity. The tables are scenarios
+for this machine. Human labour, token counts and monetary cost were
+unobserved. None of these rates estimates a real deployment.
+
+## Decision and next test
+
+**Keep these two edits directly**, with their tests, stable-tree
+assumption and short notes about why the fast paths work. The savings
+accumulated across real changes. The extra machinery for maintaining
+an executable alternative did not recover its cost here. Both methods
+benefited from a current upstream oracle and the common harness.
+
+The study did not exercise a required switch or a semantic conflict
+in either edited function. The two small patches were coupled through
+the same crate. The result leaves open whether retaining an alternative
+helps when an assumption actually fails. For the next trial, freeze
+an independent history and a conditional implementation whose caller
+can legitimately stop establishing its precondition. Record the cost
+of detecting that change and of safely reverting or reselecting. Keep
+the present window closed. Reuse the simple ledger and differential
+checks before investing in a general maintenance system.

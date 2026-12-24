@@ -1,5 +1,12 @@
 # Experiment 14 — Replay real software evolution
 
+**Completed.** See the [report](experiments/14-software-evolution/report.md),
+[cumulative comparison](experiments/14-software-evolution/cumulative.svg)
+and [reproduction instructions](experiments/14-software-evolution/reproduce.md).
+The design below predates the replay. The report explains how the two
+maintainers automated routine decisions, how gates were shared for
+identical trees and how elapsed effort was approximated.
+
 ## Aim
 
 **Does retaining an executable reference, derived alternatives and their

@@ -1,9 +1,22 @@
 # Reproducing Experiment 14
 
+## Check the committed records
+
+From this directory run `python3 audit14.py` with Python and NumPy.
+It regenerates the ledgers and score tables in a temporary directory
+without network access, builds or a checkout of ripgrep. Use
+`python3 audit14.py --history` for maintenance alone. On the original
+measurement checkout add `--local` to verify the first-parent sequence,
+reconstruct every delivered tree and hash the release executables and
+workloads. These checks establish internal consistency. They cannot
+independently establish when someone saw a piece of information.
+
+## Repeat the measurements
+
 Use this directory in a fresh checkout. The scripts that measure and
 score write to data/. The [recorded host](data/host.txt) used Debian,
 Python 3.13, NumPy, Rust 1.99.1 with Cargo, GCC, Git, curl, tar,
-GNU time, binutils, perf, strace and taskset. Match the CPU and sibling
+GNU time, binutils, perf, strace, Matplotlib and taskset. Match the CPU and sibling
 assignments in common.py and runtime.py or record the change. Run
 benchmarks serially. Keep the build targets on one filesystem with
 at least 30 GiB free. Do not race a second session in the same tree.
@@ -69,13 +82,13 @@ was built before the subsequent rebuild of o for tests.
 ## Replay
 
 ```bash
+mv data/steps "$W/recorded-steps"
 python3 init14.py
 python3 replay.py
 python3 ledger.py
 ```
 
-Move old generated steps out of data/steps **in the fresh checkout**
-before replay. The runner resumes at the first missing step and needs
+The runner resumes at the first missing step and needs
 the last delivered B tree and base in the work area. For a partial
 replay, never remove isolated completed steps. The recorded review
 files unblock exactly the steps where a human or agent had to inspect
@@ -88,15 +101,22 @@ It excludes empty directories, timestamps and Git metadata.
 ## Build and time
 
 ```bash
+mv data/builds "$W/recorded-builds"
+mv data/runtime "$W/recorded-runtime"
+mv data/placement "$W/recorded-placement"
+mv data/offset "$W/recorded-offset"
 python3 builds.py
 python3 runtime.py
 python3 semantics.py
+python3 placement.py
+python3 offset.py
+python3 compile_summary.py
 python3 score.py
+python3 plot14.py
 ```
 
-As with the steps, start with empty data/builds and data/runtime
-directories for new observations. Leave them in place to resume a
-run with the same work area. Use unchanged Cargo targets and no
+The moves preserve previous observations in a fresh checkout. Omit
+the moves when resuming an interrupted run with the same work area. Use unchanged Cargo targets and no
 external compiler cache. The runner reconstructs the frozen source
 for each selected state, verifies its identity and updates only changed
 files. It can reconstruct B from the same patches because every
