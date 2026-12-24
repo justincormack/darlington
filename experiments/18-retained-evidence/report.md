@@ -51,3 +51,43 @@ with a plain validated loop, and uniform workloads with the pilot's
 favoured implementation. [Fixed controls and inputs](controls.py)
 and [control results](data/controls.json) are held outside the
 maintenance directories.
+
+### What is measured
+
+Each [fresh CLI process](dispatch.py) runs in an opaque temporary
+workspace, outside the repository. The [host record](data/host.txt)
+identifies the CLI and toolchains. Use a separate process group per
+session and stop it at 110 s. Run at most three at once, completing
+the first block before the second. Session time includes CLI startup,
+service latency, inference and any tool use. This is wall time under
+the observed service conditions.
+
+Poll the Rust file every 50 ms. Score the time until its final
+submitted content appears if it passes the hidden checks. Also
+measure the whole turn, including tests and the final answer.
+A later passing submission might have had an earlier passing draft.
+We cannot reconstruct unobserved edits between polls. Count the
+number of observed versions and lines added plus removed from the
+initial module, including comments. These describe rework. Only an
+identified redundant operation, repeated edit or other concrete
+waste warrants a conclusion about unnecessary work.
+
+Preserve cumulative input, cached input and output counts separately.
+Input can be counted repeatedly across tool calls. Comparing total
+input alone would obscure the large cached prefix. Use output once,
+including any reasoning tokens. No account price schedule or exact
+backend revision is available in the event stream.
+
+### Validation boundaries
+
+[Grading](evaluate.py) compiles the final submission into the same
+standalone Rust harness as its controls. It tests 22,817 uniform
+cases, 22,820 correction cases or 1,657 distinct-only cases per
+applicable submission. This includes all sequences of up to five
+IDs over zero to four cells plus a sentinel, restricted to the
+producer's contract. It also checks a maximum-width invalid ID.
+An independent [supplement](extra.rs), prompted by the appearance
+of packed bitsets in early submissions, checks grids near word and
+index boundaries from 7 to 65,537 cells. Keep that result separate
+from the frozen acceptance decision. The timed workloads check final
+digests as a further backstop.
