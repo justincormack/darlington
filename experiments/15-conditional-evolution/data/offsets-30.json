@@ -1,0 +1,30 @@
+{
+ "A": {
+  "addr": 2629472,
+  "sha": "9a9dbd01e7663ec46c1dacd5630bc36a830c6d5c291cabd8d0727cc0198ef7f9"
+ },
+ "As16": {
+  "addr": 2629488,
+  "option": "link-arg=-Wl,--section-start=.text=0x139690",
+  "sha": "a156fe54f4184308adec05f370f01ab48b6b1ffb26ae43e34edbb3e53b299cbe"
+ },
+ "As48": {
+  "addr": 2629520,
+  "option": "link-arg=-Wl,--section-start=.text=0x1396b0",
+  "sha": "a9d5928c2b15e23b012bbe01e5bf63af9bf77026312c8f6e23d129bed29f6e25"
+ },
+ "B": {
+  "addr": 2629584,
+  "sha": "71f656b85951d51872c8e93a1f0ac84434348c006dd5f0d9c5751c79680b61ef"
+ },
+ "Bs16": {
+  "addr": 2629600,
+  "option": "link-arg=-Wl,--section-start=.text=0x139700",
+  "sha": "f9feb2916f4e86d4c2e6fa83b15f60a6fbe9f34703b562269d9bea84dd336522"
+ },
+ "Bs48": {
+  "addr": 2629632,
+  "option": "link-arg=-Wl,--section-start=.text=0x139720",
+  "sha": "9cb19d6485dc662988e72fa9fdaa3d6578d27a76a2f360fa42074ee75dd422f7"
+ }
+}

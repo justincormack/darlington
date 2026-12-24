@@ -84,6 +84,7 @@ python3 measure.py
 python3 sections.py
 python3 timing.py
 python3 preventive.py
+python3 carry15.py
 python3 layout15.py
 python3 diagnostics.py
 python3 score15.py
@@ -152,3 +153,20 @@ build hashes. Inspect any difference before drawing conclusions.
 The published-record checker asserts the original qualitative
 outcomes, including triggers and probe counts. It does not require
 a new run to reproduce exact performance.
+
+## Reproduce the first failure alone
+
+As a supplementary check after timing, run `python3 stale15.py` to
+build the unrepaired shortcut at step 15 in release mode. The
+resulting executable is in `$W/binaries/15-stale-release`. Compare
+the standalone check on it and on upstream. The former exits nonzero
+because ripgrep prints an extra file. All four ripgrep invocations
+themselves exit successfully.
+
+```bash
+python3 check.py "$W/binaries/15-A-release"
+python3 check.py "$W/binaries/15-stale-release"
+```
+
+You can run the two-file check on any of these ripgrep executables
+without rebuilding the other branches.

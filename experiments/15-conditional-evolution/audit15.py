@@ -2,6 +2,7 @@
 from diagnostics import *
 from exposure import exposure
 from preventive import precise
+from carry15 import carry
 from layout15 import address,compare
 def check_policy(root,r,a,version,key,src):
     install(root,a,version)
@@ -62,6 +63,20 @@ def audit():
         ledger15(out)
         if '--history' not in sys.argv:
             assert len(list((D/'builds').glob('*.json')))==195
+            witness15=load(D/'release-witness.json')
+            step=load(file(15))
+            for a in ['A','B','C','stale']:
+                item=witness15[a]
+                assert item['tree']==step[a]['proposal']
+                assert item['witness']==step['tests'][item['tree']]['witness']
+                if a!='stale':assert item['sha']==load(buildfile(15,a,'release'))['sha']
+                if '--local' in sys.argv:
+                    assert sha(binary(15,a))==item['sha'] and witness(binary(15,a))==item['witness']
+            history=list(csv.DictReader((D/'carry.csv').open()))
+            assert [r['rev'] for r in history]==[r['rev'] for r in records()[1:]]
+            assert all((r['conflicts'],r['same'])==(('1','0') if i==15 else ('0','1'))
+                       for i,r in enumerate(history,1))
+            if '--local' in sys.argv:carry(out)
             main(out)
             exposure(out)
             extra(out)

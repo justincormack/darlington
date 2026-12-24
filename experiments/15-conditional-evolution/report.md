@@ -284,3 +284,66 @@ intervals omit variation across hosts, datasets and histories.
 lookups. The relaxed search lost its advantage at exactly the change
 that invalidated the original argument. A user who runs only that
 search has no measured reason to maintain this repair.
+
+### Could the implementation have prevented the failure?
+
+[Preventive guard](preventive.py) · [Control runs](data/prevent/) ·
+[Paired ratios](data/prevention.csv) · [Merge replay](data/carry.csv)
+
+**Aim.** Adapt 14's stronger rule at the observation site. Start
+with missing set to false. Set it only when the metadata operation
+returns NotFound. A skipped probe and every other error leave it
+false. This separates absence from lack of evidence. Call this P.
+Generate P from current upstream with the same transformation at
+each checkpoint. The four P builds passed the workspace, CLI and
+witness checks, including 914 upstream tests at step 30.
+
+| Checkpoint | Default statx A → P | Relaxed statx A → P | Bundle P/A | Bundle P/B |
+|---|---:|---:|---:|---:|
+| [0](data/prevent-00.json) | 2381 → 1911 | 2381 → 1911 | 0.954 | 1.000 |
+| [14](data/prevent-14.json) | 2381 → 1911 | 2381 → 1911 | 0.952 | 0.998 |
+| [15](data/prevent-15.json) | 2381 → 1911 | 1899 → 1899 | 0.971 | 0.993 |
+| [30](data/prevent-30.json) | 2381 → 1911 | 1899 → 1899 | 0.988 | 1.004 |
+
+Counts are from the development tree. B and C matched P throughout.
+All four made 1,909 calls with excludes disabled. Upstream itself
+removed 482 calls in the relaxed mode at 15, including parent
+checks. The remaining local lookup is necessary in that mode.
+Ratios are medians from a separate set of nine paired reserve rounds.
+At 30 P ran slightly slower than B. The ordering varied over
+checkpoints, with no consistent speed premium for either guard.
+
+**A complication.** A supplementary [three-way merge test](carry15.py)
+after the primary run tried carrying P directly across every transition.
+At 15 it produced **one textual conflict** because both edits touched
+the probe. The unchanged P transformation reapplied cleanly to the
+new producer. At every other transition the merge and regenerated P
+matched byte for byte. This is source evidence between checkpoints.
+Only the four listed P versions were built and measured.
+
+**Conclusion.** Prefer recording the observed absence where it occurs.
+It avoided the semantic repair with comparable measured benefit. The
+cost of reconciling overlapping source edits remains. Here a merge
+conflict would have called attention to the exact assumption change
+that a clean merge hid in the original design.
+
+### Placement and release checks
+
+[Offset trials](data/offset/) · [Ratios](data/layout.csv) ·
+[Release counterexample](data/release-witness.json)
+
+Moving the code section shifted add_child_path by exactly 16 and
+48 bytes in both A and B. The nine median B/A bundle ratios including
+the initial placements ranged from 0.956 to 0.989. The eighth of
+nine paired ratios exceeded one in two configurations. Default search
+favoured B at all nine placements, including the eighth ratio. The
+disabled control at 15 went from a 4.4% slowdown to a 0.6% saving
+with a 16-byte shift. The shifts affect more than the edited function.
+These checks support the direction of the default benefit and caution
+against interpreting small differences elsewhere.
+
+After timing, [building the stale version](stale15.py) in release
+mode at 15 reproduced the two-file error. Upstream and both repaired
+releases gave the expected results. The [standalone check](reproduce.md#reproduce-the-first-failure-alone)
+exits unsuccessfully for the stale executable even though every
+ripgrep process exits successfully.

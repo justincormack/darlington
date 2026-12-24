@@ -27,3 +27,13 @@ def query(exe,group,kind,check=False,extra=()):
     assert p.returncode==0 and not p.stderr,(p.returncode,p.stderr[:300])
     if check:return [len(p.stdout),digest(p.stdout)]
     return cost
+
+if __name__=='__main__':
+    if len(sys.argv)!=2:sys.exit('Usage: python3 check.py path/to/rg')
+    W.mkdir(parents=True,exist_ok=True)
+    out=witness(Path(sys.argv[1]).resolve(strict=True))
+    print(json.dumps(out,indent=2))
+    for flag,v in out.items():
+        lines=['src/public'] if flag in ['default','--no-require-git'] else ['src/local','src/public']
+        if v!=[0,''.join(line+'\n' for line in lines),'']:
+            sys.exit(f'Unexpected result for {flag}')
