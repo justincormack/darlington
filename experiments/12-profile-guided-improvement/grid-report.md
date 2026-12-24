@@ -125,7 +125,7 @@ reweighted under contrast. The sibling was idle for 1,523/1,526 ticks.
 
 A to D moved primary time from 175 to 126 µs per stream. Joined beat
 base by over 5% in all 36 cases but lost that much against dense alone
-in 17. The primary C/G ratio was 0.991, contrast 0.936. Sampling helped
+in 17. The primary C/G ratio was 0.991, contrast 0.936. Phase timing helped
 confirm where to spend effort. No additional source decision beat the
 unaided choice convincingly. Retraining reversed the branch decision
 with little measured benefit even under contrast.
@@ -137,6 +137,14 @@ controls gave D/A of 0.874, 0.724, 0.893 and 0.803. C/A was 0.780–0.881.
 B/A ranged from 0.956 to 1.042 and the interaction from 0.908 to 1.042.
 The combined gain and the source gain survived. The apparent extra
 benefit from PGO on joined is placement dependent.
+
+A [separate memory run](data/grid-memory.csv) used GNU time on each of
+the 36 requests per binary. A–D peaked at 3,888, 4,140, 4,020 and
+4,020 KiB respectively. GNU size text totals were 374,790, 370,278,
+374,762 and 370,490 bytes. A and D sustained about 5,710 and 7,910
+streams/s at the primary weighted service times. These exclude input
+parsing and process startup. Each invocation measured 12 streams at
+width 1,237 and four at the larger widths, after three warm-ups.
 
 ### Post-link result
 
@@ -159,7 +167,9 @@ The relocation prerequisite alone moved the original packed loop from
 55 to 39 modulo 64. BOLT moved Ar to 52 and Br from 55 to 19. Query
 cost changed substantially in both directions. Track GNU size's text
 total and file size as well as .text since BOLT moves code into other
-sections. One parent placement per profile cannot establish reduced
+sections. Ab and Bb grew to 6.49 MB on disk from about 0.70 MB each, with text
+totals of 458,040 and 444,251 bytes respectively. One parent placement
+per profile cannot establish reduced
 sensitivity. Try BOLT on the larger codebase with matched parents.
 Never subtract a BOLT speedup from a PGO speedup to infer layout share.
 
@@ -174,6 +184,7 @@ python3 grid_score.py reserved
 python3 grid_layout.py repeat
 python3 placement12.py
 python3 diagnostics.py
+python3 grid_memory.py
 ```
 
 Run freeze only for a fresh replication. The score script also accepts

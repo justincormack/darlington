@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–10 are complete. After the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), resume Rust work with [Experiment 12](experiment-12-profile-guided-improvement.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–12 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md) and [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -162,6 +162,8 @@ The [detailed plan](experiment-10-rust-compiler-optimisations.md) asks whether k
 Report source expressibility and lowering reliability separately. Require a demonstrably better implementation under comparable conditions before concluding that Rust lacks a necessary mechanism. Record when the original source remains the best choice.
 
 ## Experiment 12 — Profile-guided improvement and code layout
+
+**Results.** The [grid pilot](experiments/12-profile-guided-improvement/grid-report.md) recovered a PGO branch decision with a hint. Its benefit was small and placement effects were substantial. The [ripgrep study](experiments/12-profile-guided-improvement/application-report.md) found more value in skipping unnecessary work. The changes transferred to an output-heavy mix with little benefit from retraining. After backporting an overlapping upstream fix, the remaining source edits still saved 8.0% against the revised baseline.
 
 The [detailed plan](experiment-12-profile-guided-improvement.md) asks whether profiles change where we spend effort and which decisions survive subsequent changes. Compare original and improved source with compiler PGO off and on. Keep post-link layout as a separate comparison.
 

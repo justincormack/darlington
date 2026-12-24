@@ -2,6 +2,11 @@
 
 [Plan](../../experiment-12-profile-guided-improvement.md) · [Grid pilot](grid-report.md) · [Decisions](NOTES.md)
 
+**Main result.** On the first independent mix, delaying two kinds of
+unnecessary work saved 19.7% of elapsed time. PGO alone saved 3.2%.
+Together they saved 22.6%. The source changes still helped after a
+workload shift and after an upstream change absorbed part of the work.
+
 ## 12.3 — What is worth changing?
 
 **Aim.** Use the pinned 15.1.0 command line application to test whether
@@ -290,3 +295,47 @@ python3 application.py revision
 python3 facts12.py revision revision A B C D R S T U
 python3 memory12.py revision A B C D R S T U
 ```
+
+## What to carry forward
+
+- **Start with a prediction.** On the grid the profile confirmed the
+  existing source choice. On ripgrep, kernel time and syscall counts
+  redirected effort away from formatting copies. We did not implement
+  a competing formatter, so these measurements cannot put a number on
+  the value of that prioritisation. The profiling runs include process
+  and perf overhead. Only the separate timing rounds support speed claims.
+- **Preserve a testable explanation.** Empty formats allow the caller
+  to skip a conversion. The number of lines, files with matches and
+  path depth help estimate its value. The operational evidence is the
+  drop in readlink calls with unchanged output. Refresh these cheap
+  checks before commissioning another round of optimisation.
+- **Use the compiler as a complement.** PGO changed hot call boundaries
+  and helped both sources here. Keep ordinary source checks and compiler
+  PGO as separate choices. The grid hint recovered one branch direction
+  with little benefit. Grid placement alone could reverse the ranking
+  of PGO. The post-link experiments support keeping a placement check
+  available for surprising changes. They provide little reason to add
+  BOLT to a default build.
+- **Keep small, repeatable records.** Record the parent hash for every
+  binary profile, keep workload manifests independent of binaries and
+  recompute paired scores from raw observations. These checks paid for
+  themselves across both studies. There is no evidence here for a
+  general profile store or automated drift policy.
+
+All results are conditional on this [host and toolchain](data/environment.txt).
+Only one corpus family, four queries per partition, warm files, one
+thread and a fast output sink were tested. No estimate of production
+traffic, multi-thread scaling or cold-cache performance follows.
+
+### Check the records
+
+From this directory run `python3 audit12.py` in a full checkout.
+It checks the frozen manifests and fixture results and regenerates the
+15 score tables in a temporary directory without rerunning the studies.
+Use `python3 audit12.py --local` to check retained executables and
+profile files too. A full reproduction needs the grid's Git history,
+Debian tools including perf with branch stacks, strace, GNU time,
+binutils, the pinned toolchains and network access for setup. The
+corpus paths, filesystem iteration order and machine activity can
+change absolute counts and timings. Compare builds on the same host
+and tree. Do not replace a frozen manifest when auditing old results.

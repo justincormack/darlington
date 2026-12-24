@@ -1,5 +1,11 @@
 # Experiment 12 — Profile-guided improvement and code layout
 
+**Completed.** The [grid pilot](experiments/12-profile-guided-improvement/grid-report.md)
+covers 12.1–12.2. The [ripgrep report](experiments/12-profile-guided-improvement/application-report.md)
+covers 12.3–12.6, including the workload shift and overlapping upstream
+change. See also the [decisions before scoring](experiments/12-profile-guided-improvement/NOTES.md)
+and [reproduction check](experiments/12-profile-guided-improvement/audit12.py).
+
 ## Aim
 
 Can runtime evidence tell us **where to spend a small improvement budget,
