@@ -1,0 +1,69 @@
+{
+ "A": {
+  "gate": {
+   "binary": "3601656ec8a69371a10e92b645807725cae593cbd86585b040f3b154c9123af7",
+   "counts": [
+    1131,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.15951
+  },
+  "proposal": "0cb47aecbf00d5e4492c9620d223ee7d7068af714b3048f626e673c6b94ebbb6"
+ },
+ "B": {
+  "check": 0.016072,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "7eb0f71daa899295a642ac13665ac3b1d9ae942058e355a96ffd801d96b12125",
+   "counts": [
+    1131,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.17121
+  },
+  "merge": 0.04999,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "c430ba273a4be94a275ba1df11579b0ac4a00e0aaae405a3f9fcf7c2098affdb"
+ },
+ "C": {
+  "check": 0.02257,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "7eb0f71daa899295a642ac13665ac3b1d9ae942058e355a96ffd801d96b12125",
+   "counts": [
+    1131,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.17121
+  },
+  "merge": 0.042909,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "c430ba273a4be94a275ba1df11579b0ac4a00e0aaae405a3f9fcf7c2098affdb",
+  "shared": "B"
+ },
+ "delta": "4ffda7486c117f75a1e9f206a51e9ec00c326e2be0445ed6eeade52380aa3ed3",
+ "input": "debbd42a3127ac73a0aeeb1ca441233d5f2029ffb54e30e781479dd09ff02927",
+ "lock": "4513cbd2b52ea599a32a04ba2ec826077fad1c656e85ee523fbcbc52570896a2",
+ "order": "BC",
+ "parent": "491bf3f6d5bc1a621754440e291960f460a9c003",
+ "paths": [
+  "crates/printer/src/summary.rs",
+  "tests/regression.rs"
+ ],
+ "rev": "8b5d3d1c1e3b0e32f22aa634d000b314f6d4d465",
+ "step": 30
+}

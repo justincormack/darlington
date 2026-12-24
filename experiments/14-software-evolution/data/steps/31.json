@@ -1,0 +1,71 @@
+{
+ "A": {
+  "gate": {
+   "binary": "3601656ec8a69371a10e92b645807725cae593cbd86585b040f3b154c9123af7",
+   "counts": [
+    1131,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.91668
+  },
+  "proposal": "8f1ed28cec7d067cc57d6622eff75d4bcd8e6b10fbc7f893226d82d166c23e2a"
+ },
+ "B": {
+  "check": 0.016402,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "7eb0f71daa899295a642ac13665ac3b1d9ae942058e355a96ffd801d96b12125",
+   "counts": [
+    1131,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.90104
+  },
+  "merge": 0.04961,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "b8967197002d066b15948fba969d3b2b0175e9b06bee0f3f2be003523018eefe",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.02294,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "7eb0f71daa899295a642ac13665ac3b1d9ae942058e355a96ffd801d96b12125",
+   "counts": [
+    1131,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.90104
+  },
+  "merge": 0.041938,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "b8967197002d066b15948fba969d3b2b0175e9b06bee0f3f2be003523018eefe"
+ },
+ "delta": "e5c862fe2c58b54ed2d7d6c3c0477eb1a3fd7a9168a92d7f5b6f156a8f09ec6d",
+ "input": "16f7ece45c17e9a7c0da2344eea02ca76cf3af4ff5428cc9258f4fc69afa2ede",
+ "lock": "4513cbd2b52ea599a32a04ba2ec826077fad1c656e85ee523fbcbc52570896a2",
+ "order": "CB",
+ "parent": "8b5d3d1c1e3b0e32f22aa634d000b314f6d4d465",
+ "paths": [
+  ".github/workflows/release.yml",
+  "CHANGELOG.md",
+  "RELEASE-CHECKLIST.md",
+  "ci/build-and-publish-m2"
+ ],
+ "rev": "c1fc6a5eb8c971fc43041d3df34cf8bd49f31032",
+ "step": 31
+}

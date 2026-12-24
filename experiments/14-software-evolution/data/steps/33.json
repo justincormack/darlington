@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "2e3378b085388cfea399df209bab45b64e9a4b002306994ee4430308f3a9765e",
+   "counts": [
+    1132,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.03258
+  },
+  "proposal": "fc8268e583ce7b6acf0aef2a5efe14bdf385ac143b1fa72120c01b05fe201388"
+ },
+ "B": {
+  "check": 0.016851,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "64e4264c6869c51f26b7f9e0897ee42dce2c97c88785803b13871d08fb7dc16d",
+   "counts": [
+    1132,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.02839
+  },
+  "merge": 0.050336,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "a6f247cdeae9c5af6bef7a29da50307bd179ba753c34f1a0ab195afaf525a256",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.023011,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "64e4264c6869c51f26b7f9e0897ee42dce2c97c88785803b13871d08fb7dc16d",
+   "counts": [
+    1132,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.02839
+  },
+  "merge": 0.042506,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "a6f247cdeae9c5af6bef7a29da50307bd179ba753c34f1a0ab195afaf525a256"
+ },
+ "delta": "b1ba46de19815e73e8cf3ab57b03592035db02dc1e7e5dbaf78cdb3d764dcee6",
+ "input": "3cc9b93ec230f0c468dd23f17ffbdd5e27f0a6c07de7166e1e1df20978f1c449",
+ "lock": "4513cbd2b52ea599a32a04ba2ec826077fad1c656e85ee523fbcbc52570896a2",
+ "order": "CB",
+ "parent": "1b07c6616a5b06bd6c00f2a7d3418b9096f601f9",
+ "paths": [
+  "crates/cli/src/decompress.rs"
+ ],
+ "rev": "6e77339f30bd4eeaa3980a3256f57e81ec579302",
+ "step": 33
+}

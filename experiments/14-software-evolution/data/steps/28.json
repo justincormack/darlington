@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "46b038f27cd90eb263ffa50db329f40816e781e957321019142d63158b3e1f51",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.87226
+  },
+  "proposal": "b01415dda0095143ac48a0a3d3ce08ffc37d51ac48d67a72a65904b337550b29"
+ },
+ "B": {
+  "check": 0.017473,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "722e21f1442006b530f7c7f9629ffc608efb5d6a2cb1df356a84ce03888cacbf",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.89948
+  },
+  "merge": 0.050133,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "757442a61f12ff6e2e4b3e9ce5e32c2a7614aea71b8909e5008e3fe82221c2bb"
+ },
+ "C": {
+  "check": 0.022301,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "722e21f1442006b530f7c7f9629ffc608efb5d6a2cb1df356a84ce03888cacbf",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.89948
+  },
+  "merge": 0.042937,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "757442a61f12ff6e2e4b3e9ce5e32c2a7614aea71b8909e5008e3fe82221c2bb",
+  "shared": "B"
+ },
+ "delta": "e979c3f06493c5935c4915d28dec27d37b932a763e6f87ab35405b9851ae9e52",
+ "input": "231f2af754c28e51f014ab6f596518421a1f4487ad3ede9b3357f9c801cc9c09",
+ "lock": "70f683fbec2dcedeb9c8dbb774623f098cce6f0a3a9b456c97c5840e930352d9",
+ "order": "BC",
+ "parent": "1b6177bc5c53c3007c61bba4100a98d5d2a856ae",
+ "paths": [
+  "Cargo.lock"
+ ],
+ "rev": "81bed78654f57f344e6ef79b81751c09ea60c74e",
+ "step": 28
+}

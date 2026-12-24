@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "de6609a22fc84a41c51c075f7bb049f15c459013e3fba4ab0bc96671e9505211",
+   "counts": [
+    1132,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.33342
+  },
+  "proposal": "66b1dd823529c3ff5cbf6c1658d232cae56fcd66afc98e6e11d729356777f72c"
+ },
+ "B": {
+  "check": 0.016651,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "d1fea9f6be57fd67ed75e43fc04036ae67f20811d0779ada3faf714caca3045f",
+   "counts": [
+    1132,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.34264
+  },
+  "merge": 0.049801,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "53ec6b9cd2ad5f29929a6e169fd681623f2a2f0c3a10db2eb5035a6e6240767d",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.022526,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "d1fea9f6be57fd67ed75e43fc04036ae67f20811d0779ada3faf714caca3045f",
+   "counts": [
+    1132,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.34264
+  },
+  "merge": 0.041826,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "53ec6b9cd2ad5f29929a6e169fd681623f2a2f0c3a10db2eb5035a6e6240767d"
+ },
+ "delta": "18fbc843660cab32665d062ffcb89e3911959efff535481a254106f450ed55ad",
+ "input": "7ec7ab8d4c8a0d53efde709c83b028d2ca21b3cf62883cc450b76cae7da0e045",
+ "lock": "4513cbd2b52ea599a32a04ba2ec826077fad1c656e85ee523fbcbc52570896a2",
+ "order": "CB",
+ "parent": "e42432cc5dc32820d025e28287bba70a3751f8ca",
+ "paths": [
+  "crates/core/flags/defs.rs"
+ ],
+ "rev": "c45ec16360870bba60505489fb745ad245075a86",
+ "step": 35
+}

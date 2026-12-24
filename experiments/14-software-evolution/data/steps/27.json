@@ -1,0 +1,70 @@
+{
+ "A": {
+  "gate": {
+   "binary": "46b038f27cd90eb263ffa50db329f40816e781e957321019142d63158b3e1f51",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.9134
+  },
+  "proposal": "d6060502e80e288fedc6a5dd49a85e9126556a086867707d8076994f675f92cf"
+ },
+ "B": {
+  "check": 0.016258,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "722e21f1442006b530f7c7f9629ffc608efb5d6a2cb1df356a84ce03888cacbf",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.88312
+  },
+  "merge": 0.049912,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "eb4eccff1f2dd016ddfcade6e245330d69a1523bdda758f3145bd24d08325ea8",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.022943,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "722e21f1442006b530f7c7f9629ffc608efb5d6a2cb1df356a84ce03888cacbf",
+   "counts": [
+    1130,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.88312
+  },
+  "merge": 0.042456,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "eb4eccff1f2dd016ddfcade6e245330d69a1523bdda758f3145bd24d08325ea8"
+ },
+ "delta": "52a9cd9a4abe41e6d1a1ef64fda969923555a14c028ce43840c8dd5fd33e85e5",
+ "input": "34dd1c332f41ff253c537450cece53866270a3a93f9cbb582825f121fe76e5d9",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "CB",
+ "parent": "a7b7d81d66b6e2e4311d5dd0683022c2978650f1",
+ "paths": [
+  ".github/workflows/ci.yml",
+  "Cargo.toml",
+  "README.md"
+ ],
+ "rev": "1b6177bc5c53c3007c61bba4100a98d5d2a856ae",
+ "step": 27
+}

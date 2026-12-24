@@ -149,3 +149,23 @@ searcher. A separate two-line match with one trailing context line
 reproduced a duplicated line on revision zero and a single line on the
 newer upstream. Add this [example](semantics.py) to the retrospective
 checks of the measured binaries. Compare against that step's upstream.
+
+### Freeze the accounting before opening the reserve
+
+Keep the [build protocol](builds.py) and [runtime protocol](runtime.py)
+fixed. Sum the commands within each round and take the median at each
+revision. The [cost model](score.py) accumulates seconds. Compare
+all 51 deployments and just 0, 5, …, 50. Include developer cache
+population at zero once in either case. Quote 2.5% and 97.5% quantiles
+of 5,000 paired resamples within revisions. These cover sampling noise
+in this replay, with no allowance for a different history or host.
+
+In addition to actual build and runtime seconds, charge automatic
+application and checks once per step. Common release measurements,
+research gates, feeder operations and restarts are outside branch
+costs. Keep shared validation visible. Convert one second of the
+elapsed session proxy to 0, 1 or 10 seconds of machine waiting in
+illustrative scenarios. Do not add machine costs already included in
+discovery spans. A comparison between byte-identical executables gets
+zero attributable runtime benefit, irrespective of measured differences.
+Include naive crossovers for comparison.
