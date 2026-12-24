@@ -28,7 +28,7 @@ CPU 4 and records activity on CPU 12. Adjust both to match the host.
 
 Use Experiment 12's existing source trees or run the following
 from this directory if absent. Only its source and corpus inputs
-are needed. Cargo fetch is the only dependency network step.
+are needed. After source retrieval only Cargo fetch needs network access.
 
 ```bash
 set -eu
@@ -83,6 +83,8 @@ python3 workloads.py grid rg unicode
 python3 measure.py grid rg unicode
 python3 suites.py
 python3 bridge.py
+python3 sensitivity.py
+python3 placement.py
 python3 audit17.py --local
 python3 plot17.py
 ```
@@ -113,3 +115,25 @@ reference. Use that panel for the extended within-application choice.
 Keep the original three-profile panel for interaction and primary
 qualification conclusions. Do not combine unpaired timing rounds
 from the two panels.
+
+In file names and tables, cheap means release with opt-level 1,
+middle means opt-level 2, release means the ordinary release profile
+and thin means release with ThinLTO. Caller and inner denote the
+two cumulative edits. The [sensitivity analysis](sensitivity.py)
+keeps the same three states and paired rounds. It adds two post hoc
+checks, using clean original release throughout and requiring the
+median of each job to qualify individually. It also reports the
+lowest and highest observed full sequence times including replay.
+
+The [placement diagnostic](placement.py) uses a separate Cargo target
+and four sizes of a linker build ID. Run all three primary profiles
+on the grid caller edit, then compare O2 to original release on
+the clean tree. Clear the target before changing the source, even
+when copying a tree preserves the original timestamps. The diagnostic
+rechecks the 17 traces for every executable and digests on every timed
+stream. Nine measured rounds follow warm-up. Compare the two named
+routines in objdump output, removing addresses of instructions, RIP
+displacements and numeric targets of symbolic references. Retain
+symbolic offsets, mnemonics and other operands. An equal digest
+applies only to that normalised region. The diagnostic builds do
+not enter pipeline selection or build costs.

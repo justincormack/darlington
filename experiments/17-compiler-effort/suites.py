@@ -8,7 +8,10 @@ def test(app,v,m):
         for k in ['caller','inner']:edit(app,d,k)
     h=ident(d)
     assert h==load(dest(app,v,'release',m))['tree']
-    cmd=['cargo','test','--offline','--locked','-j8','--target-dir',W/('test-'+app)]
+    # A checkout can preserve earlier mtimes. Never carry local crates between trees.
+    target=W/('test-'+app)
+    if target.exists():shutil.rmtree(target)
+    cmd=['cargo','test','--offline','--locked','-j8','--target-dir',target]
     if app=='rg':cmd+=['--workspace','--target','x86_64-unknown-linux-gnu']
     if app=='grid':cmd+=['--features','recycle','--lib']
     p=sp.run(cmd,cwd=d,env=ENV,capture_output=True)

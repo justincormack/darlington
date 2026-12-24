@@ -1,14 +1,20 @@
 """Cross-check original and edited trees, actual profiles and recomputed tables."""
 from choose import *
 from linked import linked
+from sensitivity import sensitivity
+from placement import analysis
 def audit():
     with tempfile.TemporaryDirectory() as t:
         out=Path(t)
         profiles=decide(out)
+        sensitivity(out,profiles)
+        analysis(out,local="--local" in sys.argv)
         n=sum(len(ps) for ps in profiles.values())
         assert len(list((D/'builds').glob('*.json')))==36*n
         suites=load(D/'tests.json')
         assert len(suites)==12
+        assert {(r['app'],r['v'],r['mode']) for r in suites}=={
+            (a,v,m) for a in ['grid','rg'] for v in 'OID' for m in ['clean','inner']}
         for r in suites:
             assert r['tree']==load(dest(r['app'],r['v'],'release',r['mode']))['tree']
             assert r['counts'][0]>0 and r['counts'][1]==0
@@ -18,9 +24,12 @@ def audit():
                 checks=load(D/f'{tag}-{a}-check.json')
                 assert len(checks['binaries'])==9*len(ps)
                 truth=checks['truth']
+                if tag=='bridge':assert truth==load(D/f'main-{a}-check.json')['truth']
                 if a=='grid':
                     assert truth['extra']==17
-                    for k,c in load(D/'inputs.json')['grid'].items():assert truth[k]==c['expect']
+                    for k,c in load(D/'inputs.json')['grid'].items():
+                        # The CLI returns a wrapping sum of the per-stream digest.
+                        assert truth[k]==(c['expect']*c['case'][-1])%(1<<64)
                 if a=='unicode':assert truth['extra']['table']!=truth['ucd']['table']
                 if a=='rg':
                     assert len(truth['extra'])==18
@@ -35,7 +44,13 @@ def audit():
             for app in APPS:
                 intact(app)
                 for v in 'OID':
-                    assert ident(tree(app,v))==load(D/'sources.json')[app]['states'][v][0]
+                    # The build copies the archive, materialising directory symlinks
+                    # such as ripgrep's HomebrewFormula. Hash that same file set.
+                    src=out/app/v
+                    shutil.copytree(tree(app,v),src)
+                    for i,m in enumerate(STATES):
+                        if i:edit(app,src,m)
+                        assert ident(src)==load(D/'sources.json')[app]['states'][v][i]
                     for p in profiles[app]:
                         for m in STATES:assert sha(binary(app,v,p,m))==load(dest(app,v,p,m))['sha']
             linked(out,profiles)

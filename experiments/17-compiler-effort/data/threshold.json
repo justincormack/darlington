@@ -1,0 +1,8336 @@
+{
+ "rounds": [
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 267680.1111111111,
+    "I-middle": 294253.94444444444,
+    "O-middle": 496344.3333333333,
+    "O-release": 496047.6111111111
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 85251.55,
+    "I-middle": 102029.5,
+    "O-middle": 112118.125,
+    "O-release": 102328.85
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 99856.75,
+    "I-middle": 123590.77083333333,
+    "O-middle": 105525.20833333333,
+    "O-release": 100382.16666666667
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 274391.3888888889,
+    "I-middle": 296200.44444444444,
+    "O-middle": 503225.77777777775,
+    "O-release": 497330.5
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 84796.75,
+    "I-middle": 102471.825,
+    "O-middle": 113076.175,
+    "O-release": 103392.075
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 192673.0,
+    "I-middle": 194625.70833333334,
+    "O-middle": 237107.625,
+    "O-release": 234798.75
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 130432.95833333333,
+    "I-middle": 107132.625,
+    "O-middle": 124650.64583333333,
+    "O-release": 104993.08333333333
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 217987.79166666666,
+    "I-middle": 204078.16666666666,
+    "O-middle": 254044.66666666666,
+    "O-release": 239068.29166666666
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 397586.03846153844,
+    "I-middle": 394364.96153846156,
+    "O-middle": 419772.6153846154,
+    "O-release": 440387.92307692306
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 131230.47916666666,
+    "I-middle": 105359.22916666667,
+    "O-middle": 125386.16666666667,
+    "O-release": 105698.79166666667
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 193821.54166666666,
+    "I-middle": 213810.0,
+    "O-middle": 240983.125,
+    "O-release": 239318.25
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 101473.91666666667,
+    "I-middle": 98297.625,
+    "O-middle": 99869.5,
+    "O-release": 123992.52083333333
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 165962.18181818182,
+    "I-middle": 170597.86363636365,
+    "O-middle": 273348.95454545453,
+    "O-release": 276143.7272727273
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 392672.6923076923,
+    "I-middle": 392940.6153846154,
+    "O-middle": 420120.57692307694,
+    "O-release": 420449.1923076923
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 425859.3846153846,
+    "I-middle": 410578.0,
+    "O-middle": 440443.03846153844,
+    "O-release": 428230.26923076925
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 98772.5,
+    "I-middle": 101184.02083333333,
+    "O-middle": 101259.83333333333,
+    "O-release": 99138.58333333333
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 69117.5,
+    "I-middle": 112419.7,
+    "O-middle": 102702.275,
+    "O-release": 97149.8
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 164517.22727272726,
+    "I-middle": 172400.81818181818,
+    "O-middle": 278212.45454545453,
+    "O-release": 269494.5909090909
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 218667.625,
+    "I-middle": 202216.54166666666,
+    "O-middle": 256849.875,
+    "O-release": 240769.375
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 233547.05555555556,
+    "I-middle": 266916.5,
+    "O-middle": 497000.94444444444,
+    "O-release": 498289.55555555556
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 242426.83333333334,
+    "I-middle": 275652.6666666667,
+    "O-middle": 496402.8333333333,
+    "O-release": 496694.8888888889
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 68665.5,
+    "I-middle": 104969.225,
+    "O-middle": 96774.1,
+    "O-release": 106487.25
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 147015.4090909091,
+    "I-middle": 165539.04545454544,
+    "O-middle": 274638.1818181818,
+    "O-release": 265597.3181818182
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 146378.31818181818,
+    "I-middle": 158905.0909090909,
+    "O-middle": 266603.36363636365,
+    "O-release": 273937.86363636365
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 192900.54166666666,
+    "I-middle": 194883.75,
+    "O-middle": 240115.66666666666,
+    "O-release": 252099.83333333334
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 422795.8846153846,
+    "I-middle": 411766.42307692306,
+    "O-middle": 438733.5,
+    "O-release": 428986.92307692306
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 70040.7,
+    "I-middle": 98880.95,
+    "O-middle": 97446.325,
+    "O-release": 103274.825
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 150795.0909090909,
+    "I-middle": 163505.4090909091,
+    "O-middle": 269777.45454545453,
+    "O-release": 273876.7272727273
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 392158.26923076925,
+    "I-middle": 412581.8846153846,
+    "O-middle": 427549.73076923075,
+    "O-release": 418636.03846153844
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 230395.72222222222,
+    "I-middle": 263309.3333333333,
+    "O-middle": 492860.5,
+    "O-release": 497606.77777777775
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 0
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 218344.08333333334,
+    "I-middle": 202953.33333333334,
+    "O-middle": 254497.5,
+    "O-release": 240053.04166666666
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 394358.8846153846,
+    "I-middle": 401641.1538461539,
+    "O-middle": 419993.1153846154,
+    "O-release": 438369.57692307694
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 422531.26923076925,
+    "I-middle": 407339.76923076925,
+    "O-middle": 439447.6153846154,
+    "O-release": 430174.6153846154
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 71838.85,
+    "I-middle": 112080.075,
+    "O-middle": 102331.6,
+    "O-release": 98315.15
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 98828.97916666667,
+    "I-middle": 99135.64583333333,
+    "O-middle": 100172.75,
+    "O-release": 126039.02083333333
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 229068.83333333334,
+    "I-middle": 263830.77777777775,
+    "O-middle": 497564.8888888889,
+    "O-release": 497704.44444444444
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 162836.81818181818,
+    "I-middle": 173830.36363636365,
+    "O-middle": 274468.63636363635,
+    "O-release": 270348.0909090909
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 150567.81818181818,
+    "I-middle": 163282.18181818182,
+    "O-middle": 267001.4090909091,
+    "O-release": 275032.1818181818
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 248619.38888888888,
+    "I-middle": 294422.72222222225,
+    "O-middle": 496693.77777777775,
+    "O-release": 503191.8333333333
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85242.075,
+    "I-middle": 102575.6,
+    "O-middle": 114087.45,
+    "O-release": 103164.675
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 146102.31818181818,
+    "I-middle": 166238.13636363635,
+    "O-middle": 272093.36363636365,
+    "O-release": 264464.8181818182
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 392072.6153846154,
+    "I-middle": 407023.96153846156,
+    "O-middle": 433682.8846153846,
+    "O-release": 424309.57692307694
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 193162.16666666666,
+    "I-middle": 220193.79166666666,
+    "O-middle": 238851.91666666666,
+    "O-release": 235413.58333333334
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 71229.0,
+    "I-middle": 97209.375,
+    "O-middle": 99175.625,
+    "O-release": 105430.275
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 233830.38888888888,
+    "I-middle": 263668.6666666667,
+    "O-middle": 499388.1666666667,
+    "O-release": 504209.94444444444
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 392833.0,
+    "I-middle": 398576.76923076925,
+    "O-middle": 420007.03846153844,
+    "O-release": 419017.07692307694
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 249441.38888888888,
+    "I-middle": 293705.44444444444,
+    "O-middle": 492454.3333333333,
+    "O-release": 494145.72222222225
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 162453.0,
+    "I-middle": 175061.68181818182,
+    "O-middle": 274933.7272727273,
+    "O-release": 270970.45454545453
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 85326.7,
+    "I-middle": 103738.7,
+    "O-middle": 112274.675,
+    "O-release": 103577.35
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 241231.83333333334,
+    "I-middle": 277463.22222222225,
+    "O-middle": 489988.55555555556,
+    "O-release": 500727.44444444444
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 219512.04166666666,
+    "I-middle": 202183.08333333334,
+    "O-middle": 255860.91666666666,
+    "O-release": 248563.625
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 129720.1875,
+    "I-middle": 105989.97916666667,
+    "O-middle": 123973.5625,
+    "O-release": 105891.64583333333
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 198601.91666666666,
+    "I-middle": 197314.54166666666,
+    "O-middle": 234964.0,
+    "O-release": 254438.25
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 428256.8461538461,
+    "I-middle": 409452.1153846154,
+    "O-middle": 442477.3461538461,
+    "O-release": 430325.1923076923
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 129633.41666666667,
+    "I-middle": 105169.14583333333,
+    "O-middle": 124261.3125,
+    "O-release": 105039.29166666667
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 193210.375,
+    "I-middle": 197525.70833333334,
+    "O-middle": 240257.58333333334,
+    "O-release": 234660.5
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 105509.29166666667,
+    "I-middle": 127021.64583333333,
+    "O-middle": 105734.04166666667,
+    "O-release": 101373.33333333333
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 68922.875,
+    "I-middle": 103386.3,
+    "O-middle": 98590.35,
+    "O-release": 106132.625
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 100183.04166666667,
+    "I-middle": 100574.3125,
+    "O-middle": 99665.41666666667,
+    "O-release": 99002.47916666667
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 145809.45454545456,
+    "I-middle": 156571.63636363635,
+    "O-middle": 270318.3181818182,
+    "O-release": 267146.6818181818
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 1
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 68581.8,
+    "I-middle": 103421.625,
+    "O-middle": 97275.025,
+    "O-release": 105551.325
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 164938.9090909091,
+    "I-middle": 170875.77272727274,
+    "O-middle": 272902.36363636365,
+    "O-release": 270644.54545454547
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 129734.1875,
+    "I-middle": 107952.77083333333,
+    "O-middle": 125720.91666666667,
+    "O-release": 106148.79166666667
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 145243.95454545456,
+    "I-middle": 157062.13636363635,
+    "O-middle": 266438.45454545453,
+    "O-release": 269245.9090909091
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 427641.1153846154,
+    "I-middle": 414456.96153846156,
+    "O-middle": 439810.03846153844,
+    "O-release": 435175.73076923075
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 215848.83333333334,
+    "I-middle": 204656.45833333334,
+    "O-middle": 256699.625,
+    "O-release": 241918.08333333334
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 249102.38888888888,
+    "I-middle": 291548.6111111111,
+    "O-middle": 500991.72222222225,
+    "O-release": 495705.3333333333
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 230831.55555555556,
+    "I-middle": 270784.6666666667,
+    "O-middle": 498442.55555555556,
+    "O-release": 491540.27777777775
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 392970.1153846154,
+    "I-middle": 398708.8846153846,
+    "O-middle": 416861.1923076923,
+    "O-release": 438432.96153846156
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 152560.22727272726,
+    "I-middle": 167233.63636363635,
+    "O-middle": 271007.36363636365,
+    "O-release": 276424.0909090909
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 84623.725,
+    "I-middle": 102917.425,
+    "O-middle": 114968.925,
+    "O-release": 102434.275
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 100019.58333333333,
+    "I-middle": 99806.875,
+    "O-middle": 109148.83333333333,
+    "O-release": 99223.95833333333
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 243555.0,
+    "I-middle": 281167.8333333333,
+    "O-middle": 492078.0,
+    "O-release": 497466.77777777775
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 230600.0,
+    "I-middle": 262404.77777777775,
+    "O-middle": 509595.94444444444,
+    "O-release": 495860.6111111111
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 100077.0,
+    "I-middle": 125352.8125,
+    "O-middle": 107350.58333333333,
+    "O-release": 101468.33333333333
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 167458.04545454544,
+    "I-middle": 174734.27272727274,
+    "O-middle": 278194.3181818182,
+    "O-release": 269446.6818181818
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 99362.0625,
+    "I-middle": 99717.58333333333,
+    "O-middle": 99662.91666666667,
+    "O-release": 122946.4375
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 249305.61111111112,
+    "I-middle": 292808.0,
+    "O-middle": 497713.3333333333,
+    "O-release": 496699.3333333333
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 424470.57692307694,
+    "I-middle": 405606.1538461539,
+    "O-middle": 435621.53846153844,
+    "O-release": 433889.1538461539
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 69362.475,
+    "I-middle": 96790.875,
+    "O-middle": 99244.425,
+    "O-release": 103215.025
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 193306.79166666666,
+    "I-middle": 216544.58333333334,
+    "O-middle": 240805.66666666666,
+    "O-release": 235500.08333333334
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 196155.33333333334,
+    "I-middle": 193820.5,
+    "O-middle": 235522.5,
+    "O-release": 235617.25
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 395742.26923076925,
+    "I-middle": 416662.42307692306,
+    "O-middle": 429391.3461538461,
+    "O-release": 419223.07692307694
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 131659.04166666666,
+    "I-middle": 106703.75,
+    "O-middle": 124090.45833333333,
+    "O-release": 105610.91666666667
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 217577.25,
+    "I-middle": 204228.54166666666,
+    "O-middle": 257009.625,
+    "O-release": 243149.16666666666
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 391710.8461538461,
+    "I-middle": 394551.07692307694,
+    "O-middle": 422223.8461538461,
+    "O-release": 420428.23076923075
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 69146.6,
+    "I-middle": 111969.35,
+    "O-middle": 103098.475,
+    "O-release": 97308.6
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 194330.125,
+    "I-middle": 196943.91666666666,
+    "O-middle": 240800.54166666666,
+    "O-release": 252814.58333333334
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 146344.5909090909,
+    "I-middle": 163191.22727272726,
+    "O-middle": 271384.4090909091,
+    "O-release": 270070.0909090909
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 85301.95,
+    "I-middle": 106084.25,
+    "O-middle": 114818.3,
+    "O-release": 102928.975
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 2
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 150993.5909090909,
+    "I-middle": 162293.63636363635,
+    "O-middle": 268979.95454545453,
+    "O-release": 273240.04545454547
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 237639.11111111112,
+    "I-middle": 277607.22222222225,
+    "O-middle": 501056.72222222225,
+    "O-release": 495531.05555555556
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 68315.025,
+    "I-middle": 112963.2,
+    "O-middle": 103422.15,
+    "O-release": 97145.1
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 99379.0625,
+    "I-middle": 124579.89583333333,
+    "O-middle": 106296.70833333333,
+    "O-release": 101514.66666666667
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 232337.11111111112,
+    "I-middle": 265773.27777777775,
+    "O-middle": 495969.1666666667,
+    "O-release": 495222.6666666667
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 219169.45833333334,
+    "I-middle": 205851.54166666666,
+    "O-middle": 253879.33333333334,
+    "O-release": 239325.29166666666
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 70956.4,
+    "I-middle": 103281.15,
+    "O-middle": 96846.725,
+    "O-release": 106846.2
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 194019.20833333334,
+    "I-middle": 198399.91666666666,
+    "O-middle": 239769.45833333334,
+    "O-release": 254196.16666666666
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 69749.7,
+    "I-middle": 97128.2,
+    "O-middle": 97498.175,
+    "O-release": 104815.35
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 426504.3461538461,
+    "I-middle": 407453.1153846154,
+    "O-middle": 437876.53846153844,
+    "O-release": 430356.92307692306
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 421865.03846153844,
+    "I-middle": 411552.96153846156,
+    "O-middle": 442263.03846153844,
+    "O-release": 430440.8846153846
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 146130.18181818182,
+    "I-middle": 158221.5909090909,
+    "O-middle": 266244.0,
+    "O-release": 264716.13636363635
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 129323.02083333333,
+    "I-middle": 106263.3125,
+    "O-middle": 123964.39583333333,
+    "O-release": 108500.41666666667
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 88012.95,
+    "I-middle": 102405.8,
+    "O-middle": 112061.575,
+    "O-release": 103380.475
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 191992.33333333334,
+    "I-middle": 216199.45833333334,
+    "O-middle": 239723.16666666666,
+    "O-release": 236239.66666666666
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 165436.18181818182,
+    "I-middle": 170542.0909090909,
+    "O-middle": 278932.04545454547,
+    "O-release": 275401.4090909091
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 147918.04545454544,
+    "I-middle": 164035.4090909091,
+    "O-middle": 276217.9090909091,
+    "O-release": 267992.7727272727
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 167817.95454545456,
+    "I-middle": 172399.04545454544,
+    "O-middle": 275412.4090909091,
+    "O-release": 273541.2272727273
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85254.825,
+    "I-middle": 102547.925,
+    "O-middle": 114439.725,
+    "O-release": 103180.15
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 217629.125,
+    "I-middle": 206002.33333333334,
+    "O-middle": 259831.58333333334,
+    "O-release": 242918.75
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 243442.05555555556,
+    "I-middle": 277749.1666666667,
+    "O-middle": 498422.6666666667,
+    "O-release": 496753.3333333333
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 392171.92307692306,
+    "I-middle": 413098.46153846156,
+    "O-middle": 431464.6538461539,
+    "O-release": 424436.96153846156
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 391385.3846153846,
+    "I-middle": 398640.6538461539,
+    "O-middle": 420006.1153846154,
+    "O-release": 442759.73076923075
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 274945.8333333333,
+    "I-middle": 291441.6666666667,
+    "O-middle": 498689.1111111111,
+    "O-release": 500123.44444444444
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 263934.22222222225,
+    "I-middle": 297891.94444444444,
+    "O-middle": 507970.72222222225,
+    "O-release": 503065.55555555556
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 100341.8125,
+    "I-middle": 98404.04166666667,
+    "O-middle": 99333.91666666667,
+    "O-release": 124554.45833333333
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 101198.8125,
+    "I-middle": 100858.0625,
+    "O-middle": 100271.45833333333,
+    "O-release": 100598.29166666667
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 129972.72916666667,
+    "I-middle": 114794.97916666667,
+    "O-middle": 124580.75,
+    "O-release": 105771.14583333333
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 391699.73076923075,
+    "I-middle": 398036.46153846156,
+    "O-middle": 419844.8076923077,
+    "O-release": 421332.03846153844
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 197588.375,
+    "I-middle": 193590.625,
+    "O-middle": 234985.70833333334,
+    "O-release": 233137.66666666666
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 3
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 215953.5,
+    "I-middle": 208270.16666666666,
+    "O-middle": 251741.29166666666,
+    "O-release": 238241.16666666666
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 190703.5,
+    "I-middle": 210422.0,
+    "O-middle": 241259.79166666666,
+    "O-release": 237411.375
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 146958.86363636365,
+    "I-middle": 156227.9090909091,
+    "O-middle": 269905.3181818182,
+    "O-release": 265519.9090909091
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 99908.875,
+    "I-middle": 124601.39583333333,
+    "O-middle": 106510.3125,
+    "O-release": 100714.83333333333
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 390438.1923076923,
+    "I-middle": 407624.96153846156,
+    "O-middle": 433804.73076923075,
+    "O-release": 419093.8076923077
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 191542.58333333334,
+    "I-middle": 196348.20833333334,
+    "O-middle": 235579.25,
+    "O-release": 232906.95833333334
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 153460.04545454544,
+    "I-middle": 165068.68181818182,
+    "O-middle": 266490.9090909091,
+    "O-release": 275473.1818181818
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    1,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 195715.375,
+    "I-middle": 197016.0,
+    "O-middle": 232749.5,
+    "O-release": 251748.25
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 254319.88888888888,
+    "I-middle": 290303.5,
+    "O-middle": 493726.1666666667,
+    "O-release": 496649.1666666667
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 418268.8076923077,
+    "I-middle": 404346.6153846154,
+    "O-middle": 440301.3846153846,
+    "O-release": 428170.07692307694
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 99865.70833333333,
+    "I-middle": 100148.5625,
+    "O-middle": 99791.22916666667,
+    "O-release": 99025.0625
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 69727.175,
+    "I-middle": 103289.6,
+    "O-middle": 97152.8,
+    "O-release": 106222.8
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 73267.975,
+    "I-middle": 97320.075,
+    "O-middle": 97452.575,
+    "O-release": 104676.95
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 148344.54545454544,
+    "I-middle": 162505.36363636365,
+    "O-middle": 270644.04545454547,
+    "O-release": 267045.45454545453
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 161432.0,
+    "I-middle": 169624.0,
+    "O-middle": 276757.0909090909,
+    "O-release": 273746.9090909091
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 216953.33333333334,
+    "I-middle": 201049.70833333334,
+    "O-middle": 252152.29166666666,
+    "O-release": 243663.0
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 392890.42307692306,
+    "I-middle": 393149.0,
+    "O-middle": 417252.6923076923,
+    "O-release": 425320.73076923075
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 306863.0,
+    "I-middle": 288519.05555555556,
+    "O-middle": 493028.1666666667,
+    "O-release": 494621.1111111111
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 240758.11111111112,
+    "I-middle": 274850.5,
+    "O-middle": 488844.77777777775,
+    "O-release": 496510.1111111111
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 130749.33333333333,
+    "I-middle": 107159.45833333333,
+    "O-middle": 126122.3125,
+    "O-release": 106021.6875
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 418828.6923076923,
+    "I-middle": 408209.92307692306,
+    "O-middle": 434885.1538461539,
+    "O-release": 430243.5
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 130423.625,
+    "I-middle": 106957.64583333333,
+    "O-middle": 124882.35416666667,
+    "O-release": 106621.14583333333
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 161442.9090909091,
+    "I-middle": 170854.45454545456,
+    "O-middle": 276962.36363636365,
+    "O-release": 270079.3181818182
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 229221.44444444444,
+    "I-middle": 262245.1111111111,
+    "O-middle": 497085.05555555556,
+    "O-release": 489320.1111111111
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 84879.875,
+    "I-middle": 102328.075,
+    "O-middle": 112042.55,
+    "O-release": 107029.975
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 230669.55555555556,
+    "I-middle": 261602.16666666666,
+    "O-middle": 503953.8888888889,
+    "O-release": 491960.72222222225
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 100479.14583333333,
+    "I-middle": 99062.83333333333,
+    "O-middle": 98775.625,
+    "O-release": 126544.58333333333
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85432.675,
+    "I-middle": 102221.425,
+    "O-middle": 112452.725,
+    "O-release": 102581.725
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 391819.92307692306,
+    "I-middle": 399475.73076923075,
+    "O-middle": 419590.3461538461,
+    "O-release": 439704.42307692306
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 68087.4,
+    "I-middle": 114393.85,
+    "O-middle": 102791.675,
+    "O-release": 97119.225
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 4
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 215841.625,
+    "I-middle": 200882.83333333334,
+    "O-middle": 254175.75,
+    "O-release": 243512.75
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 99142.72916666667,
+    "I-middle": 124077.10416666667,
+    "O-middle": 107407.60416666667,
+    "O-release": 98999.14583333333
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 147579.95454545456,
+    "I-middle": 156072.54545454544,
+    "O-middle": 271202.2727272727,
+    "O-release": 267974.5909090909
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85720.65,
+    "I-middle": 101920.075,
+    "O-middle": 113677.35,
+    "O-release": 102408.95
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 387389.0,
+    "I-middle": 400925.6538461539,
+    "O-middle": 420245.1538461539,
+    "O-release": 416707.1538461539
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 69067.925,
+    "I-middle": 103245.8,
+    "O-middle": 96654.9,
+    "O-release": 105809.075
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 85219.75,
+    "I-middle": 104005.65,
+    "O-middle": 112568.2,
+    "O-release": 102456.9
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 72512.275,
+    "I-middle": 112758.35,
+    "O-middle": 102304.0,
+    "O-release": 98696.9
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 190921.91666666666,
+    "I-middle": 194016.41666666666,
+    "O-middle": 233273.875,
+    "O-release": 235509.16666666666
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 99012.85416666667,
+    "I-middle": 100777.5,
+    "O-middle": 99078.27083333333,
+    "O-release": 125950.70833333333
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 418637.53846153844,
+    "I-middle": 402181.76923076925,
+    "O-middle": 437917.73076923075,
+    "O-release": 433219.8461538461
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 146479.04545454544,
+    "I-middle": 163153.36363636365,
+    "O-middle": 271553.3181818182,
+    "O-release": 265712.5909090909
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 232102.66666666666,
+    "I-middle": 275755.55555555556,
+    "O-middle": 520936.8888888889,
+    "O-release": 496596.3888888889
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 107246.85416666667,
+    "I-middle": 104854.89583333333,
+    "O-middle": 104447.125,
+    "O-release": 100471.52083333333
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 406159.8076923077,
+    "I-middle": 431134.0,
+    "O-middle": 456628.8846153846,
+    "O-release": 466103.53846153844
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 72528.375,
+    "I-middle": 99236.35,
+    "O-middle": 97561.55,
+    "O-release": 103606.425
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 402847.6153846154,
+    "I-middle": 418146.6923076923,
+    "O-middle": 434102.8076923077,
+    "O-release": 433683.42307692306
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 244736.0,
+    "I-middle": 278302.3888888889,
+    "O-middle": 499819.05555555556,
+    "O-release": 505357.6111111111
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 195056.20833333334,
+    "I-middle": 217213.70833333334,
+    "O-middle": 245274.16666666666,
+    "O-release": 242390.29166666666
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 156127.63636363635,
+    "I-middle": 163423.36363636365,
+    "O-middle": 271472.36363636365,
+    "O-release": 281342.2727272727
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 237222.11111111112,
+    "I-middle": 277672.3888888889,
+    "O-middle": 495278.3888888889,
+    "O-release": 496245.8333333333
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 427158.6153846154,
+    "I-middle": 413123.6923076923,
+    "O-middle": 450781.42307692306,
+    "O-release": 450335.3076923077
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 273266.6111111111,
+    "I-middle": 293783.8333333333,
+    "O-middle": 492992.44444444444,
+    "O-release": 491254.3333333333
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 219603.5,
+    "I-middle": 201160.45833333334,
+    "O-middle": 251466.58333333334,
+    "O-release": 236936.04166666666
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 165764.9090909091,
+    "I-middle": 169835.27272727274,
+    "O-middle": 275499.36363636365,
+    "O-release": 268498.2272727273
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 161675.22727272726,
+    "I-middle": 168896.5909090909,
+    "O-middle": 278411.04545454547,
+    "O-release": 271639.9090909091
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 131118.625,
+    "I-middle": 107007.52083333333,
+    "O-middle": 125160.5,
+    "O-release": 105805.83333333333
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 248208.05555555556,
+    "I-middle": 290645.3333333333,
+    "O-middle": 493668.8333333333,
+    "O-release": 492386.94444444444
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 192888.0,
+    "I-middle": 197074.5,
+    "O-middle": 232637.20833333334,
+    "O-release": 250256.83333333334
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 129797.89583333333,
+    "I-middle": 106634.625,
+    "O-middle": 124500.375,
+    "O-release": 104776.91666666667
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 5
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 419478.6153846154,
+    "I-middle": 409133.53846153844,
+    "O-middle": 435732.5,
+    "O-release": 427512.46153846156
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 99274.91666666667,
+    "I-middle": 100349.8125,
+    "O-middle": 101363.52083333333,
+    "O-release": 98563.89583333333
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 215001.41666666666,
+    "I-middle": 203105.66666666666,
+    "O-middle": 252381.45833333334,
+    "O-release": 240541.41666666666
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 232861.77777777778,
+    "I-middle": 264378.0,
+    "O-middle": 493572.05555555556,
+    "O-release": 491031.1666666667
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 82891.175,
+    "I-middle": 102343.15,
+    "O-middle": 112080.1,
+    "O-release": 102999.875
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 252873.38888888888,
+    "I-middle": 290056.3888888889,
+    "O-middle": 492311.3333333333,
+    "O-release": 500865.3333333333
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 396294.0,
+    "I-middle": 406312.1538461539,
+    "O-middle": 430849.3846153846,
+    "O-release": 428951.53846153844
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 215901.33333333334,
+    "I-middle": 201552.75,
+    "O-middle": 252625.375,
+    "O-release": 237910.70833333334
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 192579.95833333334,
+    "I-middle": 194417.04166666666,
+    "O-middle": 234549.54166666666,
+    "O-release": 253099.16666666666
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 130783.66666666667,
+    "I-middle": 105249.39583333333,
+    "O-middle": 126447.3125,
+    "O-release": 107487.33333333333
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85263.125,
+    "I-middle": 102278.2,
+    "O-middle": 114684.3,
+    "O-release": 102418.975
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 164577.81818181818,
+    "I-middle": 171294.22727272726,
+    "O-middle": 274831.8181818182,
+    "O-release": 269795.5
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 71974.325,
+    "I-middle": 97874.625,
+    "O-middle": 97452.325,
+    "O-release": 103132.275
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 227779.16666666666,
+    "I-middle": 262963.55555555556,
+    "O-middle": 492857.94444444444,
+    "O-release": 487576.3888888889
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 427465.8461538461,
+    "I-middle": 403152.1153846154,
+    "O-middle": 437852.96153846156,
+    "O-release": 430111.8076923077
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 145895.5909090909,
+    "I-middle": 161143.77272727274,
+    "O-middle": 270248.1818181818,
+    "O-release": 266288.1818181818
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 146540.9090909091,
+    "I-middle": 158863.18181818182,
+    "O-middle": 266447.2272727273,
+    "O-release": 268271.86363636365
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 68227.95,
+    "I-middle": 111512.275,
+    "O-middle": 102142.5,
+    "O-release": 97166.025
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 193406.41666666666,
+    "I-middle": 211621.75,
+    "O-middle": 239150.91666666666,
+    "O-release": 235939.58333333334
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 150286.31818181818,
+    "I-middle": 160819.04545454544,
+    "O-middle": 265389.4090909091,
+    "O-release": 275574.9090909091
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 135131.45833333334,
+    "I-middle": 106555.375,
+    "O-middle": 124704.70833333333,
+    "O-release": 105046.8125
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 395987.3076923077,
+    "I-middle": 392735.46153846156,
+    "O-middle": 420224.3076923077,
+    "O-release": 418554.3461538461
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 161244.36363636365,
+    "I-middle": 170811.54545454544,
+    "O-middle": 279321.3181818182,
+    "O-release": 268062.95454545453
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 71197.85,
+    "I-middle": 104127.4,
+    "O-middle": 96633.825,
+    "O-release": 105523.975
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 398994.03846153844,
+    "I-middle": 397696.1538461539,
+    "O-middle": 419548.46153846156,
+    "O-release": 438542.76923076925
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 241652.55555555556,
+    "I-middle": 273219.22222222225,
+    "O-middle": 491160.1111111111,
+    "O-release": 492949.1666666667
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 191464.125,
+    "I-middle": 195869.41666666666,
+    "O-middle": 233141.875,
+    "O-release": 232296.625
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 100904.58333333333,
+    "I-middle": 125867.27083333333,
+    "O-middle": 106302.85416666667,
+    "O-release": 103117.35416666667
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 265056.27777777775,
+    "I-middle": 293581.8333333333,
+    "O-middle": 498529.3333333333,
+    "O-release": 505850.1666666667
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 99443.72916666667,
+    "I-middle": 101007.83333333333,
+    "O-middle": 99094.375,
+    "O-release": 125604.70833333333
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 6
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 147700.31818181818,
+    "I-middle": 163257.68181818182,
+    "O-middle": 272377.2272727273,
+    "O-release": 265278.13636363635
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 425546.8076923077,
+    "I-middle": 407344.5,
+    "O-middle": 431666.96153846156,
+    "O-release": 430397.6538461539
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 131090.27083333334,
+    "I-middle": 106404.45833333333,
+    "O-middle": 125106.9375,
+    "O-release": 106598.375
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 99579.35416666667,
+    "I-middle": 124730.35416666667,
+    "O-middle": 106416.60416666667,
+    "O-release": 101798.45833333333
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 218291.08333333334,
+    "I-middle": 202284.08333333334,
+    "O-middle": 254763.45833333334,
+    "O-release": 239954.58333333334
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "I-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 247247.88888888888,
+    "I-middle": 280427.44444444444,
+    "O-middle": 503507.94444444444,
+    "O-release": 499901.5
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 99132.14583333333,
+    "I-middle": 99537.27083333333,
+    "O-middle": 99384.25,
+    "O-release": 124751.0
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 268515.44444444444,
+    "I-middle": 289887.77777777775,
+    "O-middle": 492076.8888888889,
+    "O-release": 497445.27777777775
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 68187.1,
+    "I-middle": 111955.075,
+    "O-middle": 104998.475,
+    "O-release": 97376.95
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 193179.875,
+    "I-middle": 197580.75,
+    "O-middle": 235246.66666666666,
+    "O-release": 252870.0
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 192719.41666666666,
+    "I-middle": 196783.16666666666,
+    "O-middle": 234566.16666666666,
+    "O-release": 233161.875
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 131491.85416666666,
+    "I-middle": 106212.27083333333,
+    "O-middle": 129840.66666666667,
+    "O-release": 106802.4375
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 162082.18181818182,
+    "I-middle": 172235.54545454544,
+    "O-middle": 271512.4090909091,
+    "O-release": 269178.5909090909
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 69405.3,
+    "I-middle": 98754.775,
+    "O-middle": 97822.525,
+    "O-release": 103257.3
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 230482.05555555556,
+    "I-middle": 266780.6111111111,
+    "O-middle": 491334.44444444444,
+    "O-release": 496771.6111111111
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 84643.175,
+    "I-middle": 103690.075,
+    "O-middle": 112420.7,
+    "O-release": 102489.075
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 231763.16666666666,
+    "I-middle": 264426.94444444444,
+    "O-middle": 494028.3888888889,
+    "O-release": 489906.22222222225
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 162457.0,
+    "I-middle": 170377.5909090909,
+    "O-middle": 275356.8181818182,
+    "O-release": 268131.5909090909
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 420966.46153846156,
+    "I-middle": 404572.07692307694,
+    "O-middle": 439523.0,
+    "O-release": 427730.46153846156
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 144293.13636363635,
+    "I-middle": 156925.5909090909,
+    "O-middle": 263374.63636363635,
+    "O-release": 266499.4090909091
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 222689.66666666666,
+    "I-middle": 202793.04166666666,
+    "O-middle": 252678.0,
+    "O-release": 238338.54166666666
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 195638.5,
+    "I-middle": 210883.33333333334,
+    "O-middle": 237763.79166666666,
+    "O-release": 233122.70833333334
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85155.625,
+    "I-middle": 102241.975,
+    "O-middle": 111770.75,
+    "O-release": 105002.05
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 394401.3076923077,
+    "I-middle": 391692.8461538461,
+    "O-middle": 423124.96153846156,
+    "O-release": 436096.26923076925
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 100608.97916666667,
+    "I-middle": 101077.58333333333,
+    "O-middle": 99766.8125,
+    "O-release": 98908.375
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 150272.77272727274,
+    "I-middle": 162118.31818181818,
+    "O-middle": 265100.13636363635,
+    "O-release": 270541.0909090909
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 393198.73076923075,
+    "I-middle": 406892.42307692306,
+    "O-middle": 431783.3461538461,
+    "O-release": 416857.0
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 273083.27777777775,
+    "I-middle": 290558.94444444444,
+    "O-middle": 491826.55555555556,
+    "O-release": 499153.94444444444
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 68629.975,
+    "I-middle": 105372.025,
+    "O-middle": 96827.2,
+    "O-release": 105747.65
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 389169.26923076925,
+    "I-middle": 391969.5,
+    "O-middle": 420075.1538461539,
+    "O-release": 416637.3076923077
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 7
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 161256.22727272726,
+    "I-middle": 169116.22727272726,
+    "O-middle": 273979.63636363635,
+    "O-release": 268372.04545454547
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 85406.825,
+    "I-middle": 101851.45,
+    "O-middle": 112143.225,
+    "O-release": 103390.55
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 152246.45454545456,
+    "I-middle": 163481.27272727274,
+    "O-middle": 265189.7727272727,
+    "O-release": 276686.95454545453
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 227449.66666666666,
+    "I-middle": 262855.1666666667,
+    "O-middle": 493491.55555555556,
+    "O-release": 491119.6666666667
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "D-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 144874.04545454544,
+    "I-middle": 161615.0909090909,
+    "O-middle": 270580.6818181818,
+    "O-release": 264056.8181818182
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 192956.08333333334,
+    "I-middle": 212033.66666666666,
+    "O-middle": 240344.41666666666,
+    "O-release": 237394.79166666666
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 255657.27777777778,
+    "I-middle": 290006.94444444444,
+    "O-middle": 499838.05555555556,
+    "O-release": 494233.8333333333
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 193880.25,
+    "I-middle": 194099.45833333334,
+    "O-middle": 231280.5,
+    "O-release": 255145.875
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 239429.61111111112,
+    "I-middle": 277170.44444444444,
+    "O-middle": 496877.05555555556,
+    "O-release": 495781.1111111111
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 68846.55,
+    "I-middle": 103120.775,
+    "O-middle": 96620.5,
+    "O-release": 105034.775
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 215016.79166666666,
+    "I-middle": 204523.20833333334,
+    "O-middle": 253595.375,
+    "O-release": 236468.91666666666
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 417543.46153846156,
+    "I-middle": 404886.8461538461,
+    "O-middle": 436206.42307692306,
+    "O-release": 426721.73076923075
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 131940.625,
+    "I-middle": 106322.89583333333,
+    "O-middle": 123219.47916666667,
+    "O-release": 105787.52083333333
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 144585.04545454544,
+    "I-middle": 155730.54545454544,
+    "O-middle": 266379.9090909091,
+    "O-release": 264701.2272727273
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 69811.875,
+    "I-middle": 98787.825,
+    "O-middle": 97553.0,
+    "O-release": 103635.0
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 101633.60416666667,
+    "I-middle": 101285.0625,
+    "O-middle": 100507.77083333333,
+    "O-release": 101165.45833333333
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 84862.575,
+    "I-middle": 102737.85,
+    "O-middle": 112078.85,
+    "O-release": 102412.775
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 234553.27777777778,
+    "I-middle": 265640.77777777775,
+    "O-middle": 493885.3888888889,
+    "O-release": 498217.6666666667
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 215598.29166666666,
+    "I-middle": 201211.33333333334,
+    "O-middle": 255009.375,
+    "O-release": 239508.20833333334
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 395016.73076923075,
+    "I-middle": 394643.57692307694,
+    "O-middle": 419978.73076923075,
+    "O-release": 436058.53846153844
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 394128.07692307694,
+    "I-middle": 414654.3076923077,
+    "O-middle": 435814.5,
+    "O-release": 422466.92307692306
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 190763.66666666666,
+    "I-middle": 194536.04166666666,
+    "O-middle": 232972.04166666666,
+    "O-release": 233815.25
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 161417.9090909091,
+    "I-middle": 170351.5909090909,
+    "O-middle": 276635.95454545453,
+    "O-release": 274943.36363636365
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 69463.9,
+    "I-middle": 112040.5,
+    "O-middle": 102370.2,
+    "O-release": 96877.5
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 130460.35416666667,
+    "I-middle": 107949.20833333333,
+    "O-middle": 124476.02083333333,
+    "O-release": 107824.625
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 99491.95833333333,
+    "I-middle": 100004.72916666667,
+    "O-middle": 99399.875,
+    "O-release": 124337.16666666667
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 101534.5,
+    "I-middle": 125221.9375,
+    "O-middle": 106206.02083333333,
+    "O-release": 100146.04166666667
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 421742.3846153846,
+    "I-middle": 406178.46153846156,
+    "O-middle": 437379.07692307694,
+    "O-release": 434501.3846153846
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 265339.1111111111,
+    "I-middle": 297664.8888888889,
+    "O-middle": 501087.55555555556,
+    "O-release": 509795.1666666667
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 394062.6153846154,
+    "I-middle": 409948.3846153846,
+    "O-middle": 426216.8461538461,
+    "O-release": 430921.07692307694
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 8
+  },
+  {
+   "case": "audit",
+   "note": "52",
+   "ns": {
+    "D-middle": 196879.08333333334,
+    "I-middle": 214580.5,
+    "O-middle": 243075.95833333334,
+    "O-release": 237334.45833333334
+   },
+   "order": [
+    "I-middle",
+    "O-release",
+    "O-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "strided",
+   "note": "52",
+   "ns": {
+    "D-middle": 100684.77083333333,
+    "I-middle": 127481.9375,
+    "O-middle": 105321.875,
+    "O-release": 100524.375
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "audit",
+   "note": "36",
+   "ns": {
+    "D-middle": 197977.91666666666,
+    "I-middle": 199049.79166666666,
+    "O-middle": 236462.66666666666,
+    "O-release": 235376.375
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    1,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "strided",
+   "note": "20",
+   "ns": {
+    "D-middle": 131919.5,
+    "I-middle": 105651.25,
+    "O-middle": 124933.08333333333,
+    "O-release": 108413.52083333333
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "sparse",
+   "note": "4",
+   "ns": {
+    "D-middle": 398493.46153846156,
+    "I-middle": 394193.53846153844,
+    "O-middle": 422887.26923076925,
+    "O-release": 440268.92307692306
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "repeated",
+   "note": "52",
+   "ns": {
+    "D-middle": 146318.27272727274,
+    "I-middle": 162905.22727272726,
+    "O-middle": 269383.9090909091,
+    "O-release": 269880.7727272727
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "repeated",
+   "note": "36",
+   "ns": {
+    "D-middle": 144506.18181818182,
+    "I-middle": 157219.72727272726,
+    "O-middle": 270928.2272727273,
+    "O-release": 265653.9090909091
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-release",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "sparse",
+   "note": "36",
+   "ns": {
+    "D-middle": 394049.8461538461,
+    "I-middle": 394662.96153846156,
+    "O-middle": 418561.1538461539,
+    "O-release": 425226.3076923077
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "sparse",
+   "note": "plain",
+   "ns": {
+    "D-middle": 424249.8076923077,
+    "I-middle": 410159.96153846156,
+    "O-middle": 435002.3846153846,
+    "O-release": 427356.42307692306
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "repeated",
+   "note": "4",
+   "ns": {
+    "D-middle": 150301.5,
+    "I-middle": 161022.13636363635,
+    "O-middle": 269525.5909090909,
+    "O-release": 272537.45454545453
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "repeated",
+   "note": "plain",
+   "ns": {
+    "D-middle": 161541.72727272726,
+    "I-middle": 172010.18181818182,
+    "O-middle": 274468.3181818182,
+    "O-release": 273629.45454545453
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "strided",
+   "note": "36",
+   "ns": {
+    "D-middle": 99665.60416666667,
+    "I-middle": 98614.6875,
+    "O-middle": 101439.47916666667,
+    "O-release": 98824.625
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "external",
+   "note": "52",
+   "ns": {
+    "D-middle": 229981.66666666666,
+    "I-middle": 263456.6111111111,
+    "O-middle": 495178.8333333333,
+    "O-release": 493074.94444444444
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "sparse",
+   "note": "20",
+   "ns": {
+    "D-middle": 421183.03846153844,
+    "I-middle": 402853.3076923077,
+    "O-middle": 436327.1538461539,
+    "O-release": 433930.0
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "external",
+   "note": "36",
+   "ns": {
+    "D-middle": 228978.16666666666,
+    "I-middle": 261862.16666666666,
+    "O-middle": 491311.1111111111,
+    "O-release": 493989.3888888889
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "sparse",
+   "note": "52",
+   "ns": {
+    "D-middle": 395052.92307692306,
+    "I-middle": 409175.07692307694,
+    "O-middle": 428990.8461538461,
+    "O-release": 424086.8846153846
+   },
+   "order": [
+    "O-release",
+    "O-middle",
+    "I-middle",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "dense",
+   "note": "36",
+   "ns": {
+    "D-middle": 70894.6,
+    "I-middle": 97692.025,
+    "O-middle": 97932.975,
+    "O-release": 103140.35
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "dense",
+   "note": "20",
+   "ns": {
+    "D-middle": 85028.4,
+    "I-middle": 102278.5,
+    "O-middle": 112084.8,
+    "O-release": 102834.75
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "strided",
+   "note": "plain",
+   "ns": {
+    "D-middle": 129950.66666666667,
+    "I-middle": 107079.52083333333,
+    "O-middle": 125398.45833333333,
+    "O-release": 106764.54166666667
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "dense",
+   "note": "4",
+   "ns": {
+    "D-middle": 69035.4,
+    "I-middle": 103296.4,
+    "O-middle": 96995.275,
+    "O-release": 105575.075
+   },
+   "order": [
+    "D-middle",
+    "O-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "audit",
+   "note": "20",
+   "ns": {
+    "D-middle": 217018.83333333334,
+    "I-middle": 204309.95833333334,
+    "O-middle": 254825.66666666666,
+    "O-release": 238716.29166666666
+   },
+   "order": [
+    "O-middle",
+    "D-middle",
+    "O-release",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "external",
+   "note": "20",
+   "ns": {
+    "D-middle": 247561.27777777778,
+    "I-middle": 290852.77777777775,
+    "O-middle": 500667.94444444444,
+    "O-release": 497857.05555555556
+   },
+   "order": [
+    "I-middle",
+    "D-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "audit",
+   "note": "4",
+   "ns": {
+    "D-middle": 192878.33333333334,
+    "I-middle": 196413.33333333334,
+    "O-middle": 234018.5,
+    "O-release": 255373.375
+   },
+   "order": [
+    "I-middle",
+    "O-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "external",
+   "note": "plain",
+   "ns": {
+    "D-middle": 253991.0,
+    "I-middle": 296340.1666666667,
+    "O-middle": 494812.6666666667,
+    "O-release": 501774.77777777775
+   },
+   "order": [
+    "D-middle",
+    "O-release",
+    "O-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "repeated",
+   "note": "20",
+   "ns": {
+    "D-middle": 162263.0909090909,
+    "I-middle": 171644.86363636365,
+    "O-middle": 275258.8181818182,
+    "O-release": 273130.86363636365
+   },
+   "order": [
+    "D-middle",
+    "I-middle",
+    "O-middle",
+    "O-release"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "dense",
+   "note": "52",
+   "ns": {
+    "D-middle": 68826.5,
+    "I-middle": 114408.875,
+    "O-middle": 102582.75,
+    "O-release": 97013.05
+   },
+   "order": [
+    "O-release",
+    "I-middle",
+    "D-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "external",
+   "note": "4",
+   "ns": {
+    "D-middle": 240892.38888888888,
+    "I-middle": 281492.3333333333,
+    "O-middle": 492105.8888888889,
+    "O-release": 498757.6111111111
+   },
+   "order": [
+    "O-middle",
+    "I-middle",
+    "O-release",
+    "D-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "audit",
+   "note": "plain",
+   "ns": {
+    "D-middle": 215072.29166666666,
+    "I-middle": 201479.75,
+    "O-middle": 250933.04166666666,
+    "O-release": 244995.83333333334
+   },
+   "order": [
+    "O-release",
+    "D-middle",
+    "I-middle",
+    "O-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "dense",
+   "note": "plain",
+   "ns": {
+    "D-middle": 85213.775,
+    "I-middle": 102736.825,
+    "O-middle": 111930.8,
+    "O-release": 104681.15
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  },
+  {
+   "case": "strided",
+   "note": "4",
+   "ns": {
+    "D-middle": 98818.39583333333,
+    "I-middle": 101529.35416666667,
+    "O-middle": 99097.66666666667,
+    "O-release": 127067.85416666667
+   },
+   "order": [
+    "O-middle",
+    "O-release",
+    "D-middle",
+    "I-middle"
+   ],
+   "sibling": [
+    0,
+    0,
+    0,
+    3,
+    0,
+    0,
+    0,
+    0
+   ],
+   "trial": 9
+  }
+ ],
+ "sites": {
+  "20": {
+   "D-middle": {
+    "rectangles": [
+     "0x1bf10",
+     "49d152a08a746d4951ec3dc0faa7c83935a323f70abb32d3fa08801efb14a910"
+    ],
+    "sha": "35ab870f8e4f579541b65a2f18c17693448875d42e847791725b743afd4cede5",
+    "stream": [
+     "0x176a0",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "I-middle": {
+    "rectangles": [
+     "0x1be50",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "c56d602bba3ffaa5c23e785c55e544def40ff86b5d958054307873a5e08b43ba",
+    "stream": [
+     "0x17530",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "O-middle": {
+    "rectangles": [
+     "0x1c670",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "5cb5317f53d5ae57117bb18a9389a2fc4150d5a7675013cbfb113e518e16dd0d",
+    "stream": [
+     "0x19480",
+     "cb64c4f0297332573c3e57947291de0994315edb5c12e8ed9dcd013ee27f4f5d"
+    ]
+   },
+   "O-release": {
+    "rectangles": [
+     "0x1cb70",
+     "ef7ce7d2bb06d8a8f8394d3cc66a2f2a0429faced462bab1e14c4ec35247c5fc"
+    ],
+    "sha": "7d91b2c5472470a306155ab9aed4011137c6f4fc3e4835557043a908d2a8a922",
+    "stream": [
+     "0x19740",
+     "b63e5c8b1307567ee9c3197e935d4f3e5af68ca1d25d637eebdce934a935eee0"
+    ]
+   }
+  },
+  "36": {
+   "D-middle": {
+    "rectangles": [
+     "0x1bf20",
+     "49d152a08a746d4951ec3dc0faa7c83935a323f70abb32d3fa08801efb14a910"
+    ],
+    "sha": "acffd5882342be1cb72e99b314a9d44a9128889cb3c8d2ef8fa290c29c8bce69",
+    "stream": [
+     "0x176b0",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "I-middle": {
+    "rectangles": [
+     "0x1be60",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "292fd5b05b44a4b3153e195816ebe1e08209b3cff7626baa977e9aed004713d8",
+    "stream": [
+     "0x17540",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "O-middle": {
+    "rectangles": [
+     "0x1c680",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "6aaf75bf233f7ef4edfb70af860088f906f94bab95028c6c07a55541f01756e3",
+    "stream": [
+     "0x19490",
+     "cb64c4f0297332573c3e57947291de0994315edb5c12e8ed9dcd013ee27f4f5d"
+    ]
+   },
+   "O-release": {
+    "rectangles": [
+     "0x1cb80",
+     "ef7ce7d2bb06d8a8f8394d3cc66a2f2a0429faced462bab1e14c4ec35247c5fc"
+    ],
+    "sha": "e4f2a52e419e424d80dba491e4f4a756dee4734e0409f97cd6a760e67be36a14",
+    "stream": [
+     "0x19750",
+     "b63e5c8b1307567ee9c3197e935d4f3e5af68ca1d25d637eebdce934a935eee0"
+    ]
+   }
+  },
+  "4": {
+   "D-middle": {
+    "rectangles": [
+     "0x1bf00",
+     "49d152a08a746d4951ec3dc0faa7c83935a323f70abb32d3fa08801efb14a910"
+    ],
+    "sha": "2527e23a407331b604df4b1ec3472135a73ffbc829a709fa7bfc2daa5938fca8",
+    "stream": [
+     "0x17690",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "I-middle": {
+    "rectangles": [
+     "0x1be40",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "5f046fe97e03e485efb10b45fd5d9eb192ddfaefb9bb875f4f18bab165f1bef1",
+    "stream": [
+     "0x17520",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "O-middle": {
+    "rectangles": [
+     "0x1c660",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "44aa5e6135a026b9a4b97afd3553c24afb6749450fcd3b9493fa55db3f623c1c",
+    "stream": [
+     "0x19470",
+     "cb64c4f0297332573c3e57947291de0994315edb5c12e8ed9dcd013ee27f4f5d"
+    ]
+   },
+   "O-release": {
+    "rectangles": [
+     "0x1cb60",
+     "ef7ce7d2bb06d8a8f8394d3cc66a2f2a0429faced462bab1e14c4ec35247c5fc"
+    ],
+    "sha": "6ffa65559ecc5bf6949b1c45d4a7f7ce6f1212eacfd7c8965d2039659bcad0eb",
+    "stream": [
+     "0x19730",
+     "b63e5c8b1307567ee9c3197e935d4f3e5af68ca1d25d637eebdce934a935eee0"
+    ]
+   }
+  },
+  "52": {
+   "D-middle": {
+    "rectangles": [
+     "0x1bf30",
+     "49d152a08a746d4951ec3dc0faa7c83935a323f70abb32d3fa08801efb14a910"
+    ],
+    "sha": "14cd7feae05f6cb2459383125e92f247fc6c55223826a575c7b046e82657c80e",
+    "stream": [
+     "0x176c0",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "I-middle": {
+    "rectangles": [
+     "0x1be70",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "caeae5b314ef68e5c3d64c617a3e3408cb4c771d5494025042f965e4baf041c1",
+    "stream": [
+     "0x17550",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "O-middle": {
+    "rectangles": [
+     "0x1c690",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "77592df53d5d6605cab968f670d71bade14ff3c689dff2707eefdb400ebf4e57",
+    "stream": [
+     "0x194a0",
+     "cb64c4f0297332573c3e57947291de0994315edb5c12e8ed9dcd013ee27f4f5d"
+    ]
+   },
+   "O-release": {
+    "rectangles": [
+     "0x1cb90",
+     "ef7ce7d2bb06d8a8f8394d3cc66a2f2a0429faced462bab1e14c4ec35247c5fc"
+    ],
+    "sha": "4989df2905dbde594c909e2aad2c41b636e7b601482b4a48f7f945b9370413ab",
+    "stream": [
+     "0x19760",
+     "b63e5c8b1307567ee9c3197e935d4f3e5af68ca1d25d637eebdce934a935eee0"
+    ]
+   }
+  },
+  "plain": {
+   "D-middle": {
+    "rectangles": [
+     "0x1bf10",
+     "49d152a08a746d4951ec3dc0faa7c83935a323f70abb32d3fa08801efb14a910"
+    ],
+    "sha": "5367163ae2b0f18072bce2e8fadce9fca6d75f702fa6163eb8275071419c8677",
+    "stream": [
+     "0x176a0",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "I-middle": {
+    "rectangles": [
+     "0x1be50",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "dbdcb4e3c983ccf25115db45bea5a3437bdeab8ed1dc4bb923ec80e2fd565e6a",
+    "stream": [
+     "0x17530",
+     "cd0e5f1b2484efed771bdd9d203f58b9451c5be80e488134b99179fdb37b21dd"
+    ]
+   },
+   "O-middle": {
+    "rectangles": [
+     "0x1c670",
+     "5679b416cd952ff4b532abdc0cfe5b342ae8008529c6481d9c3784d9d26cf6c8"
+    ],
+    "sha": "22aa76949fc859d6784cea14a03148aed0b71ad075ec81b4f0be60f0a1c8f73c",
+    "stream": [
+     "0x19480",
+     "cb64c4f0297332573c3e57947291de0994315edb5c12e8ed9dcd013ee27f4f5d"
+    ]
+   },
+   "O-release": {
+    "rectangles": [
+     "0x1cb70",
+     "ef7ce7d2bb06d8a8f8394d3cc66a2f2a0429faced462bab1e14c4ec35247c5fc"
+    ],
+    "sha": "46d051b2d7b3b52ef992da685b6dd3afeecb0d1426f2d4cd04893a8ff6e3807e",
+    "stream": [
+     "0x19740",
+     "b63e5c8b1307567ee9c3197e935d4f3e5af68ca1d25d637eebdce934a935eee0"
+    ]
+   }
+  }
+ }
+}

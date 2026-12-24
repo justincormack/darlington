@@ -1,6 +1,21 @@
 # Experiment 17 — Can source optimisation replace compiler work?
 
-[Plan](../../experiment-17-compiler-effort.md) · [Host](data/host.txt)
+[Plan](../../experiment-17-compiler-effort.md) · [Host](data/host.txt) ·
+[Reproduce and audit](reproduce.md) · [Conclusions](#conclusions)
+
+**Only the grid needed a source change to qualify at a cheaper
+compiler level in the ordinary linked builds.** Borrowing let it
+meet the aggregate runtime target at O2, saving 3.8% on one clean
+build and two edits. Moving the code changed whether the original
+already qualified. Original ripgrep and Unicode already met the
+target at O1 and O2 respectively.
+
+Of twelve initial comparisons, eight showed little change in the
+benefit of extra compiler effort, two showed greater benefit and
+two were unclear. Borrowing consistently increased the
+benefit of moving the grid from O1 to release. The [matrix](#runtime-at-the-initial-revision)
+and [pipeline choices](#keep-a-single-choice-through-both-edits)
+answer different questions.
 
 ## 17.1 — Scope and controls
 
@@ -322,9 +337,9 @@ Prices exclude the research, test and measurement effort.
 
 O1 failed for every source in at least one state for grid and Unicode.
 The planned [O2 search](bridge.py) added 72 Cargo commands and 18
-executables. All passed the same checks. Retime those applications
-with all four profiles in new matched rounds. Use ripgrep's original
-rounds. This gives [33 configurations](data/compile.csv) and
+executables. All passed the same checks. For those two applications use
+new matched rounds with all four profiles. Retain the original
+ripgrep rounds. This gives [33 configurations](data/compile.csv) and
 [99 timed builds](data/builds/) across the two stages.
 
 ### Keep a single choice through both edits
@@ -334,8 +349,8 @@ rounds. This gives [33 configurations](data/compile.csv) and
 
 Each source column gives its own cheapest qualifying pipeline, in
 milliseconds. The last column compares the lowest observed price with
-ordinary release on the original. The first two costs in that comparison
-can be nearly tied.
+ordinary release on the original. Small differences between source rows
+can be within the variation across build sequences.
 
 | Application | Original release | Best O | Best I | Best D | Saving |
 |---|---:|---:|---:|---:|---:|
@@ -394,3 +409,77 @@ Two additional checks were made after seeing the data.
   only D qualified at O1 across every query and copy. Its worst case
   was 101.4%. That saved 12.6% of preparation against original
   release, including replay. Unicode has one job and was unchanged.
+
+### Is the apparent substitution sensitive to placement?
+
+The grid caller edit changed only an error diagnostic. On the
+original ThinLTO binary the rectangle routine moved from 0x13a50
+to 0x13a60 and the non-tracing stream from 0x19330 to 0x19350.
+Their normalised instructions matched. The strided case took 31%
+longer than release after that edit. We repeated two comparisons
+with 4, 20, 36 and 52 byte linker build IDs, moving each inspected
+routine through four positions modulo 64. Within each source,
+profile and state the normalised routines matched the unmodified
+build at every position.
+
+[Caller interactions](data/placement-effects.csv) ·
+[Caller sites](data/placement-sites.csv) ·
+[Clean O2 target](data/threshold.csv) · [Clean sites](data/threshold-sites.csv)
+
+| Note bytes | Caller O ThinLTO / release | Caller I interaction O1 → release | Clean O2 on O | Clean O2 on I | Clean O2 on D |
+|---|---:|---:|---:|---:|---:|
+| Ordinary link | 1.111 | 0.940 | 106.0% | 81.6% | 80.7% |
+| 4 | 1.010 | 0.965 | 92.4% | 75.1% | 67.8% |
+| 20 | 1.111 | 0.941 | 105.7% | 81.6% | 81.1% |
+| 36 | 0.935 | 0.860 | 99.6% | 78.7% | 71.7% |
+| 52 | 0.978 | 0.952 | 102.9% | 86.4% | 72.0% |
+
+The last three columns compare with original release at the same
+note size. Two results stand out.
+
+1. Borrowing increased the marginal benefit of O1 to release across
+   the caller placements. The sign of the ThinLTO interaction
+   reversed. Both the original and the improved binaries move, so
+   these tests cannot identify which loop or hardware effect caused
+   the reversal.
+2. Original O2 qualified at three of the four controlled placements.
+   Both improved O2 implementations passed at all four. Source work
+   bought a wider margin. Whether it was necessary for crossing this
+   particular threshold depended on layout. No favourable placement
+   was selected for the price comparison.
+
+We discarded a first diagnostic run because copying a different
+source tree over a reused Cargo target allowed stale artefacts.
+The [diagnostic](placement.py) now clears the target for each
+source and profile and checks both routine digests before timing.
+The main and O2 build sequences already cleared targets between
+cells. The development suites were repeated with fresh targets.
+The linked controls add 52 executables outside the priced matrix.
+The [caller](data/placement.json) and [clean](data/threshold.json)
+observations preserve the ordinary controls too.
+
+## Conclusions
+
+**Source work can make cheaper compilation viable even when extra
+compiler work remains valuable.** On this grid the same borrowing
+change enabled O2 at the ordinary link and increased the payoff
+from raising O1 to release. In Unicode, reducing that payoff at
+the O1 to O2 boundary still left O1 too slow. In ripgrep the
+compiler savings largely survived the source improvements.
+
+For the primary aggregate objective, one of three applications
+crossed a compiler boundary with source changes at the observed
+layout. For the per-job objective the one application changed from
+grid to ripgrep. The extra derived implementation mattered for
+that search workload. Direct integration of identical source could
+achieve the same result. This study measured replay overhead and
+build cost, leaving the cost of discovering and maintaining the
+changes to the evolution studies.
+
+These are three selected programs, two with known past improvements,
+on one CPU and toolchain. The most useful next test is to freeze a
+per-class service objective on a longer-running application, then
+measure only the compiler boundaries near that target across fresh
+layouts and workloads. Include independent confirmation of close
+decisions and price edits to frequently changed crates. These data
+give little reason to pay for ThinLTO on every edit here.
