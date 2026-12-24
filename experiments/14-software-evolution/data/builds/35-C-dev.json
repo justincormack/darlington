@@ -1,0 +1,76 @@
+{
+ "after": {
+  "available": 33306214400,
+  "cpu": [
+   734021365,
+   844,
+   129404289,
+   7312640898,
+   125266531,
+   0,
+   5029134,
+   0
+  ],
+  "load": [
+   6.29638671875,
+   6.3515625,
+   4.8916015625
+  ],
+  "time": "2026-12-24T16:55:33.129473+00:00"
+ },
+ "arm": "C",
+ "before": {
+  "available": 33306832896,
+  "cpu": [
+   734021314,
+   844,
+   129404263,
+   7312640286,
+   125266531,
+   0,
+   5029128,
+   0
+  ],
+  "load": [
+   6.29638671875,
+   6.3515625,
+   4.8916015625
+  ],
+  "time": "2026-12-24T16:55:32.691730+00:00"
+ },
+ "bytes": 52787624,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/target-C"
+ ],
+ "crates": [
+  "rg"
+ ],
+ "incremental": "1",
+ "mode": "dev",
+ "rss_kib": 347056,
+ "rustc": [
+  [
+   "embed-bitcode=no",
+   "debuginfo=2",
+   "metadata=dad47f8340774018",
+   "extra-filename=-c10ecfe623408e47",
+   "incremental=$W/target-C/debug/incremental"
+  ]
+ ],
+ "sha": "5dce3b8075bc156d8e7125ec0a066304a7e63985899d4b97dfa8b238d593733c",
+ "step": 35,
+ "sys": 0.27,
+ "text": 9629335,
+ "tree": "53ec6b9cd2ad5f29929a6e169fd681623f2a2f0c3a10db2eb5035a6e6240767d",
+ "user": 0.55,
+ "wall": 0.437512
+}

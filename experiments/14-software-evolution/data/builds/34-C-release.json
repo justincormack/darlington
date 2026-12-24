@@ -1,0 +1,117 @@
+{
+ "after": {
+  "available": 33398128640,
+  "cpu": [
+   734011699,
+   844,
+   129403616,
+   7312625764,
+   125266528,
+   0,
+   5029051,
+   0
+  ],
+  "load": [
+   6.4287109375,
+   6.37109375,
+   4.873046875
+  ],
+  "time": "2026-12-24T16:55:17.167738+00:00"
+ },
+ "arm": "C",
+ "before": {
+  "available": 33576284160,
+  "cpu": [
+   734006861,
+   844,
+   129403305,
+   7312618753,
+   125266527,
+   0,
+   5029014,
+   0
+  ],
+  "load": [
+   6.4267578125,
+   6.3671875,
+   4.85498046875
+  ],
+  "time": "2026-12-24T16:55:09.540804+00:00"
+ },
+ "bytes": 30422160,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/empty",
+  "--release"
+ ],
+ "crates": [
+  "memchr",
+  "log",
+  "build_script_build",
+  "regex_syntax",
+  "build_script_build",
+  "build_script_build",
+  "cfg_if",
+  "build_script_build",
+  "encoding_rs",
+  "build_script_build",
+  "crossbeam_utils",
+  "serde_core",
+  "libc",
+  "ryu",
+  "termcolor",
+  "aho_corasick",
+  "grep_matcher",
+  "memmap2",
+  "itoa",
+  "crossbeam_epoch",
+  "same_file",
+  "build_script_build",
+  "walkdir",
+  "encoding_rs_io",
+  "crossbeam_deque",
+  "build_script_build",
+  "anyhow",
+  "lexopt",
+  "textwrap",
+  "regex_automata",
+  "serde",
+  "serde_json",
+  "bstr",
+  "globset",
+  "grep_searcher",
+  "grep_cli",
+  "grep_regex",
+  "grep_printer",
+  "ignore",
+  "grep",
+  "rg"
+ ],
+ "incremental": null,
+ "mode": "release",
+ "rss_kib": 513248,
+ "rustc": [
+  [
+   "opt-level=3",
+   "embed-bitcode=no",
+   "debuginfo=1",
+   "metadata=a0b0dda7ac234dc4",
+   "extra-filename=-2fa3688397168f8a"
+  ]
+ ],
+ "sha": "a9943df7c0d38f65ce8c14d834b8fd7b2dccbc47e388a20d01c474408d3880ec",
+ "step": 34,
+ "sys": 3.03,
+ "text": 4856683,
+ "tree": "dc39112adebecc4b4ceecd70cd577adbf3d9444646e19312e3ca4525f4473110",
+ "user": 48.15,
+ "wall": 7.625094
+}

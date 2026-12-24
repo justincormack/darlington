@@ -1,0 +1,96 @@
+{
+ "after": {
+  "available": 32218648576,
+  "cpu": [
+   734097205,
+   844,
+   129410262,
+   7312772986,
+   125266631,
+   0,
+   5029928,
+   0
+  ],
+  "load": [
+   6.34619140625,
+   6.55322265625,
+   5.18017578125
+  ],
+  "time": "2026-12-24T16:57:47.236553+00:00"
+ },
+ "arm": "C",
+ "before": {
+  "available": 32522530816,
+  "cpu": [
+   734096023,
+   844,
+   129410040,
+   7312767826,
+   125266629,
+   0,
+   5029870,
+   0
+  ],
+  "load": [
+   6.46337890625,
+   6.57958984375,
+   5.18115234375
+  ],
+  "time": "2026-12-24T16:57:43.125175+00:00"
+ },
+ "bytes": 52771496,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/target-C"
+ ],
+ "crates": [
+  "memchr",
+  "build_script_build",
+  "build_script_build",
+  "build_script_build",
+  "serde_core",
+  "libc",
+  "aho_corasick",
+  "grep_matcher",
+  "memmap2",
+  "regex_automata",
+  "serde_json",
+  "serde",
+  "bstr",
+  "globset",
+  "grep_searcher",
+  "grep_regex",
+  "grep_printer",
+  "grep_cli",
+  "ignore",
+  "grep",
+  "rg"
+ ],
+ "incremental": "1",
+ "mode": "dev",
+ "rss_kib": 454536,
+ "rustc": [
+  [
+   "embed-bitcode=no",
+   "debuginfo=2",
+   "metadata=ece7c1da4534055b",
+   "extra-filename=-bb7e3587f57603b3",
+   "incremental=$W/target-C/debug/incremental"
+  ]
+ ],
+ "sha": "3f53a30d56af053a1c22a78ddd06c74ebf43d2f0abe47ce60d9c9378c3cd4591",
+ "step": 40,
+ "sys": 1.98,
+ "text": 9617875,
+ "tree": "c52d78fde75911b3be630555f74e40201423cd3e9fb1b7f1877d8a24d94544b7",
+ "user": 11.68,
+ "wall": 4.111098
+}

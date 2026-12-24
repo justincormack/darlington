@@ -242,3 +242,39 @@ after the primary series. Relink the two distinct sources with 4- and
 52-byte build IDs as in Experiment 12. Check the address of
 GitignoreBuilder::build and retime alongside the originals. No
 selection by performance and no charge for these research repetitions.
+
+### Compilation results
+
+One developer build per state in the evolving cache, one independent
+clean release build per state. The totals include initial population.
+The nine additional clean builds are diagnostics only.
+
+| Arm | Dev wall s | Dev CPU s | Median dev change s | Clean wall s | Clean CPU s | Median clean change s |
+|---|---:|---:|---:|---:|---:|---:|
+| Upstream A | 45.34 | 119.16 | 0.510 | 388.22 | 2,586.90 | 7.605 |
+| Direct B | 45.13 | 117.71 | 0.511 | 387.87 | 2,586.01 | 7.612 |
+| Alternatives C | 45.20 | 117.43 | 0.507 | 387.96 | 2,585.34 | 7.614 |
+
+[315 builds](data/compile.csv) · [Summary](data/build-summary.csv) ·
+[Raw records](data/builds/) · [Repeats](data/repeat-builds.csv) ·
+[Sensitivity](data/build-sensitivity.csv)
+
+**Build cost followed the upstream change.** On A, the Rust 2024
+transition at 20 rebuilt ten units in 2.11 s. The lockfile update at
+29 rebuilt 26 in 4.31 s. No transition was free of rustc work. Even
+the README edits at 13 and 14 recompiled rg. Each developer stream
+spent about 5.5 s on 15 transitions that reproduced the preceding
+executable byte for byte. Each release stream produced 37 distinct
+executables. Fourteen transitions reproduced the previous release,
+at a combined clean cost of about 106 s per arm.
+
+**No detectable compilation saving.** The edited releases were
+identical across B and C in all 51 comparisons. All nine repeated
+clean builds also reproduced the original hash. The total C minus B
+clean difference of +0.09 s is smaller than a single paired repeat
+swing of 0.147 s. Applying the largest observed paired swing with
+one sign to every delivery gives a sensitivity range of −7.39 to
++7.57 s for that difference. This deliberately conservative scenario
+is not a confidence interval. The incremental series has no repeats.
+The references were kept outside the shipping build. The extra work
+of keeping them usable belongs in the maintenance ledger.

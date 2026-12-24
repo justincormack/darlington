@@ -1,0 +1,89 @@
+{
+ "after": {
+  "available": 30784372736,
+  "cpu": [
+   734130756,
+   844,
+   129413321,
+   7312841315,
+   125266665,
+   0,
+   5030379,
+   0
+  ],
+  "load": [
+   4.95654296875,
+   6.18408203125,
+   5.150390625
+  ],
+  "time": "2026-12-24T16:58:53.050826+00:00"
+ },
+ "arm": "C",
+ "before": {
+  "available": 31060918272,
+  "cpu": [
+   734129768,
+   844,
+   129413104,
+   7312835990,
+   125266662,
+   0,
+   5030332,
+   0
+  ],
+  "load": [
+   5.30126953125,
+   6.27197265625,
+   5.1728515625
+  ],
+  "time": "2026-12-24T16:58:48.957755+00:00"
+ },
+ "bytes": 52782800,
+ "command": [
+  "cargo",
+  "build",
+  "--bin",
+  "rg",
+  "--offline",
+  "--locked",
+  "-j8",
+  "-vv",
+  "--target-dir",
+  "$W/target-C"
+ ],
+ "crates": [
+  "regex_syntax",
+  "build_script_build",
+  "libc",
+  "memmap2",
+  "regex_automata",
+  "bstr",
+  "globset",
+  "grep_searcher",
+  "grep_regex",
+  "grep_printer",
+  "grep_cli",
+  "ignore",
+  "grep",
+  "rg"
+ ],
+ "incremental": "1",
+ "mode": "dev",
+ "rss_kib": 432576,
+ "rustc": [
+  [
+   "embed-bitcode=no",
+   "debuginfo=2",
+   "metadata=759d4c996556ef30",
+   "extra-filename=-c50a05adc44ba2ad",
+   "incremental=$W/target-C/debug/incremental"
+  ]
+ ],
+ "sha": "81da5a7fd55b4659da074b21cc2396ae0bae55f5f7b30d4d37d4cf2612737945",
+ "step": 42,
+ "sys": 1.93,
+ "text": 9621163,
+ "tree": "0afcddc23d1f684822e0c24d0477b2ad1a93ad27bcc87793af0386b37d47a785",
+ "user": 9.57,
+ "wall": 4.092797
+}
