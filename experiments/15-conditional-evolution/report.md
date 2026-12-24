@@ -184,3 +184,14 @@ source rewrite. B could revert a small edit using its history. Both
 chose a small repair. No build or performance credit goes to the
 invalid diagnostic. A single targeted example cannot distinguish
 rates of missed changes across applications.
+
+### Executable identity rule before timing
+
+The first repaired pair had different full hashes. Comparing ELF
+sections found the same code and data, with differences confined to
+the build ID and non-allocated string and symbol tables. Extend the
+identical-binary rule to pairs with the same allocated section names,
+flags, addresses, sizes, alignment and contents apart from the build
+ID. Keep full identities and raw speed observations. Use one of
+these equivalent deliveries for placement controls. This refinement
+was made during compilation, before any reserve timings.

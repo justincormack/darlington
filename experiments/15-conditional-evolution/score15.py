@@ -56,6 +56,12 @@ def costs(b):
 
 def main(out):
     b=compilation(out)
+    sections=load(D/'sections.json')
+    assert len(sections)==31
+    for i,r in enumerate(sections):
+        assert r['step']==i and all(r[a]==b[i,a,'release']['sha'] for a in 'BC')
+        assert (r['B']==r['C'])== (not r['changed'])
+        assert r['textB']==r['textC'] and r['loadedB']==r['loadedC']
     values=np.array([times(i,'timings','ABC',{a:b[i,a,'release']['sha'] for a in 'ABC'}) for i in range(31)])
     samples=np.random.default_rng(1517).integers(0,9,size=(5000,31,9))
     totals=[]
@@ -71,6 +77,7 @@ def main(out):
             x,y=['ABC'.index(a) for a in pair]
             difference=med[:,x]-med[:,y]
             same=np.array([b[i,pair[0],'release']['sha']==b[i,pair[1],'release']['sha'] for i in range(31)])
+            if pair=='BC':same=np.array([r['loadedB']==r['loadedC'] for r in sections])
             for i in range(31):
                 ratios=np.sort(bundle[i,:,y]/bundle[i,:,x])
                 details.append([name,pair,i,*np.round(med[i,[x,y]]*1000,5),*np.round(ratios[[1,4,7]],6)])
