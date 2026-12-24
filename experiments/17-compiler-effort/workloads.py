@@ -4,6 +4,7 @@ from build import binary,dest
 from functools import cache
 sys.path.insert(0,str(P.parent))
 import edge12,common12
+sys.path.pop(0)
 edge12.WORK=common12.WORK=W
 edge12.ENV=ENV
 BASIC=['cheap','release','thin']

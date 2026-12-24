@@ -13,6 +13,7 @@ NAMES=dict(rg='rg',unicode='unicode-table-generator',grid='activity-grid')
 P=E.parent/'12-profile-guided-improvement/patches'
 sys.path.insert(0,str(E.parent/'10-rust-compiler-optimisations'))
 import variants
+sys.path.pop(0)
 ENV=dict(os.environ,RUSTUP_TOOLCHAIN='1.99.1',LC_ALL='C',GIT_CEILING_DIRECTORIES=str(W))
 for k in ['RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','CARGO_TARGET_DIR','CARGO_INCREMENTAL','RUSTC_WRAPPER','RIPGREP_CONFIG_PATH','LLVM_PROFILE_FILE','RUSTC_WORKSPACE_WRAPPER']:
     ENV.pop(k,None)

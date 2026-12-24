@@ -197,3 +197,117 @@ three builds that do work and two alternative sources). With three
 repeats, small differences in price are weak evidence for ranking
 alternatives. The dominant build decision here was the compiler
 configuration.
+
+## 17.3 — Does extra compiler effort become less valuable?
+
+**Aim.** Measure the change in compiler benefit at each boundary.
+Also check whether each implementation meets the 105% runtime ceiling
+relative to original release on that application and revision.
+
+![Paired runtime relative to original release and build cost by profile](effort.svg)
+
+### Runtime at the initial revision
+
+Percent of original release, lower is better. O1 changes opt-level
+alone. Release uses O3. ThinLTO adds cross-crate optimisation to O3.
+The [full matrix](data/main-target.csv) includes both edits and the
+[case results](data/main-cells.csv) retain absolute medians.
+
+| Application | Source | O1 | Release | ThinLTO |
+|---|---|---:|---:|---:|
+| Grid | Original | 137.9 | 100.0 | 98.8 |
+| | Direct | 120.0 | 83.2 | 83.5 |
+| | Derived | 105.9 | 78.0 | 78.4 |
+| ripgrep | Original | 104.3 | 100.0 | 99.6 |
+| | Direct | 86.0 | 81.6 | 80.7 |
+| | Derived | 82.8 | 79.0 | 78.7 |
+| Unicode | Original | 117.8 | 100.0 | 99.0 |
+| | Direct | 117.5 | 100.8 | 96.8 |
+| | Derived | 107.4 | 93.8 | 93.6 |
+
+O1 already qualified on ripgrep. The direct source change bought
+18 percentage points of additional margin. Its clean O1 regex count
+took 69–70% of original release on both file copies. A no-match
+search took 104–105% (105.35% on the first copy). Deferring the
+ignore builder as well brought those two misses to 100–101%.
+
+The grid and Unicode missed at O1 even on D. The grid qualified at
+O1 after the second edit (104.5%). That aggregate hides a strided
+scan at 206% and distinct external updates at 53%. A per-case
+service guarantee would require a different search.
+
+### Marginal return
+
+The table gives the paired **interaction** for each change of
+compiler settings, with its resampling interval. Ratios below one
+favour the extra compiler effort on the improved source. The
+[effects](data/main-effects.csv) include the original and improved
+runtime ratios and the [breakdown](data/main-detail.csv) separates
+workload classes. Medians of ratios can differ from ratios of medians.
+
+| Application | Step | I relative to O | D relative to O |
+|---|---|---:|---:|
+| Grid | O1 → release | **0.955** [0.953, 0.964] | 1.015 [1.013, 1.027] |
+| | Release → ThinLTO | 1.017 [1.007, 1.022] | 1.016 [0.998, 1.025] |
+| ripgrep | O1 → release | 0.985 [0.983, 0.997] | 0.997 [0.990, 1.003] |
+| | Release → ThinLTO | 0.998 [0.985, 1.006] | 1.002 [0.994, 1.006] |
+| Unicode | O1 → release | 1.010 [0.976, 1.054] | 1.037 [0.954, 1.066] |
+| | Release → ThinLTO | **0.969** [0.950, 0.996] | 1.012 [0.988, 1.028] |
+
+* **Grid borrowing complemented release.** Raising O1 to release
+  saved 27.5% on O and 30.6% on I. On one of each job it saved an
+  average of 77 and 85 µs per stream respectively. External reports
+  explain much of this. The step saved 10% on O and 29% on I for the
+  distinct external case. Strided scans went the other way. The
+  aggregate interaction on I stayed below one after both edits
+  (0.941 and 0.921). Adding split traversal and the dense scan
+  changed that result. On clean D the step saved 26.3% or 62 µs.
+* **ripgrep had little interaction.** All four adjacent effects were
+  small at each of the three states. Release still saved 4.1% on O
+  and 4.6% on D in the initial state, about 0.90 and 0.85 ms per job.
+  The large source saving survived either compiler choice.
+* **Unicode was less clear.** For D, the O1 to release saving fell
+  from 27.5 to 20.8 ms. The proportional interval includes one.
+  After the caller edit it suggested less compiler benefit, then
+  became small after the inner edit. ThinLTO saved 1.6 ms on O
+  and 5.0 ms on I initially. This marginal example of complementarity
+  failed to clear the same threshold after either edit.
+
+Count the two adjacent steps for both improvements per application.
+The O1 to ThinLTO contrast reuses both steps and is excluded here.
+
+| State | Small | More favourable | Less favourable | Unclear |
+|---|---:|---:|---:|---:|
+| Initial | 8 | 2 | 0 | 2 |
+| Caller edit | 7 | 3 | 1 | 1 |
+| Further inner edit | 6 | 3 | 0 | 3 |
+
+These comparisons share controls and the edited states reuse much of
+the same code. The counts describe three selected applications.
+They also need interpretation. The caller edit made ThinLTO **11.2%
+slower** than release on the original grid. A smaller slowdown on I
+(4.1%) counts as more favourable. On D there was a 2.9% gain. This
+prompted a placement check before attributing the interaction to
+source or compiler behaviour.
+
+### Correctness and sampling
+
+[Checks](workloads.py) · [Suite results](data/tests.json) ·
+[Timing protocol](measure.py) · [Sibling ticks](data/main-sibling.csv)
+
+All 81 primary executables passed their checks. These include
+17 grid traces and model digests, exact search outputs, 18 additional
+search cases with variable JSON elapsed times removed, and identical
+generated Unicode tables on both official and synthetic inputs across
+implementations. Check the intended diagnostic changes separately.
+The [suite runner](suites.py) also ran clean and final sources on O,
+I and D in separate development builds. Each grid run passed four
+library tests. Each ripgrep run passed 1,165 tests with three ignored.
+The Unicode generator has no upstream test suite. The evidence is
+scoped to these inputs and checks.
+
+Raw paired rounds for [grid](data/main-grid-timing.json),
+[search](data/main-rg-timing.json) and [Unicode](data/main-unicode-timing.json)
+include execution order and binary hashes. CPU 12, the sibling of
+the measurement core, registered at most three active ticks per
+application across the nine measured rounds.

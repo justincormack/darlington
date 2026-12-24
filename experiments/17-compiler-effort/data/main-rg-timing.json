@@ -1,0 +1,8913 @@
+{
+ "observations": [
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24797516,
+    "D-release": 22923731,
+    "D-thin": 22723215,
+    "I-cheap": 24775215,
+    "I-release": 22931597,
+    "I-thin": 24950638,
+    "O-cheap": 32881661,
+    "O-release": 32316209,
+    "O-thin": 30306743
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "I-release",
+    "O-release",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14638135,
+    "D-release": 13997604,
+    "D-thin": 14461102,
+    "I-cheap": 15026111,
+    "I-release": 14254271,
+    "I-thin": 14473184,
+    "O-cheap": 22583423,
+    "O-release": 21536016,
+    "O-thin": 21456058
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "O-release",
+    "D-cheap",
+    "O-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 25103761,
+    "D-release": 23057621,
+    "D-thin": 23297632,
+    "I-cheap": 25973935,
+    "I-release": 23840832,
+    "I-thin": 23589781,
+    "O-cheap": 33394526,
+    "O-release": 31265271,
+    "O-thin": 31618612
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "O-release",
+    "I-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25437806,
+    "D-release": 23251605,
+    "D-thin": 22773758,
+    "I-cheap": 25746325,
+    "I-release": 23646726,
+    "I-thin": 23578651,
+    "O-cheap": 33264577,
+    "O-release": 31866980,
+    "O-thin": 31086502
+   },
+   "order": [
+    "O-release",
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12910974,
+    "D-release": 12466454,
+    "D-thin": 12342194,
+    "I-cheap": 13336970,
+    "I-release": 12904640,
+    "I-thin": 13266659,
+    "O-cheap": 15143016,
+    "O-release": 14583755,
+    "O-thin": 14591884
+   },
+   "order": [
+    "I-thin",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "O-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14450461,
+    "D-release": 13911128,
+    "D-thin": 13819878,
+    "I-cheap": 15140754,
+    "I-release": 14575140,
+    "I-thin": 14458595,
+    "O-cheap": 22379628,
+    "O-release": 21827240,
+    "O-thin": 21483368
+   },
+   "order": [
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14442355,
+    "D-release": 13847400,
+    "D-thin": 14350789,
+    "I-cheap": 14941976,
+    "I-release": 14357391,
+    "I-thin": 14131563,
+    "O-cheap": 22141451,
+    "O-release": 21751644,
+    "O-thin": 21768461
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14293544,
+    "D-release": 14119019,
+    "D-thin": 14249903,
+    "I-cheap": 15108165,
+    "I-release": 14389740,
+    "I-thin": 14414355,
+    "O-cheap": 22206719,
+    "O-release": 22199386,
+    "O-thin": 21548296
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12610919,
+    "D-release": 12099366,
+    "D-thin": 11929985,
+    "I-cheap": 13039902,
+    "I-release": 12566567,
+    "I-thin": 12297563,
+    "O-cheap": 13165430,
+    "O-release": 12500106,
+    "O-thin": 12334459
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "D-release",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12553632,
+    "D-release": 12018278,
+    "D-thin": 11766550,
+    "I-cheap": 13650757,
+    "I-release": 12362319,
+    "I-thin": 12440046,
+    "O-cheap": 12983307,
+    "O-release": 12761578,
+    "O-thin": 12265004
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "I-release",
+    "D-release",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12675257,
+    "D-release": 12382128,
+    "D-thin": 12132208,
+    "I-cheap": 13084491,
+    "I-release": 12537866,
+    "I-thin": 12964029,
+    "O-cheap": 15189685,
+    "O-release": 14430175,
+    "O-thin": 14589489
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "I-thin",
+    "O-cheap",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12690374,
+    "D-release": 12134782,
+    "D-thin": 11900572,
+    "I-cheap": 13171745,
+    "I-release": 12655530,
+    "I-thin": 12484799,
+    "O-cheap": 14877881,
+    "O-release": 14318329,
+    "O-thin": 14405347
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "I-cheap",
+    "I-thin",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "O-thin",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12633830,
+    "D-release": 12129944,
+    "D-thin": 12015421,
+    "I-cheap": 13836177,
+    "I-release": 12731933,
+    "I-thin": 12669228,
+    "O-cheap": 14913194,
+    "O-release": 14771093,
+    "O-thin": 14632938
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "O-release",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "O-cheap",
+    "I-thin",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14476387,
+    "D-release": 13924339,
+    "D-thin": 13949800,
+    "I-cheap": 15002970,
+    "I-release": 14387226,
+    "I-thin": 14420153,
+    "O-cheap": 22136079,
+    "O-release": 21552626,
+    "O-thin": 21368357
+   },
+   "order": [
+    "I-cheap",
+    "D-thin",
+    "D-release",
+    "I-release",
+    "O-cheap",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12426858,
+    "D-release": 11865495,
+    "D-thin": 12540791,
+    "I-cheap": 12987696,
+    "I-release": 12521916,
+    "I-thin": 12212436,
+    "O-cheap": 13150673,
+    "O-release": 12590804,
+    "O-thin": 12402947
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "I-thin",
+    "I-release",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12796271,
+    "D-release": 11931097,
+    "D-thin": 11986679,
+    "I-cheap": 12898169,
+    "I-release": 12558724,
+    "I-thin": 12468598,
+    "O-cheap": 13152887,
+    "O-release": 12441324,
+    "O-thin": 13004777
+   },
+   "order": [
+    "O-thin",
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "O-release",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24754397,
+    "D-release": 22705042,
+    "D-thin": 22649856,
+    "I-cheap": 25450172,
+    "I-release": 23364045,
+    "I-thin": 23064280,
+    "O-cheap": 33450880,
+    "O-release": 30975356,
+    "O-thin": 30665087
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "D-release",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24867547,
+    "D-release": 22875592,
+    "D-thin": 22665148,
+    "I-cheap": 25467672,
+    "I-release": 23493957,
+    "I-thin": 23356640,
+    "O-cheap": 33028933,
+    "O-release": 31146632,
+    "O-thin": 30759259
+   },
+   "order": [
+    "O-release",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25012073,
+    "D-release": 23539697,
+    "D-thin": 23553366,
+    "I-cheap": 25540055,
+    "I-release": 23374284,
+    "I-thin": 23346494,
+    "O-cheap": 33169341,
+    "O-release": 31317117,
+    "O-thin": 31028274
+   },
+   "order": [
+    "D-release",
+    "D-thin",
+    "O-release",
+    "I-cheap",
+    "I-release",
+    "D-cheap",
+    "O-cheap",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14490487,
+    "D-release": 13762444,
+    "D-thin": 13726788,
+    "I-cheap": 15469248,
+    "I-release": 14599785,
+    "I-thin": 14223020,
+    "O-cheap": 22329999,
+    "O-release": 21947755,
+    "O-thin": 21765606
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "I-release",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12538467,
+    "D-release": 12099478,
+    "D-thin": 11910971,
+    "I-cheap": 13033556,
+    "I-release": 12492603,
+    "I-thin": 13247190,
+    "O-cheap": 14823608,
+    "O-release": 14550056,
+    "O-thin": 14268978
+   },
+   "order": [
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "I-cheap",
+    "I-release",
+    "D-cheap",
+    "O-cheap",
+    "D-release",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12289067,
+    "D-release": 11643237,
+    "D-thin": 11859462,
+    "I-cheap": 12889872,
+    "I-release": 12456887,
+    "I-thin": 12522879,
+    "O-cheap": 12595222,
+    "O-release": 12840070,
+    "O-thin": 12436379
+   },
+   "order": [
+    "O-release",
+    "I-thin",
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12962358,
+    "D-release": 12051006,
+    "D-thin": 11681786,
+    "I-cheap": 12960924,
+    "I-release": 12275499,
+    "I-thin": 12388090,
+    "O-cheap": 12758543,
+    "O-release": 12374785,
+    "O-thin": 12298245
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "I-thin",
+    "I-release",
+    "O-cheap",
+    "O-release",
+    "D-thin",
+    "I-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12478557,
+    "D-release": 11904749,
+    "D-thin": 12260153,
+    "I-cheap": 12913144,
+    "I-release": 12664608,
+    "I-thin": 12168455,
+    "O-cheap": 14819533,
+    "O-release": 15052423,
+    "O-thin": 14122334
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "I-release",
+    "D-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "O-cheap",
+    "I-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24820258,
+    "D-release": 22863834,
+    "D-thin": 22603845,
+    "I-cheap": 25141341,
+    "I-release": 23495396,
+    "I-thin": 23935597,
+    "O-cheap": 32789072,
+    "O-release": 30766104,
+    "O-thin": 30502835
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "I-thin",
+    "I-cheap",
+    "O-cheap",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 13338352,
+    "D-release": 12141685,
+    "D-thin": 11916187,
+    "I-cheap": 13280001,
+    "I-release": 12907047,
+    "I-thin": 12711126,
+    "O-cheap": 15201097,
+    "O-release": 14957904,
+    "O-thin": 14459239
+   },
+   "order": [
+    "O-release",
+    "O-thin",
+    "D-release",
+    "D-thin",
+    "I-release",
+    "D-cheap",
+    "I-cheap",
+    "O-cheap",
+    "I-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14314092,
+    "D-release": 13856726,
+    "D-thin": 13709497,
+    "I-cheap": 15081013,
+    "I-release": 14359712,
+    "I-thin": 14235546,
+    "O-cheap": 22423572,
+    "O-release": 21491691,
+    "O-thin": 21374164
+   },
+   "order": [
+    "I-release",
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "D-cheap",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12780360,
+    "D-release": 12064050,
+    "D-thin": 12110348,
+    "I-cheap": 13102316,
+    "I-release": 12708869,
+    "I-thin": 12290861,
+    "O-cheap": 14694823,
+    "O-release": 14446855,
+    "O-thin": 14831375
+   },
+   "order": [
+    "O-thin",
+    "D-cheap",
+    "D-thin",
+    "O-cheap",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "O-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24945652,
+    "D-release": 22906032,
+    "D-thin": 22761212,
+    "I-cheap": 25614796,
+    "I-release": 24802365,
+    "I-thin": 23253603,
+    "O-cheap": 32968782,
+    "O-release": 30987790,
+    "O-thin": 31261464
+   },
+   "order": [
+    "O-release",
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "O-cheap",
+    "O-thin",
+    "I-thin",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25372977,
+    "D-release": 23053340,
+    "D-thin": 23367072,
+    "I-cheap": 25658363,
+    "I-release": 23403168,
+    "I-thin": 23545698,
+    "O-cheap": 33347513,
+    "O-release": 31131494,
+    "O-thin": 31222982
+   },
+   "order": [
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "O-thin",
+    "O-cheap",
+    "O-release",
+    "D-release",
+    "I-release",
+    "I-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14428111,
+    "D-release": 13856828,
+    "D-thin": 13982380,
+    "I-cheap": 15597758,
+    "I-release": 14295065,
+    "I-thin": 14280367,
+    "O-cheap": 22353911,
+    "O-release": 21638916,
+    "O-thin": 21415771
+   },
+   "order": [
+    "I-cheap",
+    "O-cheap",
+    "D-release",
+    "O-release",
+    "O-thin",
+    "D-thin",
+    "I-release",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12816598,
+    "D-release": 12156944,
+    "D-thin": 12011582,
+    "I-cheap": 13569577,
+    "I-release": 12604068,
+    "I-thin": 12349137,
+    "O-cheap": 13060127,
+    "O-release": 12393530,
+    "O-thin": 12397347
+   },
+   "order": [
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "I-release",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14513409,
+    "D-release": 14114320,
+    "D-thin": 14060453,
+    "I-cheap": 15162612,
+    "I-release": 14473554,
+    "I-thin": 14438418,
+    "O-cheap": 22346280,
+    "O-release": 21637883,
+    "O-thin": 21590487
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "O-cheap",
+    "I-release",
+    "D-release",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12469730,
+    "D-release": 12067245,
+    "D-thin": 12013780,
+    "I-cheap": 12869658,
+    "I-release": 12333938,
+    "I-thin": 13003886,
+    "O-cheap": 13058065,
+    "O-release": 12387850,
+    "O-thin": 12756186
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "O-release",
+    "O-cheap",
+    "D-cheap",
+    "I-release",
+    "D-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12634424,
+    "D-release": 12110337,
+    "D-thin": 11874674,
+    "I-cheap": 13180121,
+    "I-release": 12581868,
+    "I-thin": 12419514,
+    "O-cheap": 15102763,
+    "O-release": 14581555,
+    "O-thin": 14523307
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "O-cheap",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "I-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24693696,
+    "D-release": 23202427,
+    "D-thin": 22750083,
+    "I-cheap": 25567037,
+    "I-release": 24054496,
+    "I-thin": 23177991,
+    "O-cheap": 33388278,
+    "O-release": 32180189,
+    "O-thin": 31057808
+   },
+   "order": [
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "D-cheap",
+    "O-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14872539,
+    "D-release": 13905735,
+    "D-thin": 13822101,
+    "I-cheap": 15004363,
+    "I-release": 14282523,
+    "I-thin": 14147494,
+    "O-cheap": 22219677,
+    "O-release": 21673899,
+    "O-thin": 21455939
+   },
+   "order": [
+    "D-cheap",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "D-thin",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24893335,
+    "D-release": 22987882,
+    "D-thin": 23329690,
+    "I-cheap": 25587516,
+    "I-release": 23374735,
+    "I-thin": 23183751,
+    "O-cheap": 32968553,
+    "O-release": 30974625,
+    "O-thin": 30812989
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "D-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "I-release",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14319471,
+    "D-release": 14033002,
+    "D-thin": 14163363,
+    "I-cheap": 15163165,
+    "I-release": 14350138,
+    "I-thin": 14234201,
+    "O-cheap": 22438400,
+    "O-release": 21700379,
+    "O-thin": 22131871
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12721733,
+    "D-release": 12643537,
+    "D-thin": 12083819,
+    "I-cheap": 13035662,
+    "I-release": 12724570,
+    "I-thin": 12408999,
+    "O-cheap": 13188526,
+    "O-release": 12706625,
+    "O-thin": 12303623
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24750331,
+    "D-release": 22796550,
+    "D-thin": 22843383,
+    "I-cheap": 25772327,
+    "I-release": 23862275,
+    "I-thin": 23344407,
+    "O-cheap": 33247154,
+    "O-release": 31027606,
+    "O-thin": 30814409
+   },
+   "order": [
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12348343,
+    "D-release": 12025031,
+    "D-thin": 12107172,
+    "I-cheap": 12868996,
+    "I-release": 12545277,
+    "I-thin": 12630807,
+    "O-cheap": 13117325,
+    "O-release": 12352705,
+    "O-thin": 12367663
+   },
+   "order": [
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "O-cheap",
+    "O-thin",
+    "O-release",
+    "I-release",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 13223350,
+    "D-release": 12575396,
+    "D-thin": 12863787,
+    "I-cheap": 13253714,
+    "I-release": 12949836,
+    "I-thin": 12567470,
+    "O-cheap": 15971373,
+    "O-release": 14825173,
+    "O-thin": 14432390
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "O-release",
+    "O-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12555837,
+    "D-release": 11926276,
+    "D-thin": 12183783,
+    "I-cheap": 13399141,
+    "I-release": 12504014,
+    "I-thin": 12645014,
+    "O-cheap": 13147691,
+    "O-release": 12384814,
+    "O-thin": 12462146
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12601023,
+    "D-release": 12308023,
+    "D-thin": 12756849,
+    "I-cheap": 13313356,
+    "I-release": 12172162,
+    "I-thin": 12252821,
+    "O-cheap": 14860064,
+    "O-release": 14448696,
+    "O-thin": 14570924
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "D-cheap",
+    "I-thin",
+    "O-cheap",
+    "I-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14403723,
+    "D-release": 13676335,
+    "D-thin": 13530375,
+    "I-cheap": 14923903,
+    "I-release": 14730018,
+    "I-thin": 14233152,
+    "O-cheap": 22659524,
+    "O-release": 21169170,
+    "O-thin": 21786548
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "I-cheap",
+    "D-thin",
+    "O-release",
+    "D-release",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12227143,
+    "D-release": 11587080,
+    "D-thin": 11648543,
+    "I-cheap": 12495278,
+    "I-release": 12321918,
+    "I-thin": 12457178,
+    "O-cheap": 13288119,
+    "O-release": 12019761,
+    "O-thin": 11978766
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "O-thin",
+    "I-cheap",
+    "D-thin",
+    "O-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 13057895,
+    "D-release": 12211955,
+    "D-thin": 11783025,
+    "I-cheap": 12995707,
+    "I-release": 12665881,
+    "I-thin": 12483926,
+    "O-cheap": 15138711,
+    "O-release": 14195482,
+    "O-thin": 14158562
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "I-release",
+    "O-release",
+    "D-thin",
+    "I-thin",
+    "I-cheap",
+    "O-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 13267372,
+    "D-release": 12317660,
+    "D-thin": 12119255,
+    "I-cheap": 12975504,
+    "I-release": 12583861,
+    "I-thin": 12404557,
+    "O-cheap": 15102364,
+    "O-release": 14772626,
+    "O-thin": 14444228
+   },
+   "order": [
+    "D-cheap",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "O-cheap",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12529320,
+    "D-release": 12178784,
+    "D-thin": 12112570,
+    "I-cheap": 13117173,
+    "I-release": 12718690,
+    "I-thin": 12537616,
+    "O-cheap": 15069300,
+    "O-release": 14656953,
+    "O-thin": 14466201
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "D-release",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14291669,
+    "D-release": 13772402,
+    "D-thin": 13735535,
+    "I-cheap": 14965422,
+    "I-release": 14140388,
+    "I-thin": 14206542,
+    "O-cheap": 22294734,
+    "O-release": 21449644,
+    "O-thin": 21586626
+   },
+   "order": [
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "O-cheap",
+    "D-thin",
+    "O-release",
+    "D-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12324050,
+    "D-release": 11950333,
+    "D-thin": 11792609,
+    "I-cheap": 13096977,
+    "I-release": 12304775,
+    "I-thin": 12147296,
+    "O-cheap": 12799228,
+    "O-release": 12173845,
+    "O-thin": 12342576
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "I-cheap",
+    "D-release",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12762530,
+    "D-release": 12427843,
+    "D-thin": 12630688,
+    "I-cheap": 13410405,
+    "I-release": 12645655,
+    "I-thin": 12504792,
+    "O-cheap": 14960683,
+    "O-release": 14459800,
+    "O-thin": 14404023
+   },
+   "order": [
+    "D-thin",
+    "I-cheap",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24957074,
+    "D-release": 22928604,
+    "D-thin": 22677780,
+    "I-cheap": 25776802,
+    "I-release": 23345563,
+    "I-thin": 23268557,
+    "O-cheap": 34290152,
+    "O-release": 30997046,
+    "O-thin": 31078620
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25038472,
+    "D-release": 23071137,
+    "D-thin": 22855286,
+    "I-cheap": 26532696,
+    "I-release": 23694927,
+    "I-thin": 23478677,
+    "O-cheap": 32964595,
+    "O-release": 31129180,
+    "O-thin": 30908327
+   },
+   "order": [
+    "I-cheap",
+    "I-release",
+    "O-release",
+    "D-release",
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 25141864,
+    "D-release": 22920318,
+    "D-thin": 22699662,
+    "I-cheap": 25301158,
+    "I-release": 24034549,
+    "I-thin": 23179436,
+    "O-cheap": 32766879,
+    "O-release": 31073527,
+    "O-thin": 30792089
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "D-thin",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "I-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24884079,
+    "D-release": 22950665,
+    "D-thin": 22745023,
+    "I-cheap": 25448737,
+    "I-release": 24029733,
+    "I-thin": 23296650,
+    "O-cheap": 33207284,
+    "O-release": 31236608,
+    "O-thin": 30882619
+   },
+   "order": [
+    "I-release",
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14632177,
+    "D-release": 13800495,
+    "D-thin": 13847280,
+    "I-cheap": 15137550,
+    "I-release": 14382264,
+    "I-thin": 14292110,
+    "O-cheap": 22605398,
+    "O-release": 21649906,
+    "O-thin": 21582568
+   },
+   "order": [
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "D-cheap",
+    "O-release",
+    "O-cheap",
+    "O-thin",
+    "D-release",
+    "D-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14397334,
+    "D-release": 14389870,
+    "D-thin": 14056386,
+    "I-cheap": 14979777,
+    "I-release": 14610618,
+    "I-thin": 14152861,
+    "O-cheap": 22363202,
+    "O-release": 21716238,
+    "O-thin": 21484249
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "D-thin",
+    "I-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "O-thin",
+    "O-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14374232,
+    "D-release": 13918372,
+    "D-thin": 13817612,
+    "I-cheap": 15123303,
+    "I-release": 14424535,
+    "I-thin": 14143487,
+    "O-cheap": 22274254,
+    "O-release": 21840748,
+    "O-thin": 21510920
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12501980,
+    "D-release": 11922608,
+    "D-thin": 12528696,
+    "I-cheap": 13400136,
+    "I-release": 12581527,
+    "I-thin": 12281103,
+    "O-cheap": 12894944,
+    "O-release": 12395294,
+    "O-thin": 12559637
+   },
+   "order": [
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "O-release",
+    "I-release",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12584923,
+    "D-release": 12169707,
+    "D-thin": 12077577,
+    "I-cheap": 13251482,
+    "I-release": 12638759,
+    "I-thin": 12656495,
+    "O-cheap": 14937929,
+    "O-release": 14592595,
+    "O-thin": 14307709
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "I-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14403966,
+    "D-release": 14085868,
+    "D-thin": 13938999,
+    "I-cheap": 14916983,
+    "I-release": 14478681,
+    "I-thin": 14423883,
+    "O-cheap": 22341272,
+    "O-release": 21708514,
+    "O-thin": 21519707
+   },
+   "order": [
+    "D-cheap",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "I-thin",
+    "D-thin",
+    "D-release",
+    "O-thin",
+    "O-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12915870,
+    "D-release": 12069312,
+    "D-thin": 12200605,
+    "I-cheap": 13887134,
+    "I-release": 12472245,
+    "I-thin": 12606082,
+    "O-cheap": 15001208,
+    "O-release": 14213482,
+    "O-thin": 14337895
+   },
+   "order": [
+    "I-cheap",
+    "D-cheap",
+    "D-thin",
+    "O-cheap",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12315145,
+    "D-release": 11806408,
+    "D-thin": 11912050,
+    "I-cheap": 13544302,
+    "I-release": 12274768,
+    "I-thin": 12252530,
+    "O-cheap": 12840433,
+    "O-release": 12840975,
+    "O-thin": 12256227
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-thin",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12341515,
+    "D-release": 12020082,
+    "D-thin": 11893568,
+    "I-cheap": 13062414,
+    "I-release": 12359948,
+    "I-thin": 12277957,
+    "O-cheap": 14905298,
+    "O-release": 14347062,
+    "O-thin": 14235386
+   },
+   "order": [
+    "I-release",
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24511900,
+    "D-release": 22770102,
+    "D-thin": 22481360,
+    "I-cheap": 25114104,
+    "I-release": 23222195,
+    "I-thin": 22836260,
+    "O-cheap": 33202272,
+    "O-release": 30821366,
+    "O-thin": 30754262
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-release",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12442260,
+    "D-release": 11961442,
+    "D-thin": 12050397,
+    "I-cheap": 13023952,
+    "I-release": 12366821,
+    "I-thin": 12321976,
+    "O-cheap": 13069495,
+    "O-release": 12604158,
+    "O-thin": 12254744
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "O-thin",
+    "D-release",
+    "O-release",
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24905458,
+    "D-release": 23034650,
+    "D-thin": 22787053,
+    "I-cheap": 25364501,
+    "I-release": 23702441,
+    "I-thin": 23499888,
+    "O-cheap": 32868226,
+    "O-release": 31649259,
+    "O-thin": 30929735
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "O-thin",
+    "O-cheap",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12538367,
+    "D-release": 12073179,
+    "D-thin": 11929865,
+    "I-cheap": 12742071,
+    "I-release": 12308143,
+    "I-thin": 12363265,
+    "O-cheap": 13577743,
+    "O-release": 12517468,
+    "O-thin": 12489493
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "O-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14659358,
+    "D-release": 14328236,
+    "D-thin": 13789074,
+    "I-cheap": 15207698,
+    "I-release": 14484992,
+    "I-thin": 14271934,
+    "O-cheap": 22363232,
+    "O-release": 22346651,
+    "O-thin": 21525023
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "D-cheap",
+    "D-thin",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12354727,
+    "D-release": 12029439,
+    "D-thin": 11791280,
+    "I-cheap": 13076469,
+    "I-release": 12428805,
+    "I-thin": 12368534,
+    "O-cheap": 12943454,
+    "O-release": 12651726,
+    "O-thin": 12502950
+   },
+   "order": [
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "D-cheap",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12387700,
+    "D-release": 11817074,
+    "D-thin": 11787933,
+    "I-cheap": 13131511,
+    "I-release": 12457338,
+    "I-thin": 12527528,
+    "O-cheap": 12937563,
+    "O-release": 12317410,
+    "O-thin": 12369666
+   },
+   "order": [
+    "O-release",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "I-cheap",
+    "O-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12635797,
+    "D-release": 12348375,
+    "D-thin": 12155711,
+    "I-cheap": 13239096,
+    "I-release": 12920662,
+    "I-thin": 12626229,
+    "O-cheap": 15147267,
+    "O-release": 14673031,
+    "O-thin": 14478795
+   },
+   "order": [
+    "O-release",
+    "O-thin",
+    "D-cheap",
+    "D-release",
+    "O-cheap",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "I-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24898726,
+    "D-release": 22943451,
+    "D-thin": 22822068,
+    "I-cheap": 25713008,
+    "I-release": 23537907,
+    "I-thin": 23165972,
+    "O-cheap": 33034703,
+    "O-release": 31131995,
+    "O-thin": 31027697
+   },
+   "order": [
+    "D-thin",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "I-release",
+    "D-cheap",
+    "O-cheap",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12829470,
+    "D-release": 11977322,
+    "D-thin": 12743103,
+    "I-cheap": 13264676,
+    "I-release": 12494737,
+    "I-thin": 12632811,
+    "O-cheap": 15231643,
+    "O-release": 14713978,
+    "O-thin": 14301217
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-cheap",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12422914,
+    "D-release": 12144671,
+    "D-thin": 12046400,
+    "I-cheap": 13149413,
+    "I-release": 12681541,
+    "I-thin": 12683194,
+    "O-cheap": 15206854,
+    "O-release": 14600048,
+    "O-thin": 14420747
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "D-cheap",
+    "O-release",
+    "D-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12613956,
+    "D-release": 12259493,
+    "D-thin": 12884502,
+    "I-cheap": 13124628,
+    "I-release": 12623324,
+    "I-thin": 12441194,
+    "O-cheap": 15009694,
+    "O-release": 14871959,
+    "O-thin": 14632177
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "D-release",
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24859124,
+    "D-release": 23091651,
+    "D-thin": 22857593,
+    "I-cheap": 25661943,
+    "I-release": 23415331,
+    "I-thin": 23676533,
+    "O-cheap": 33112901,
+    "O-release": 31052863,
+    "O-thin": 31073207
+   },
+   "order": [
+    "I-thin",
+    "O-cheap",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "D-thin",
+    "O-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24882265,
+    "D-release": 22882096,
+    "D-thin": 22640653,
+    "I-cheap": 25403507,
+    "I-release": 23477236,
+    "I-thin": 23099097,
+    "O-cheap": 33234612,
+    "O-release": 31137970,
+    "O-thin": 30995447
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "O-release",
+    "D-release",
+    "D-cheap",
+    "I-release",
+    "I-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14328949,
+    "D-release": 13879409,
+    "D-thin": 13809191,
+    "I-cheap": 14988011,
+    "I-release": 14284136,
+    "I-thin": 14381726,
+    "O-cheap": 22401292,
+    "O-release": 21676225,
+    "O-thin": 21532677
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "O-thin",
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "I-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24932338,
+    "D-release": 22960182,
+    "D-thin": 23090181,
+    "I-cheap": 25484025,
+    "I-release": 23824796,
+    "I-thin": 23061868,
+    "O-cheap": 32874177,
+    "O-release": 32420865,
+    "O-thin": 30882428
+   },
+   "order": [
+    "D-thin",
+    "I-release",
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14508946,
+    "D-release": 13911118,
+    "D-thin": 14023085,
+    "I-cheap": 15138992,
+    "I-release": 14417672,
+    "I-thin": 14282649,
+    "O-cheap": 22330861,
+    "O-release": 21602028,
+    "O-thin": 21898454
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "I-thin",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12569004,
+    "D-release": 11932498,
+    "D-thin": 12086414,
+    "I-cheap": 12983949,
+    "I-release": 12517678,
+    "I-thin": 12551311,
+    "O-cheap": 12943093,
+    "O-release": 13054528,
+    "O-thin": 12446868
+   },
+   "order": [
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "O-cheap",
+    "I-release",
+    "D-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14921040,
+    "D-release": 14333647,
+    "D-thin": 13789664,
+    "I-cheap": 15154490,
+    "I-release": 14473393,
+    "I-thin": 14292662,
+    "O-cheap": 22041257,
+    "O-release": 21425653,
+    "O-thin": 21471738
+   },
+   "order": [
+    "D-release",
+    "D-cheap",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "O-release",
+    "O-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12590984,
+    "D-release": 12140143,
+    "D-thin": 12200454,
+    "I-cheap": 13185380,
+    "I-release": 12734869,
+    "I-thin": 12417274,
+    "O-cheap": 15111379,
+    "O-release": 14551246,
+    "O-thin": 14389280
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-release",
+    "I-thin",
+    "O-thin",
+    "D-release",
+    "D-cheap",
+    "O-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14312598,
+    "D-release": 13784785,
+    "D-thin": 14066134,
+    "I-cheap": 15190283,
+    "I-release": 14884753,
+    "I-thin": 14172320,
+    "O-cheap": 22632177,
+    "O-release": 21713494,
+    "O-thin": 21426783
+   },
+   "order": [
+    "I-release",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "D-thin",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12722708,
+    "D-release": 12114957,
+    "D-thin": 11937689,
+    "I-cheap": 13068284,
+    "I-release": 12488054,
+    "I-thin": 12446968,
+    "O-cheap": 13697975,
+    "O-release": 12435798,
+    "O-thin": 12558414
+   },
+   "order": [
+    "O-cheap",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12533728,
+    "D-release": 12149740,
+    "D-thin": 12045578,
+    "I-cheap": 12891117,
+    "I-release": 12602626,
+    "I-thin": 12546792,
+    "O-cheap": 13200308,
+    "O-release": 12367490,
+    "O-thin": 12269933
+   },
+   "order": [
+    "O-release",
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "O-thin",
+    "D-thin",
+    "I-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14575864,
+    "D-release": 13945181,
+    "D-thin": 13802528,
+    "I-cheap": 15108614,
+    "I-release": 14339388,
+    "I-thin": 14392746,
+    "O-cheap": 22172781,
+    "O-release": 21604120,
+    "O-thin": 21505811
+   },
+   "order": [
+    "O-release",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14934724,
+    "D-release": 13871321,
+    "D-thin": 13898966,
+    "I-cheap": 15311359,
+    "I-release": 14269890,
+    "I-thin": 14504492,
+    "O-cheap": 22378760,
+    "O-release": 21551655,
+    "O-thin": 21475505
+   },
+   "order": [
+    "D-cheap",
+    "I-cheap",
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12619556,
+    "D-release": 12262548,
+    "D-thin": 12139722,
+    "I-cheap": 13097585,
+    "I-release": 12646257,
+    "I-thin": 12554928,
+    "O-cheap": 15146385,
+    "O-release": 14520371,
+    "O-thin": 14415408
+   },
+   "order": [
+    "I-thin",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "D-thin",
+    "D-release",
+    "O-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12293166,
+    "D-release": 12083529,
+    "D-thin": 12014762,
+    "I-cheap": 12809194,
+    "I-release": 12512239,
+    "I-thin": 12498705,
+    "O-cheap": 12884796,
+    "O-release": 12235108,
+    "O-thin": 12185006
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "O-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24973004,
+    "D-release": 22848947,
+    "D-thin": 22959309,
+    "I-cheap": 25330110,
+    "I-release": 23631900,
+    "I-thin": 23153649,
+    "O-cheap": 32724675,
+    "O-release": 30921710,
+    "O-thin": 30712434
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "D-cheap",
+    "O-release",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "O-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25204478,
+    "D-release": 23019221,
+    "D-thin": 22710051,
+    "I-cheap": 25649070,
+    "I-release": 23455074,
+    "I-thin": 23804629,
+    "O-cheap": 33091219,
+    "O-release": 30979696,
+    "O-thin": 30808652
+   },
+   "order": [
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12414910,
+    "D-release": 11895391,
+    "D-thin": 12019701,
+    "I-cheap": 13112926,
+    "I-release": 12232864,
+    "I-thin": 12258450,
+    "O-cheap": 13198033,
+    "O-release": 12483315,
+    "O-thin": 12922536
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "I-thin",
+    "O-release",
+    "I-release",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14472352,
+    "D-release": 13888256,
+    "D-thin": 13732148,
+    "I-cheap": 14989467,
+    "I-release": 14373000,
+    "I-thin": 14288504,
+    "O-cheap": 22212033,
+    "O-release": 21549270,
+    "O-thin": 21392280
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "O-release",
+    "I-thin",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25059932,
+    "D-release": 23110429,
+    "D-thin": 22844159,
+    "I-cheap": 25557872,
+    "I-release": 23709413,
+    "I-thin": 23380948,
+    "O-cheap": 32830847,
+    "O-release": 30969709,
+    "O-thin": 31379385
+   },
+   "order": [
+    "O-thin",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 25119253,
+    "D-release": 22817489,
+    "D-thin": 22606929,
+    "I-cheap": 25268328,
+    "I-release": 23958402,
+    "I-thin": 23185816,
+    "O-cheap": 32782221,
+    "O-release": 31057712,
+    "O-thin": 30584298
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "D-thin",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24910669,
+    "D-release": 22944253,
+    "D-thin": 22696937,
+    "I-cheap": 25496416,
+    "I-release": 23658439,
+    "I-thin": 23069503,
+    "O-cheap": 32817045,
+    "O-release": 30720681,
+    "O-thin": 30713706
+   },
+   "order": [
+    "I-thin",
+    "D-cheap",
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 25271163,
+    "D-release": 22809033,
+    "D-thin": 23267579,
+    "I-cheap": 25339176,
+    "I-release": 23520595,
+    "I-thin": 23006838,
+    "O-cheap": 32677629,
+    "O-release": 32407080,
+    "O-thin": 30663773
+   },
+   "order": [
+    "D-thin",
+    "D-cheap",
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "D-release",
+    "O-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14410399,
+    "D-release": 13972150,
+    "D-thin": 13959658,
+    "I-cheap": 14938552,
+    "I-release": 14387855,
+    "I-thin": 14276832,
+    "O-cheap": 22230377,
+    "O-release": 21431184,
+    "O-thin": 21406107
+   },
+   "order": [
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "D-release",
+    "I-thin",
+    "O-thin",
+    "I-release",
+    "O-cheap",
+    "O-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25546120,
+    "D-release": 23240439,
+    "D-thin": 22861000,
+    "I-cheap": 26024632,
+    "I-release": 23743947,
+    "I-thin": 23343289,
+    "O-cheap": 33074871,
+    "O-release": 30949490,
+    "O-thin": 31432130
+   },
+   "order": [
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12550449,
+    "D-release": 11969608,
+    "D-thin": 12320516,
+    "I-cheap": 12945157,
+    "I-release": 12557973,
+    "I-thin": 12967889,
+    "O-cheap": 13070588,
+    "O-release": 12465293,
+    "O-thin": 12090993
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "O-cheap",
+    "I-release",
+    "O-release",
+    "O-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14543654,
+    "D-release": 14131634,
+    "D-thin": 13916077,
+    "I-cheap": 15049277,
+    "I-release": 14770352,
+    "I-thin": 14297982,
+    "O-cheap": 22465789,
+    "O-release": 21605464,
+    "O-thin": 21929522
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12427333,
+    "D-release": 12337167,
+    "D-thin": 12191878,
+    "I-cheap": 13143112,
+    "I-release": 12681060,
+    "I-thin": 12695918,
+    "O-cheap": 14910841,
+    "O-release": 14474956,
+    "O-thin": 14348214
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "I-cheap",
+    "O-release",
+    "I-release",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12340422,
+    "D-release": 11920648,
+    "D-thin": 11809374,
+    "I-cheap": 12868436,
+    "I-release": 12387278,
+    "I-thin": 12225420,
+    "O-cheap": 12836988,
+    "O-release": 12412886,
+    "O-thin": 12292473
+   },
+   "order": [
+    "I-release",
+    "O-cheap",
+    "O-release",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "D-thin",
+    "O-thin",
+    "I-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12661263,
+    "D-release": 12532797,
+    "D-thin": 12139552,
+    "I-cheap": 13218349,
+    "I-release": 12638001,
+    "I-thin": 12438152,
+    "O-cheap": 15746763,
+    "O-release": 14439512,
+    "O-thin": 14468575
+   },
+   "order": [
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "I-release",
+    "O-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14537523,
+    "D-release": 13900619,
+    "D-thin": 14157022,
+    "I-cheap": 14933232,
+    "I-release": 14274268,
+    "I-thin": 14365046,
+    "O-cheap": 22223131,
+    "O-release": 21630802,
+    "O-thin": 21903263
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "I-release",
+    "I-cheap",
+    "D-release",
+    "O-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12488115,
+    "D-release": 12246739,
+    "D-thin": 12020413,
+    "I-cheap": 13183908,
+    "I-release": 13337641,
+    "I-thin": 12495568,
+    "O-cheap": 15030542,
+    "O-release": 14803614,
+    "O-thin": 14369984
+   },
+   "order": [
+    "I-release",
+    "O-release",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "I-cheap",
+    "O-cheap",
+    "D-cheap",
+    "O-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12699342,
+    "D-release": 12173183,
+    "D-thin": 12201195,
+    "I-cheap": 13382052,
+    "I-release": 12441348,
+    "I-thin": 12472295,
+    "O-cheap": 14964851,
+    "O-release": 14843367,
+    "O-thin": 14938602
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "D-thin",
+    "I-thin",
+    "D-cheap",
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "I-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12588229,
+    "D-release": 11855217,
+    "D-thin": 11861760,
+    "I-cheap": 13082581,
+    "I-release": 12530984,
+    "I-thin": 12446998,
+    "O-cheap": 12964854,
+    "O-release": 12278078,
+    "O-thin": 12221644
+   },
+   "order": [
+    "I-release",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 13179520,
+    "D-release": 11997680,
+    "D-thin": 12347586,
+    "I-cheap": 12858207,
+    "I-release": 12453019,
+    "I-thin": 12448631,
+    "O-cheap": 12901798,
+    "O-release": 12640094,
+    "O-thin": 12566289
+   },
+   "order": [
+    "D-cheap",
+    "D-thin",
+    "O-release",
+    "O-cheap",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12283918,
+    "D-release": 12327779,
+    "D-thin": 11651502,
+    "I-cheap": 13047116,
+    "I-release": 12344901,
+    "I-thin": 12262849,
+    "O-cheap": 13247766,
+    "O-release": 12541022,
+    "O-thin": 12933425
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14347593,
+    "D-release": 13963715,
+    "D-thin": 13996376,
+    "I-cheap": 15342116,
+    "I-release": 14376837,
+    "I-thin": 14326053,
+    "O-cheap": 22862162,
+    "O-release": 21662048,
+    "O-thin": 21520128
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "D-thin",
+    "I-thin",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "O-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24991658,
+    "D-release": 22933912,
+    "D-thin": 22809705,
+    "I-cheap": 25683884,
+    "I-release": 23665493,
+    "I-thin": 23128022,
+    "O-cheap": 32909907,
+    "O-release": 31261157,
+    "O-thin": 30728124
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "O-release",
+    "I-thin",
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "D-thin",
+    "O-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12657757,
+    "D-release": 12223416,
+    "D-thin": 12209481,
+    "I-cheap": 13048719,
+    "I-release": 12611993,
+    "I-thin": 13222859,
+    "O-cheap": 15219791,
+    "O-release": 14378540,
+    "O-thin": 14601160
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "I-cheap",
+    "O-cheap",
+    "O-release",
+    "D-release",
+    "I-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14736079,
+    "D-release": 14201864,
+    "D-thin": 13931336,
+    "I-cheap": 15026765,
+    "I-release": 14614004,
+    "I-thin": 14398126,
+    "O-cheap": 22328671,
+    "O-release": 21636662,
+    "O-thin": 22047329
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "I-release",
+    "O-release",
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12544259,
+    "D-release": 12307141,
+    "D-thin": 12146064,
+    "I-cheap": 13235503,
+    "I-release": 12655754,
+    "I-thin": 12476934,
+    "O-cheap": 15108545,
+    "O-release": 14587956,
+    "O-thin": 14446465
+   },
+   "order": [
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12390054,
+    "D-release": 11887467,
+    "D-thin": 12112863,
+    "I-cheap": 13297536,
+    "I-release": 12349259,
+    "I-thin": 12442130,
+    "O-cheap": 12975964,
+    "O-release": 12783469,
+    "O-thin": 12224067
+   },
+   "order": [
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12358235,
+    "D-release": 11805466,
+    "D-thin": 11856880,
+    "I-cheap": 13564228,
+    "I-release": 12399732,
+    "I-thin": 12183934,
+    "O-cheap": 13225233,
+    "O-release": 12538467,
+    "O-thin": 12185426
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14991420,
+    "D-release": 13863891,
+    "D-thin": 13966099,
+    "I-cheap": 14811227,
+    "I-release": 14213416,
+    "I-thin": 14214116,
+    "O-cheap": 22322847,
+    "O-release": 21969916,
+    "O-thin": 21544361
+   },
+   "order": [
+    "D-cheap",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "I-thin",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12542976,
+    "D-release": 11930437,
+    "D-thin": 12210893,
+    "I-cheap": 13816884,
+    "I-release": 12624876,
+    "I-thin": 12540230,
+    "O-cheap": 15206436,
+    "O-release": 14493261,
+    "O-thin": 14387817
+   },
+   "order": [
+    "I-cheap",
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "O-cheap",
+    "D-release",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14397134,
+    "D-release": 13529004,
+    "D-thin": 13886303,
+    "I-cheap": 15028449,
+    "I-release": 14921160,
+    "I-thin": 14693841,
+    "O-cheap": 21891282,
+    "O-release": 21254317,
+    "O-thin": 22062967
+   },
+   "order": [
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "O-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12542535,
+    "D-release": 11973646,
+    "D-thin": 11778226,
+    "I-cheap": 12925561,
+    "I-release": 12259773,
+    "I-thin": 12290821,
+    "O-cheap": 15249196,
+    "O-release": 14142425,
+    "O-thin": 14038513
+   },
+   "order": [
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-thin",
+    "O-thin",
+    "O-release",
+    "I-release",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24499440,
+    "D-release": 22836424,
+    "D-thin": 22377638,
+    "I-cheap": 25286452,
+    "I-release": 23132941,
+    "I-thin": 22973728,
+    "O-cheap": 32329095,
+    "O-release": 30531261,
+    "O-thin": 29964216
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "D-thin",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "O-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14263999,
+    "D-release": 13607559,
+    "D-thin": 13835780,
+    "I-cheap": 14757528,
+    "I-release": 14270170,
+    "I-thin": 14045066,
+    "O-cheap": 21748719,
+    "O-release": 21101736,
+    "O-thin": 20958963
+   },
+   "order": [
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "I-thin",
+    "O-release",
+    "I-cheap",
+    "D-release",
+    "O-cheap",
+    "D-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12256057,
+    "D-release": 11727863,
+    "D-thin": 11616878,
+    "I-cheap": 12773873,
+    "I-release": 12270484,
+    "I-thin": 11904027,
+    "O-cheap": 12616711,
+    "O-release": 12256348,
+    "O-thin": 11997800
+   },
+   "order": [
+    "D-release",
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12030581,
+    "D-release": 11728685,
+    "D-thin": 11694652,
+    "I-cheap": 12581557,
+    "I-release": 12064333,
+    "I-thin": 11987071,
+    "O-cheap": 12550169,
+    "O-release": 12124935,
+    "O-thin": 12140324
+   },
+   "order": [
+    "D-cheap",
+    "O-thin",
+    "O-release",
+    "I-cheap",
+    "D-release",
+    "O-cheap",
+    "I-thin",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12743666,
+    "D-release": 11943380,
+    "D-thin": 11871498,
+    "I-cheap": 12809567,
+    "I-release": 12513532,
+    "I-thin": 12087299,
+    "O-cheap": 14775432,
+    "O-release": 14264349,
+    "O-thin": 14870537
+   },
+   "order": [
+    "O-thin",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 11987241,
+    "D-release": 11717995,
+    "D-thin": 11605567,
+    "I-cheap": 12785413,
+    "I-release": 12148949,
+    "I-thin": 12088688,
+    "O-cheap": 12553295,
+    "O-release": 12250727,
+    "O-thin": 12348578
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12296171,
+    "D-release": 11754932,
+    "D-thin": 11976972,
+    "I-cheap": 12937584,
+    "I-release": 12422112,
+    "I-thin": 12362212,
+    "O-cheap": 14569592,
+    "O-release": 14268607,
+    "O-thin": 13963986
+   },
+   "order": [
+    "O-thin",
+    "I-thin",
+    "O-cheap",
+    "D-thin",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14177543,
+    "D-release": 13659063,
+    "D-thin": 13559641,
+    "I-cheap": 15103616,
+    "I-release": 13948648,
+    "I-thin": 13856237,
+    "O-cheap": 22267335,
+    "O-release": 21165954,
+    "O-thin": 21082279
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "I-thin",
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12313513,
+    "D-release": 12757391,
+    "D-thin": 12198070,
+    "I-cheap": 12892370,
+    "I-release": 12586105,
+    "I-thin": 12293015,
+    "O-cheap": 14851552,
+    "O-release": 14119392,
+    "O-thin": 14076783
+   },
+   "order": [
+    "D-release",
+    "D-thin",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14134130,
+    "D-release": 13754279,
+    "D-thin": 13533562,
+    "I-cheap": 15325225,
+    "I-release": 14135406,
+    "I-thin": 13960790,
+    "O-cheap": 21985576,
+    "O-release": 20836888,
+    "O-thin": 20954814
+   },
+   "order": [
+    "I-cheap",
+    "O-cheap",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24536418,
+    "D-release": 23040984,
+    "D-thin": 22424335,
+    "I-cheap": 24926648,
+    "I-release": 23055699,
+    "I-thin": 22897897,
+    "O-cheap": 32092479,
+    "O-release": 30383629,
+    "O-thin": 30183179
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12588570,
+    "D-release": 11834740,
+    "D-thin": 11778456,
+    "I-cheap": 12874006,
+    "I-release": 12076355,
+    "I-thin": 12133380,
+    "O-cheap": 13381191,
+    "O-release": 12219719,
+    "O-thin": 12066627
+   },
+   "order": [
+    "O-cheap",
+    "D-cheap",
+    "D-thin",
+    "D-release",
+    "I-thin",
+    "O-release",
+    "I-cheap",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12349730,
+    "D-release": 11840260,
+    "D-thin": 11942418,
+    "I-cheap": 12663538,
+    "I-release": 12172823,
+    "I-thin": 12028788,
+    "O-cheap": 12917796,
+    "O-release": 12379975,
+    "O-thin": 12088248
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "D-release",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24832103,
+    "D-release": 22910240,
+    "D-thin": 22772586,
+    "I-cheap": 25470801,
+    "I-release": 23548009,
+    "I-thin": 23086284,
+    "O-cheap": 33105607,
+    "O-release": 32823648,
+    "O-thin": 30760564
+   },
+   "order": [
+    "I-release",
+    "D-release",
+    "O-thin",
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "D-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25048322,
+    "D-release": 23071858,
+    "D-thin": 23038707,
+    "I-cheap": 25460276,
+    "I-release": 23378172,
+    "I-thin": 23232714,
+    "O-cheap": 32995464,
+    "O-release": 31697986,
+    "O-thin": 31107974
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12484929,
+    "D-release": 12155371,
+    "D-thin": 12068722,
+    "I-cheap": 13171665,
+    "I-release": 12587407,
+    "I-thin": 12498584,
+    "O-cheap": 15275684,
+    "O-release": 14656412,
+    "O-thin": 14448208
+   },
+   "order": [
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "O-cheap",
+    "O-release",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14581404,
+    "D-release": 13969967,
+    "D-thin": 14097001,
+    "I-cheap": 15034910,
+    "I-release": 15052315,
+    "I-thin": 14399769,
+    "O-cheap": 22582676,
+    "O-release": 21584195,
+    "O-thin": 21469944
+   },
+   "order": [
+    "I-release",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "D-cheap",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24968215,
+    "D-release": 22899119,
+    "D-thin": 23103286,
+    "I-cheap": 25474542,
+    "I-release": 23527161,
+    "I-thin": 23579423,
+    "O-cheap": 33041490,
+    "O-release": 31079852,
+    "O-thin": 30962927
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "D-cheap",
+    "D-release",
+    "O-cheap",
+    "I-release",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    1,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 25008548,
+    "D-release": 23061549,
+    "D-thin": 22817118,
+    "I-cheap": 25545529,
+    "I-release": 23445336,
+    "I-thin": 23334462,
+    "O-cheap": 33010004,
+    "O-release": 31234587,
+    "O-thin": 30900241
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "I-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12891138,
+    "D-release": 12609268,
+    "D-thin": 11841703,
+    "I-cheap": 13210506,
+    "I-release": 12481285,
+    "I-thin": 12383742,
+    "O-cheap": 12953302,
+    "O-release": 12255886,
+    "O-thin": 12392389
+   },
+   "order": [
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "D-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12375227,
+    "D-release": 12061298,
+    "D-thin": 12033436,
+    "I-cheap": 13773265,
+    "I-release": 12855952,
+    "I-thin": 12444154,
+    "O-cheap": 13044781,
+    "O-release": 12558518,
+    "O-thin": 12332648
+   },
+   "order": [
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "D-release",
+    "O-thin",
+    "O-release",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12614307,
+    "D-release": 12011215,
+    "D-thin": 12230520,
+    "I-cheap": 13009757,
+    "I-release": 12557265,
+    "I-thin": 12401095,
+    "O-cheap": 13048998,
+    "O-release": 12412525,
+    "O-thin": 12336144
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "D-release",
+    "I-cheap",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14709100,
+    "D-release": 13871926,
+    "D-thin": 13892013,
+    "I-cheap": 14917784,
+    "I-release": 14394088,
+    "I-thin": 14177359,
+    "O-cheap": 22295370,
+    "O-release": 22194360,
+    "O-thin": 21479131
+   },
+   "order": [
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "D-thin",
+    "I-thin",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "I-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 25210210,
+    "D-release": 23684868,
+    "D-thin": 22720450,
+    "I-cheap": 25319983,
+    "I-release": 23579133,
+    "I-thin": 23149621,
+    "O-cheap": 32897387,
+    "O-release": 31026855,
+    "O-thin": 31298305
+   },
+   "order": [
+    "D-release",
+    "D-cheap",
+    "O-thin",
+    "I-cheap",
+    "O-cheap",
+    "O-release",
+    "I-thin",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25040618,
+    "D-release": 22951186,
+    "D-thin": 22752068,
+    "I-cheap": 26042939,
+    "I-release": 23384154,
+    "I-thin": 23042849,
+    "O-cheap": 33033114,
+    "O-release": 31269152,
+    "O-thin": 31037484
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12883573,
+    "D-release": 12250307,
+    "D-thin": 12881340,
+    "I-cheap": 13247013,
+    "I-release": 12868005,
+    "I-thin": 12717127,
+    "O-cheap": 14987293,
+    "O-release": 14470052,
+    "O-thin": 14662373
+   },
+   "order": [
+    "D-thin",
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "I-release",
+    "O-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24896015,
+    "D-release": 23102084,
+    "D-thin": 23268521,
+    "I-cheap": 25373351,
+    "I-release": 23528831,
+    "I-thin": 23087827,
+    "O-cheap": 33036019,
+    "O-release": 30971724,
+    "O-thin": 31035594
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "I-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14664170,
+    "D-release": 13875512,
+    "D-thin": 13777686,
+    "I-cheap": 14928554,
+    "I-release": 15009994,
+    "I-thin": 14325252,
+    "O-cheap": 22351340,
+    "O-release": 21711400,
+    "O-thin": 21676696
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "I-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14470549,
+    "D-release": 13911378,
+    "D-thin": 13805213,
+    "I-cheap": 14961398,
+    "I-release": 14612922,
+    "I-thin": 14150309,
+    "O-cheap": 22868904,
+    "O-release": 21722270,
+    "O-thin": 21465165
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "D-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 25016777,
+    "D-release": 22937350,
+    "D-thin": 22719168,
+    "I-cheap": 25371468,
+    "I-release": 23486192,
+    "I-thin": 23244887,
+    "O-cheap": 32977223,
+    "O-release": 31447100,
+    "O-thin": 30825415
+   },
+   "order": [
+    "O-release",
+    "D-cheap",
+    "D-release",
+    "I-thin",
+    "I-cheap",
+    "O-cheap",
+    "D-thin",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12420009,
+    "D-release": 12151565,
+    "D-thin": 12791304,
+    "I-cheap": 13161315,
+    "I-release": 12708302,
+    "I-thin": 12588400,
+    "O-cheap": 15339091,
+    "O-release": 14636016,
+    "O-thin": 14607423
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25172442,
+    "D-release": 22987214,
+    "D-thin": 22960183,
+    "I-cheap": 26248066,
+    "I-release": 23480223,
+    "I-thin": 23347115,
+    "O-cheap": 33253661,
+    "O-release": 31365339,
+    "O-thin": 31175880
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12897189,
+    "D-release": 12429928,
+    "D-thin": 12174977,
+    "I-cheap": 13199777,
+    "I-release": 12716187,
+    "I-thin": 13128746,
+    "O-cheap": 15090673,
+    "O-release": 14467606,
+    "O-thin": 14586113
+   },
+   "order": [
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "O-cheap",
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12781195,
+    "D-release": 12216025,
+    "D-thin": 12503293,
+    "I-cheap": 13329047,
+    "I-release": 12548035,
+    "I-thin": 12497833,
+    "O-cheap": 15150894,
+    "O-release": 14512416,
+    "O-thin": 15091805
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "I-release",
+    "O-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12551822,
+    "D-release": 12099981,
+    "D-thin": 11843085,
+    "I-cheap": 12788278,
+    "I-release": 12431941,
+    "I-thin": 12393550,
+    "O-cheap": 13656120,
+    "O-release": 12716535,
+    "O-thin": 12236122
+   },
+   "order": [
+    "O-cheap",
+    "O-release",
+    "I-thin",
+    "D-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12566961,
+    "D-release": 12369757,
+    "D-thin": 12303415,
+    "I-cheap": 12873987,
+    "I-release": 12532697,
+    "I-thin": 12356341,
+    "O-cheap": 13610865,
+    "O-release": 12460404,
+    "O-thin": 12470162
+   },
+   "order": [
+    "O-cheap",
+    "D-release",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14998974,
+    "D-release": 14008028,
+    "D-thin": 13749300,
+    "I-cheap": 15460326,
+    "I-release": 14580051,
+    "I-thin": 14315965,
+    "O-cheap": 22219196,
+    "O-release": 21847260,
+    "O-thin": 21588686
+   },
+   "order": [
+    "D-cheap",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "I-thin",
+    "O-cheap",
+    "O-thin",
+    "I-release",
+    "D-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12603537,
+    "D-release": 11918794,
+    "D-thin": 11987742,
+    "I-cheap": 13138343,
+    "I-release": 12698803,
+    "I-thin": 12490360,
+    "O-cheap": 15176603,
+    "O-release": 14433613,
+    "O-thin": 14559625
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "D-release",
+    "I-cheap",
+    "O-cheap",
+    "D-cheap",
+    "I-release",
+    "O-release",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12839773,
+    "D-release": 12857956,
+    "D-thin": 12232213,
+    "I-cheap": 13099573,
+    "I-release": 12631579,
+    "I-thin": 12473360,
+    "O-cheap": 15368265,
+    "O-release": 14838077,
+    "O-thin": 14487763
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14559675,
+    "D-release": 13931666,
+    "D-thin": 13870834,
+    "I-cheap": 15131848,
+    "I-release": 14525443,
+    "I-thin": 14209929,
+    "O-cheap": 22352151,
+    "O-release": 21834466,
+    "O-thin": 21501655
+   },
+   "order": [
+    "I-cheap",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "O-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12345453,
+    "D-release": 11753099,
+    "D-thin": 12397157,
+    "I-cheap": 13166576,
+    "I-release": 12487974,
+    "I-thin": 12372752,
+    "O-cheap": 12865781,
+    "O-release": 12895858,
+    "O-thin": 12422083
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "O-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14585704,
+    "D-release": 14089948,
+    "D-thin": 14047349,
+    "I-cheap": 15220044,
+    "I-release": 14561958,
+    "I-thin": 14150600,
+    "O-cheap": 22494974,
+    "O-release": 21759560,
+    "O-thin": 22145061
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24973336,
+    "D-release": 23024372,
+    "D-thin": 22853678,
+    "I-cheap": 25497079,
+    "I-release": 23991053,
+    "I-thin": 23168326,
+    "O-cheap": 32779227,
+    "O-release": 32572787,
+    "O-thin": 30828100
+   },
+   "order": [
+    "I-release",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "D-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14412182,
+    "D-release": 13873479,
+    "D-thin": 13727541,
+    "I-cheap": 14989667,
+    "I-release": 14443400,
+    "I-thin": 14189160,
+    "O-cheap": 22397145,
+    "O-release": 21380832,
+    "O-thin": 21293259
+   },
+   "order": [
+    "I-release",
+    "I-cheap",
+    "D-thin",
+    "O-thin",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24933983,
+    "D-release": 22884404,
+    "D-thin": 22954323,
+    "I-cheap": 25588167,
+    "I-release": 23325327,
+    "I-thin": 23095883,
+    "O-cheap": 32887867,
+    "O-release": 31077811,
+    "O-thin": 31021808
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "O-cheap",
+    "I-thin",
+    "I-release",
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24875075,
+    "D-release": 23004434,
+    "D-thin": 22674167,
+    "I-cheap": 25399179,
+    "I-release": 23472990,
+    "I-thin": 23129786,
+    "O-cheap": 33012508,
+    "O-release": 32702745,
+    "O-thin": 30730971
+   },
+   "order": [
+    "O-release",
+    "I-thin",
+    "I-release",
+    "D-release",
+    "D-cheap",
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "O-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12480290,
+    "D-release": 12160732,
+    "D-thin": 12211587,
+    "I-cheap": 13088722,
+    "I-release": 12621572,
+    "I-thin": 12502442,
+    "O-cheap": 15183246,
+    "O-release": 14582897,
+    "O-thin": 14324049
+   },
+   "order": [
+    "O-cheap",
+    "O-release",
+    "I-cheap",
+    "D-thin",
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12744369,
+    "D-release": 12076486,
+    "D-thin": 11915599,
+    "I-cheap": 13102890,
+    "I-release": 12600813,
+    "I-thin": 12667397,
+    "O-cheap": 15194654,
+    "O-release": 14399909,
+    "O-thin": 14374603
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "I-thin",
+    "I-release",
+    "O-cheap",
+    "D-cheap",
+    "D-thin",
+    "O-thin",
+    "I-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14547171,
+    "D-release": 14143426,
+    "D-thin": 14113443,
+    "I-cheap": 14956708,
+    "I-release": 14429445,
+    "I-thin": 14380533,
+    "O-cheap": 22668394,
+    "O-release": 21713506,
+    "O-thin": 21756824
+   },
+   "order": [
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12606845,
+    "D-release": 12056831,
+    "D-thin": 12152877,
+    "I-cheap": 13040092,
+    "I-release": 12529301,
+    "I-thin": 12424367,
+    "O-cheap": 12951740,
+    "O-release": 12368814,
+    "O-thin": 12437050
+   },
+   "order": [
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "D-thin",
+    "O-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14536342,
+    "D-release": 14099136,
+    "D-thin": 13841500,
+    "I-cheap": 15201048,
+    "I-release": 14393778,
+    "I-thin": 14426510,
+    "O-cheap": 22565054,
+    "O-release": 21748530,
+    "O-thin": 21544693
+   },
+   "order": [
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12600092,
+    "D-release": 12141125,
+    "D-thin": 12230409,
+    "I-cheap": 12947013,
+    "I-release": 12273169,
+    "I-thin": 12532979,
+    "O-cheap": 12835775,
+    "O-release": 12319484,
+    "O-thin": 12998275
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "I-thin",
+    "O-cheap",
+    "D-release",
+    "I-cheap",
+    "I-release",
+    "D-cheap",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12664001,
+    "D-release": 12009132,
+    "D-thin": 12103456,
+    "I-cheap": 13316654,
+    "I-release": 12592076,
+    "I-thin": 13274414,
+    "O-cheap": 15528011,
+    "O-release": 14722554,
+    "O-thin": 14623754
+   },
+   "order": [
+    "I-thin",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14755627,
+    "D-release": 13929193,
+    "D-thin": 14018678,
+    "I-cheap": 15072609,
+    "I-release": 14364905,
+    "I-thin": 14460382,
+    "O-cheap": 22446425,
+    "O-release": 21716840,
+    "O-thin": 21605144
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14353806,
+    "D-release": 14201034,
+    "D-thin": 14028906,
+    "I-cheap": 14952278,
+    "I-release": 14407655,
+    "I-thin": 14191606,
+    "O-cheap": 22948021,
+    "O-release": 21701031,
+    "O-thin": 21712904
+   },
+   "order": [
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "O-release",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24881326,
+    "D-release": 22822649,
+    "D-thin": 22708890,
+    "I-cheap": 25124745,
+    "I-release": 23251411,
+    "I-thin": 23134374,
+    "O-cheap": 32608793,
+    "O-release": 31054448,
+    "O-thin": 30775043
+   },
+   "order": [
+    "I-cheap",
+    "D-thin",
+    "D-release",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "O-release",
+    "D-cheap",
+    "I-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12334894,
+    "D-release": 11920488,
+    "D-thin": 11887808,
+    "I-cheap": 13119779,
+    "I-release": 12309217,
+    "I-thin": 12307631,
+    "O-cheap": 13735616,
+    "O-release": 12789550,
+    "O-thin": 12427144
+   },
+   "order": [
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12729351,
+    "D-release": 12393219,
+    "D-thin": 12026143,
+    "I-cheap": 13419251,
+    "I-release": 12679247,
+    "I-thin": 12544701,
+    "O-cheap": 15189475,
+    "O-release": 14529329,
+    "O-thin": 14571377
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "O-cheap",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24905120,
+    "D-release": 22771906,
+    "D-thin": 22712247,
+    "I-cheap": 25386086,
+    "I-release": 23443864,
+    "I-thin": 23295141,
+    "O-cheap": 33014161,
+    "O-release": 31289781,
+    "O-thin": 30791513
+   },
+   "order": [
+    "O-thin",
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "D-cheap",
+    "D-thin",
+    "O-release",
+    "O-cheap",
+    "D-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12576229,
+    "D-release": 12025092,
+    "D-thin": 11917234,
+    "I-cheap": 13180222,
+    "I-release": 12556210,
+    "I-thin": 12203691,
+    "O-cheap": 14722885,
+    "O-release": 14207715,
+    "O-thin": 14300607
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "O-thin",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12501671,
+    "D-release": 11789016,
+    "D-thin": 11913796,
+    "I-cheap": 13253365,
+    "I-release": 12625097,
+    "I-thin": 12534030,
+    "O-cheap": 12744920,
+    "O-release": 12496222,
+    "O-thin": 12428244
+   },
+   "order": [
+    "D-release",
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "O-release",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12412636,
+    "D-release": 12578030,
+    "D-thin": 11736068,
+    "I-cheap": 13168410,
+    "I-release": 12587808,
+    "I-thin": 12222015,
+    "O-cheap": 13021659,
+    "O-release": 12850414,
+    "O-thin": 12220371
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12617385,
+    "D-release": 12029329,
+    "D-thin": 11802290,
+    "I-cheap": 13122326,
+    "I-release": 12332900,
+    "I-thin": 12615019,
+    "O-cheap": 13091387,
+    "O-release": 12601063,
+    "O-thin": 12567030
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "I-cheap",
+    "D-release",
+    "O-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14352783,
+    "D-release": 13956824,
+    "D-thin": 13843325,
+    "I-cheap": 15074564,
+    "I-release": 14498904,
+    "I-thin": 14277564,
+    "O-cheap": 22407144,
+    "O-release": 21595558,
+    "O-thin": 21413040
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24984305,
+    "D-release": 23007370,
+    "D-thin": 23405373,
+    "I-cheap": 25610380,
+    "I-release": 23407208,
+    "I-thin": 23325508,
+    "O-cheap": 33000816,
+    "O-release": 31354441,
+    "O-thin": 31167015
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "I-cheap",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 25052111,
+    "D-release": 23219261,
+    "D-thin": 22662105,
+    "I-cheap": 25754305,
+    "I-release": 23525466,
+    "I-thin": 23077330,
+    "O-cheap": 32951766,
+    "O-release": 31519845,
+    "O-thin": 30978337
+   },
+   "order": [
+    "I-thin",
+    "O-cheap",
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "D-thin",
+    "I-release",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12633343,
+    "D-release": 12050808,
+    "D-thin": 12743826,
+    "I-cheap": 13152460,
+    "I-release": 12614139,
+    "I-thin": 12658029,
+    "O-cheap": 14981794,
+    "O-release": 14465671,
+    "O-thin": 14714962
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "I-release",
+    "O-release",
+    "O-cheap",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12653640,
+    "D-release": 12123613,
+    "D-thin": 12107113,
+    "I-cheap": 13215687,
+    "I-release": 12377963,
+    "I-thin": 12651586,
+    "O-cheap": 14966325,
+    "O-release": 14746148,
+    "O-thin": 14236080
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "D-release",
+    "I-thin",
+    "O-cheap",
+    "D-cheap",
+    "O-thin",
+    "D-thin",
+    "I-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14274439,
+    "D-release": 13932609,
+    "D-thin": 13632975,
+    "I-cheap": 14970894,
+    "I-release": 14315544,
+    "I-thin": 14263920,
+    "O-cheap": 22192929,
+    "O-release": 21809322,
+    "O-thin": 21500392
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "I-release",
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12312491,
+    "D-release": 12208220,
+    "D-thin": 12026153,
+    "I-cheap": 13104942,
+    "I-release": 12405123,
+    "I-thin": 12299228,
+    "O-cheap": 13143445,
+    "O-release": 13092450,
+    "O-thin": 12427673
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "I-cheap",
+    "I-release",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14510475,
+    "D-release": 13889060,
+    "D-thin": 13914855,
+    "I-cheap": 15108017,
+    "I-release": 14413414,
+    "I-thin": 14802642,
+    "O-cheap": 22119053,
+    "O-release": 21489191,
+    "O-thin": 21678611
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "D-release",
+    "O-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14875097,
+    "D-release": 13887266,
+    "D-thin": 13994213,
+    "I-cheap": 14981622,
+    "I-release": 14843268,
+    "I-thin": 14380795,
+    "O-cheap": 22921101,
+    "O-release": 21828987,
+    "O-thin": 21471650
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14634953,
+    "D-release": 13733190,
+    "D-thin": 13837995,
+    "I-cheap": 15179429,
+    "I-release": 14571846,
+    "I-thin": 14550028,
+    "O-cheap": 22391375,
+    "O-release": 21718574,
+    "O-thin": 21681467
+   },
+   "order": [
+    "D-release",
+    "O-thin",
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24831884,
+    "D-release": 22938293,
+    "D-thin": 22801401,
+    "I-cheap": 25438513,
+    "I-release": 23756242,
+    "I-thin": 23628857,
+    "O-cheap": 32828328,
+    "O-release": 32704360,
+    "O-thin": 30654692
+   },
+   "order": [
+    "I-thin",
+    "I-release",
+    "D-release",
+    "O-cheap",
+    "D-cheap",
+    "O-release",
+    "O-thin",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 13054479,
+    "D-release": 12311150,
+    "D-thin": 11941549,
+    "I-cheap": 12964484,
+    "I-release": 12462768,
+    "I-thin": 12349190,
+    "O-cheap": 12871581,
+    "O-release": 12575877,
+    "O-thin": 12515946
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12775183,
+    "D-release": 12227736,
+    "D-thin": 12128782,
+    "I-cheap": 13340476,
+    "I-release": 12416965,
+    "I-thin": 12540080,
+    "O-cheap": 15016458,
+    "O-release": 14537875,
+    "O-thin": 14479688
+   },
+   "order": [
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "D-cheap",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "D-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12477457,
+    "D-release": 12071858,
+    "D-thin": 12412266,
+    "I-cheap": 13606187,
+    "I-release": 12521918,
+    "I-thin": 12310938,
+    "O-cheap": 15010306,
+    "O-release": 14709512,
+    "O-thin": 14321765
+   },
+   "order": [
+    "D-thin",
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "I-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24965642,
+    "D-release": 23380549,
+    "D-thin": 22608786,
+    "I-cheap": 25473518,
+    "I-release": 23890158,
+    "I-thin": 23474382,
+    "O-cheap": 32797012,
+    "O-release": 31075826,
+    "O-thin": 30799778
+   },
+   "order": [
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "O-release",
+    "I-release",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12988148,
+    "D-release": 12213901,
+    "D-thin": 11921830,
+    "I-cheap": 13074627,
+    "I-release": 12375108,
+    "I-thin": 12383905,
+    "O-cheap": 12860162,
+    "O-release": 12451998,
+    "O-thin": 12326206
+   },
+   "order": [
+    "D-cheap",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "O-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24927922,
+    "D-release": 23381621,
+    "D-thin": 23176222,
+    "I-cheap": 25546072,
+    "I-release": 23553137,
+    "I-thin": 23091636,
+    "O-cheap": 32958680,
+    "O-release": 31119989,
+    "O-thin": 30920461
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12751782,
+    "D-release": 12376210,
+    "D-thin": 12159849,
+    "I-cheap": 13001723,
+    "I-release": 12530203,
+    "I-thin": 12677143,
+    "O-cheap": 15330176,
+    "O-release": 15166084,
+    "O-thin": 14282705
+   },
+   "order": [
+    "O-release",
+    "O-cheap",
+    "I-thin",
+    "D-cheap",
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12429839,
+    "D-release": 12213550,
+    "D-thin": 12096132,
+    "I-cheap": 12915174,
+    "I-release": 12498766,
+    "I-thin": 12145393,
+    "O-cheap": 12937585,
+    "O-release": 12567120,
+    "O-thin": 12906125
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "D-cheap",
+    "I-thin",
+    "I-release",
+    "I-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12591748,
+    "D-release": 12128632,
+    "D-thin": 11924676,
+    "I-cheap": 13191182,
+    "I-release": 12421944,
+    "I-thin": 12373774,
+    "O-cheap": 14927654,
+    "O-release": 14380375,
+    "O-thin": 14323370
+   },
+   "order": [
+    "D-thin",
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "I-cheap",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12576889,
+    "D-release": 12125427,
+    "D-thin": 12267390,
+    "I-cheap": 13122395,
+    "I-release": 12741433,
+    "I-thin": 13297467,
+    "O-cheap": 15101203,
+    "O-release": 14598887,
+    "O-thin": 14500606
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "D-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12392248,
+    "D-release": 12612746,
+    "D-thin": 11961584,
+    "I-cheap": 13236846,
+    "I-release": 12557924,
+    "I-thin": 12125578,
+    "O-cheap": 13015148,
+    "O-release": 12482425,
+    "O-thin": 12447579
+   },
+   "order": [
+    "D-release",
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "I-thin",
+    "D-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14683413,
+    "D-release": 13732048,
+    "D-thin": 13716802,
+    "I-cheap": 14955055,
+    "I-release": 14389151,
+    "I-thin": 14110848,
+    "O-cheap": 22312109,
+    "O-release": 21743801,
+    "O-thin": 21512625
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "O-cheap",
+    "O-thin",
+    "O-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24896504,
+    "D-release": 23029402,
+    "D-thin": 22635906,
+    "I-cheap": 25520296,
+    "I-release": 23413459,
+    "I-thin": 22865379,
+    "O-cheap": 33161131,
+    "O-release": 31537901,
+    "O-thin": 30770273
+   },
+   "order": [
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "I-cheap",
+    "O-thin",
+    "D-thin",
+    "I-release",
+    "D-cheap",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24952068,
+    "D-release": 25008661,
+    "D-thin": 22779641,
+    "I-cheap": 25683727,
+    "I-release": 23522081,
+    "I-thin": 23364570,
+    "O-cheap": 32945986,
+    "O-release": 31180079,
+    "O-thin": 31078042
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "D-release",
+    "D-thin",
+    "O-release",
+    "I-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24725008,
+    "D-release": 22794240,
+    "D-thin": 22827629,
+    "I-cheap": 25436420,
+    "I-release": 23205816,
+    "I-thin": 23055149,
+    "O-cheap": 33333960,
+    "O-release": 30957108,
+    "O-thin": 30900726
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12539341,
+    "D-release": 12207419,
+    "D-thin": 12242694,
+    "I-cheap": 13060049,
+    "I-release": 12727267,
+    "I-thin": 12404511,
+    "O-cheap": 12953573,
+    "O-release": 12642451,
+    "O-thin": 13042627
+   },
+   "order": [
+    "O-thin",
+    "I-release",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14482413,
+    "D-release": 13969658,
+    "D-thin": 13698597,
+    "I-cheap": 15072169,
+    "I-release": 14266034,
+    "I-thin": 14223654,
+    "O-cheap": 22189964,
+    "O-release": 21681337,
+    "O-thin": 21504080
+   },
+   "order": [
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "O-thin",
+    "O-release",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12348919,
+    "D-release": 11888348,
+    "D-thin": 11954172,
+    "I-cheap": 12907860,
+    "I-release": 12463701,
+    "I-thin": 12328061,
+    "O-cheap": 12786545,
+    "O-release": 12450497,
+    "O-thin": 12379877
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "I-release",
+    "D-cheap",
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12314926,
+    "D-release": 12027275,
+    "D-thin": 11986972,
+    "I-cheap": 13113570,
+    "I-release": 12276184,
+    "I-thin": 12369358,
+    "O-cheap": 13014215,
+    "O-release": 12563956,
+    "O-thin": 12334131
+   },
+   "order": [
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 25065154,
+    "D-release": 22884705,
+    "D-thin": 22664890,
+    "I-cheap": 25264512,
+    "I-release": 23267260,
+    "I-thin": 23034040,
+    "O-cheap": 32715432,
+    "O-release": 30795001,
+    "O-thin": 30346624
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12580206,
+    "D-release": 12766340,
+    "D-thin": 11882417,
+    "I-cheap": 12914373,
+    "I-release": 12688253,
+    "I-thin": 12390206,
+    "O-cheap": 14984457,
+    "O-release": 14503763,
+    "O-thin": 14439344
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "O-release",
+    "D-cheap",
+    "D-thin",
+    "O-thin",
+    "I-cheap",
+    "O-cheap",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 25591075,
+    "D-release": 22875448,
+    "D-thin": 22792966,
+    "I-cheap": 25394202,
+    "I-release": 23446480,
+    "I-thin": 23108618,
+    "O-cheap": 32844570,
+    "O-release": 30636970,
+    "O-thin": 30669059
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "I-cheap",
+    "D-thin",
+    "O-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14309224,
+    "D-release": 13876507,
+    "D-thin": 13697024,
+    "I-cheap": 15097959,
+    "I-release": 14324752,
+    "I-thin": 14754896,
+    "O-cheap": 21847934,
+    "O-release": 21490835,
+    "O-thin": 21016640
+   },
+   "order": [
+    "I-thin",
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "D-cheap",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12279021,
+    "D-release": 11911323,
+    "D-thin": 11990888,
+    "I-cheap": 13085237,
+    "I-release": 12521577,
+    "I-thin": 12333681,
+    "O-cheap": 13050163,
+    "O-release": 12200344,
+    "O-thin": 12228869
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 13219234,
+    "D-release": 12279100,
+    "D-thin": 12427263,
+    "I-cheap": 13133836,
+    "I-release": 12595294,
+    "I-thin": 12539221,
+    "O-cheap": 14777788,
+    "O-release": 14303722,
+    "O-thin": 14239595
+   },
+   "order": [
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "I-cheap",
+    "O-thin",
+    "O-release",
+    "I-release",
+    "O-cheap",
+    "D-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12489699,
+    "D-release": 12084381,
+    "D-thin": 12236331,
+    "I-cheap": 12959755,
+    "I-release": 12625348,
+    "I-thin": 12524753,
+    "O-cheap": 15040883,
+    "O-release": 14503833,
+    "O-thin": 14247340
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-release",
+    "D-release",
+    "D-cheap",
+    "D-thin",
+    "I-cheap",
+    "O-release",
+    "O-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14248993,
+    "D-release": 13785678,
+    "D-thin": 14315696,
+    "I-cheap": 15039909,
+    "I-release": 14402273,
+    "I-thin": 14198079,
+    "O-cheap": 22213688,
+    "O-release": 21235255,
+    "O-thin": 21031408
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12407928,
+    "D-release": 11864005,
+    "D-thin": 11818500,
+    "I-cheap": 12930302,
+    "I-release": 12445097,
+    "I-thin": 12204203,
+    "O-cheap": 12805831,
+    "O-release": 12234438,
+    "O-thin": 12214340
+   },
+   "order": [
+    "D-thin",
+    "I-thin",
+    "D-cheap",
+    "O-thin",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "D-release",
+    "O-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 24772947,
+    "D-release": 22862695,
+    "D-thin": 22608626,
+    "I-cheap": 25783299,
+    "I-release": 23376723,
+    "I-thin": 22987714,
+    "O-cheap": 32664737,
+    "O-release": 30916735,
+    "O-thin": 31003656
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "D-release",
+    "D-thin",
+    "O-release",
+    "I-cheap",
+    "I-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-miss",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 12200997,
+    "D-release": 12028799,
+    "D-thin": 11881488,
+    "I-cheap": 12827821,
+    "I-release": 12305520,
+    "I-thin": 12174537,
+    "O-cheap": 12807906,
+    "O-release": 12385257,
+    "O-thin": 12419038
+   },
+   "order": [
+    "D-cheap",
+    "O-release",
+    "I-thin",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "O-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 14230378,
+    "D-release": 13717732,
+    "D-thin": 13764349,
+    "I-cheap": 14904291,
+    "I-release": 14106490,
+    "I-thin": 14173033,
+    "O-cheap": 21815854,
+    "O-release": 21540427,
+    "O-thin": 22079972
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "D-release",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14163875,
+    "D-release": 13574900,
+    "D-thin": 13583617,
+    "I-cheap": 14736302,
+    "I-release": 14255875,
+    "I-thin": 14580825,
+    "O-cheap": 21681176,
+    "O-release": 21412821,
+    "O-thin": 20917748
+   },
+   "order": [
+    "I-thin",
+    "O-release",
+    "I-release",
+    "I-cheap",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 14179153,
+    "D-release": 13686104,
+    "D-thin": 13727612,
+    "I-cheap": 15130789,
+    "I-release": 14330583,
+    "I-thin": 13991538,
+    "O-cheap": 21946775,
+    "O-release": 21745615,
+    "O-thin": 21013415
+   },
+   "order": [
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "I-release",
+    "D-release",
+    "O-thin",
+    "D-cheap",
+    "I-thin",
+    "D-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    15,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24419494,
+    "D-release": 22607553,
+    "D-thin": 22501157,
+    "I-cheap": 25449785,
+    "I-release": 23196059,
+    "I-thin": 23499990,
+    "O-cheap": 32414587,
+    "O-release": 33433957,
+    "O-thin": 30272378
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "O-release",
+    "D-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-miss",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12638514,
+    "D-release": 11800058,
+    "D-thin": 11566988,
+    "I-cheap": 12828894,
+    "I-release": 12148140,
+    "I-thin": 12033729,
+    "O-cheap": 13548291,
+    "O-release": 12444564,
+    "O-thin": 12252330
+   },
+   "order": [
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "O-thin",
+    "D-release",
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    11,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 12400064,
+    "D-release": 12419067,
+    "D-thin": 11880606,
+    "I-cheap": 12754977,
+    "I-release": 12460766,
+    "I-thin": 12488607,
+    "O-cheap": 15086126,
+    "O-release": 14299075,
+    "O-thin": 14391606
+   },
+   "order": [
+    "D-release",
+    "I-thin",
+    "I-release",
+    "D-cheap",
+    "I-cheap",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "O-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 12757273,
+    "D-release": 12189224,
+    "D-thin": 12576357,
+    "I-cheap": 13268255,
+    "I-release": 12851707,
+    "I-thin": 12774705,
+    "O-cheap": 15184368,
+    "O-release": 14484056,
+    "O-thin": 15075106
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "I-cheap",
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-print",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 24925590,
+    "D-release": 23136511,
+    "D-thin": 22644211,
+    "I-cheap": 25454955,
+    "I-release": 23401898,
+    "I-thin": 22977225,
+    "O-cheap": 33192381,
+    "O-release": 30927255,
+    "O-thin": 30865891
+   },
+   "order": [
+    "D-thin",
+    "D-release",
+    "I-thin",
+    "O-thin",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    23,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-literal",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 13099002,
+    "D-release": 12105289,
+    "D-thin": 12207608,
+    "I-cheap": 12970776,
+    "I-release": 12534452,
+    "I-thin": 12935761,
+    "O-cheap": 14926472,
+    "O-release": 14594140,
+    "O-thin": 14392196
+   },
+   "order": [
+    "D-cheap",
+    "I-thin",
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "I-release",
+    "D-release",
+    "O-thin",
+    "I-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "one-regex",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 14714121,
+    "D-release": 13830582,
+    "D-thin": 13957656,
+    "I-cheap": 15068503,
+    "I-release": 14436558,
+    "I-thin": 14455202,
+    "O-cheap": 22399961,
+    "O-release": 21915848,
+    "O-thin": 22186469
+   },
+   "order": [
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "I-release",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    16,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "two-print",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 24608143,
+    "D-release": 22859218,
+    "D-thin": 22918068,
+    "I-cheap": 25422524,
+    "I-release": 23332961,
+    "I-thin": 22963341,
+    "O-cheap": 33235311,
+    "O-release": 32531842,
+    "O-thin": 30823333
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "D-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    24,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sha": {
+  "caller-D-cheap": "4725475f3a15899ebefd4d9be80741e7f35d2d16b9ee2204c0f32a6430a9322d",
+  "caller-D-release": "19e4533bfeb10847dcb7132f28f4ba1ac89f00a31a431d7675429d1fa4b9f704",
+  "caller-D-thin": "dcb6290568633373c41556681282165fe79605008f6f4bfe9b4f30694108abf0",
+  "caller-I-cheap": "c3fb72465dc4c3160b611dbf69d1825eb6e46557f7b6e8f67ea92416697b2fe6",
+  "caller-I-release": "1112630d584ca9bcafb43b59635ef9097d8a4b641f3317d5217ffad8f4afc505",
+  "caller-I-thin": "b2f24d2c51ce502bedf7aa173f5645c6bdb53a4720c8bf4440beeb4f07357278",
+  "caller-O-cheap": "4267631201caf200187ee5c84a806a21e2f9452daa735d8ad1e92cc8460def10",
+  "caller-O-release": "abcdcc90573611e02ed12e74d699ca17ef4a9d63ae2a1179e84cb5b7f4ce92bc",
+  "caller-O-thin": "450b05f1fc5404cdf33d26aa682543aca4cb995d245badccfe6d839aad4ddb5c",
+  "clean-D-cheap": "3555be6400fcd35eabcd2e87ad36f7345a19924c6c856ea93e732f43960d6797",
+  "clean-D-release": "98439bafc0597b635f7245176d1051d023610292e7f511272610d0c451091724",
+  "clean-D-thin": "92628cfd55eaa08f63d0f5b61cb42459d3167b1737aff47cf2da091c269fbfae",
+  "clean-I-cheap": "1787f8b93782596d1555fac086c815c28660eaabd59d2f90429e19941783a1d1",
+  "clean-I-release": "662aa7b0748f6fb3dbb380a207ad7410bad14e35d22e168f5e28bca4a385cd77",
+  "clean-I-thin": "68a9e9f9eb37c6e1e83ed263b007bd6be2863c687e60fad86e5d3c585a7e2640",
+  "clean-O-cheap": "cfee8f56ea6f482a4acd826879a7f57369bf363468dda337bd1c6fd8d9ca9c9d",
+  "clean-O-release": "123d809a9c8924f466b2361bdf7ae32114f2123cdc52adcc6b9cdaf05a890b92",
+  "clean-O-thin": "a73a96389cc8785861b8e68389b702468eac99874c6367c88e23a17f4a391489",
+  "inner-D-cheap": "8deb491283775e49ad413c0fd8deeae3a6079f96419c9dad594f7c1327809108",
+  "inner-D-release": "a0c92a30f6e12347d212274ef3d4e6efa1d2954173a13b4de21b7ddd6bb3f947",
+  "inner-D-thin": "85b207ba367ccdbf42267a3baf229cd72f2fd5081d9ab5d0e098f16bdd5aa4f2",
+  "inner-I-cheap": "0d2110594829656404a908fc6a2eecdef1e25a2b5f06a5fe33b1332a3c80738a",
+  "inner-I-release": "e2fc2de21928c900f94bbd1029667c93754345c27f308d391063691879e3e2bd",
+  "inner-I-thin": "c8e706fa5525fa99ace413ff1e333a7cc9cbcdd969983a91b1cef177511eebd5",
+  "inner-O-cheap": "90b326c92371a848ebe895624b548339fface5a1c9211645c3d03fcbe5aadce9",
+  "inner-O-release": "2102fa2b881b2d9e49c46aaeb366d30beca17d501247ab7bc8ae1cfc70fe09c8",
+  "inner-O-thin": "24ad254f7d81cf5e250bd4efc79139a8f5abd1d99ac4fc3828d2ad8346278b75"
+ }
+}

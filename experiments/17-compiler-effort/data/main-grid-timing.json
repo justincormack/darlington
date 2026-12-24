@@ -1,0 +1,6693 @@
+{
+ "observations": [
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 505770.03846153844,
+    "D-release": 397275.5,
+    "D-thin": 395442.0,
+    "I-cheap": 520485.6538461539,
+    "I-release": 405371.23076923075,
+    "I-thin": 401142.42307692306,
+    "O-cheap": 535098.4230769231,
+    "O-release": 423646.3076923077,
+    "O-thin": 429007.53846153844
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "I-release",
+    "O-release",
+    "I-thin",
+    "I-cheap",
+    "D-thin",
+    "O-thin",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 276574.8333333333,
+    "D-release": 245412.44444444444,
+    "D-thin": 249004.11111111112,
+    "I-cheap": 378831.6666666667,
+    "I-release": 265504.94444444444,
+    "I-thin": 265548.94444444444,
+    "O-cheap": 544787.0,
+    "O-release": 506758.22222222225,
+    "O-thin": 493758.44444444444
+   },
+   "order": [
+    "O-release",
+    "I-cheap",
+    "D-cheap",
+    "D-release",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 282526.25,
+    "D-release": 198091.375,
+    "D-thin": 195663.625,
+    "I-cheap": 288800.75,
+    "I-release": 194668.41666666666,
+    "I-thin": 202735.875,
+    "O-cheap": 322441.5833333333,
+    "O-release": 234175.41666666666,
+    "O-thin": 255495.95833333334
+   },
+   "order": [
+    "D-release",
+    "I-thin",
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 218913.1875,
+    "D-release": 105827.8125,
+    "D-thin": 100912.0625,
+    "I-cheap": 217935.33333333334,
+    "I-release": 100090.16666666667,
+    "I-thin": 107345.3125,
+    "O-cheap": 219204.52083333334,
+    "O-release": 100298.0625,
+    "O-thin": 131221.54166666666
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "O-release",
+    "I-thin",
+    "D-thin",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 194163.4090909091,
+    "D-release": 149157.22727272726,
+    "D-thin": 145672.63636363635,
+    "I-cheap": 230972.68181818182,
+    "I-release": 161211.77272727274,
+    "I-thin": 171411.86363636365,
+    "O-cheap": 321152.95454545453,
+    "O-release": 266965.2272727273,
+    "O-thin": 280402.45454545453
+   },
+   "order": [
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "I-release",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "I-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 218955.9375,
+    "D-release": 106374.64583333333,
+    "D-thin": 101662.125,
+    "I-cheap": 219475.89583333334,
+    "I-release": 106617.95833333333,
+    "I-thin": 101584.1875,
+    "O-cheap": 218375.91666666666,
+    "O-release": 105260.5,
+    "O-thin": 107923.27083333333
+   },
+   "order": [
+    "I-release",
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 279410.875,
+    "D-release": 199456.875,
+    "D-thin": 193581.91666666666,
+    "I-cheap": 288575.2916666667,
+    "I-release": 199917.25,
+    "I-thin": 204322.5,
+    "O-cheap": 325677.5,
+    "O-release": 241786.66666666666,
+    "O-thin": 240904.04166666666
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "O-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 125971.5,
+    "D-release": 80085.15,
+    "D-thin": 80738.1,
+    "I-cheap": 154725.05,
+    "I-release": 106554.75,
+    "I-thin": 106570.75,
+    "O-cheap": 154050.25,
+    "O-release": 103272.075,
+    "O-thin": 104922.675
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 282148.5,
+    "D-release": 210848.625,
+    "D-thin": 211940.25,
+    "I-cheap": 292005.7083333333,
+    "I-release": 212202.91666666666,
+    "I-thin": 210570.33333333334,
+    "O-cheap": 321064.7916666667,
+    "O-release": 239248.58333333334,
+    "O-thin": 235153.54166666666
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "D-release",
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "D-thin"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 260784.22222222222,
+    "D-release": 233221.61111111112,
+    "D-thin": 230645.72222222222,
+    "I-cheap": 364853.1666666667,
+    "I-release": 283354.6666666667,
+    "I-thin": 308340.1111111111,
+    "O-cheap": 551630.3888888889,
+    "O-release": 502085.6111111111,
+    "O-thin": 501444.8888888889
+   },
+   "order": [
+    "O-thin",
+    "I-release",
+    "O-cheap",
+    "I-cheap",
+    "I-thin",
+    "O-release",
+    "D-thin",
+    "D-release",
+    "D-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 262855.05555555556,
+    "D-release": 241535.83333333334,
+    "D-thin": 231123.22222222222,
+    "I-cheap": 367763.94444444444,
+    "I-release": 267633.5,
+    "I-thin": 277479.94444444444,
+    "O-cheap": 544347.4444444445,
+    "O-release": 496507.0,
+    "O-thin": 495521.44444444444
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 510350.5,
+    "D-release": 414608.42307692306,
+    "D-thin": 408581.23076923075,
+    "I-cheap": 520285.3846153846,
+    "I-release": 409225.42307692306,
+    "I-thin": 409565.8461538461,
+    "O-cheap": 533641.4615384615,
+    "O-release": 428641.3461538461,
+    "O-thin": 423063.3461538461
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "O-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125120.65,
+    "D-release": 74946.625,
+    "D-thin": 69722.45,
+    "I-cheap": 154024.975,
+    "I-release": 103627.3,
+    "I-thin": 104477.4,
+    "O-cheap": 152890.1,
+    "O-release": 97519.8,
+    "O-thin": 113466.65
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "O-cheap",
+    "I-release",
+    "I-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 196134.72727272726,
+    "D-release": 149056.63636363635,
+    "D-thin": 146793.72727272726,
+    "I-cheap": 230375.04545454544,
+    "I-release": 160886.63636363635,
+    "I-thin": 163315.22727272726,
+    "O-cheap": 322816.95454545453,
+    "O-release": 269090.0909090909,
+    "O-thin": 273141.6818181818
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 507766.8076923077,
+    "D-release": 401417.26923076925,
+    "D-thin": 391644.3461538461,
+    "I-cheap": 526830.1153846154,
+    "I-release": 395439.42307692306,
+    "I-thin": 406263.6153846154,
+    "O-cheap": 537232.2692307692,
+    "O-release": 422305.73076923075,
+    "O-thin": 449139.1923076923
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "D-thin",
+    "O-release",
+    "I-thin",
+    "D-cheap",
+    "O-thin",
+    "O-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 201000.5,
+    "D-release": 158384.68181818182,
+    "D-thin": 164006.27272727274,
+    "I-cheap": 236281.04545454544,
+    "I-release": 164402.95454545456,
+    "I-thin": 164091.13636363635,
+    "O-cheap": 324938.13636363635,
+    "O-release": 273418.54545454547,
+    "O-thin": 270960.04545454547
+   },
+   "order": [
+    "D-thin",
+    "D-release",
+    "D-cheap",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 127257.9,
+    "D-release": 74315.8,
+    "D-thin": 72956.05,
+    "I-cheap": 152519.2,
+    "I-release": 103369.325,
+    "I-thin": 99288.55,
+    "O-cheap": 154636.8,
+    "O-release": 102899.475,
+    "O-thin": 105199.75
+   },
+   "order": [
+    "D-thin",
+    "D-release",
+    "O-release",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "I-cheap"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 218006.52083333334,
+    "D-release": 124415.375,
+    "D-thin": 126882.4375,
+    "I-cheap": 217236.91666666666,
+    "I-release": 123482.875,
+    "I-thin": 125705.89583333333,
+    "O-cheap": 217734.70833333334,
+    "O-release": 105398.85416666667,
+    "O-thin": 101394.20833333333
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "I-cheap",
+    "D-thin",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 0,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 507376.8461538461,
+    "D-release": 402220.0,
+    "D-thin": 393832.1923076923,
+    "I-cheap": 525917.6538461539,
+    "I-release": 394813.6923076923,
+    "I-thin": 405929.07692307694,
+    "O-cheap": 539726.4230769231,
+    "O-release": 426202.96153846156,
+    "O-thin": 447865.6538461539
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 196577.9090909091,
+    "D-release": 149818.9090909091,
+    "D-thin": 148462.36363636365,
+    "I-cheap": 230243.0,
+    "I-release": 164905.81818181818,
+    "I-thin": 164331.63636363635,
+    "O-cheap": 323343.2727272727,
+    "O-release": 270270.54545454547,
+    "O-thin": 274267.2727272727
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "I-release",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "D-cheap",
+    "D-thin",
+    "D-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 218023.89583333334,
+    "D-release": 125377.10416666667,
+    "D-thin": 127275.16666666667,
+    "I-cheap": 218319.83333333334,
+    "I-release": 123623.64583333333,
+    "I-thin": 125732.25,
+    "O-cheap": 218480.0625,
+    "O-release": 105750.85416666667,
+    "O-thin": 100889.20833333333
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "O-release",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 218715.91666666666,
+    "D-release": 106061.14583333333,
+    "D-thin": 100808.58333333333,
+    "I-cheap": 217664.79166666666,
+    "I-release": 100380.4375,
+    "I-thin": 108577.875,
+    "O-cheap": 217019.66666666666,
+    "O-release": 100443.29166666667,
+    "O-thin": 131723.625
+   },
+   "order": [
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "D-thin",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 124665.775,
+    "D-release": 74370.35,
+    "D-thin": 70070.1,
+    "I-cheap": 153058.4,
+    "I-release": 103608.2,
+    "I-thin": 104420.3,
+    "O-cheap": 152860.3,
+    "O-release": 98660.825,
+    "O-thin": 112823.45
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "D-thin",
+    "O-thin",
+    "I-cheap",
+    "I-release",
+    "O-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 200291.45454545456,
+    "D-release": 160272.72727272726,
+    "D-thin": 159914.86363636365,
+    "I-cheap": 238228.31818181818,
+    "I-release": 168234.22727272726,
+    "I-thin": 164352.5,
+    "O-cheap": 325610.54545454547,
+    "O-release": 275390.4090909091,
+    "O-thin": 266332.8181818182
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "O-cheap",
+    "O-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 505083.5,
+    "D-release": 401123.1923076923,
+    "D-thin": 392087.73076923075,
+    "I-cheap": 522189.5,
+    "I-release": 403519.26923076925,
+    "I-thin": 393735.5,
+    "O-cheap": 535551.5769230769,
+    "O-release": 430918.6538461539,
+    "O-thin": 436820.1923076923
+   },
+   "order": [
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "D-thin",
+    "D-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 195052.31818181818,
+    "D-release": 149809.27272727274,
+    "D-thin": 146688.0909090909,
+    "I-cheap": 231243.54545454544,
+    "I-release": 165812.4090909091,
+    "I-thin": 176031.81818181818,
+    "O-cheap": 323036.9090909091,
+    "O-release": 269624.0,
+    "O-thin": 280023.9090909091
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-release",
+    "I-release",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 277206.1666666667,
+    "D-release": 250645.33333333334,
+    "D-thin": 246044.05555555556,
+    "I-cheap": 378291.8333333333,
+    "I-release": 267714.6111111111,
+    "I-thin": 268354.1666666667,
+    "O-cheap": 559208.6111111111,
+    "O-release": 506444.6111111111,
+    "O-thin": 498295.94444444444
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "O-thin",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 509968.8461538461,
+    "D-release": 410592.73076923075,
+    "D-thin": 409597.76923076925,
+    "I-cheap": 524201.8461538461,
+    "I-release": 413964.6923076923,
+    "I-thin": 411790.73076923075,
+    "O-cheap": 543602.5,
+    "O-release": 429293.07692307694,
+    "O-thin": 419820.8461538461
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 217936.29166666666,
+    "D-release": 106172.25,
+    "D-thin": 101535.3125,
+    "I-cheap": 218575.41666666666,
+    "I-release": 107095.39583333333,
+    "I-thin": 101405.72916666667,
+    "O-cheap": 217996.08333333334,
+    "O-release": 105304.95833333333,
+    "O-thin": 107482.22916666667
+   },
+   "order": [
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 265039.5,
+    "D-release": 238125.61111111112,
+    "D-thin": 230855.55555555556,
+    "I-cheap": 366757.8888888889,
+    "I-release": 276578.8333333333,
+    "I-thin": 294688.22222222225,
+    "O-cheap": 552181.2777777778,
+    "O-release": 497754.8888888889,
+    "O-thin": 509192.05555555556
+   },
+   "order": [
+    "D-thin",
+    "I-release",
+    "O-cheap",
+    "I-cheap",
+    "O-thin",
+    "O-release",
+    "I-thin",
+    "D-release",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 124899.725,
+    "D-release": 80489.625,
+    "D-thin": 81421.875,
+    "I-cheap": 153943.85,
+    "I-release": 105226.5,
+    "I-thin": 107466.675,
+    "O-cheap": 152971.55,
+    "O-release": 102798.825,
+    "O-thin": 106399.375
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "O-thin",
+    "O-cheap",
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 279586.6666666667,
+    "D-release": 199052.875,
+    "D-thin": 193843.95833333334,
+    "I-cheap": 293621.5416666667,
+    "I-release": 202821.91666666666,
+    "I-thin": 196700.625,
+    "O-cheap": 322711.1666666667,
+    "O-release": 244129.20833333334,
+    "O-thin": 240758.45833333334
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "O-thin",
+    "I-thin",
+    "I-cheap",
+    "D-cheap",
+    "I-release",
+    "D-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 124739.975,
+    "D-release": 73756.75,
+    "D-thin": 71808.9,
+    "I-cheap": 153182.675,
+    "I-release": 103388.15,
+    "I-thin": 98725.75,
+    "O-cheap": 154878.025,
+    "O-release": 102335.875,
+    "O-thin": 104863.35
+   },
+   "order": [
+    "I-release",
+    "I-thin",
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 283511.875,
+    "D-release": 214172.29166666666,
+    "D-thin": 211699.08333333334,
+    "I-cheap": 291156.375,
+    "I-release": 213241.45833333334,
+    "I-thin": 212578.58333333334,
+    "O-cheap": 323794.0416666667,
+    "O-release": 242314.95833333334,
+    "O-thin": 240005.70833333334
+   },
+   "order": [
+    "D-release",
+    "O-cheap",
+    "O-thin",
+    "I-release",
+    "I-cheap",
+    "D-thin",
+    "I-thin",
+    "O-release",
+    "D-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 280290.125,
+    "D-release": 197848.54166666666,
+    "D-thin": 197716.91666666666,
+    "I-cheap": 289930.2916666667,
+    "I-release": 197651.125,
+    "I-thin": 200634.79166666666,
+    "O-cheap": 324453.0833333333,
+    "O-release": 239091.95833333334,
+    "O-thin": 259375.70833333334
+   },
+   "order": [
+    "I-thin",
+    "D-cheap",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "I-cheap"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 266570.27777777775,
+    "D-release": 234159.38888888888,
+    "D-thin": 234443.94444444444,
+    "I-cheap": 366711.6111111111,
+    "I-release": 266990.6666666667,
+    "I-thin": 280074.05555555556,
+    "O-cheap": 548642.5555555555,
+    "O-release": 503930.22222222225,
+    "O-thin": 501320.1666666667
+   },
+   "order": [
+    "D-cheap",
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "O-thin"
+   ],
+   "round": 1,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 510212.92307692306,
+    "D-release": 399768.57692307694,
+    "D-thin": 392364.46153846156,
+    "I-cheap": 517398.1538461539,
+    "I-release": 405131.1153846154,
+    "I-thin": 397251.57692307694,
+    "O-cheap": 538993.2307692308,
+    "O-release": 433121.5,
+    "O-thin": 429073.07692307694
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 125603.0,
+    "D-release": 80871.875,
+    "D-thin": 80754.175,
+    "I-cheap": 153729.95,
+    "I-release": 105053.15,
+    "I-thin": 106584.3,
+    "O-cheap": 153969.125,
+    "O-release": 102617.225,
+    "O-thin": 105197.15
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "O-cheap",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 218494.70833333334,
+    "D-release": 106674.77083333333,
+    "D-thin": 101874.41666666667,
+    "I-cheap": 218016.95833333334,
+    "I-release": 106443.77083333333,
+    "I-thin": 101826.25,
+    "O-cheap": 217083.70833333334,
+    "O-release": 106036.6875,
+    "O-thin": 107698.125
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "I-cheap",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 262266.05555555556,
+    "D-release": 236364.55555555556,
+    "D-thin": 236365.22222222222,
+    "I-cheap": 369842.27777777775,
+    "I-release": 267525.0,
+    "I-thin": 276347.8333333333,
+    "O-cheap": 550112.4444444445,
+    "O-release": 496920.55555555556,
+    "O-thin": 498276.6666666667
+   },
+   "order": [
+    "I-release",
+    "O-thin",
+    "D-cheap",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-thin",
+    "D-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 217450.08333333334,
+    "D-release": 125016.89583333333,
+    "D-thin": 125120.20833333333,
+    "I-cheap": 217039.625,
+    "I-release": 123365.39583333333,
+    "I-thin": 125631.875,
+    "O-cheap": 216989.8125,
+    "O-release": 106741.79166666667,
+    "O-thin": 101202.85416666667
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 198934.86363636365,
+    "D-release": 158260.0,
+    "D-thin": 161480.86363636365,
+    "I-cheap": 236476.31818181818,
+    "I-release": 166020.18181818182,
+    "I-thin": 163889.9090909091,
+    "O-cheap": 327654.04545454547,
+    "O-release": 274221.7727272727,
+    "O-thin": 266925.2272727273
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "I-thin",
+    "I-release",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 126385.025,
+    "D-release": 77354.075,
+    "D-thin": 72007.175,
+    "I-cheap": 153895.25,
+    "I-release": 102948.1,
+    "I-thin": 99023.975,
+    "O-cheap": 153317.875,
+    "O-release": 103013.625,
+    "O-thin": 104530.7
+   },
+   "order": [
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "I-release",
+    "O-release",
+    "D-thin",
+    "D-release",
+    "I-cheap",
+    "O-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 508297.76923076925,
+    "D-release": 411437.3846153846,
+    "D-thin": 411996.03846153844,
+    "I-cheap": 526588.1923076923,
+    "I-release": 413161.1923076923,
+    "I-thin": 414271.3076923077,
+    "O-cheap": 545080.1923076923,
+    "O-release": 430342.92307692306,
+    "O-thin": 424957.26923076925
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "O-thin",
+    "D-release",
+    "D-thin",
+    "I-thin",
+    "O-release",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 193911.18181818182,
+    "D-release": 149430.9090909091,
+    "D-thin": 146735.0,
+    "I-cheap": 232726.81818181818,
+    "I-release": 160452.63636363635,
+    "I-thin": 163609.31818181818,
+    "O-cheap": 323286.95454545453,
+    "O-release": 276386.4090909091,
+    "O-thin": 270041.95454545453
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "O-thin",
+    "I-release",
+    "O-release",
+    "O-cheap",
+    "D-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125592.05,
+    "D-release": 73916.525,
+    "D-thin": 69918.15,
+    "I-cheap": 152782.15,
+    "I-release": 103571.95,
+    "I-thin": 103775.85,
+    "O-cheap": 152589.6,
+    "O-release": 97123.05,
+    "O-thin": 114139.675
+   },
+   "order": [
+    "O-release",
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "I-release",
+    "O-cheap",
+    "I-thin",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 277861.6666666667,
+    "D-release": 248451.33333333334,
+    "D-thin": 250974.88888888888,
+    "I-cheap": 379049.3333333333,
+    "I-release": 266163.3888888889,
+    "I-thin": 268937.44444444444,
+    "O-cheap": 551194.4444444445,
+    "O-release": 505666.0,
+    "O-thin": 491792.1666666667
+   },
+   "order": [
+    "O-cheap",
+    "D-release",
+    "D-cheap",
+    "I-thin",
+    "I-release",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 279948.625,
+    "D-release": 200353.41666666666,
+    "D-thin": 197916.95833333334,
+    "I-cheap": 288448.875,
+    "I-release": 195317.20833333334,
+    "I-thin": 204748.66666666666,
+    "O-cheap": 322209.5416666667,
+    "O-release": 234495.16666666666,
+    "O-thin": 259382.5
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "O-release",
+    "I-release",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "O-cheap",
+    "D-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 509905.6923076923,
+    "D-release": 402520.1538461539,
+    "D-thin": 391773.07692307694,
+    "I-cheap": 520771.3846153846,
+    "I-release": 393782.8076923077,
+    "I-thin": 406775.6923076923,
+    "O-cheap": 538982.0769230769,
+    "O-release": 425058.6538461539,
+    "O-thin": 447124.6538461539
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "D-release",
+    "I-release",
+    "D-cheap",
+    "I-cheap",
+    "O-release",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 219208.875,
+    "D-release": 106063.25,
+    "D-thin": 100740.125,
+    "I-cheap": 217706.77083333334,
+    "I-release": 100270.29166666667,
+    "I-thin": 107803.33333333333,
+    "O-cheap": 218320.14583333334,
+    "O-release": 100186.16666666667,
+    "O-thin": 131489.0625
+   },
+   "order": [
+    "I-thin",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 263136.77777777775,
+    "D-release": 237017.61111111112,
+    "D-thin": 231719.44444444444,
+    "I-cheap": 370487.3888888889,
+    "I-release": 277083.0,
+    "I-thin": 293467.1666666667,
+    "O-cheap": 548188.3888888889,
+    "O-release": 498477.22222222225,
+    "O-thin": 504570.1666666667
+   },
+   "order": [
+    "O-thin",
+    "D-cheap",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 283425.4166666667,
+    "D-release": 200424.54166666666,
+    "D-thin": 195553.04166666666,
+    "I-cheap": 288066.0,
+    "I-release": 200755.04166666666,
+    "I-thin": 199072.91666666666,
+    "O-cheap": 325374.2916666667,
+    "O-release": 241192.58333333334,
+    "O-thin": 242760.5
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "I-release",
+    "D-release",
+    "I-thin",
+    "D-cheap",
+    "O-thin",
+    "D-thin"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 195396.13636363635,
+    "D-release": 149828.4090909091,
+    "D-thin": 148537.86363636365,
+    "I-cheap": 236203.0909090909,
+    "I-release": 163957.77272727274,
+    "I-thin": 172095.04545454544,
+    "O-cheap": 324373.4090909091,
+    "O-release": 270006.5,
+    "O-thin": 279012.0909090909
+   },
+   "order": [
+    "D-cheap",
+    "O-thin",
+    "D-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 282462.4166666667,
+    "D-release": 213105.0,
+    "D-thin": 214628.08333333334,
+    "I-cheap": 292071.4583333333,
+    "I-release": 215681.75,
+    "I-thin": 213119.54166666666,
+    "O-cheap": 324691.2083333333,
+    "O-release": 241531.16666666666,
+    "O-thin": 238723.79166666666
+   },
+   "order": [
+    "I-release",
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "O-cheap",
+    "I-thin",
+    "D-cheap",
+    "D-thin",
+    "O-release"
+   ],
+   "round": 2,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 219855.97916666666,
+    "D-release": 124621.58333333333,
+    "D-thin": 125217.89583333333,
+    "I-cheap": 219791.89583333334,
+    "I-release": 124444.20833333333,
+    "I-thin": 125532.27083333333,
+    "O-cheap": 217475.6875,
+    "O-release": 105496.97916666667,
+    "O-thin": 101395.6875
+   },
+   "order": [
+    "O-thin",
+    "D-cheap",
+    "D-release",
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "O-cheap",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125546.75,
+    "D-release": 76109.8,
+    "D-thin": 70113.0,
+    "I-cheap": 152564.05,
+    "I-release": 104447.05,
+    "I-thin": 104834.5,
+    "O-cheap": 153429.85,
+    "O-release": 98257.425,
+    "O-thin": 114273.9
+   },
+   "order": [
+    "I-release",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "O-cheap",
+    "D-release",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 197935.72727272726,
+    "D-release": 150090.86363636365,
+    "D-thin": 152950.5909090909,
+    "I-cheap": 230437.68181818182,
+    "I-release": 163659.36363636365,
+    "I-thin": 174095.54545454544,
+    "O-cheap": 324221.9090909091,
+    "O-release": 267298.5909090909,
+    "O-thin": 281560.36363636365
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 217632.89583333334,
+    "D-release": 105344.1875,
+    "D-thin": 100447.08333333333,
+    "I-cheap": 218032.52083333334,
+    "I-release": 100248.625,
+    "I-thin": 108345.35416666667,
+    "O-cheap": 219556.04166666666,
+    "O-release": 99909.58333333333,
+    "O-thin": 131858.5625
+   },
+   "order": [
+    "I-thin",
+    "D-cheap",
+    "I-release",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "O-thin",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 263423.27777777775,
+    "D-release": 236901.22222222222,
+    "D-thin": 234630.22222222222,
+    "I-cheap": 367085.0,
+    "I-release": 279801.3333333333,
+    "I-thin": 293100.72222222225,
+    "O-cheap": 552805.2222222222,
+    "O-release": 496303.94444444444,
+    "O-thin": 510075.77777777775
+   },
+   "order": [
+    "O-release",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "I-release",
+    "D-thin",
+    "D-release",
+    "I-thin",
+    "O-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    1,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 511544.1538461539,
+    "D-release": 412383.6923076923,
+    "D-thin": 416321.26923076925,
+    "I-cheap": 520518.46153846156,
+    "I-release": 410419.23076923075,
+    "I-thin": 412551.73076923075,
+    "O-cheap": 541559.1538461539,
+    "O-release": 430414.96153846156,
+    "O-thin": 419542.0
+   },
+   "order": [
+    "I-thin",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "I-release",
+    "D-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 275498.8888888889,
+    "D-release": 246754.44444444444,
+    "D-thin": 248301.55555555556,
+    "I-cheap": 380212.44444444444,
+    "I-release": 267367.27777777775,
+    "I-thin": 270165.8888888889,
+    "O-cheap": 551547.8888888889,
+    "O-release": 498007.6111111111,
+    "O-thin": 499184.72222222225
+   },
+   "order": [
+    "D-release",
+    "D-cheap",
+    "O-thin",
+    "D-thin",
+    "I-release",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "I-thin"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 125889.375,
+    "D-release": 73830.1,
+    "D-thin": 70398.55,
+    "I-cheap": 153832.775,
+    "I-release": 105268.6,
+    "I-thin": 99647.65,
+    "O-cheap": 152600.075,
+    "O-release": 103762.075,
+    "O-thin": 105131.1
+   },
+   "order": [
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "D-release",
+    "O-release",
+    "I-thin",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 509841.3846153846,
+    "D-release": 400247.5,
+    "D-thin": 390869.92307692306,
+    "I-cheap": 523711.53846153844,
+    "I-release": 404975.07692307694,
+    "I-thin": 397587.1923076923,
+    "O-cheap": 533555.1153846154,
+    "O-release": 424626.46153846156,
+    "O-thin": 429492.5
+   },
+   "order": [
+    "D-cheap",
+    "I-release",
+    "O-thin",
+    "I-cheap",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "O-cheap",
+    "O-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 281891.8333333333,
+    "D-release": 214590.625,
+    "D-thin": 212361.75,
+    "I-cheap": 293367.5833333333,
+    "I-release": 210937.625,
+    "I-thin": 214879.16666666666,
+    "O-cheap": 323194.2083333333,
+    "O-release": 239616.79166666666,
+    "O-thin": 240907.04166666666
+   },
+   "order": [
+    "O-cheap",
+    "D-thin",
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "O-release",
+    "O-thin",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 283139.5,
+    "D-release": 196680.54166666666,
+    "D-thin": 196096.08333333334,
+    "I-cheap": 295254.2083333333,
+    "I-release": 201478.16666666666,
+    "I-thin": 201651.33333333334,
+    "O-cheap": 323783.5416666667,
+    "O-release": 240067.45833333334,
+    "O-thin": 259869.41666666666
+   },
+   "order": [
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "I-thin",
+    "I-release",
+    "O-cheap",
+    "D-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 128401.525,
+    "D-release": 79977.15,
+    "D-thin": 81232.2,
+    "I-cheap": 153583.825,
+    "I-release": 105476.425,
+    "I-thin": 108981.7,
+    "O-cheap": 152652.45,
+    "O-release": 102547.525,
+    "O-thin": 104448.275
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "I-thin",
+    "I-cheap",
+    "O-release",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "O-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 194636.81818181818,
+    "D-release": 150082.0909090909,
+    "D-thin": 147645.45454545456,
+    "I-cheap": 236628.5,
+    "I-release": 161537.36363636365,
+    "I-thin": 167680.36363636365,
+    "O-cheap": 324115.13636363635,
+    "O-release": 274554.7272727273,
+    "O-thin": 272993.7272727273
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "D-thin",
+    "D-release",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 506250.5,
+    "D-release": 402935.57692307694,
+    "D-thin": 395991.23076923075,
+    "I-cheap": 520279.07692307694,
+    "I-release": 395456.8076923077,
+    "I-thin": 406890.6153846154,
+    "O-cheap": 540140.8076923077,
+    "O-release": 422084.3076923077,
+    "O-thin": 451398.3461538461
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "O-release",
+    "D-cheap",
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "O-thin",
+    "I-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 200020.95454545456,
+    "D-release": 157821.9090909091,
+    "D-thin": 160015.95454545456,
+    "I-cheap": 238297.04545454544,
+    "I-release": 164867.63636363635,
+    "I-thin": 165029.72727272726,
+    "O-cheap": 323479.4090909091,
+    "O-release": 271898.5909090909,
+    "O-thin": 268081.5
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "D-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 282073.0,
+    "D-release": 197234.0,
+    "D-thin": 194734.41666666666,
+    "I-cheap": 290585.75,
+    "I-release": 198291.75,
+    "I-thin": 199970.66666666666,
+    "O-cheap": 324521.1666666667,
+    "O-release": 240942.91666666666,
+    "O-thin": 242694.45833333334
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "I-cheap",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 265460.44444444444,
+    "D-release": 235862.55555555556,
+    "D-thin": 234165.05555555556,
+    "I-cheap": 365493.3333333333,
+    "I-release": 267149.77777777775,
+    "I-thin": 282723.44444444444,
+    "O-cheap": 555559.3888888889,
+    "O-release": 507945.1666666667,
+    "O-thin": 507303.6111111111
+   },
+   "order": [
+    "O-release",
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "I-release",
+    "O-thin",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 218096.47916666666,
+    "D-release": 106761.79166666667,
+    "D-thin": 101559.95833333333,
+    "I-cheap": 218079.91666666666,
+    "I-release": 107287.02083333333,
+    "I-thin": 100501.04166666667,
+    "O-cheap": 217578.27083333334,
+    "O-release": 106839.0625,
+    "O-thin": 107454.10416666667
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 3,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125271.175,
+    "D-release": 75865.1,
+    "D-thin": 69802.2,
+    "I-cheap": 152811.55,
+    "I-release": 104980.225,
+    "I-thin": 104578.95,
+    "O-cheap": 153854.15,
+    "O-release": 97468.45,
+    "O-thin": 114940.375
+   },
+   "order": [
+    "D-thin",
+    "D-release",
+    "I-release",
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "I-cheap",
+    "O-cheap",
+    "O-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 218693.375,
+    "D-release": 105882.04166666667,
+    "D-thin": 100626.33333333333,
+    "I-cheap": 217820.77083333334,
+    "I-release": 99858.64583333333,
+    "I-thin": 107518.85416666667,
+    "O-cheap": 217433.35416666666,
+    "O-release": 101288.8125,
+    "O-thin": 131791.66666666666
+   },
+   "order": [
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "O-thin",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 192986.22727272726,
+    "D-release": 150885.9090909091,
+    "D-thin": 147855.68181818182,
+    "I-cheap": 231603.72727272726,
+    "I-release": 163722.72727272726,
+    "I-thin": 174739.9090909091,
+    "O-cheap": 324438.54545454547,
+    "O-release": 270096.7272727273,
+    "O-thin": 278726.13636363635
+   },
+   "order": [
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "D-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 263524.1666666667,
+    "D-release": 239568.88888888888,
+    "D-thin": 232203.72222222222,
+    "I-cheap": 367954.3333333333,
+    "I-release": 268945.55555555556,
+    "I-thin": 278517.3888888889,
+    "O-cheap": 561141.1666666666,
+    "O-release": 499215.3333333333,
+    "O-thin": 499338.3333333333
+   },
+   "order": [
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 219927.77083333334,
+    "D-release": 126146.33333333333,
+    "D-thin": 125387.60416666667,
+    "I-cheap": 218608.20833333334,
+    "I-release": 123253.125,
+    "I-thin": 126082.66666666667,
+    "O-cheap": 219152.3125,
+    "O-release": 106015.66666666667,
+    "O-thin": 100502.33333333333
+   },
+   "order": [
+    "O-thin",
+    "I-thin",
+    "I-cheap",
+    "I-release",
+    "O-release",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 194936.22727272726,
+    "D-release": 148875.31818181818,
+    "D-thin": 146493.27272727274,
+    "I-cheap": 234036.36363636365,
+    "I-release": 167136.72727272726,
+    "I-thin": 165052.54545454544,
+    "O-cheap": 324224.5,
+    "O-release": 270516.54545454547,
+    "O-thin": 271508.54545454547
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 278146.9583333333,
+    "D-release": 212190.70833333334,
+    "D-thin": 212088.91666666666,
+    "I-cheap": 292783.9583333333,
+    "I-release": 216724.45833333334,
+    "I-thin": 217650.79166666666,
+    "O-cheap": 324678.5833333333,
+    "O-release": 240964.16666666666,
+    "O-thin": 240245.04166666666
+   },
+   "order": [
+    "I-release",
+    "O-release",
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 263793.5,
+    "D-release": 238067.16666666666,
+    "D-thin": 230924.05555555556,
+    "I-cheap": 365028.3888888889,
+    "I-release": 275689.8888888889,
+    "I-thin": 292088.44444444444,
+    "O-cheap": 547060.7222222222,
+    "O-release": 495199.1111111111,
+    "O-thin": 509541.6666666667
+   },
+   "order": [
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "D-cheap",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 219310.27083333334,
+    "D-release": 106328.375,
+    "D-thin": 102537.58333333333,
+    "I-cheap": 219819.47916666666,
+    "I-release": 107453.0625,
+    "I-thin": 102039.0,
+    "O-cheap": 218977.39583333334,
+    "O-release": 107362.95833333333,
+    "O-thin": 108529.0
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "O-cheap",
+    "D-cheap",
+    "I-release",
+    "D-release",
+    "O-release",
+    "D-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 506682.92307692306,
+    "D-release": 402391.3846153846,
+    "D-thin": 391924.92307692306,
+    "I-cheap": 520901.92307692306,
+    "I-release": 396803.3846153846,
+    "I-thin": 406893.8461538461,
+    "O-cheap": 537114.4230769231,
+    "O-release": 418633.23076923075,
+    "O-thin": 445811.3846153846
+   },
+   "order": [
+    "O-release",
+    "I-cheap",
+    "D-thin",
+    "O-thin",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 279430.6666666667,
+    "D-release": 247555.77777777778,
+    "D-thin": 246580.16666666666,
+    "I-cheap": 382526.22222222225,
+    "I-release": 274377.55555555556,
+    "I-thin": 263411.72222222225,
+    "O-cheap": 549181.8333333334,
+    "O-release": 494576.05555555556,
+    "O-thin": 493097.3333333333
+   },
+   "order": [
+    "D-thin",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 505275.73076923075,
+    "D-release": 398904.96153846156,
+    "D-thin": 395326.1538461539,
+    "I-cheap": 519720.46153846156,
+    "I-release": 391577.73076923075,
+    "I-thin": 393920.92307692306,
+    "O-cheap": 534927.3461538461,
+    "O-release": 424491.3461538461,
+    "O-thin": 428753.42307692306
+   },
+   "order": [
+    "I-cheap",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "D-thin",
+    "O-thin",
+    "O-release",
+    "I-release",
+    "O-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 201411.81818181818,
+    "D-release": 165227.77272727274,
+    "D-thin": 158766.81818181818,
+    "I-cheap": 235839.81818181818,
+    "I-release": 167230.54545454544,
+    "I-thin": 162942.5909090909,
+    "O-cheap": 328398.13636363635,
+    "O-release": 271442.13636363635,
+    "O-thin": 266178.45454545453
+   },
+   "order": [
+    "D-release",
+    "O-thin",
+    "D-cheap",
+    "O-release",
+    "O-cheap",
+    "I-thin",
+    "I-release",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 282748.75,
+    "D-release": 199034.83333333334,
+    "D-thin": 194514.54166666666,
+    "I-cheap": 291253.9583333333,
+    "I-release": 196432.08333333334,
+    "I-thin": 203690.125,
+    "O-cheap": 321929.3333333333,
+    "O-release": 233486.79166666666,
+    "O-thin": 260317.45833333334
+   },
+   "order": [
+    "D-release",
+    "D-thin",
+    "I-thin",
+    "I-release",
+    "O-release",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "I-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 124951.65,
+    "D-release": 73764.5,
+    "D-thin": 70161.1,
+    "I-cheap": 154798.875,
+    "I-release": 103408.125,
+    "I-thin": 99238.0,
+    "O-cheap": 153148.575,
+    "O-release": 102814.25,
+    "O-thin": 104070.575
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "D-thin",
+    "I-thin",
+    "O-thin",
+    "O-release",
+    "D-cheap",
+    "D-release",
+    "I-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 505460.6923076923,
+    "D-release": 411212.07692307694,
+    "D-thin": 409199.46153846156,
+    "I-cheap": 520899.96153846156,
+    "I-release": 411998.3076923077,
+    "I-thin": 416532.92307692306,
+    "O-cheap": 537732.1923076923,
+    "O-release": 427817.07692307694,
+    "O-thin": 419494.1153846154
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-cheap",
+    "O-release",
+    "I-thin"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 278604.7083333333,
+    "D-release": 197525.91666666666,
+    "D-thin": 194487.70833333334,
+    "I-cheap": 287510.8333333333,
+    "I-release": 199871.375,
+    "I-thin": 196436.25,
+    "O-cheap": 322766.75,
+    "O-release": 242443.16666666666,
+    "O-thin": 238861.95833333334
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "D-cheap",
+    "O-thin",
+    "I-cheap"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 126238.625,
+    "D-release": 78023.85,
+    "D-thin": 80518.95,
+    "I-cheap": 152858.525,
+    "I-release": 105465.725,
+    "I-thin": 109437.0,
+    "O-cheap": 154079.325,
+    "O-release": 102479.0,
+    "O-thin": 106887.05
+   },
+   "order": [
+    "D-thin",
+    "I-thin",
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "O-release"
+   ],
+   "round": 4,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125697.225,
+    "D-release": 74102.05,
+    "D-thin": 69979.225,
+    "I-cheap": 153162.9,
+    "I-release": 104196.6,
+    "I-thin": 104543.4,
+    "O-cheap": 153783.25,
+    "O-release": 97960.6,
+    "O-thin": 111978.5
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "O-thin",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 218413.89583333334,
+    "D-release": 124393.89583333333,
+    "D-thin": 125322.3125,
+    "I-cheap": 217680.5625,
+    "I-release": 124125.83333333333,
+    "I-thin": 125230.64583333333,
+    "O-cheap": 216910.27083333334,
+    "O-release": 105427.33333333333,
+    "O-thin": 100968.22916666667
+   },
+   "order": [
+    "O-thin",
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 193868.5909090909,
+    "D-release": 150101.18181818182,
+    "D-thin": 146067.0,
+    "I-cheap": 233119.77272727274,
+    "I-release": 166457.81818181818,
+    "I-thin": 173228.86363636365,
+    "O-cheap": 323761.04545454547,
+    "O-release": 266617.0909090909,
+    "O-thin": 277430.1818181818
+   },
+   "order": [
+    "D-cheap",
+    "I-cheap",
+    "I-thin",
+    "O-release",
+    "D-thin",
+    "O-cheap",
+    "O-thin",
+    "D-release",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 262467.3333333333,
+    "D-release": 233663.94444444444,
+    "D-thin": 235006.05555555556,
+    "I-cheap": 366862.5,
+    "I-release": 265360.27777777775,
+    "I-thin": 279352.22222222225,
+    "O-cheap": 549812.3888888889,
+    "O-release": 499530.8333333333,
+    "O-thin": 498769.6666666667
+   },
+   "order": [
+    "O-release",
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "I-cheap",
+    "O-cheap",
+    "O-thin",
+    "D-release",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 126156.05,
+    "D-release": 80079.65,
+    "D-thin": 81661.225,
+    "I-cheap": 152941.975,
+    "I-release": 106278.15,
+    "I-thin": 106559.425,
+    "O-cheap": 152497.95,
+    "O-release": 102541.325,
+    "O-thin": 105602.125
+   },
+   "order": [
+    "I-thin",
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "O-release",
+    "D-release",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 197034.5909090909,
+    "D-release": 151984.72727272726,
+    "D-thin": 145765.5,
+    "I-cheap": 234545.13636363635,
+    "I-release": 161515.04545454544,
+    "I-thin": 166440.45454545456,
+    "O-cheap": 323339.2272727273,
+    "O-release": 270869.36363636365,
+    "O-thin": 272869.04545454547
+   },
+   "order": [
+    "D-release",
+    "O-release",
+    "D-thin",
+    "O-thin",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 199495.95454545456,
+    "D-release": 159541.36363636365,
+    "D-thin": 158624.68181818182,
+    "I-cheap": 235235.0,
+    "I-release": 165986.95454545456,
+    "I-thin": 163861.22727272726,
+    "O-cheap": 326765.7272727273,
+    "O-release": 276124.8181818182,
+    "O-thin": 267592.04545454547
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "O-thin",
+    "I-release",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 124382.1,
+    "D-release": 78614.9,
+    "D-thin": 69755.125,
+    "I-cheap": 152704.5,
+    "I-release": 102970.9,
+    "I-thin": 100309.425,
+    "O-cheap": 152597.3,
+    "O-release": 103237.1,
+    "O-thin": 104144.725
+   },
+   "order": [
+    "D-cheap",
+    "O-thin",
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 280508.7916666667,
+    "D-release": 213608.625,
+    "D-thin": 213649.75,
+    "I-cheap": 291198.2083333333,
+    "I-release": 211003.625,
+    "I-thin": 213332.0,
+    "O-cheap": 324131.25,
+    "O-release": 242982.04166666666,
+    "O-thin": 238296.41666666666
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "O-cheap",
+    "I-cheap",
+    "I-thin",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 219442.33333333334,
+    "D-release": 106071.625,
+    "D-thin": 100453.52083333333,
+    "I-cheap": 219451.47916666666,
+    "I-release": 101288.75,
+    "I-thin": 106943.79166666667,
+    "O-cheap": 217084.58333333334,
+    "O-release": 101701.41666666667,
+    "O-thin": 131819.0625
+   },
+   "order": [
+    "O-release",
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "D-thin",
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "O-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 507905.53846153844,
+    "D-release": 400057.53846153844,
+    "D-thin": 389901.07692307694,
+    "I-cheap": 519787.03846153844,
+    "I-release": 404942.6153846154,
+    "I-thin": 401954.96153846156,
+    "O-cheap": 535146.5769230769,
+    "O-release": 427759.3846153846,
+    "O-thin": 433061.8461538461
+   },
+   "order": [
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "D-thin",
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "O-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 266069.55555555556,
+    "D-release": 235650.61111111112,
+    "D-thin": 235036.72222222222,
+    "I-cheap": 366943.55555555556,
+    "I-release": 275872.44444444444,
+    "I-thin": 293620.22222222225,
+    "O-cheap": 547668.6111111111,
+    "O-release": 495030.22222222225,
+    "O-thin": 502712.94444444444
+   },
+   "order": [
+    "I-thin",
+    "D-thin",
+    "O-release",
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 274475.8888888889,
+    "D-release": 250005.22222222222,
+    "D-thin": 247205.27777777778,
+    "I-cheap": 380681.05555555556,
+    "I-release": 270500.8333333333,
+    "I-thin": 267607.8333333333,
+    "O-cheap": 559535.8888888889,
+    "O-release": 498388.22222222225,
+    "O-thin": 493229.44444444444
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "I-thin",
+    "I-release",
+    "D-release",
+    "O-release",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 505521.96153846156,
+    "D-release": 399904.8846153846,
+    "D-thin": 391721.3076923077,
+    "I-cheap": 517021.26923076925,
+    "I-release": 397567.6153846154,
+    "I-thin": 407282.76923076925,
+    "O-cheap": 535750.0769230769,
+    "O-release": 419864.92307692306,
+    "O-thin": 447076.92307692306
+   },
+   "order": [
+    "D-cheap",
+    "D-thin",
+    "D-release",
+    "O-thin",
+    "O-cheap",
+    "O-release",
+    "I-cheap",
+    "I-thin",
+    "I-release"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 277223.5,
+    "D-release": 197355.04166666666,
+    "D-thin": 194948.08333333334,
+    "I-cheap": 295663.5416666667,
+    "I-release": 196841.29166666666,
+    "I-thin": 201315.25,
+    "O-cheap": 322714.5833333333,
+    "O-release": 234601.33333333334,
+    "O-thin": 256461.875
+   },
+   "order": [
+    "I-thin",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 509910.76923076925,
+    "D-release": 409111.57692307694,
+    "D-thin": 410460.42307692306,
+    "I-cheap": 523512.46153846156,
+    "I-release": 415021.76923076925,
+    "I-thin": 409474.57692307694,
+    "O-cheap": 540844.3846153846,
+    "O-release": 430672.03846153844,
+    "O-thin": 420601.6153846154
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "I-release",
+    "I-thin",
+    "I-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 277157.2083333333,
+    "D-release": 198435.08333333334,
+    "D-thin": 193266.41666666666,
+    "I-cheap": 295608.25,
+    "I-release": 199083.33333333334,
+    "I-thin": 198316.375,
+    "O-cheap": 322176.125,
+    "O-release": 239546.95833333334,
+    "O-thin": 239200.91666666666
+   },
+   "order": [
+    "I-release",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 219277.58333333334,
+    "D-release": 107350.79166666667,
+    "D-thin": 100658.72916666667,
+    "I-cheap": 221125.16666666666,
+    "I-release": 105859.6875,
+    "I-thin": 102484.60416666667,
+    "O-cheap": 219202.4375,
+    "O-release": 105841.9375,
+    "O-thin": 107892.27083333333
+   },
+   "order": [
+    "D-release",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "O-cheap",
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 5,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 509611.0,
+    "D-release": 399390.57692307694,
+    "D-thin": 391158.8076923077,
+    "I-cheap": 520266.07692307694,
+    "I-release": 404001.3461538461,
+    "I-thin": 395560.3461538461,
+    "O-cheap": 537640.0,
+    "O-release": 431786.3076923077,
+    "O-thin": 431399.1538461539
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "I-thin",
+    "O-cheap",
+    "I-release",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 125777.625,
+    "D-release": 79749.3,
+    "D-thin": 82564.025,
+    "I-cheap": 154590.025,
+    "I-release": 104845.825,
+    "I-thin": 106492.575,
+    "O-cheap": 152741.875,
+    "O-release": 102583.6,
+    "O-thin": 105167.125
+   },
+   "order": [
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "O-release",
+    "D-release",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "D-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 278447.05555555556,
+    "D-release": 254293.88888888888,
+    "D-thin": 252030.83333333334,
+    "I-cheap": 377582.1666666667,
+    "I-release": 268254.0,
+    "I-thin": 264654.6666666667,
+    "O-cheap": 555718.8888888889,
+    "O-release": 494932.94444444444,
+    "O-thin": 507669.22222222225
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "D-cheap",
+    "I-release",
+    "I-cheap",
+    "D-release",
+    "O-thin",
+    "D-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 194607.9090909091,
+    "D-release": 150732.45454545456,
+    "D-thin": 146560.68181818182,
+    "I-cheap": 233340.63636363635,
+    "I-release": 166148.0909090909,
+    "I-thin": 172279.0,
+    "O-cheap": 326861.7272727273,
+    "O-release": 266688.4090909091,
+    "O-thin": 291020.1818181818
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "I-release",
+    "O-release",
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 283050.5,
+    "D-release": 199611.375,
+    "D-thin": 194672.25,
+    "I-cheap": 288249.4166666667,
+    "I-release": 195052.125,
+    "I-thin": 202671.625,
+    "O-cheap": 322443.4583333333,
+    "O-release": 237061.58333333334,
+    "O-thin": 256549.16666666666
+   },
+   "order": [
+    "D-cheap",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "D-thin",
+    "O-thin",
+    "I-cheap",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 278179.9583333333,
+    "D-release": 226775.125,
+    "D-thin": 212563.95833333334,
+    "I-cheap": 293835.875,
+    "I-release": 216308.58333333334,
+    "I-thin": 211591.79166666666,
+    "O-cheap": 321415.875,
+    "O-release": 240534.33333333334,
+    "O-thin": 239940.79166666666
+   },
+   "order": [
+    "I-cheap",
+    "D-thin",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "O-thin",
+    "D-cheap",
+    "D-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 282411.0416666667,
+    "D-release": 196333.29166666666,
+    "D-thin": 193711.33333333334,
+    "I-cheap": 288908.4166666667,
+    "I-release": 200458.70833333334,
+    "I-thin": 204363.79166666666,
+    "O-cheap": 321731.0833333333,
+    "O-release": 242990.5,
+    "O-thin": 243114.91666666666
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 521113.57692307694,
+    "D-release": 414370.46153846156,
+    "D-thin": 409894.8461538461,
+    "I-cheap": 520530.3461538461,
+    "I-release": 405991.6153846154,
+    "I-thin": 409154.3461538461,
+    "O-cheap": 536026.1923076923,
+    "O-release": 428542.3461538461,
+    "O-thin": 419711.76923076925
+   },
+   "order": [
+    "O-thin",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "D-release",
+    "I-thin",
+    "O-cheap",
+    "I-cheap",
+    "O-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125142.9,
+    "D-release": 74913.6,
+    "D-thin": 69630.1,
+    "I-cheap": 152430.275,
+    "I-release": 103647.825,
+    "I-thin": 103639.075,
+    "O-cheap": 153298.125,
+    "O-release": 97140.375,
+    "O-thin": 112943.725
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "D-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 265970.8888888889,
+    "D-release": 234080.33333333334,
+    "D-thin": 234846.94444444444,
+    "I-cheap": 365242.3333333333,
+    "I-release": 275727.27777777775,
+    "I-thin": 292914.5,
+    "O-cheap": 551522.6666666666,
+    "O-release": 492579.77777777775,
+    "O-thin": 499423.5
+   },
+   "order": [
+    "D-thin",
+    "O-cheap",
+    "O-release",
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "D-release",
+    "I-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 194577.86363636365,
+    "D-release": 148769.27272727274,
+    "D-thin": 146953.68181818182,
+    "I-cheap": 231603.31818181818,
+    "I-release": 160822.36363636365,
+    "I-thin": 164567.95454545456,
+    "O-cheap": 323758.36363636365,
+    "O-release": 274507.04545454547,
+    "O-thin": 273532.13636363635
+   },
+   "order": [
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "D-cheap",
+    "D-thin",
+    "I-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 263377.94444444444,
+    "D-release": 237355.44444444444,
+    "D-thin": 242798.72222222222,
+    "I-cheap": 367595.94444444444,
+    "I-release": 276845.5,
+    "I-thin": 292652.27777777775,
+    "O-cheap": 544771.4444444445,
+    "O-release": 495608.1111111111,
+    "O-thin": 505742.3333333333
+   },
+   "order": [
+    "O-cheap",
+    "O-thin",
+    "I-release",
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "D-release",
+    "I-cheap",
+    "D-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 217825.29166666666,
+    "D-release": 105283.66666666667,
+    "D-thin": 101014.97916666667,
+    "I-cheap": 219653.6875,
+    "I-release": 101568.02083333333,
+    "I-thin": 107186.14583333333,
+    "O-cheap": 218806.6875,
+    "O-release": 99921.66666666667,
+    "O-thin": 131301.22916666666
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "D-release",
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "O-release",
+    "I-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 199877.0909090909,
+    "D-release": 159332.81818181818,
+    "D-thin": 159270.9090909091,
+    "I-cheap": 235518.72727272726,
+    "I-release": 165161.77272727274,
+    "I-thin": 166930.95454545456,
+    "O-cheap": 325798.7727272727,
+    "O-release": 270170.7727272727,
+    "O-thin": 269490.95454545453
+   },
+   "order": [
+    "D-thin",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "I-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 507125.6538461539,
+    "D-release": 399065.3076923077,
+    "D-thin": 394207.76923076925,
+    "I-cheap": 521263.3461538461,
+    "I-release": 397293.57692307694,
+    "I-thin": 407216.8846153846,
+    "O-cheap": 533784.7307692308,
+    "O-release": 414898.8076923077,
+    "O-thin": 444898.96153846156
+   },
+   "order": [
+    "D-release",
+    "D-thin",
+    "O-release",
+    "D-cheap",
+    "O-thin",
+    "I-cheap",
+    "I-thin",
+    "O-cheap",
+    "I-release"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 219224.58333333334,
+    "D-release": 105706.45833333333,
+    "D-thin": 100432.0625,
+    "I-cheap": 217707.79166666666,
+    "I-release": 108301.35416666667,
+    "I-thin": 101005.75,
+    "O-cheap": 217992.3125,
+    "O-release": 105410.625,
+    "O-thin": 108037.6875
+   },
+   "order": [
+    "O-cheap",
+    "O-release",
+    "D-release",
+    "O-thin",
+    "D-cheap",
+    "I-thin",
+    "D-thin",
+    "I-release",
+    "I-cheap"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 218314.16666666666,
+    "D-release": 123895.9375,
+    "D-thin": 124982.08333333333,
+    "I-cheap": 218377.77083333334,
+    "I-release": 123131.3125,
+    "I-thin": 124853.08333333333,
+    "O-cheap": 217191.625,
+    "O-release": 106087.89583333333,
+    "O-thin": 100273.41666666667
+   },
+   "order": [
+    "I-thin",
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "D-thin",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 125174.2,
+    "D-release": 74638.85,
+    "D-thin": 74231.875,
+    "I-cheap": 152781.175,
+    "I-release": 103193.2,
+    "I-thin": 99485.65,
+    "O-cheap": 152974.675,
+    "O-release": 102621.7,
+    "O-thin": 105315.65
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "I-cheap",
+    "O-thin"
+   ],
+   "round": 6,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 274502.6666666667,
+    "D-release": 246546.61111111112,
+    "D-thin": 249897.44444444444,
+    "I-cheap": 379548.05555555556,
+    "I-release": 266548.1666666667,
+    "I-thin": 266598.1666666667,
+    "O-cheap": 556670.2777777778,
+    "O-release": 498047.22222222225,
+    "O-thin": 492154.0
+   },
+   "order": [
+    "O-release",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "D-thin",
+    "O-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 125839.275,
+    "D-release": 77323.825,
+    "D-thin": 69724.8,
+    "I-cheap": 152701.925,
+    "I-release": 104496.15,
+    "I-thin": 100152.0,
+    "O-cheap": 153025.15,
+    "O-release": 102357.175,
+    "O-thin": 104109.9
+   },
+   "order": [
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "O-release",
+    "D-release",
+    "I-thin",
+    "O-cheap",
+    "D-thin",
+    "I-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 265261.8333333333,
+    "D-release": 234323.16666666666,
+    "D-thin": 236022.94444444444,
+    "I-cheap": 367051.6111111111,
+    "I-release": 267896.1666666667,
+    "I-thin": 279371.1666666667,
+    "O-cheap": 549777.8888888889,
+    "O-release": 501087.77777777775,
+    "O-thin": 499733.94444444444
+   },
+   "order": [
+    "D-thin",
+    "I-cheap",
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 194366.45454545456,
+    "D-release": 151889.95454545456,
+    "D-thin": 147291.54545454544,
+    "I-cheap": 229273.5909090909,
+    "I-release": 162032.77272727274,
+    "I-thin": 176015.04545454544,
+    "O-cheap": 323867.9090909091,
+    "O-release": 266963.95454545453,
+    "O-thin": 276618.63636363635
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "I-cheap",
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "I-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 279223.4583333333,
+    "D-release": 212318.5,
+    "D-thin": 215267.20833333334,
+    "I-cheap": 292389.4166666667,
+    "I-release": 213516.625,
+    "I-thin": 212185.41666666666,
+    "O-cheap": 323799.5833333333,
+    "O-release": 238255.08333333334,
+    "O-thin": 234893.45833333334
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 509211.03846153844,
+    "D-release": 406392.26923076925,
+    "D-thin": 389886.1923076923,
+    "I-cheap": 523470.8076923077,
+    "I-release": 394065.8076923077,
+    "I-thin": 407810.8846153846,
+    "O-cheap": 537734.0384615385,
+    "O-release": 416958.26923076925,
+    "O-thin": 445098.23076923075
+   },
+   "order": [
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 504044.6923076923,
+    "D-release": 402206.1538461539,
+    "D-thin": 396261.76923076925,
+    "I-cheap": 521492.57692307694,
+    "I-release": 401950.6538461539,
+    "I-thin": 394539.26923076925,
+    "O-cheap": 540422.5769230769,
+    "O-release": 428666.6538461539,
+    "O-thin": 427728.8461538461
+   },
+   "order": [
+    "D-release",
+    "O-thin",
+    "I-release",
+    "O-cheap",
+    "I-cheap",
+    "O-release",
+    "D-cheap",
+    "I-thin",
+    "D-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 127209.275,
+    "D-release": 73966.85,
+    "D-thin": 70108.475,
+    "I-cheap": 152728.85,
+    "I-release": 105222.25,
+    "I-thin": 103712.0,
+    "O-cheap": 152651.95,
+    "O-release": 96867.05,
+    "O-thin": 112474.375
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "D-thin",
+    "O-cheap",
+    "D-cheap",
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "D-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 281891.3333333333,
+    "D-release": 196164.91666666666,
+    "D-thin": 193721.375,
+    "I-cheap": 287540.0833333333,
+    "I-release": 194670.95833333334,
+    "I-thin": 201670.875,
+    "O-cheap": 324279.5,
+    "O-release": 238952.95833333334,
+    "O-thin": 258320.29166666666
+   },
+   "order": [
+    "D-cheap",
+    "I-cheap",
+    "O-cheap",
+    "D-thin",
+    "O-release",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "D-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 125896.3,
+    "D-release": 80294.025,
+    "D-thin": 83800.775,
+    "I-cheap": 152410.675,
+    "I-release": 106035.675,
+    "I-thin": 106658.875,
+    "O-cheap": 152588.55,
+    "O-release": 103789.275,
+    "O-thin": 104515.975
+   },
+   "order": [
+    "D-release",
+    "I-cheap",
+    "I-release",
+    "O-cheap",
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 217524.125,
+    "D-release": 105483.1875,
+    "D-thin": 101517.39583333333,
+    "I-cheap": 217913.97916666666,
+    "I-release": 108159.5625,
+    "I-thin": 101507.77083333333,
+    "O-cheap": 218075.58333333334,
+    "O-release": 105695.22916666667,
+    "O-thin": 108600.25
+   },
+   "order": [
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "O-thin",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 217312.5,
+    "D-release": 105377.875,
+    "D-thin": 100861.1875,
+    "I-cheap": 218035.54166666666,
+    "I-release": 100043.0,
+    "I-thin": 106906.22916666667,
+    "O-cheap": 218059.10416666666,
+    "O-release": 99524.875,
+    "O-thin": 132876.91666666666
+   },
+   "order": [
+    "O-release",
+    "D-thin",
+    "I-cheap",
+    "O-thin",
+    "D-cheap",
+    "I-release",
+    "O-cheap",
+    "D-release",
+    "I-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 203025.63636363635,
+    "D-release": 158150.13636363635,
+    "D-thin": 160154.86363636365,
+    "I-cheap": 235868.0,
+    "I-release": 164348.86363636365,
+    "I-thin": 166009.27272727274,
+    "O-cheap": 324898.13636363635,
+    "O-release": 277251.0,
+    "O-thin": 267466.4090909091
+   },
+   "order": [
+    "D-cheap",
+    "D-thin",
+    "I-release",
+    "I-cheap",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "O-thin",
+    "O-release"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 218167.85416666666,
+    "D-release": 125795.3125,
+    "D-thin": 126691.3125,
+    "I-cheap": 217534.10416666666,
+    "I-release": 123787.75,
+    "I-thin": 125832.625,
+    "O-cheap": 218400.02083333334,
+    "O-release": 106415.95833333333,
+    "O-thin": 100756.5625
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 194783.13636363635,
+    "D-release": 152777.0,
+    "D-thin": 150989.77272727274,
+    "I-cheap": 230661.0909090909,
+    "I-release": 163664.5,
+    "I-thin": 163832.95454545456,
+    "O-cheap": 326824.2727272727,
+    "O-release": 268818.36363636365,
+    "O-thin": 272404.04545454547
+   },
+   "order": [
+    "O-cheap",
+    "I-cheap",
+    "O-thin",
+    "D-release",
+    "I-release",
+    "I-thin",
+    "O-release",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 508266.23076923075,
+    "D-release": 414551.8461538461,
+    "D-thin": 413509.26923076925,
+    "I-cheap": 518801.76923076925,
+    "I-release": 410575.03846153844,
+    "I-thin": 410447.1153846154,
+    "O-cheap": 538895.0,
+    "O-release": 426628.46153846156,
+    "O-thin": 415871.42307692306
+   },
+   "order": [
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "I-release",
+    "O-cheap",
+    "O-release",
+    "O-thin",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 276681.0,
+    "D-release": 200333.91666666666,
+    "D-thin": 195810.5,
+    "I-cheap": 288103.1666666667,
+    "I-release": 208512.0,
+    "I-thin": 195848.16666666666,
+    "O-cheap": 325268.75,
+    "O-release": 240184.79166666666,
+    "O-thin": 242939.95833333334
+   },
+   "order": [
+    "D-release",
+    "I-cheap",
+    "O-release",
+    "I-thin",
+    "O-thin",
+    "D-thin",
+    "O-cheap",
+    "I-release",
+    "D-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 263717.1111111111,
+    "D-release": 242155.77777777778,
+    "D-thin": 232685.61111111112,
+    "I-cheap": 370967.22222222225,
+    "I-release": 278554.05555555556,
+    "I-thin": 292970.6666666667,
+    "O-cheap": 544856.6111111111,
+    "O-release": 492507.8888888889,
+    "O-thin": 502181.5
+   },
+   "order": [
+    "O-thin",
+    "D-release",
+    "I-thin",
+    "I-release",
+    "D-thin",
+    "O-release",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap"
+   ],
+   "round": 7,
+   "sibling": [
+    0,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 195435.77272727274,
+    "D-release": 150878.18181818182,
+    "D-thin": 149518.31818181818,
+    "I-cheap": 230185.72727272726,
+    "I-release": 158735.81818181818,
+    "I-thin": 163500.5909090909,
+    "O-cheap": 325313.5,
+    "O-release": 270948.5909090909,
+    "O-thin": 276344.5
+   },
+   "order": [
+    "O-cheap",
+    "I-release",
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "O-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 198249.9090909091,
+    "D-release": 151501.54545454544,
+    "D-thin": 147119.5,
+    "I-cheap": 229864.27272727274,
+    "I-release": 169182.27272727274,
+    "I-thin": 175322.81818181818,
+    "O-cheap": 324360.36363636365,
+    "O-release": 268283.6818181818,
+    "O-thin": 278398.63636363635
+   },
+   "order": [
+    "O-cheap",
+    "D-release",
+    "D-cheap",
+    "I-cheap",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "D-thin",
+    "O-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 506198.57692307694,
+    "D-release": 400289.5,
+    "D-thin": 393011.3461538461,
+    "I-cheap": 518189.3076923077,
+    "I-release": 405553.8846153846,
+    "I-thin": 394644.8076923077,
+    "O-cheap": 535001.6538461539,
+    "O-release": 426104.76923076925,
+    "O-thin": 432717.6153846154
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "I-cheap",
+    "O-release",
+    "D-release",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 524777.4230769231,
+    "D-release": 405906.8076923077,
+    "D-thin": 403697.3076923077,
+    "I-cheap": 516740.6538461539,
+    "I-release": 394682.6538461539,
+    "I-thin": 409878.3076923077,
+    "O-cheap": 548090.0,
+    "O-release": 430631.26923076925,
+    "O-thin": 443335.0
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "O-release",
+    "O-cheap",
+    "D-release",
+    "I-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 264302.3333333333,
+    "D-release": 235145.61111111112,
+    "D-thin": 231891.88888888888,
+    "I-cheap": 370242.55555555556,
+    "I-release": 276886.0,
+    "I-thin": 292828.22222222225,
+    "O-cheap": 610417.1666666666,
+    "O-release": 495119.5,
+    "O-thin": 500785.3333333333
+   },
+   "order": [
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "I-release",
+    "D-thin",
+    "D-cheap",
+    "O-thin",
+    "I-thin",
+    "I-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    1,
+    0,
+    0,
+    9,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 282162.25,
+    "D-release": 201190.875,
+    "D-thin": 193952.54166666666,
+    "I-cheap": 291164.3333333333,
+    "I-release": 199201.83333333334,
+    "I-thin": 211514.125,
+    "O-cheap": 323060.25,
+    "O-release": 248266.375,
+    "O-thin": 244139.66666666666
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "O-release",
+    "O-thin",
+    "I-release",
+    "D-release",
+    "I-cheap",
+    "D-cheap",
+    "D-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 124716.7,
+    "D-release": 79822.675,
+    "D-thin": 81350.875,
+    "I-cheap": 152918.65,
+    "I-release": 105692.375,
+    "I-thin": 108453.475,
+    "O-cheap": 154829.675,
+    "O-release": 102678.05,
+    "O-thin": 104666.4
+   },
+   "order": [
+    "I-thin",
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "D-cheap",
+    "D-release",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 125036.55,
+    "D-release": 74436.05,
+    "D-thin": 70217.925,
+    "I-cheap": 152876.375,
+    "I-release": 103459.4,
+    "I-thin": 99429.225,
+    "O-cheap": 153318.075,
+    "O-release": 102419.575,
+    "O-thin": 105711.175
+   },
+   "order": [
+    "D-thin",
+    "O-thin",
+    "D-release",
+    "D-cheap",
+    "I-thin",
+    "I-cheap",
+    "O-cheap",
+    "O-release",
+    "I-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 126295.275,
+    "D-release": 74026.725,
+    "D-thin": 73403.1,
+    "I-cheap": 154339.05,
+    "I-release": 104613.1,
+    "I-thin": 104184.875,
+    "O-cheap": 152697.975,
+    "O-release": 97879.65,
+    "O-thin": 116499.275
+   },
+   "order": [
+    "O-thin",
+    "O-release",
+    "I-release",
+    "D-thin",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "I-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 280181.8333333333,
+    "D-release": 213037.83333333334,
+    "D-thin": 211202.29166666666,
+    "I-cheap": 288865.5416666667,
+    "I-release": 212301.75,
+    "I-thin": 214963.83333333334,
+    "O-cheap": 321936.9166666667,
+    "O-release": 243531.04166666666,
+    "O-thin": 234724.75
+   },
+   "order": [
+    "O-cheap",
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "D-cheap",
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "I-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 274729.8333333333,
+    "D-release": 245663.0,
+    "D-thin": 246867.22222222222,
+    "I-cheap": 380480.5,
+    "I-release": 267521.05555555556,
+    "I-thin": 267552.72222222225,
+    "O-cheap": 554811.0,
+    "O-release": 497383.3888888889,
+    "O-thin": 495342.1111111111
+   },
+   "order": [
+    "O-release",
+    "I-release",
+    "O-cheap",
+    "D-cheap",
+    "D-thin",
+    "I-cheap",
+    "I-thin",
+    "O-thin",
+    "D-release"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 217646.875,
+    "D-release": 105687.72916666667,
+    "D-thin": 105858.70833333333,
+    "I-cheap": 218574.04166666666,
+    "I-release": 106063.97916666667,
+    "I-thin": 101288.39583333333,
+    "O-cheap": 218467.39583333334,
+    "O-release": 106012.35416666667,
+    "O-thin": 108329.5625
+   },
+   "order": [
+    "I-release",
+    "I-cheap",
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "O-thin",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    1,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 509687.3846153846,
+    "D-release": 413593.57692307694,
+    "D-thin": 426913.8076923077,
+    "I-cheap": 525937.3846153846,
+    "I-release": 413926.96153846156,
+    "I-thin": 412888.07692307694,
+    "O-cheap": 539834.0769230769,
+    "O-release": 435297.5,
+    "O-thin": 435063.3076923077
+   },
+   "order": [
+    "D-cheap",
+    "D-release",
+    "I-release",
+    "D-thin",
+    "O-thin",
+    "O-release",
+    "O-cheap",
+    "I-cheap",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 282562.2083333333,
+    "D-release": 196041.0,
+    "D-thin": 195609.41666666666,
+    "I-cheap": 288576.125,
+    "I-release": 196498.125,
+    "I-thin": 202337.5,
+    "O-cheap": 323250.4583333333,
+    "O-release": 236753.16666666666,
+    "O-thin": 264843.6666666667
+   },
+   "order": [
+    "D-thin",
+    "D-release",
+    "I-release",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "O-cheap",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 203875.36363636365,
+    "D-release": 159329.63636363635,
+    "D-thin": 160319.18181818182,
+    "I-cheap": 239474.31818181818,
+    "I-release": 167823.4090909091,
+    "I-thin": 164638.5909090909,
+    "O-cheap": 326537.95454545453,
+    "O-release": 270160.86363636365,
+    "O-thin": 270451.6818181818
+   },
+   "order": [
+    "I-release",
+    "I-thin",
+    "I-cheap",
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "D-thin",
+    "D-cheap",
+    "O-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 263509.77777777775,
+    "D-release": 236238.22222222222,
+    "D-thin": 235093.83333333334,
+    "I-cheap": 375213.8888888889,
+    "I-release": 271053.1111111111,
+    "I-thin": 276972.27777777775,
+    "O-cheap": 564615.9444444445,
+    "O-release": 496475.77777777775,
+    "O-thin": 494349.72222222225
+   },
+   "order": [
+    "D-release",
+    "D-cheap",
+    "I-release",
+    "O-release",
+    "O-thin",
+    "O-cheap",
+    "D-thin",
+    "I-cheap",
+    "I-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 219303.27083333334,
+    "D-release": 125355.54166666667,
+    "D-thin": 125176.35416666667,
+    "I-cheap": 218880.97916666666,
+    "I-release": 123384.375,
+    "I-thin": 125503.0625,
+    "O-cheap": 219393.375,
+    "O-release": 105887.0625,
+    "O-thin": 100419.3125
+   },
+   "order": [
+    "D-cheap",
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "O-release",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 218890.8125,
+    "D-release": 105374.875,
+    "D-thin": 101337.10416666667,
+    "I-cheap": 219197.45833333334,
+    "I-release": 99870.125,
+    "I-thin": 108723.54166666667,
+    "O-cheap": 218614.6875,
+    "O-release": 99857.1875,
+    "O-thin": 131143.41666666666
+   },
+   "order": [
+    "I-cheap",
+    "I-release",
+    "D-release",
+    "D-cheap",
+    "O-cheap",
+    "O-release",
+    "I-thin",
+    "D-thin",
+    "O-thin"
+   ],
+   "round": 8,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 196305.5909090909,
+    "D-release": 149326.5909090909,
+    "D-thin": 152128.72727272726,
+    "I-cheap": 230227.54545454544,
+    "I-release": 162538.27272727274,
+    "I-thin": 174474.86363636365,
+    "O-cheap": 323128.86363636365,
+    "O-release": 267230.7727272727,
+    "O-thin": 277256.63636363635
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "D-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 194556.0,
+    "D-release": 156282.18181818182,
+    "D-thin": 146661.31818181818,
+    "I-cheap": 230768.0909090909,
+    "I-release": 160787.31818181818,
+    "I-thin": 163692.72727272726,
+    "O-cheap": 323831.9090909091,
+    "O-release": 275507.5,
+    "O-thin": 270070.7272727273
+   },
+   "order": [
+    "D-release",
+    "D-cheap",
+    "I-thin",
+    "I-release",
+    "I-cheap",
+    "O-release",
+    "O-cheap",
+    "D-thin",
+    "O-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 505884.6538461539,
+    "D-release": 403359.8076923077,
+    "D-thin": 394727.6538461539,
+    "I-cheap": 518132.57692307694,
+    "I-release": 401691.6153846154,
+    "I-thin": 397531.6538461539,
+    "O-cheap": 535131.2307692308,
+    "O-release": 426154.07692307694,
+    "O-thin": 427221.73076923075
+   },
+   "order": [
+    "D-thin",
+    "D-cheap",
+    "I-thin",
+    "I-cheap",
+    "O-thin",
+    "O-release",
+    "I-release",
+    "D-release",
+    "O-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 220531.27083333334,
+    "D-release": 107037.35416666667,
+    "D-thin": 101471.66666666667,
+    "I-cheap": 218348.75,
+    "I-release": 100403.16666666667,
+    "I-thin": 106936.45833333333,
+    "O-cheap": 217591.72916666666,
+    "O-release": 100020.625,
+    "O-thin": 131190.0
+   },
+   "order": [
+    "D-cheap",
+    "D-thin",
+    "D-release",
+    "O-cheap",
+    "O-release",
+    "I-cheap",
+    "I-release",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 262424.3333333333,
+    "D-release": 234175.66666666666,
+    "D-thin": 230068.11111111112,
+    "I-cheap": 367235.8888888889,
+    "I-release": 280146.8333333333,
+    "I-thin": 292544.44444444444,
+    "O-cheap": 550830.4444444445,
+    "O-release": 496247.72222222225,
+    "O-thin": 504227.94444444444
+   },
+   "order": [
+    "O-thin",
+    "I-thin",
+    "O-cheap",
+    "I-cheap",
+    "D-release",
+    "O-release",
+    "I-release",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 280563.4583333333,
+    "D-release": 199031.04166666666,
+    "D-thin": 192292.83333333334,
+    "I-cheap": 291281.625,
+    "I-release": 198682.125,
+    "I-thin": 200986.625,
+    "O-cheap": 322095.5,
+    "O-release": 237939.16666666666,
+    "O-thin": 240030.33333333334
+   },
+   "order": [
+    "I-thin",
+    "O-thin",
+    "I-release",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "D-release",
+    "O-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 218800.45833333334,
+    "D-release": 124363.02083333333,
+    "D-thin": 125197.08333333333,
+    "I-cheap": 217656.72916666666,
+    "I-release": 124835.54166666667,
+    "I-thin": 125496.5625,
+    "O-cheap": 219274.47916666666,
+    "O-release": 105224.625,
+    "O-thin": 100797.91666666667
+   },
+   "order": [
+    "D-cheap",
+    "I-thin",
+    "I-release",
+    "O-cheap",
+    "D-thin",
+    "I-cheap",
+    "O-release",
+    "O-thin",
+    "D-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    8,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 125258.35,
+    "D-release": 74836.0,
+    "D-thin": 73540.1,
+    "I-cheap": 153141.375,
+    "I-release": 104019.05,
+    "I-thin": 104391.95,
+    "O-cheap": 153225.175,
+    "O-release": 97112.575,
+    "O-thin": 112972.6
+   },
+   "order": [
+    "I-release",
+    "D-release",
+    "D-thin",
+    "O-cheap",
+    "O-thin",
+    "I-thin",
+    "D-cheap",
+    "I-cheap",
+    "O-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    5,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 125567.0,
+    "D-release": 74156.25,
+    "D-thin": 69939.4,
+    "I-cheap": 152682.75,
+    "I-release": 103502.825,
+    "I-thin": 98772.55,
+    "O-cheap": 152953.475,
+    "O-release": 103173.95,
+    "O-thin": 104168.775
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "I-release",
+    "I-cheap",
+    "O-release",
+    "D-thin",
+    "D-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    4,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "dense",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 124656.85,
+    "D-release": 80433.775,
+    "D-thin": 81179.9,
+    "I-cheap": 152791.725,
+    "I-release": 106986.0,
+    "I-thin": 107055.6,
+    "O-cheap": 153374.775,
+    "O-release": 103068.475,
+    "O-thin": 105440.65
+   },
+   "order": [
+    "I-release",
+    "D-thin",
+    "I-thin",
+    "D-release",
+    "O-cheap",
+    "D-cheap",
+    "O-thin",
+    "O-release",
+    "I-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "strided",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 218207.25,
+    "D-release": 105610.5625,
+    "D-thin": 101541.16666666667,
+    "I-cheap": 218972.77083333334,
+    "I-release": 107171.08333333333,
+    "I-thin": 100941.85416666667,
+    "O-cheap": 218579.47916666666,
+    "O-release": 105602.58333333333,
+    "O-thin": 107635.47916666667
+   },
+   "order": [
+    "O-cheap",
+    "I-thin",
+    "D-release",
+    "O-thin",
+    "D-thin",
+    "D-cheap",
+    "I-release",
+    "I-cheap",
+    "O-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 504362.07692307694,
+    "D-release": 405998.57692307694,
+    "D-thin": 412423.42307692306,
+    "I-cheap": 521018.3461538461,
+    "I-release": 413034.6153846154,
+    "I-thin": 407882.73076923075,
+    "O-cheap": 535730.0384615385,
+    "O-release": 426757.42307692306,
+    "O-thin": 425716.76923076925
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "O-thin",
+    "O-cheap",
+    "D-thin",
+    "D-release",
+    "O-release",
+    "I-cheap",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    13,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "sparse",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 502679.42307692306,
+    "D-release": 399131.1538461539,
+    "D-thin": 391188.8076923077,
+    "I-cheap": 521928.8461538461,
+    "I-release": 398506.53846153844,
+    "I-thin": 403911.1923076923,
+    "O-cheap": 534605.6538461539,
+    "O-release": 414347.73076923075,
+    "O-thin": 449348.1153846154
+   },
+   "order": [
+    "I-release",
+    "D-cheap",
+    "I-thin",
+    "O-cheap",
+    "D-thin",
+    "O-thin",
+    "D-release",
+    "I-cheap",
+    "O-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    12,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "repeated",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 198872.9090909091,
+    "D-release": 158640.13636363635,
+    "D-thin": 159765.5,
+    "I-cheap": 234929.54545454544,
+    "I-release": 163255.5,
+    "I-thin": 164804.72727272726,
+    "O-cheap": 326300.7727272727,
+    "O-release": 269326.9090909091,
+    "O-thin": 269491.8181818182
+   },
+   "order": [
+    "D-release",
+    "I-cheap",
+    "O-thin",
+    "I-release",
+    "I-thin",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "O-release"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 281596.9583333333,
+    "D-release": 214383.625,
+    "D-thin": 211100.41666666666,
+    "I-cheap": 289095.9166666667,
+    "I-release": 211559.70833333334,
+    "I-thin": 216286.25,
+    "O-cheap": 320417.2083333333,
+    "O-release": 240855.70833333334,
+    "O-thin": 233781.45833333334
+   },
+   "order": [
+    "O-release",
+    "I-cheap",
+    "D-release",
+    "O-cheap",
+    "D-thin",
+    "I-release",
+    "I-thin",
+    "O-thin",
+    "D-cheap"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    7,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "audit",
+   "mode": "caller",
+   "ns": {
+    "D-cheap": 276340.25,
+    "D-release": 198771.95833333334,
+    "D-thin": 195150.29166666666,
+    "I-cheap": 286753.625,
+    "I-release": 196422.5,
+    "I-thin": 200784.79166666666,
+    "O-cheap": 326379.2916666667,
+    "O-release": 233514.29166666666,
+    "O-thin": 255340.29166666666
+   },
+   "order": [
+    "I-cheap",
+    "O-cheap",
+    "O-release",
+    "D-release",
+    "D-cheap",
+    "D-thin",
+    "I-release",
+    "I-thin",
+    "O-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    6,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "clean",
+   "ns": {
+    "D-cheap": 285958.3888888889,
+    "D-release": 271194.94444444444,
+    "D-thin": 246171.66666666666,
+    "I-cheap": 379321.1111111111,
+    "I-release": 270894.27777777775,
+    "I-thin": 263824.1666666667,
+    "O-cheap": 552393.5,
+    "O-release": 498258.55555555556,
+    "O-thin": 501713.3888888889
+   },
+   "order": [
+    "O-thin",
+    "O-cheap",
+    "D-thin",
+    "O-release",
+    "I-cheap",
+    "D-release",
+    "D-cheap",
+    "I-release",
+    "I-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "case": "external",
+   "mode": "inner",
+   "ns": {
+    "D-cheap": 265825.6111111111,
+    "D-release": 236122.44444444444,
+    "D-thin": 230748.05555555556,
+    "I-cheap": 365671.8333333333,
+    "I-release": 264524.94444444444,
+    "I-thin": 276352.1111111111,
+    "O-cheap": 553304.5555555555,
+    "O-release": 492722.3333333333,
+    "O-thin": 498542.77777777775
+   },
+   "order": [
+    "D-release",
+    "I-cheap",
+    "D-thin",
+    "D-cheap",
+    "O-cheap",
+    "O-release",
+    "I-thin",
+    "I-release",
+    "O-thin"
+   ],
+   "round": 9,
+   "sibling": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sha": {
+  "caller-D-cheap": "3ed91d849569b8431d0ce54d87e5826eb2702acbd0d4ad980e503929474e65a0",
+  "caller-D-release": "e3f8e3d831dc3a4c5c192def4fbd39b460ed3ef5d856aaab5fc21c1a0b66f3ef",
+  "caller-D-thin": "e267eeb015c9b6f91594628333caa77d1791c12b7ea2c4e98940acf3dfb2625b",
+  "caller-I-cheap": "3a449c3ad21ae43a6e3ef27b3156de96a625ea45b306e33e2228e5e567223b93",
+  "caller-I-release": "e65aa1c14decb55559a6ae15fc47eb9e7b304b7386b7a46d442c7151bae0ca23",
+  "caller-I-thin": "f12a6094506445706d37f9dd510f518f122796f73d1e5746d979f6a573c3cdf7",
+  "caller-O-cheap": "eb6e817cbb2a622a5c731f89528cd09a555ce52de70741ec8ed08e95406d7342",
+  "caller-O-release": "3a177f2c1112cef7f0c9f02187ea8faf71774af68b751c3c65bb632bc1113ea6",
+  "caller-O-thin": "cda5cbf10603e2be4e558a4c2d52e2f7194e58306532cb0dcd042e333ca474b7",
+  "clean-D-cheap": "e1a88acced27970bf2c7eaa7d712b0eb7debdb3de15cffbb90748d88f0fab266",
+  "clean-D-release": "16e74dc254af48badd7f328a6c7e605f719b4660be4337debb5312031760e0cd",
+  "clean-D-thin": "90468aa0ff2c4c06d68ca3107ee6bd7b3e8e3cdd1ca4edb0b7fba4cee18fe925",
+  "clean-I-cheap": "3ab0e16a40c6fc3f11496b3fb7d8ad48fec5cee04bc03ccd2160f1db7595c86e",
+  "clean-I-release": "f3ad41ee30d1adfe201450629f7b36f26b79c1753f94ccc6b8bd93d827e08b21",
+  "clean-I-thin": "bf4a0541e0db240ebd560c8e20c4d150b390b893c0b858992c16501474ee489a",
+  "clean-O-cheap": "8c1e8eb3777866ab36c6ea1a3c110e0ea0a65dd28d258af3bd7928e11be26f2c",
+  "clean-O-release": "46d051b2d7b3b52ef992da685b6dd3afeecb0d1426f2d4cd04893a8ff6e3807e",
+  "clean-O-thin": "661eb964c94abcfd288efb54d129cf0e447c71ecd84eb8d7d3ed8b0e0f09aa08",
+  "inner-D-cheap": "584e4e7c69ebc1a908db06de5a778a259df5bf0dcda862f323563e849599cca4",
+  "inner-D-release": "883b6ee1b63fab3cb6140178e81f95164d03e4ce07b580214448da895fdafaf2",
+  "inner-D-thin": "7d1e542b2a565c319c61e575a8a658eb0f8093039b42fe9f0984bd544020d3be",
+  "inner-I-cheap": "ed094edccae997a1e71de4a15d2f0f014cef05dbfce4b2a666761338c8b5c1ba",
+  "inner-I-release": "f596fbbfc97b6fe3d950a7defae05d4df0567e27d777465df4b56f85dea8e4a1",
+  "inner-I-thin": "dcfabc323a163953edf67feed7810aaef78943b28782684be8d9d66e79435d7f",
+  "inner-O-cheap": "0e8997b16835b3458a9a6395c68ea702abea0e00915244a474d05fe1ac1f8185",
+  "inner-O-release": "91f2a438a07439b7f0d5ae680cfa72952a214d849950d5ccb92f8061e6fd0df7",
+  "inner-O-thin": "ba7dd12d5573fcd61ed4137a8e215660335d50686fa61a64578da11874bd4fad"
+ }
+}
