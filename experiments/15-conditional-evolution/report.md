@@ -150,3 +150,37 @@ The latter charges the entire review window to repair and assumes
 free rollback. It is favourable to rollback. Use A's observed build
 costs as its proxy, since no persistent cache actually switched back.
 Identical binaries receive no incremental speed credit over one another.
+
+### Survival after repair
+
+[History](data/order.txt) · [Decisions](data/states.csv) ·
+[Gate results](data/gates.csv) · [Step records](data/steps/)
+
+All 30 first-parent changes applied without textual conflicts. Both
+policies requested intervention exactly once, at the first loss of the
+condition. Both rechecked successfully after repair. Neither needed
+another repair through 985394a. The unchanged conditional edit matched
+at 0–14 and failed at **all 16 states from 15 through 30**. It missed
+the local rule only in the relaxed witness among the four targeted
+checks. The same one of the 13 previous fixtures failed throughout.
+All 14,600 upstream test executions on the stale stream after the
+change passed. These are repeated tests. They are not independent
+chances of detecting this defect.
+
+| Measured validation or maintenance | Elapsed seconds |
+|---|---:|
+| Upstream validation, 31 states | 71.02 |
+| Edited validation shared at 0–14 | 34.00 |
+| Direct validation, 15–30 | 41.93 |
+| Retained validation, 15–30 | 41.99 |
+| Diagnostic stale validation, 15–30 | 37.06 |
+| Direct automatic merge, policy and repair | 2.05 |
+| Retained automatic application, policy and repair | 2.16 |
+
+The methods differed more in representation than in work done. Both
+used the same reference oracle. B stored short fingerprints and C
+stored the checked fragments. C could reselect upstream without a
+source rewrite. B could revert a small edit using its history. Both
+chose a small repair. No build or performance credit goes to the
+invalid diagnostic. A single targeted example cannot distinguish
+rates of missed changes across applications.
