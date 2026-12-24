@@ -66,3 +66,15 @@ Setup started at 17:14:18 UTC. B used six reported tool calls and C
 nine. Tool calls measure neither tokens nor human work. The shared
 discovery is prior work in this targeted test. Do not charge it again
 or infer the cost of discovering the opportunity from this replay.
+
+### Freeze the comparison
+
+Use [Experiment 14's build runner](../14-software-evolution/builds.py)
+on each exact delivered tree. Retain the [disabled control](timing.py)
+separately from the two enabled commands. For each round, sum both
+enabled searches across both reserve trees. One bundle is thus four
+CLI invocations. Use nine paired rounds and one warm-up, and resample
+whole rounds within each state. Use the original validation on current
+CLI output, including error status. Compare [explicit NotFound](preventive.py)
+at 0, 14, 15 and 30. Check code placement at 0, 15 and 30 with the same
+16- and 48-byte section shifts as in 14. These are extra diagnostics.
