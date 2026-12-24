@@ -408,3 +408,26 @@ P at 128k also illustrates why to count misses directly. Its one slow
 second and 927 late requests coexist with a short whole-run p99.
 B's longer delay often remained under 1 ms. Which behaviour is
 preferable depends on the latency objective and CPU budget.
+
+### Repeat the interference-sensitive cases
+
+**Aim.** Keep the measured executable and schedule constant. Check
+two unusual cases after unrelated compute-intensive work finished.
+Wait for twelve seconds of high idle time and low host pressure
+before each launch. Both [replays](data/repeat-score.csv) checked all
+responses. We report them separately from the frozen comparisons.
+
+| Trial | Worker sibling busy | p99 | p99 send lag | Missed 1 ms |
+|---|---:|---:|---:|---:|
+| N burst 2009 | 5.56% | 66.28 ms | 39.39 ms | 105,541 |
+| Same N repeated | 0.56% | 22.39 µs | 0.08 µs | 0 |
+| A ordinary 4101 | 8.96% | 268.11 µs | 3.50 µs | 58,869 |
+| Same A repeated | 0.52% | 264.20 µs | 3.35 µs | 142 |
+
+**Conclusion.** The extreme burst stall did not recur. The sustained
+socket effect did. Ordinary A switched after 42 seconds on the repeat
+and stayed slow for the remaining 48. Its CPU cost was 5.75 µs per
+request, compared with N's 6.86 µs on the completed run. Changing
+the time spent in each state changes the whole-run median radically.
+Keep the distribution, timing of the transition and host observations.
+A short throughput test would miss the reason to change the socket.

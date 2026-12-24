@@ -105,3 +105,9 @@ host pressure and absence of the concurrent test job before launching
 each missing trial. It reuses completed records after verifying the
 manifest. Save any aborted run's partial client counters separately.
 The two timed-out attempts are retained in data/long/aborted.txt.
+
+`python3 repeat13.py` collected two extra runs after a latency
+outlier and contention during the long comparison. The runner waits
+for CPU and memory pressure to subside and checks that the competing
+test workload has exited. Use `python3 repeat13.py --analyse` for
+their score alone.
