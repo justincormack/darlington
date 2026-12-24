@@ -81,3 +81,53 @@ All intended diagnostics must agree across implementations within
 a revision. These are small local edits. The Unicode tool is a single
 binary crate, so neither edit can save compilation of a separate
 application library.
+
+### How the interaction is measured
+
+Take the time at the higher effort setting divided by the time at
+the lower effort setting on a given source. A ratio of 0.9 is a 10%
+saving. Divide the improved source ratio by the original source ratio.
+An interaction of 1 means the same proportional effect. A value over
+1 means the compiler step helped less or hurt more. Always check the
+underlying ratios before calling that substitution.
+
+Use the geometric mean of paired job times in each complete round.
+Resample the nine whole rounds together across sources and profiles
+10,000 times. Report the median paired interaction and percentile
+95% interval. For a change of at least 3% with an interval excluding
+one, label the marginal effect more or less favourable. A full
+interval within 0.97–1.03 is small. Other effects remain unclear.
+The [calculation](score.py) also keeps absolute changes in arithmetic
+mean nanoseconds per job. The rounds estimate sampling noise on these
+workloads. They do not measure uncertainty across installations. No
+multiplicity correction is applied. Use the three applications as the
+unit for discussing prevalence.
+
+For pipeline choice, take the cheapest eligible median of three build
+times. Include a fresh replay from O for D on each changed state as
+a conservative charge, and expose raw Cargo costs too. Keep one target
+across all sources at each state. A no-op simply reuses the clean
+binary. Do not count it as a new runtime study. Interleave the nine
+configurations in each case and state after one warm-up. Use the same
+nine paired rounds for qualification and reporting. This is an
+observed search with a stricter eighth-of-nine sensitivity, without
+an independent estimate of the winner's future performance.
+
+### Re-reading Experiment 12
+
+[Reanalysis](data/prior.csv) · [Grid rounds](../12-profile-guided-improvement/data/grid.csv) ·
+[Search rounds](../12-profile-guided-improvement/data/rg-first.csv)
+
+Apply the new interaction calculation to 12's original primary
+weights and nine retained rounds. Keep its arithmetic workload
+averages. These are prior observations, outside the new matrix.
+
+| PGO | Original saving | Improved saving | Interaction [95% interval] |
+|---|---:|---:|---:|
+| Grid | 4.41% | 7.45% | 0.970 [0.959, 0.983] |
+| ripgrep | 3.24% | 3.21% | 0.998 [0.985, 1.005] |
+
+The grid just clears the 3% complementarity threshold before rounding.
+In ripgrep, both changes helped and their proportional interaction
+was small. The effect of a particular PGO application need not predict
+the effect of raising the optimisation level or adding link-time work.
