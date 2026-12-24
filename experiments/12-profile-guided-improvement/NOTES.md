@@ -75,3 +75,22 @@ For the later revision test, after developing the two patches we found
 upstream 7fa391dd8c628db7e3689267a877dbf67bf7138c independently adding
 the empty-format test to the standard printer. Isolate this three-line
 change on the pin. Expect our standard hunk to become redundant.
+
+## Before shifted training
+
+The first reserve made both printer paths important. Recheck number
+of matching files, readlink calls and actual output volume on new
+training before revisiting the source. Expect no repair for a higher
+frequency of output and little PGO transfer penalty. Keep the matched
+A parent and retrain layout, then collect a new profile on the newly
+trained D parent. Follow up materially if the enabled hyperlink case
+becomes common or logging and writer semantics change.
+
+## Shift freeze
+
+Shift training printed 8,743 lines, with 5,504 readlink calls in A,
+and counts matched 315 files. Kernel cycles for output fell from
+82M to 49M in the separate A and D probes. Keep C unchanged. Expect
+a larger gain than the first primary comparison, with the direction
+of the smaller retraining effects uncertain. Compare Y and Z against
+B and D respectively and retrain layout on Ar and Zr.
