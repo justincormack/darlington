@@ -78,3 +78,34 @@ and caller changes even on a clean merge. Discovery ran from 16:26:41
 to 16:29:05 UTC on the host, including scripting and waits. Common
 fixtures and syscall checks finished at 16:29:45 during maintainer
 setup. No subsequent upstream patch had been opened.
+
+### Two independent maintainers
+
+Two agents started with fresh contexts, the same model, [brief](brief.txt),
+offline revision-zero exports and edits. B chose a [direct merge
+filter](maintainers/B/policy.py) checking the sole pool access and
+scanning changes to related paths. C wrote [reference and property
+checks](maintainers/C/policy.py) including reconstruction of the
+upstream builder and the meaning of an empty glob set. See the
+[B](maintainers/B/rationale.md) and [C](maintainers/C/rationale.md)
+predictions. Both retained both edits. C called out source line numbers
+in debug logging. We excluded volatile debug and trace locations for
+both. The target is CLI behaviour on stable trees, excluding internal
+Rust Debug formatting.
+
+Setup used six and fourteen reported shell calls respectively. The
+interval from preparation of both workspaces at 16:29:05 until writing
+each rationale was about 72 and 162 seconds. These are elapsed proxies,
+including waits and excluding any work after writing the file. Each
+policy makes independent decisions automatically until it requests
+inspection. Later manual reviews go only to the originating agent.
+This isolates decision contexts by procedure on a shared machine.
+There is no OS-level separation. No future trees or reserve results
+were supplied to either agent.
+
+[Revision zero](data/steps/00.json) produced identical B and C source
+trees. The [feeder](replay.py) gates each distinct tree once per step
+with the workspace tests and CLI comparisons. C points to A for the
+reference and checks that export by content. Sharing a gate avoids
+duplicate research work. Both methods still incur their own check
+costs, and each gets an independent build in the measurement series.
