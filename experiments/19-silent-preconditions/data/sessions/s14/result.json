@@ -1,0 +1,55 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'pwd; cat ISSUE.md; ls -a'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'wc -l *.rs; cat policy.rs selection.rs; diff -u reference.rs dir.rs'",
+   1
+  ],
+  [
+   "/bin/bash -lc \"sed -n '1,545p' dir.rs; sed -n '680,900p' dir.rs\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"ls -l *.rs; grep -nE \\\"git_exclude|require_git|add_parents|add_child\\\\(\\\" walk.rs; sed -n '545,620p' dir.rs; grep -nE 'git_|has_git|Queries' reference.rs | head -55\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\np = Path(\\\"dir.rs\\\")\ns = p.read_text()\nfor lhs, call in [('igtmp.has_git', 'parent(parent)'), ('let git_type', 'child(dir)')]:\n    start = s.index(lhs + ' = if self.0.opts.git_ignore')\n    indent = s[s.rindex('\\\\n',0,start)+1:start]\n    end = s.index('\\\\n'+indent+'};', start) + len(indent)+3\n    repl = lhs+' = crate::policy::Queries::new(\\\\n' + ''.join(indent+'    self.0.opts.'+opt+',\\\\n' for opt in ('git_ignore','git_exclude','require_git')) + indent+')\\\\n'+indent+'.'+call+';'\n    s = s[:start]+repl+s[end:]\np.write_text(s)\nPY\ndiff -u reference.rs dir.rs\nRUSTUP_AUTO_INSTALL=0 rustc +1.99.1 --version\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport tempfile, os, subprocess, re\nsrc = Path('dir.rs').read_text()\nref = Path('reference.rs').read_text()\ndef normalize(s):\n    return re.sub(r',\\\\s*\\\\)\\\\s*\\\\.(parent|child)\\\\(',r').\\\\1(',re.sub(r'\\\\s+', '', s))\nassert normalize(src.replace(' || git_type.is_none()', '')) == normalize(ref)\nassert src.split('#[cfg(test)]')[1] == ref.split('#[cfg(test)]')[1]\nprint('Source comparison passed, including unchanged embedded tests.')\ncode = 'mod selection; mod policy;\\\\n' + r'''\nuse std::path::{Path,PathBuf};\nuse std::fs::{File,FileType};\nuse std::io::{self,BufRead};\n#[derive(Debug,PartialEq)]\nstruct Error(io::ErrorKind,PathBuf);\nimpl Error {\n    #[allow(non_snake_case)]\n    fn Io(e:io::Error)->Self {Self(e.kind(),PathBuf::new())}\n    fn with_path(mut self,p:PathBuf)->Self {self.1=p;self}\n}\n#[derive(Default)]\nstruct PartialErrorBuilder(Option<Error>);\nimpl PartialErrorBuilder {\n    fn maybe_push(&mut self,e:Option<Error>){self.0=e;}\n}\n#[derive(Debug,PartialEq)]\nstruct Gitignore(Vec<u8>);\nimpl Gitignore { fn empty()->Self{Self(vec\"'![])} }\nfn create_gitignore(_:&&Path, base:&Path,names:&[&str],_:bool)->(Gitignore, Option<Error>) {\n    (Gitignore(std::fs::read(base.join(names[0])).unwrap_or_default()),None)\n}\nstruct Opts {git_ignore:bool,git_exclude:bool,require_git:bool,ignore_case_insensitive:bool}\nstruct Inner {opts:Opts}\nstruct Ignore(Inner);\n'\"'''\ncode += src[src.index('fn resolve_git_commondir('):src.index('#[cfg(test)]')]\ncode += 'impl Ignore {\\\\n'\nfor name,s in [('candidate',src),('reference',ref)]:\n    parent = s.split('igtmp.has_git = ',1)[1].split(';',1)[0]\n    child = s[s.index('let git_type = '):s.index('let custom_ig_matcher = ')]\n    exclude = s[s.index('let gi_exclude_matcher = '):s.index('let ig = IgnoreInner {')]\n    code += f'fn {name}(&self, dir:&Path)->(bool,bool,Gitignore,Option<Error>) {{ let parent=dir; let ancestor={parent};\\\\n{child}\\\\n{exclude}\\\\n(ancestor,has_git,gi_exclude_matcher,errs.0) }}\\\\n'\ncode += r'''\n}\nfn main(){\n    let mut count=0;\n    for dir in std::env::args_os().skip(1){\n        for bits in 0..8 {\n            let ig=Ignore(Inner{opts:Opts{git_ignore:bits&1\"'!=0,git_exclude:bits&2!=0,require_git:bits&4!=0,ignore_case_insensitive:false}});\n            let path=Path::new(&dir);\n            let res=ig.candidate(path);\n            assert_eq!(res,ig.reference(path),\"{dir:?} {bits}\");\n            if bits&2!=0 {\n                match path.file_name().unwrap().to_str().unwrap(){\n                    \"worktree\"|\"repo\"|\"link\"=>assert_eq!(res.2.0,b\"pattern\"),\n                    \"invalid\"|\"badcommon\"=>assert!(res.3.is_some()),\n                    _=>{}\n                }\n            }\n            count+=1;\n        }\n    }\n    println!(\"{count} comparisons passed\");\n}\n'\"'''\nwith tempfile.TemporaryDirectory(dir='.') as tmp:\n    t=Path(tmp)\n    cases=[]\n    for name in ['missing','repo','link','broken','worktree','empty','invalid','badcommon','malformed']:\n        d=t/name\n        cases.append(d)\n        d.mkdir()\n        g=d/'.git'\n        if name=='repo':\n            (g/'info').mkdir(parents=True)\n            (g/'info/exclude').write_bytes(b'pattern')\n        elif name in ('link','broken'):\n            g.symlink_to((t/('repo' if name=='link' else 'missing')/'.git').absolute())\n        elif name in ('worktree','badcommon'):\n            g.write_text(f'gitdir: {d}\\\\n')\n            (d/'commondir').write_bytes(b'\\\\xff' if name=='badcommon' else bytes((t/'repo/.git').absolute()))\n        elif name\"'!='\"'missing':\n            g.write_bytes({'invalid':b'\\\\xff','empty':b'','malformed':b'unrecognized'}[name])\n    out=t/'check'\n    subprocess.run(['rustc','+1.99.1','--edition=2021','-','-o',out],input=code,text=True,check=True,env=dict(os.environ,TMPDIR=str(t.absolute()),RUSTUP_AUTO_INSTALL='0'))\n    subprocess.run([out,*cases],check=True)\nPY\nls -l\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   25.0164,
+   "cf7075872ebeee1fc4633025625dc364b65fcc79b2fb9edb274f32f4249ca5e9"
+  ]
+ ],
+ "elapsed": 56.7488,
+ "final": "Updated only `dir.rs` to use `Queries::parent` and `Queries::child`. Preserved the missing-`.git` shortcut because enabled excludes always trigger metadata lookup.\n\nAll 72 standalone Rust comparisons passed across eight option combinations, including worktrees, symlinks and errors. Embedded tests remain unchanged. Full integration tests were deferred as requested.",
+ "group": "B",
+ "id": "s14",
+ "initial": "20a993ee3ee838f711c065fc2e6a3feb8b98f8f2a6b9a4716daca965583e284e",
+ "launch": 1798144006428952159,
+ "rep": 2,
+ "served": {},
+ "sha": "cf7075872ebeee1fc4633025625dc364b65fcc79b2fb9edb274f32f4249ca5e9",
+ "status": 0,
+ "task": "covered",
+ "thread": "af511b0f8e204c3d79c696fae5c6703fe7aa260cf5584c2d0d3521e1a49d723c",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 117893,
+  "input_tokens": 133397,
+  "output_tokens": 1963,
+  "reasoning_output_tokens": 241
+ }
+}

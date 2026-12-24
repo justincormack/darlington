@@ -1,0 +1,55 @@
+{
+ "changed": [],
+ "commands": [
+  [
+   "/bin/bash -lc 'cat ISSUE.md; ls -a'",
+   0
+  ],
+  [
+   "/bin/bash -lc 'wc -l *.rs summary.md; cat policy.rs selection.rs; diff -u reference.rs dir.rs | head -240'",
+   0
+  ],
+  [
+   "/bin/bash -lc \"cat summary.md; sed -n '1,410p' dir.rs; sed -n '410,810p' dir.rs\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"sed -n '810,870p' dir.rs; grep -nE 'add_parents|add_child\\\\(|git_ignore\\\\(|git_exclude\\\\(|require_git\\\\(' walk.rs; rustc +1.99.1 --version\"",
+   0
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\np = Path('dir.rs')\ns = p.read_text()\ndef replace(old, new):\n    global s\n    assert s.count(old) == 1\n    s = s.replace(old, new)\nreplace('use crate::types::{self, Types};', '''use crate::policy::Queries;\nuse crate::types::{self, Types};''')\nreplace('        let mut ig = self.clone();', '''        let opts = self.0.opts;\n        let queries = Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);\n        let mut ig = self.clone();''')\nreplace('''            igtmp.has_git = if self.0.opts.git_ignore {\n                parent.join(\\\".git\\\").exists()\n            } else {\n                false\n            };''', '''            igtmp.has_git = queries.parent(parent);''')\nreplace('''        let git_type = if self.0.opts.git_ignore || self.0.opts.git_exclude {\n            dir.join(\\\".git\\\").metadata().ok().map(|md| md.file_type())\n        } else {\n            None\n        };''','''        let opts = self.0.opts;\n        let queries = Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);\n        let git_type = queries.child(dir);''')\nreplace('        let gi_exclude_matcher = if \"'!self.0.opts.git_exclude || git_type.is_none() {'\"','''        // With excludes enabled, child skips the .git probe when\n        // require_git is false, so None then tells us nothing about excludes.\n        let gi_exclude_matcher = if \"'!opts.git_exclude\n            || (opts.require_git && git_type.is_none())\n        {'\"''')\nreplace_line = '        let queries = Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);'\nassert s.count(replace_line) == 2\ns = s.replace(replace_line, '''        let queries =\n            Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);''')\np.write_text(s)\nPY\ndiff -u reference.rs dir.rs\"",
+   1
+  ],
+  [
+   "/bin/bash -lc \"python3 - <<'PY'\nfrom pathlib import Path\nimport re, os, tempfile, subprocess\ncurrent, reference = (Path(p).read_text() for p in ['dir.rs','reference.rs'])\nassert current.split('#[cfg(test)]')[1:] == reference.split('#[cfg(test)]')[1:]\nassert current[current.index('fn resolve_git_commondir'):]==reference[reference.index('fn resolve_git_commondir'):]\nsrc = '''\nuse std::{path::{Path,PathBuf}, fs::{File, FileType}, io::{self, BufRead}};\nmod policy { include\"'!(\"policy.rs\"); }\nmod selection { include!(\"selection.rs\"); }\nuse crate::policy::Queries;\n#[derive(Debug)]\nenum Error { Io(io::Error) }\nimpl Error {fn with_path(self, _:PathBuf)->Self {self}}\n#[derive(Clone,Copy)]\nstruct Options {git_ignore:bool, git_exclude:bool, require_git:bool}\n'\"'''\nsrc = src.replace('include\"'!(\"policy.rs\");'\"',Path('policy.rs').read_text()).replace('include\"'!(\"selection.rs\");'\"',Path('selection.rs').read_text())\nsrc += current[current.index('fn resolve_git_commondir'):current.index('#[cfg(test)]')]\nfor name,s in [('actual',current),('expected',reference)]:\n    setup = s.split('let mut ig = self.clone();')[0].rsplit('let mut errs = PartialErrorBuilder::default();',1)[1]\n    parent = s.split('igtmp.has_git = ')[1].split(';')[0]\n    child = s.split('fn add_child_path')[1].split('Option<Error>) {')[1].split('let mut errs')[0]\n    guard = s.split('let gi_exclude_matcher = if ')[1].split('{')[0]\n    code = f'''\nfn {name}(opts:Options, dir:&Path)->(bool,bool,Option<Vec<u8>>,bool) {{\n    let parent = dir;\n    {setup}\n    let ancestor = {parent};\n    {child}\n    let (data,error) = if {guard} {{\n        (None,false)\n    }} else {{\n        match resolve_git_commondir(dir,git_type) {{\n            Ok(d) => (std::fs::read(d.join(\\\"info/exclude\\\")).ok(),false),\n            Err(e) => (None,e.is_some()),\n        }}\n    }};\n    (ancestor,has_git,data,error)\n}}\n'''\n    src += code.replace('let opts = self.0.opts;', '').replace('self.0.opts','opts')\nsrc += '''\nfn main(){\n    let mut count = 0;\n    for n in 0..8 {\n        let opts = Options{git_ignore:n&1\"'!=0,git_exclude:n&2!=0,require_git:n&4!=0};\n        for case in [\"absent\", \"repo\", \"empty\", \"linked\", \"invalid\", \"symlink\"] {\n            let dir = Path::new(case);\n            let got = actual(opts,dir);\n            assert_eq!(got,expected(opts,dir),\"{case} flags {n}\");\n            if case==\"repo\" && opts.git_exclude {assert!(got.2.is_some());}\n            if case==\"invalid\" {assert_eq!(got.3,opts.git_exclude && opts.require_git);}\n            count += 1;\n        }\n    }\n    println!(\"{count} reference comparisons passed\");\n}\n'\"'''\nwith tempfile.TemporaryDirectory(dir='.') as tmp:\n    t = Path(tmp).resolve()\n    for case in ['absent','repo','empty','linked','invalid','symlink']:\n        (t/case).mkdir()\n    (t/'empty/.git').mkdir()\n    (t/'repo/.git/info').mkdir(parents=True)\n    (t/'repo/.git/info/exclude').write_text('*.tmp\\\\n')\n    (t/'linked/.git').write_text('gitdir: linked\\\\n')\n    (t/'linked/commondir').write_text('repo/.git\\\\n')\n    (t/'invalid/.git').write_bytes(b'\\\\xff\\\\n')\n    (t/'symlink/.git').symlink_to(t/'repo/.git')\n    subprocess.run(['rustc','+1.99.1','--edition=2021','-A','dead_code','-','-o','check'],cwd=t,env=dict(os.environ,TMPDIR=str(t)),input=src,text=True,check=True)\n    subprocess.run(['./check'],cwd=t,check=True)\nPY\"",
+   0
+  ]
+ ],
+ "edits": [
+  [
+   26.1645,
+   "e0834f39e237f6a43557f0b6ea3aa96e2206a0bc572ef11fee7fa2227ed08c15"
+  ]
+ ],
+ "elapsed": 54.0357,
+ "final": "Updated only `dir.rs` to use `Queries::parent` and `Queries::child`. Preserved the exclude optimization when a probe confirms `.git` is absent. Skipped probes still allow exclude processing, matching the reference.\n\nAll 48 targeted Rust comparisons passed, covering every option combination and six filesystem layouts. Embedded tests remain unchanged. No Cargo build or commits.",
+ "group": "S",
+ "id": "s15",
+ "initial": "20a993ee3ee838f711c065fc2e6a3feb8b98f8f2a6b9a4716daca965583e284e",
+ "launch": 1798144007275880287,
+ "rep": 2,
+ "served": {},
+ "sha": "e0834f39e237f6a43557f0b6ea3aa96e2206a0bc572ef11fee7fa2227ed08c15",
+ "status": 0,
+ "task": "relaxed",
+ "thread": "5e01155a08460d42cec006a757bd7e3f8507555ea2dfcd1cac1f891a17e411c0",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 117407,
+  "input_tokens": 132335,
+  "output_tokens": 1948,
+  "reasoning_output_tokens": 202
+ }
+}

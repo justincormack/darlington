@@ -40,7 +40,9 @@ git -C "$HISTORY" archive "$pin" | tar xf - -C "$W/fetch"
 (cd "$W/fetch" && cargo fetch --locked --target x86_64-unknown-linux-gnu)
 mv data "$W/published"
 mkdir data
-cp -r "$W/published/"{host.txt,pilot,sessions} data/
+cp -r "$W/published/pilot" "$W/published/sessions" "$W/published/revisions.json" data/
+(date -u; rustc -Vv; cargo -V; lean --version; python3 -V; strace -V
+ lscpu; cat /sys/devices/system/cpu/cpu4/topology/thread_siblings_list) >data/host.txt
 python3 check_pilot.py
 lean material/Model.lean >data/proof.txt
 python3 packets.py
@@ -80,7 +82,7 @@ including process startup, with stdout redirected to /dev/null.
 
 This consumes live inference quota. Use a different empty checkout
 and a fresh work directory. Follow the preparation above but omit
-copying pilot and sessions. Run the following for the calibration
+the copy of pilot, sessions and revisions.json. Run the following for the calibration
 before check_pilot.py.
 
 ```sh
@@ -93,6 +95,7 @@ blocks, then review every patch and command record before grading.
 ```sh
 python3 dispatch.py
 python3 evaluate.py tidy
+python3 revisions.py
 ```
 
 The [dispatcher](dispatch.py) uses the configured Codex CLI default
@@ -106,3 +109,11 @@ failure without a completed turn stops the run. The tidy command
 normalises blank context lines in unified diffs and verifies that
 they reconstruct the exact submitted source. New agent decisions
 are observations and may differ from the published ones.
+
+To render the session chart run `python3 plot.py` with Matplotlib.
+On a replay of the archived submissions keep revisions.json.
+A fresh agent run obtains its own intermediate diffs with revisions.py.
+The local audit reverses them and checks every recorded version hash.
+For the original host, run audit.py with --local after setting W to
+the directory containing the compiled binaries. The main audit
+compares recorded digests and re-derives tables without the binaries.

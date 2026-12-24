@@ -1,0 +1,47 @@
+--- a/dir.rs
++++ b/dir.rs
+@@ -202,11 +202,12 @@
+             errs.maybe_push(err);
+             igtmp.is_absolute_parent = true;
+             igtmp.absolute_base = Some(absolute_base.clone());
+-            igtmp.has_git = if self.0.opts.git_ignore {
+-                parent.join(".git").exists()
+-            } else {
+-                false
+-            };
++            igtmp.has_git = crate::policy::Queries::new(
++                self.0.opts.git_ignore,
++                self.0.opts.git_exclude,
++                self.0.opts.require_git,
++            )
++            .parent(parent);
+             ig = Ignore(Arc::new(igtmp));
+             compiled.insert(parent.as_os_str().to_os_string(), ig.clone());
+         }
+@@ -231,11 +232,12 @@
+
+     /// Like add_child, but takes a full path and returns an IgnoreInner.
+     fn add_child_path(&self, dir: &Path) -> (IgnoreInner, Option<Error>) {
+-        let git_type = if self.0.opts.git_ignore || self.0.opts.git_exclude {
+-            dir.join(".git").metadata().ok().map(|md| md.file_type())
+-        } else {
+-            None
+-        };
++        let git_type = crate::policy::Queries::new(
++            self.0.opts.git_ignore,
++            self.0.opts.git_exclude,
++            self.0.opts.require_git,
++        )
++        .child(dir);
+         let has_git = git_type.map(|_| true).unwrap_or(false);
+
+         let mut errs = PartialErrorBuilder::default();
+@@ -275,6 +277,8 @@
+             errs.maybe_push(err);
+             m
+         };
++        // With excludes enabled, child always probes .git. If it's absent,
++        // we can skip the lookup for .git/info/exclude.
+         let gi_exclude_matcher = if !self.0.opts.git_exclude || git_type.is_none() {
+             Gitignore::empty()
+         } else {

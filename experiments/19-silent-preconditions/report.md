@@ -96,3 +96,48 @@ the helper but requested nothing. All ten compared the fork with
 the supplied reference using diff. That comparison makes the extra
 guard conspicuous. Keep the reference and protocol fixed for block
 two. A ceiling on this task would itself inform the next design.
+
+**Second block.** The ten new submissions repeated the same
+decisions. Across both blocks all 20 maintainers ran a source diff
+and used rustc for local checks. All eight offered a summary opened
+it. All eight given the proof opened it, with no recorded invocation
+of Lean. All four on-demand maintainers read request.py. None
+requested either file before or after editing. The [session records](data/sessions/)
+include commands, exit codes and each final answer. Opening a file
+does not tell us whether it influenced a decision.
+
+**Decision.** Retain the final-file score as planned. Check sensitivity
+to later edits because the [three intermediate changes](data/revisions.json)
+are two formatting changes and one comment rewrite. The second
+block confirms that a maintainer can find the relevant branch by
+comparing the two files. Both blocks include that aid, so its
+contribution to success remains unknown.
+
+### Reading the measurements
+
+The unit of replication is a fresh session. Each arm has two
+independent submissions per policy. This permits checking whether
+a result repeats across blocks. The 48 CLI comparisons, 132 library
+tests and nine timing rounds do not add independent maintainers.
+
+* [Attempts](data/attempts.csv) retain first and final observed edit
+  times, elapsed wall time from process launch to exit, shell command
+  counts, token counters and outcome gates. The clock includes CLI
+  startup, local checks and service latency. It excludes evaluator
+  builds and tests. The imposed budget is on time. Actual token use
+  can vary. Input includes repeated prefixes, so report cached and
+  uncached counts separately. Output includes reasoning tokens.
+  An exact backend revision, seed and price schedule are unavailable.
+* [Group estimates](data/groups.csv) use mean time to the final file
+  that passed the integration and correctness checks. Charge 110 s
+  for failures. [Contrasts](data/effects.csv) subtract the starting
+  arm from the ending arm, including the change from offering neither
+  record to retrieval and from offering both to retrieval.
+* The [runtime check](data/runtime.csv) reports the second, median
+  and eighth ratios over nine paired rounds relative to that policy's
+  reference. Lower times are better. Each executable gets a separate
+  process on CPU 4. Warm up before scoring. The [raw observations](data/times.json)
+  include the shuffled order and sibling activity. The workload is
+  the 512-directory tree, once with defaults and once with
+  --no-require-git. This check varies short CLI runs on the same files,
+  with no claim about other file populations.

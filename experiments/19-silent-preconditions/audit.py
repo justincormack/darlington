@@ -19,6 +19,7 @@ def check_archive(local):
     for g in arms:
         a,b=m['covered'+g],m['relaxed'+g]
         assert {f for f in a if a[f]!=b[f]}=={'selection.rs'}
+    assert load(D/"historical.json")["observations"]==load(D/"gates.json")["relaxed-ref"]
     pilots=[load(D/'pilot'/k/'result.json') for k in ['p1','p2']]
     assert all(r['sha']==sha(D/'pilot'/r['id']/'service.rs') for r in pilots)
     runs=list(sessions())
@@ -34,6 +35,8 @@ def check_archive(local):
             grade_record=load(D/'grades'/(r['id']+'.json'))
             if 'sha' in grade_record:assert grade_record['sha']==sha(W/'bin'/r['id'])
     if local:
+        from revisions import replay
+        replay()
         assert signatures()==m
         for k,record in load(D/'controls.json').items():assert sha(W/'bin'/k)==record['sha']
         assert sp.check_output(['lean','material/Model.lean'],cwd=E)==(D/'proof.txt').read_bytes()

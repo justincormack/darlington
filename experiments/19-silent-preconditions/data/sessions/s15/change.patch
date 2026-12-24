@@ -1,0 +1,62 @@
+--- a/dir.rs
++++ b/dir.rs
+@@ -23,6 +23,7 @@
+ use crate::gitignore::{self, Gitignore, GitignoreBuilder};
+ use crate::overrides::{self, Override};
+ use crate::pathutil::{is_hidden, strip_prefix};
++use crate::policy::Queries;
+ use crate::types::{self, Types};
+ use crate::walk::DirEntry;
+ use crate::{Error, Match, PartialErrorBuilder};
+@@ -191,6 +192,9 @@
+             path = parent;
+         }
+         let mut errs = PartialErrorBuilder::default();
++        let opts = self.0.opts;
++        let queries =
++            Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);
+         let mut ig = self.clone();
+         for parent in parents.into_iter().rev() {
+             let mut compiled = self.0.compiled.write().unwrap();
+@@ -202,11 +206,7 @@
+             errs.maybe_push(err);
+             igtmp.is_absolute_parent = true;
+             igtmp.absolute_base = Some(absolute_base.clone());
+-            igtmp.has_git = if self.0.opts.git_ignore {
+-                parent.join(".git").exists()
+-            } else {
+-                false
+-            };
++            igtmp.has_git = queries.parent(parent);
+             ig = Ignore(Arc::new(igtmp));
+             compiled.insert(parent.as_os_str().to_os_string(), ig.clone());
+         }
+@@ -231,11 +231,10 @@
+
+     /// Like add_child, but takes a full path and returns an IgnoreInner.
+     fn add_child_path(&self, dir: &Path) -> (IgnoreInner, Option<Error>) {
+-        let git_type = if self.0.opts.git_ignore || self.0.opts.git_exclude {
+-            dir.join(".git").metadata().ok().map(|md| md.file_type())
+-        } else {
+-            None
+-        };
++        let opts = self.0.opts;
++        let queries =
++            Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);
++        let git_type = queries.child(dir);
+         let has_git = git_type.map(|_| true).unwrap_or(false);
+
+         let mut errs = PartialErrorBuilder::default();
+@@ -275,7 +274,11 @@
+             errs.maybe_push(err);
+             m
+         };
+-        let gi_exclude_matcher = if !self.0.opts.git_exclude || git_type.is_none() {
++        // With excludes enabled, child skips the .git probe when
++        // require_git is false, so None then tells us nothing about excludes.
++        let gi_exclude_matcher = if !opts.git_exclude
++            || (opts.require_git && git_type.is_none())
++        {
+             Gitignore::empty()
+         } else {
+             match resolve_git_commondir(dir, git_type) {

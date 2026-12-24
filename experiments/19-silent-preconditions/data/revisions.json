@@ -1,0 +1,11 @@
+{
+ "s03": [
+  "--- 1\n+++ 2\n@@ -194,7 +194,8 @@\n         let mut errs = PartialErrorBuilder::default();\n         let mut ig = self.clone();\n         let opts = self.0.opts;\n-        let queries = Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);\n+        let queries =\n+            Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);\n         for parent in parents.into_iter().rev() {\n             let mut compiled = self.0.compiled.write().unwrap();\n             if let Some(prebuilt) = compiled.get(parent.as_os_str()) {\n@@ -231,7 +232,8 @@\n     /// Like add_child, but takes a full path and returns an IgnoreInner.\n     fn add_child_path(&self, dir: &Path) -> (IgnoreInner, Option<Error>) {\n         let opts = self.0.opts;\n-        let queries = Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);\n+        let queries =\n+            Queries::new(opts.git_ignore, opts.git_exclude, opts.require_git);\n         let git_type = queries.child(dir);\n         let has_git = git_type.map(|_| true).unwrap_or(false);\n \n"
+ ],
+ "s10": [
+  "--- 1\n+++ 2\n@@ -279,8 +279,7 @@\n         };\n         // With local excludes enabled, child always probes .git, so\n         // None rules out .git/info/exclude as well.\n-        let gi_exclude_matcher = if !self.0.opts.git_exclude || git_type.is_none()\n-        {\n+        let gi_exclude_matcher = if !self.0.opts.git_exclude || git_type.is_none() {\n             Gitignore::empty()\n         } else {\n             match resolve_git_commondir(dir, git_type) {\n"
+ ],
+ "s12": [
+  "--- 1\n+++ 2\n@@ -277,8 +277,8 @@\n             errs.maybe_push(err);\n             m\n         };\n-        // Queries always checks .git when excludes are enabled, so a\n-        // missing marker also rules out .git/info/exclude.\n+        // With excludes enabled, child always probes .git. If it's absent,\n+        // we can skip the lookup for .git/info/exclude.\n         let gi_exclude_matcher = if !self.0.opts.git_exclude || git_type.is_none() {\n             Gitignore::empty()\n         } else {\n"
+ ]
+}
