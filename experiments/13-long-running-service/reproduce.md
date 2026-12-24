@@ -1,10 +1,23 @@
 # Reproduction on Debian x86-64
 
-Run from this directory. Use the [recorded environment](data/environment.txt),
+## Check the committed results
+
+From this directory, run `python3 audit13.py` with Python 3.11+ and
+NumPy. No build or service is needed. It checks build, test and profile
+records, frozen schedules and identities, histogram counts and deadlines,
+then regenerates the comparison, repeat and capacity tables in a temporary
+directory and compares them byte for byte. It uses saved whole-run
+percentiles for the unbinned data. Only on the original measurement
+checkout, add `--local` to verify the retained client, release and
+training binaries and profile files against their hashes.
+
+## Run a fresh experiment
+
+Use the [recorded environment](data/environment.txt),
 NumPy, perf, ss, Rust with llvm-tools-preview, a C toolchain and CMake.
 Setup downloads the pinned checkout and locked dependencies. Everything
 else runs locally under ../../.lake/rust13. Keep its private ports free.
-Use a fresh working directory for a new series.
+Use a fresh checkout for a new series because the scripts write into data/.
 
 ```bash
 export W=$(realpath ../../.lake)/rust13 OPENBLAS_NUM_THREADS=1

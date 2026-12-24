@@ -1,5 +1,14 @@
 # Experiment 13 — Profile-directed improvement in a long-running Rust service
 
+**Completed.** See the [report](experiments/13-long-running-service/report.md),
+[decision log](experiments/13-long-running-service/NOTES.md) and
+[reproduction instructions](experiments/13-long-running-service/reproduce.md).
+The plan below preserves the original design. The repeated trials ran
+for nine seconds each, with separate continuous 90-second checks.
+Those longer checks exposed a sustained delay missed by the short
+baseline at the busy rate. The report separates interrupted attempts,
+quiet-host repeats and the final overload probes.
+
 ## Aim
 
 Can we reduce recurring work in a running service **without making slow

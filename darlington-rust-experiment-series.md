@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–12 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md) and [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md). Next, [Experiment 13](experiment-13-long-running-service.md) moves to a long-running cache service. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–13 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md) and [long-running cache service](experiments/13-long-running-service/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -172,6 +172,8 @@ The [detailed plan](experiment-12-profile-guided-improvement.md) asks whether pr
 3. **12.5–12.6 — Durability.** Change workload and source separately. Identify the cost of stale choices, the benefit of retraining and the effort needed to preserve the useful source decisions.
 
 ## Experiment 13 — Profile-directed improvement in a long-running service
+
+**Completed.** The [results](experiments/13-long-running-service/report.md) show why future service experiments should include continuous traces alongside repeated short trials. With TCP_NODELAY, clustering the same large replies raised median paired p99 by 13% without PGO and 9% with it. The socket change avoided a persistent delay but reduced headroom under load. Vary arrival spacing and pipeline depth before recommending a default.
 
 The [plan](experiment-13-long-running-service.md) carries the source and compiler comparisons from 12 into Pelikan Segcache. A server can save work on one request while delaying another or holding memory for the lifetime of the connection.
 

@@ -1,6 +1,19 @@
 # Experiment 13 — What survives the next request?
 
-[Plan](../../experiment-13-long-running-service.md) · [Decision log](NOTES.md) · [Host](data/environment.txt)
+[Plan](../../experiment-13-long-running-service.md) · [Decision log](NOTES.md) · [Host](data/environment.txt) · [Reproduce or audit](reproduce.md)
+
+**The length of the observation changed the answer.** At 128,000
+requests/s, the original Pelikan server and the TCP_NODELAY variant
+both gave about 17 µs median p99 in nine short trials. On a 90-second
+trace the original entered a sustained slow state. It happened again
+after 42 seconds on a quieter host. In that repeat p99 was 264 µs,
+against 17 µs with TCP_NODELAY on the same schedule. The latter used
+19% more server CPU per request. It also fell behind at higher loads.
+
+Keeping larger reply buffers eliminated repeated growth but held
+an extra 1.5 MiB across 32 idle connections without a clear latency
+benefit. [Request order](windows.svg) mattered even at equal counts
+and bytes. Retraining the compiler on bursts gave no consistent gain.
 
 ## 13.1 — Establish an open-loop baseline
 
@@ -487,7 +500,8 @@ an incomplete run.
 At 192k ordinary, N completed about 170k/s by the nominal stop but
 missed 575,498 of 576,000 deadlines. Its p99 send lag alone reached
 512 ms and one client thread had 910 pending requests. Server CPU
-rose from 3.84 to 5.21 µs per completed request. P also fell behind,
+in the nominal window rose from 3.84 to 5.21 µs per scheduled request.
+This excludes work during the drain. P also fell behind,
 as did both socket variants at 160k large. This measures the entire
 replay system under backpressure. We cannot attribute those delays
 solely to time inside the server. A and B also differed sharply at
@@ -497,3 +511,43 @@ solely to time inside the server. A and B also differed sharply at
 headroom. At 160k ordinary all four probes met every deadline, but
 only A and B continued to do so for nearly all requests at 192k.
 Retain the original policy as an option for high offered rates.
+
+## What to carry forward
+
+In [Experiment 12](../12-profile-guided-improvement/application-report.md)
+each ripgrep search began in a fresh process. Here the same connection
+could stay fast for tens of seconds before replies started waiting for
+the next request. A CPU profile alone gave little reason to investigate
+those waits. Timing from intended arrival, keeping the drain and
+examining consecutive windows made the delay visible. The two-command
+probe then isolated a useful socket decision.
+
+- **Keep the original buffer policy.** Reconsider bounded retention if
+  growth or copying becomes a measured CPU bottleneck. Price the idle
+  memory at the expected number of live connections.
+- **Choose a socket policy for the traffic.** For latency-sensitive
+  clients at the measured moderate loads, try TCP_NODELAY with an
+  explicit CPU budget. Recheck on changes to arrival spacing, client
+  batching, connection count, network latency or offered load. This
+  synthetic loopback study does not establish a production default.
+- **Keep time order in the workload record.** The same requests
+  affected small replies differently when clustered. This changed
+  latency without establishing a reversal of the preferred build.
+  Preserve the schedule, per-class histograms, send lag, deadline
+  counts and recovery windows alongside compiler profiles. The small
+  PGO CPU differences were not repeated across code placements.
+  We cannot attribute them to particular compiler decisions.
+
+The [audit](audit13.py) covers 228 completed trials in five frozen
+groups, with 311,616,000 scored requests. Repeats, calibration, probes
+and interrupted attempts are separate. We checked replies during
+timing and read back the final mutable keys. Separate fixtures and
+[schedule tests](schedule_tests.rs) covered protocol and ordering
+cases. We omitted the planned second full untimed replay. These
+checks leave immediate reconnect after cancellation unresolved.
+
+**Next test.** Hold requests and bytes fixed and vary regular, jittered
+and batched arrivals on the same connections. Compare packet counts,
+CPU and deadlines over repeated long runs, including near overload.
+That would distinguish a benefit specific to the regular per-socket
+cadence from one that also applies to bursty clients.
