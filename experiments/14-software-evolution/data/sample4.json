@@ -1,0 +1,202 @@
+{
+ "symbols": [
+  [
+   "_copy_to_iter",
+   336
+  ],
+  [
+   "__d_lookup_rcu",
+   269
+  ],
+  [
+   "_RNvXs5_NtNtCs8ZKwes1zzDd_3std2io4pipeNtB5_10PipeReaderNtNtNtCsgFX3jaOk65H_5alloc2io4read4Read4read",
+   142
+  ],
+  [
+   "filemap_get_read_batch",
+   124
+  ],
+  [
+   "link_path_walk.part.0.constprop.0",
+   118
+  ],
+  [
+   "entry_SYSRETQ_unsafe_stack",
+   116
+  ],
+  [
+   "_RNvMNtNtNtNtCsdx9CC1jQZSl_6memchr4arch6x86_644avx210packedpairNtB2_6Finder9find_impl",
+   102
+  ],
+  [
+   "filemap_read",
+   99
+  ],
+  [
+   "inode_permission",
+   97
+  ],
+  [
+   "entry_SYSCALL_64",
+   90
+  ],
+  [
+   "atime_needs_update",
+   81
+  ],
+  [
+   "__memset",
+   77
+  ],
+  [
+   "_RNvNvNtNtNtCsdx9CC1jQZSl_6memchr4arch6x86_646memchr9count_raw9find_avx2",
+   75
+  ],
+  [
+   "path_openat",
+   70
+  ],
+  [
+   "_RNvNtNtNtCs8ZKwes1zzDd_3std3sys2fs4unix9try_statx",
+   67
+  ],
+  [
+   "path_lookupat",
+   67
+  ],
+  [
+   "_RINvMs6_NtCsdGhLrwUsi5_13grep_searcher8searcherNtB6_8Searcher11search_pathRNtNtCs8ZKwes1zzDd_3std4path4PathRRNtNtCs55N68TZgH3E_10grep_regex7matcher12RegexMatcherQINtNtCsgieYDyLQuil_12grep_printer8standard12StandardSinkB1H_NtNtCscEOTkxkISnH_8grep_cli3wtr14StandardStreamEECsfiO5fbBThoH_2rg",
+   65
+  ],
+  [
+   "__GI___libc_open",
+   64
+  ],
+  [
+   "_int_malloc",
+   63
+  ],
+  [
+   "kmem_cache_alloc_noprof",
+   60
+  ],
+  [
+   "__GI___readdir64",
+   59
+  ],
+  [
+   "__legitimize_mnt",
+   58
+  ],
+  [
+   "read",
+   57
+  ],
+  [
+   "__memmove_avx512_unaligned_erms",
+   53
+  ],
+  [
+   "syscall_exit_to_user_mode",
+   48
+  ],
+  [
+   "__errno_location",
+   47
+  ],
+  [
+   "strncpy_from_user",
+   45
+  ],
+  [
+   "generic_permission",
+   44
+  ],
+  [
+   "entry_SYSCALL_64_after_hwframe",
+   43
+  ],
+  [
+   "fdget_pos",
+   42
+  ],
+  [
+   "do_syscall_64",
+   42
+  ],
+  [
+   "cfree@GLIBC_2.2.5",
+   42
+  ],
+  [
+   "syscall_return_via_sysret",
+   41
+  ],
+  [
+   "kmem_cache_free",
+   41
+  ],
+  [
+   "terminate_walk",
+   41
+  ],
+  [
+   "apparmor_file_permission",
+   38
+  ],
+  [
+   "filemap_map_pages",
+   37
+  ],
+  [
+   "__memcg_slab_post_alloc_hook",
+   36
+  ],
+  [
+   "lockref_put_return",
+   36
+  ],
+  [
+   "vfs_read",
+   34
+  ]
+ ],
+ "total": 5805,
+ "trace": [
+  "% time     seconds  usecs/call     calls    errors syscall",
+  "------ ----------- ----------- --------- --------- ------------------",
+  " 32.28    0.011573           2      5382           read",
+  " 21.78    0.007808           3      2340         1 openat",
+  " 19.45    0.006973           2      3351      3337 statx",
+  " 12.18    0.004366           1      2339           close",
+  "  8.33    0.002986           2      1012           getdents64",
+  "  2.63    0.000943           1       548           fstat",
+  "  2.63    0.000942           2       395       395 readlink",
+  "  0.44    0.000158           1        88           getcwd",
+  "  0.20    0.000072           3        21           brk",
+  "  0.07    0.000024          12         2           munmap",
+  "  0.01    0.000005           0        16           mmap",
+  "  0.01    0.000004           2         2           write",
+  "  0.00    0.000000           0         1           poll",
+  "  0.00    0.000000           0         1           lseek",
+  "  0.00    0.000000           0         5           mprotect",
+  "  0.00    0.000000           0         5           rt_sigaction",
+  "  0.00    0.000000           0         2           rt_sigprocmask",
+  "  0.00    0.000000           0         1         1 ioctl",
+  "  0.00    0.000000           0         2           pread64",
+  "  0.00    0.000000           0         1         1 access",
+  "  0.00    0.000000           0         1           execve",
+  "  0.00    0.000000           0         1           uname",
+  "  0.00    0.000000           0         2           sigaltstack",
+  "  0.00    0.000000           0         1           arch_prctl",
+  "  0.00    0.000000           0         1           gettid",
+  "  0.00    0.000000           0         1           sched_getaffinity",
+  "  0.00    0.000000           0         1           set_tid_address",
+  "  0.00    0.000000           0         1           set_robust_list",
+  "  0.00    0.000000           0         2           prlimit64",
+  "  0.00    0.000000           0         2           getrandom",
+  "  0.00    0.000000           0         1           rseq",
+  "------ ----------- ----------- --------- --------- ------------------",
+  "100.00    0.035854           2     15528      3735 total"
+ ]
+}

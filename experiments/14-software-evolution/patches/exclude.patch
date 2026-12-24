@@ -1,0 +1,23 @@
+--- a/crates/ignore/src/dir.rs
++++ b/crates/ignore/src/dir.rs
+@@ -246,2 +246,3 @@
+     fn add_child_path(&self, dir: &Path) -> (IgnoreInner, Option<Error>) {
++        let mut git_missing = false;
+         let git_type = if self.0.opts.require_git
+@@ -249,3 +250,9 @@
+         {
+-            dir.join(".git").metadata().ok().map(|md| md.file_type())
++            match dir.join(".git").metadata() {
++                Ok(md) => Some(md.file_type()),
++                Err(err) => {
++                    git_missing = err.kind() == std::io::ErrorKind::NotFound;
++                    None
++                }
++            }
+         } else {
+@@ -293,3 +293,4 @@
+
+-        let gi_exclude_matcher = if !self.0.opts.git_exclude {
++        // A missing .git cannot contain info/exclude on a stable tree.
++        let gi_exclude_matcher = if !self.0.opts.git_exclude || git_missing {
+             Gitignore::empty()

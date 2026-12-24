@@ -1,0 +1,16 @@
+--- a/crates/ignore/src/gitignore.rs
++++ b/crates/ignore/src/gitignore.rs
+@@ -339,2 +339,8 @@
+             .map_err(|err| Error::Glob { glob: None, err: err.to_string() })?;
++        // An empty set returns before matched_stripped needs scratch space.
++        let matches: Option<Arc<Pool<Vec<usize>>>> = if set.is_empty() {
++            None
++        } else {
++            Some(Arc::new(Pool::new(|| vec![])))
++        };
+         Ok(Gitignore {
+@@ -345,3 +351,3 @@
+             num_whitelists: nwhite as u64,
+-            matches: Some(Arc::new(Pool::new(|| vec![]))),
++            matches,
+         })

@@ -1,0 +1,202 @@
+{
+ "symbols": [
+  [
+   "_copy_to_iter",
+   262
+  ],
+  [
+   "__d_lookup_rcu",
+   244
+  ],
+  [
+   "_RNvMNtNtNtNtCsdx9CC1jQZSl_6memchr4arch6x86_644avx210packedpairNtB2_6Finder9find_impl",
+   124
+  ],
+  [
+   "link_path_walk.part.0.constprop.0",
+   110
+  ],
+  [
+   "filemap_get_read_batch",
+   97
+  ],
+  [
+   "entry_SYSRETQ_unsafe_stack",
+   84
+  ],
+  [
+   "_RNvNtNtNtCs8ZKwes1zzDd_3std3sys2fs4unix9try_statx",
+   82
+  ],
+  [
+   "_RNvXs5_NtNtCs8ZKwes1zzDd_3std2io4pipeNtB5_10PipeReaderNtNtNtCsgFX3jaOk65H_5alloc2io4read4Read4read",
+   81
+  ],
+  [
+   "filemap_read",
+   80
+  ],
+  [
+   "inode_permission",
+   78
+  ],
+  [
+   "path_lookupat",
+   78
+  ],
+  [
+   "__memmove_avx512_unaligned_erms",
+   76
+  ],
+  [
+   "_int_malloc",
+   68
+  ],
+  [
+   "__memset",
+   61
+  ],
+  [
+   "entry_SYSCALL_64",
+   61
+  ],
+  [
+   "_RNvMs_NtCs7jqBuNro6hn_6ignore3dirNtB4_6Ignore17matched_dir_entry",
+   58
+  ],
+  [
+   "__errno_location",
+   50
+  ],
+  [
+   "kmem_cache_alloc_noprof",
+   49
+  ],
+  [
+   "__GI___libc_open",
+   48
+  ],
+  [
+   "__legitimize_mnt",
+   48
+  ],
+  [
+   "path_openat",
+   46
+  ],
+  [
+   "_RNvMNtNtCsdGhLrwUsi5_13grep_searcher8searcher4coreINtB2_4CoreRRNtNtCs55N68TZgH3E_10grep_regex7matcher12RegexMatcherQINtNtCsgieYDyLQuil_12grep_printer8standard12StandardSinkBX_NtNtCscEOTkxkISnH_8grep_cli3wtr14StandardStreamEE13match_by_lineCsfiO5fbBThoH_2rg",
+   44
+  ],
+  [
+   "do_syscall_64",
+   43
+  ],
+  [
+   "cfree@GLIBC_2.2.5",
+   43
+  ],
+  [
+   "atime_needs_update",
+   42
+  ],
+  [
+   "_RNvMs7_Csid60E9ceIlt_7globsetNtB5_9Candidate8from_cow",
+   42
+  ],
+  [
+   "read",
+   41
+  ],
+  [
+   "generic_permission",
+   40
+  ],
+  [
+   "__GI___readdir64",
+   40
+  ],
+  [
+   "syscall_exit_to_user_mode",
+   40
+  ],
+  [
+   "_RNvXNtCscEOTkxkISnH_8grep_cli3wtrNtB2_14StandardStreamNtNtNtCskADBYZwJmSU_4core2io5write5Write5write.llvm.8021087688500928127",
+   39
+  ],
+  [
+   "_RINvMs6_NtCsdGhLrwUsi5_13grep_searcher8searcherNtB6_8Searcher11search_pathRNtNtCs8ZKwes1zzDd_3std4path4PathRRNtNtCs55N68TZgH3E_10grep_regex7matcher12RegexMatcherQINtNtCsgieYDyLQuil_12grep_printer8standard12StandardSinkB1H_NtNtCscEOTkxkISnH_8grep_cli3wtr14StandardStreamEECsfiO5fbBThoH_2rg",
+   39
+  ],
+  [
+   "terminate_walk",
+   38
+  ],
+  [
+   "_RNvNvNtNtNtCsdx9CC1jQZSl_6memchr4arch6x86_646memchr10memchr_raw9find_avx2",
+   36
+  ],
+  [
+   "_RINvYINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3rev3RevNtNtCs8ZKwes1zzDd_3std4path10ComponentsENtNtNtBa_6traits8iterator8Iterator5eq_byB3_NCINvYB3_B1v_2eqB3_E0ECs7jqBuNro6hn_6ignore",
+   36
+  ],
+  [
+   "kmem_cache_free",
+   34
+  ],
+  [
+   "arch_exit_to_user_mode_prepare.isra.0",
+   33
+  ],
+  [
+   "do_dentry_open",
+   32
+  ],
+  [
+   "__ext4fs_dirhash",
+   32
+  ],
+  [
+   "_RNvMs9_Csid60E9ceIlt_7globsetNtB5_15LiteralStrategy12matches_into",
+   32
+  ]
+ ],
+ "total": 5385,
+ "trace": [
+  "% time     seconds  usecs/call     calls    errors syscall",
+  "------ ----------- ----------- --------- --------- ------------------",
+  " 29.18    0.008593           2      3992           read",
+  " 23.95    0.007055           2      3351      3337 statx",
+  " 21.11    0.006217           3      1877         1 openat",
+  " 11.95    0.003520           1      1876           close",
+  "  9.98    0.002938           2      1012           getdents64",
+  "  3.14    0.000924           1       548           fstat",
+  "  0.47    0.000138           1        85           write",
+  "  0.14    0.000042           3        14           brk",
+  "  0.07    0.000020          10         2           munmap",
+  "  0.02    0.000006           0        16           mmap",
+  "  0.00    0.000000           0         1           poll",
+  "  0.00    0.000000           0         1           lseek",
+  "  0.00    0.000000           0         5           mprotect",
+  "  0.00    0.000000           0         5           rt_sigaction",
+  "  0.00    0.000000           0         2           rt_sigprocmask",
+  "  0.00    0.000000           0         1         1 ioctl",
+  "  0.00    0.000000           0         2           pread64",
+  "  0.00    0.000000           0         1         1 access",
+  "  0.00    0.000000           0         1           execve",
+  "  0.00    0.000000           0         1           uname",
+  "  0.00    0.000000           0         2           getcwd",
+  "  0.00    0.000000           0         1         1 readlink",
+  "  0.00    0.000000           0         2           sigaltstack",
+  "  0.00    0.000000           0         1           arch_prctl",
+  "  0.00    0.000000           0         1           gettid",
+  "  0.00    0.000000           0         1           sched_getaffinity",
+  "  0.00    0.000000           0         1           set_tid_address",
+  "  0.00    0.000000           0         1           set_robust_list",
+  "  0.00    0.000000           0         2           prlimit64",
+  "  0.00    0.000000           0         2           getrandom",
+  "  0.00    0.000000           0         1           rseq",
+  "------ ----------- ----------- --------- --------- ------------------",
+  "100.00    0.029453           2     12808      3341 total"
+ ]
+}

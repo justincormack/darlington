@@ -44,3 +44,37 @@ with improvement in at least seven of nine development rounds. Compare
 integration with the strongest constituent too. No candidate chosen
 using future changes. Prefer direct edits if retaining evidence only
 adds work.
+
+## 14.2 — Establish the same improvements
+
+**Aim.** Find independently useful edits from revision zero. The
+[absent search](data/sample1.json) had 3,992 reads and 3,351 statx
+calls, 3,337 unsuccessful. Directory lookup and copying appeared high
+in six profiles per case. [Dense output](data/sample3.json) had just
+one readlink call. Leave the previous printer and lazy builder patches
+alone. Remembering the latter helped direct attention to empty rule sets.
+
+| Candidate | Prediction and risk | Median saving vs upstream | Faster pairs |
+|---|---|---:|---:|
+| [Pool](patches/pool.patch) | Empty matchers need no scratch. Keep the root. Check every access short-circuits. | 2.04% | 8/9 |
+| [Exclude](patches/exclude.patch) | On stable trees a confirmed NotFound for .git rules out .git/info/exclude. Preserve other errors and worktrees. | 2.10% | 8/9 |
+| Both | Some avoided allocations overlap | 3.42% | 9/9 |
+
+[Separate trials](data/dev-discovery.json) and [integration](data/dev-both.json)
+used five development commands in nine shuffled rounds. Integration
+also saved 1.42% over exclude in 8/9 pairs. The training statx count
+fell from [3,351](data/o.stat) to [2,798](data/pool-exclude.stat).
+These results cannot rule out placement effects.
+
+All four passed the workspace test selection and agreed on the
+[13 fixtures](data/fixtures.json), including invalid path bytes,
+worktrees, nested rules and I/O errors. Pool initially needed an
+explicit function pointer type to compile. The first sampling parser
+emitted blank symbol names. Reparse the same files with ip,sym.
+
+**Decision.** Carry both. They touch different functions in the same
+crate, which limits generalisation. Exclude merits checking metadata
+and caller changes even on a clean merge. Discovery ran from 16:26:41
+to 16:29:05 UTC on the host, including scripting and waits. Common
+fixtures and syscall checks finished at 16:29:45 during maintainer
+setup. No subsequent upstream patch had been opened.
