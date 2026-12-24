@@ -16,7 +16,7 @@ def retain():
         if delta:revisions[k]=delta
     save(D/'revisions.json',revisions)
 
-def replay():
+def intermediates():
     revisions=load(D/'revisions.json')
     for r,d in sessions():
         changes=revisions.get(r['id'],[])
@@ -29,6 +29,10 @@ def replay():
                 sp.run(['patch','--batch','--silent','--fuzz=0','-R',path],cwd=tmp,
                        input=changes[j].encode(),check=True)
                 assert sha(path)==r['edits'][j][1]
+                yield r,j,path.read_text()
+
+def replay():
+    for _ in intermediates():pass
 if __name__=='__main__':
     retain()
     replay()

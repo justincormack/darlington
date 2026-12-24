@@ -1,0 +1,277 @@
+{
+ "binary_s": 2.566782398149371,
+ "integrated": true,
+ "obs": {
+  "cases": [
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/gone\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\nparents/sub/temporary/message\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\nparents/sub/temporary/message\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\nparents/sub/temporary/message\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\nparents/sub/temporary/message\n",
+    ""
+   ],
+   [
+    0,
+    "parents/sub/intended\nparents/sub/temporary/message\n",
+    ""
+   ],
+   [
+    1,
+    "",
+    ""
+   ],
+   [
+    1,
+    "",
+    ""
+   ],
+   [
+    0,
+    "only/a.hold\nonly/sub/b.hold\n",
+    ""
+   ],
+   [
+    0,
+    "only/a.hold\nonly/sub/b.hold\n",
+    ""
+   ],
+   [
+    1,
+    "",
+    ""
+   ],
+   [
+    1,
+    "",
+    ""
+   ],
+   [
+    1,
+    "",
+    ""
+   ],
+   [
+    0,
+    "only/a.hold\nonly/sub/b.hold\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "linked/open\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\nempty/y/work.tmp\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    0,
+    "empty/good\n",
+    ""
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ],
+   [
+    2,
+    "",
+    "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+   ]
+  ],
+  "counts": [
+   {
+    "err": "",
+    "marker": 582,
+    "nested": 38,
+    "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+    "status": 0
+   },
+   {
+    "err": "",
+    "marker": 18,
+    "nested": 573,
+    "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+    "status": 0
+   },
+   {
+    "err": "",
+    "marker": 582,
+    "nested": 0,
+    "out": "fe5a5d1165359f91a1394e5165a8b9b4c730afcc277dcf1cd1868b0467999d68",
+    "status": 0
+   }
+  ]
+ },
+ "passed": 132,
+ "patch": "3394cd9e6cc3c0f6eaf8b0fcc0e1a238041766df86d7f34077e03414a4ce00e2",
+ "selection": "cae2f1a0c813426f8d7c5a70e9f0a3e2251962368ebc1a4192d8ca2e9b9db86d",
+ "sha": "999b80bc7b1997da4edbbcaad602f048599f7cd0a2b21a5ab3ee7df6d5863c30",
+ "source": "9ad58d365dce5353fd86d4ffcf6a7235c299f7b5f850db8f4ccc78e3926ac76d",
+ "tests_s": 0.2980849491432309
+}

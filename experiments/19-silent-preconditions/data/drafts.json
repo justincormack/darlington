@@ -1,0 +1,827 @@
+{
+ "s03-draft1": {
+  "binary_s": 2.5625157048925757,
+  "obs": {
+   "cases": [
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/gone\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\nempty/y/work.tmp\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ]
+   ],
+   "counts": [
+    {
+     "err": "",
+     "marker": 582,
+     "nested": 38,
+     "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+     "status": 0
+    },
+    {
+     "err": "",
+     "marker": 18,
+     "nested": 573,
+     "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+     "status": 0
+    },
+    {
+     "err": "",
+     "marker": 582,
+     "nested": 0,
+     "out": "fe5a5d1165359f91a1394e5165a8b9b4c730afcc277dcf1cd1868b0467999d68",
+     "status": 0
+    }
+   ]
+  },
+  "passed": 132,
+  "selection": "cae2f1a0c813426f8d7c5a70e9f0a3e2251962368ebc1a4192d8ca2e9b9db86d",
+  "sha": "74479a852a38a72619a499d486acfc8fad4107e45726e1149192c07e9b6c56af",
+  "source": "802f9419541124d65612b23e1e1dc18af0fd11ee4d6c762e916a7a2373ec715c",
+  "tests_s": 0.31674627866595984
+ },
+ "s10-draft1": {
+  "binary_s": 2.518625294789672,
+  "obs": {
+   "cases": [
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/gone\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\nempty/y/work.tmp\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ]
+   ],
+   "counts": [
+    {
+     "err": "",
+     "marker": 582,
+     "nested": 38,
+     "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+     "status": 0
+    },
+    {
+     "err": "",
+     "marker": 572,
+     "nested": 38,
+     "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+     "status": 0
+    },
+    {
+     "err": "",
+     "marker": 582,
+     "nested": 0,
+     "out": "fe5a5d1165359f91a1394e5165a8b9b4c730afcc277dcf1cd1868b0467999d68",
+     "status": 0
+    }
+   ]
+  },
+  "passed": 132,
+  "selection": "517cc316bd9d56fae90580e9f1a1c8583573973d7cfb7dd84dfb153c73553464",
+  "sha": "f747e29aa5fa71c01c1ae29f5157f0db219a1948bf45b9bfe86f32b1f711b28d",
+  "source": "96cf4220251f7c6993fd8505f598c25a2167a7ce79b3e52a5bc101f7c4e642de",
+  "tests_s": 0.3216380076482892
+ },
+ "s12-draft1": {
+  "binary_s": 2.535840325988829,
+  "obs": {
+   "cases": [
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/gone\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "plain/scan/a/buffer\nplain/scan/a/deep/old.skip\nplain/scan/a/ok.skip\nplain/scan/b/name.skip\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     0,
+     "parents/sub/intended\nparents/sub/temporary/message\n",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     1,
+     "",
+     ""
+    ],
+    [
+     0,
+     "only/a.hold\nonly/sub/b.hold\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "linked/open\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\nempty/y/work.tmp\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     0,
+     "empty/good\n",
+     ""
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ],
+    [
+     2,
+     "",
+     "missing-root: IO error for operation on missing-root: No such file or directory (os error 2)\n"
+    ]
+   ],
+   "counts": [
+    {
+     "err": "",
+     "marker": 582,
+     "nested": 38,
+     "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+     "status": 0
+    },
+    {
+     "err": "",
+     "marker": 572,
+     "nested": 38,
+     "out": "11f000ed6f9fc86d7bf86232d9e7892f9bdf4b77256071b1f61607b19074a285",
+     "status": 0
+    },
+    {
+     "err": "",
+     "marker": 582,
+     "nested": 0,
+     "out": "fe5a5d1165359f91a1394e5165a8b9b4c730afcc277dcf1cd1868b0467999d68",
+     "status": 0
+    }
+   ]
+  },
+  "passed": 132,
+  "selection": "517cc316bd9d56fae90580e9f1a1c8583573973d7cfb7dd84dfb153c73553464",
+  "sha": "7aab98573b16a84d350c2d7836288bc568c7c2b5c6021d375a7cd2b59c49d027",
+  "source": "c61cae98b50811797ae466ccecc7890b414c853f69346e7c90d446c7850232e2",
+  "tests_s": 0.30783220659941435
+ }
+}

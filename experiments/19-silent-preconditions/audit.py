@@ -25,7 +25,15 @@ def check_archive(local):
     runs=list(sessions())
     assert len({r['thread'] for r in pilots+[r for r,d in runs]})==22
     assert max(r['launch']+r['elapsed']*1e9 for r,d in runs[:10])<=min(r['launch'] for r,d in runs[10:])
+    drafts=load(D/'drafts.json')
+    assert len(drafts)==sum(max(0,len(r['edits'])-1) for r,_ in runs)
     for r,d in runs:
+        for j,(_,h) in enumerate(r['edits'][:-1],1):
+            name=f"{r['id']}-draft{j}"
+            x=drafts[name]
+            assert x['source']==h and x['passed']==132
+            assert x['obs']==load(D/'grades'/(r['id']+'.json'))['obs']
+            if local:assert sha(W/'bin'/name)==x['sha']
         assert r['timeout'] or r['status']==0
         assert set(r['served'])<={'summary.md','Model.lean'}
         assert all(0<=dt<=r['elapsed'] for dt in r['served'].values())

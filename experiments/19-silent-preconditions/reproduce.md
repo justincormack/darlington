@@ -52,6 +52,7 @@ python3 gates.py
 python3 correspondence.py
 python3 evaluate.py grade
 python3 evaluate.py time
+python3 drafts.py
 python3 score.py
 python3 audit.py --local
 ```
