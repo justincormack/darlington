@@ -278,3 +278,49 @@ one sign to every delivery gives a sensitivity range of −7.39 to
 is not a confidence interval. The incremental series has no repeats.
 The references were kept outside the shipping build. The extra work
 of keeping them usable belongs in the maintenance ledger.
+
+### Held-out searches
+
+The primary bundle runs five commands once each, in order. Search
+2,088 Go files before exclusions on a warm filesystem with one thread.
+Use a matching literal, an absent literal, a regex count, dense output
+without paths or numbers, then a glob-restricted traversal. The
+[commands and partition rule](corpus.py) were fixed before discovery.
+All arms at a revision use the same directory. Compare exact exit
+status and both output streams before timing. Include process startup
+and redirect timed stdout to /dev/null. Sum command times within a
+round, take each revision's median of nine, then add those 51 medians.
+
+| Delivery | Seconds for one bundle per state | Saving vs A | Paired resampling interval for saved seconds |
+|---|---:|---:|---:|
+| A upstream | 5.284 | — | — |
+| B direct | 5.048 | 4.46% | 0.226–0.243 |
+| C retained | 5.046 | 4.50% | 0.229–0.244 |
+
+[Raw rounds and output hashes](data/runtime/) · [Individual commands](data/cases.csv) ·
+[Paired ratios](data/ratios.csv) · [Aggregate comparison](data/comparison.csv) ·
+[Sibling observations](data/siblings.csv)
+
+**A small saving survived the entire history.** The eighth ordered
+edited/upstream ratio was below one in all 51 sets of nine pairs for
+both B and C. The median across states of each command's paired B/A
+ratio ranged from 0.951 to 0.958. Both methods beat upstream on the
+output-heavy weighting too, by about 4.6%. This second weighting
+uses the same raw samples. It is a sensitivity calculation, not a
+second reserve. The sibling was busy for 45 of 14,446 ticks. No
+round was discarded.
+
+C measured 0.00184 s faster than B over the full primary history.
+The paired interval for saved seconds was −0.00517 to +0.01038.
+Identical executables make this a useful direct measure of noise.
+C won 25 of 51 paired medians. We assign zero saving between them.
+
+**Correctness.** All 510 edited command comparisons with the
+255 current upstream outputs matched.
+No invalid deliveries, fallback, or missing steps. The five searches
+did not themselves distinguish the upstream revisions. The independent
+[multiline example](data/semantics.json) did. All three executables
+printed the trailing context line twice through 20 and once from 21
+onwards. A fixed oracle from zero would have rejected 30 correct
+later states per edited branch. Tests establish agreement on these
+inputs, without proving general equivalence.
