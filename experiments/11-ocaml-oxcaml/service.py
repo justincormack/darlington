@@ -1,6 +1,5 @@
 """Build a normal service and a separate instrumented copy for the wire checks."""
-from tools11 import HERE, WORK, DATA, compiler, run, sha, save
-from pathlib import Path
+from tools11 import HERE, WORK, compiler, run, sha, save
 import hashlib
 import shutil
 import sys

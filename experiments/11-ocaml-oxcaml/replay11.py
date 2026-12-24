@@ -1,5 +1,5 @@
 """Cross-language checks on the compiled OCaml service and separate event builds."""
-from tools11 import HERE, WORK, DATA, run, sha, save
+from tools11 import HERE, WORK, run, sha, save
 from service import BASE
 import sys
 import json

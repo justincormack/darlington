@@ -1,0 +1,22 @@
+arm,api,edit,outcome,before_after
+A,ordinary,scalar,ok,65 65
+A,ordinary,cache,ok,0 66
+A,ordinary,extract,ok,0 66
+A,ordinary,snapshot,ok,0 65
+A,fold,scalar,ok,65 65
+A,fold,extract,reject,-
+B,ordinary,scalar,ok,65 65
+B,ordinary,cache,ok,0 66
+B,ordinary,extract,ok,0 66
+B,ordinary,snapshot,ok,0 65
+B,local,library,reject,-
+B,local,scalar,ok,65 65
+B,local,cache,reject,-
+B,local,extract,reject,-
+B,local,snapshot,ok,0 65
+B,globalfield,scalar,ok,65 65
+B,globalfield,cache,reject,-
+B,globalfield,extract,ok,0 66
+B,globalfield,snapshot,ok,0 65
+B,fold,scalar,ok,65 65
+B,fold,extract,reject,-

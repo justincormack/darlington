@@ -2,6 +2,14 @@
 
 [Plan](../../experiment-11-ocaml-oxcaml.md) · [Initial predictions](NOTES.md) · [Data](data)
 
+**The main benefit of OxCaml here was what a module could promise.**
+Ordinary OCaml handled packed data and private mutation. OxCaml could
+also return a full-width word without a box, prevent a local view
+escaping, and reject use of an old handle. The compiler profile had a
+larger effect on speed than those interface changes. The [reserved
+comparison](#reserved-comparison) kept the compiler fixed for the
+extension test.
+
 ## 11.1 — Can both toolchains run the same service?
 
 Yes. We built the portable [grid](grid.ml) and [driver](driver.ml) unchanged
@@ -163,7 +171,7 @@ use the same ordinary record. C3 changes its parameter mode to local
 and forces the three-field record into the caller's region. The trailing
 unit in the caller keeps the argument out of tail position.
 
-[Separate clients](data/views.csv) saved a closure, replaced A with B
+[Separate clients](data/view-clients.csv) saved a closure, replaced A with B
 in the same slot, then called it. Both ordinary interfaces allowed
 caching the record or extracting the bytes and returned 66 (B).
 C rejected both, yet allowed retaining the decoded scalar or a copy
@@ -174,7 +182,7 @@ these experiments rules out mutations through other aliases.
 
 There was a real integration cost. Even the valid scalar client failed
 with Bytes.get_uint8 because its argument must be global. See the
-[diagnostics](data/views.txt). A local signature for the existing
+[diagnostics](data/view-clients.txt). A local signature for the existing
 checked byte primitive repaired it. [Window](window.ml) uses the same
 approach for checked native-endian 32-bit reads with a little-endian
 guard in all three arms. The builtin's synchronous, non-retaining
@@ -273,7 +281,7 @@ and [replay](data/edits-tests.csv).
 
 [Allocation checks](data/allocation.csv) used -O3 -zero-alloc-check all,
 with ordinary and strict annotations on copies of individual functions,
-no assumptions. Both accepted the original premarked update loop, the
+no assumptions. Both accepted the original update loop with preallocated marks, the
 slot writer and both unboxed reductions. Both caught a returning box
 (24 bytes) and rejected an arbitrary logging callback, even though our
 scalar client needs no log allocation. Both also flagged formatting
@@ -292,3 +300,82 @@ from 2.085–2.094 to 1.832–1.838 ms with the edit. B3 rose from
 The combined edit includes the checked read and callback. Allocation
 savings alone did not predict whole-service time. Freeze the choices
 in [NOTES](NOTES.md) and challenge them on untouched cases.
+
+### Maintenance cost
+
+The [edited interface](data/callbacks.csv) still accepted a client
+retaining a scalar in all arms. Only C3 rejected the saved descriptor
+and extracted bytes. [Six body-only edits](data/rebuild.csv) alternated
+a direct callback invocation with a let-bound alias. The consumer's
+compiled interface stayed byte-identical. Median compile / relink
+times in ms were 28.5 / 136.2 (A), 49.4 / 190.8 (B3) and 48.7 / 192.3
+(C3). Single clean [builds](data/edits-build.csv) took 267, 547 and
+536 ms respectively. All include opam command startup. These timings
+exclude installing switches and discovering the mode and accessor
+changes. No attempt was made to estimate developer hours.
+
+## Reserved comparison
+
+The [freeze](data/frozen.csv) preceded all 27 reserved workloads. We
+checked the binary identities against replay and the current files.
+For each case take the median of nine paired time ratios, then take
+the median across cases. Below 1 favours the first implementation.
+Wins and losses use a 5% threshold on the 16-stream case ratios.
+
+| Compared with same compiler | Single | 16 streams | Best–worst, 16 | Wins / losses |
+|---|---:|---:|---:|---:|
+| A edit / direct | 0.962 | 0.955 | 0.895–1.035 | 12 / 0 |
+| B3 edit / direct | 0.984 | 0.978 | 0.949–1.018 | 1 / 0 |
+| C3 edit / B3 edit | 1.003 | 1.000 | 0.988–1.010 | 0 / 0 |
+| A reusable / fresh | 0.989 | 0.987 | 0.856–1.027 | 6 / 0 |
+| B3 reusable / fresh | 0.996 | 0.999 | 0.829–1.201 | 5 / 2 |
+
+[All scores](data/score.csv) · [Individual pairs and bands](data/paired.csv) ·
+[Raw batches](data/reserved.csv) · [GC runs](data/reserved-gc.csv)
+
+The edited OxCaml implementations tracked each other on both time
+scales. The mean of the 27 sustained case medians was 517.55 µs in B3
+and 517.58 µs in C3. This supports choosing C3 for the stronger
+interface where the client needs it. The B3 edit itself lost 6.6%
+on a single Required mixed stream of width 3,072. The comparison
+with A includes different compilers, runtime policies and flags.
+
+Reuse changes only Required. Across those nine sustained cases the
+median ratio was 0.913 in A and 0.880 in B3. B3 lost 20.1% and 12.6%
+on scheduled widths 1,009 and 3,072. Single-stream losses there were
+24.7% and 11.1%. We did not change the scores after investigating.
+
+**The run length matters.** A [256-stream diagnostic](data/pressure-summary.csv)
+at three linked placements reversed both losses. Reuse ratios were
+0.852–0.866 and 0.923–0.932. Those trials also ran a separate allocation
+probe with a full collection between rounds. A [continuous rerun](data/continuous-summary.csv)
+in fresh processes without forced collections gave 1.237 and 1.129 at
+16 streams, then 0.859 and 0.910 at 256. The reversal survived removal
+of the probe. Batch size also changes how far the process has warmed up
+and how much deferred reclamation falls inside the timing window.
+We have not isolated the cause. A follow-up should hold cumulative
+work constant, vary reporting windows and trace reclamation of external
+buffers before recommending one destination policy.
+
+### Reproducing the last checks
+
+Run the earlier commands in section order, then the following. The
+original freeze is retained in commit 3e34722. Rebuilt binaries may
+have different hashes. The reserved runner checks their replay identity
+and compares source hashes with the freeze. Use `--analyse` on the
+three measurement scripts below to read existing raw observations.
+
+```sh
+python3 rebuild.py
+python3 reserved.py
+python3 pressure.py
+python3 continuous.py
+```
+
+The checked-in evidence is from one x86-64 machine and one compiler
+pair. The scripts use the recorded CPU by default and accept BENCH_CPU.
+All 24 normal service executables matched their extra emission builds.
+The negative examples and differential checks establish scoped results
+for these interfaces and inputs. The language comparison leaves
+cross-machine portability and a verified implementation correspondence
+open.

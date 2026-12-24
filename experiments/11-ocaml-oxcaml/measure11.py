@@ -1,15 +1,15 @@
 """One process per source and case, interleaved paired rounds within each case."""
-from tools11 import HERE, DATA, WORK, CPU, sha, read, save
+from tools11 import HERE, WORK, CPU, sha, read, save
 import os
 import random
 import subprocess as sp
 import sys
 from functools import cache
 from statistics import median, mean
-from pathlib import Path
 
 sys.path.insert(0,str(HERE.parent/'09-rust-evolution'))
 from study import expected, packets, bench
+sys.path.insert(0,str(HERE))
 
 KEY='caller width stride mode queries left split'
 DEV=[('early',4095,s,mode,q,0,'even') for s,mode,q in

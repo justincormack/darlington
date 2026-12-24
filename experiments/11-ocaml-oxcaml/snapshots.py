@@ -1,6 +1,6 @@
 """Check every post-update old grid via an instrumented opaque observer."""
 import json
-from tools11 import WORK,save,run,sha
+from tools11 import WORK,save,run
 from replay11 import evidence
 from service import build
 

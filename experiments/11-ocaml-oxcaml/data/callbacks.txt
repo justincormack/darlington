@@ -1,0 +1,18 @@
+cache
+File "test.ml", line 2, characters 53-54:
+2 | let log (v : Window.t @ local) = saved := (fun () -> v.length)
+                                                         ^
+Error: The value v is local to the parent region
+       but is expected to be global
+         because it is used inside the function at file "test.ml", line 2, characters 42-62
+         which is expected to be global.
+extract
+File "test.ml", line 2, characters 83-84:
+2 | let log (v : Window.t @ local) = let b = v.buf in saved := (fun () -> Bytes.length b)
+                                                                                       ^
+Error: The value b is local to the parent region
+         because it is the field buf of the record at file "test.ml", line 2, characters 41-42
+         which is local to the parent region.
+       However, the value b highlighted is expected to be global
+         because it is used inside the function at file "test.ml", line 2, characters 59-85
+         which is expected to be global.

@@ -135,7 +135,7 @@ We may use Lean for specifications of Rust implementations and for proofs agains
 
 ### OCaml and OxCaml
 
-The [proposed comparison](experiment-11-ocaml-oxcaml.md) uses the same portable OCaml source with both native compilers, then introduces OxCaml features individually. This lets us distinguish improvements due to the toolchain from those gained by expressing representation, lifetime or ownership requirements in source. A useful interface may catch a costly caller mistake even when both implementations produce identical machine code.
+[Experiment 11](experiments/11-ocaml-oxcaml/report.md) ran the same grid on upstream OCaml and OxCaml. Ordinary OCaml could pack cells, traverse packets directly and reuse private storage. OxCaml could also specify an unboxed result at an opaque boundary and reject clients that retained local packet views or reused consumed handles. In 27 reserved workloads the edited services using portable and extended source on the same OxCaml compiler stayed within 5% of each other. The compiler settings mattered more for speed here. A unique handle still needed a private constructor to control aliases to its storage.
 
 ## The improvement loop
 
@@ -198,7 +198,7 @@ Compare original and transformed source with fixed compiler settings, then vary 
 8. **[Lean specifications and Rust correspondence](experiments/08-rust-correspondence/report.md).** Lean proved ordered decoder equivalence and atomic first-occurrence updates for the models. Three Rust implementations agreed with the specified observations on 7,500 batches. Swapping fragments in a faulty build changed decoded order in 4,307 batches while leaving every grid unchanged.
 9. **[Rust compilation and application evolution](experiments/09-rust-evolution/report.md).** Recycling receive buffers preserved the Lean proofs and executable oracle. Partial borrowing with explicit O3 gave the cheapest qualifying build. Ordinary release with partial borrowing ran fastest on the reserved workload. Code placement and delivery size changed individual rankings.
 10. **[Reconstructing compiler optimisations in Rust](experiments/10-rust-compiler-optimisations/report.md).** Separate fragment loops, equal-length slices and a stride-one scan reduced mean stream time across four placements on the [reserved mix](experiments/10-rust-compiler-optimisations/report.md#reserved-evaluation). Paired savings were 9–18% at explicit O3 and 2–9% in ordinary release. Individual cases lost up to 27%.
-11. **[Optimisation in OCaml and OxCaml](experiment-11-ocaml-oxcaml.md).** Test whether unboxed arithmetic, temporary packet views and safe grid reuse survive separate compilation and caller changes. Compare what each interface can enforce with the costs observed in the complete service.
+11. **[Optimisation in OCaml and OxCaml](experiment-11-ocaml-oxcaml.md).** The [results](experiments/11-ocaml-oxcaml/report.md) separate the effects of compiler settings, source representations and enforceable interfaces under changes of caller.
 
 Use performance models to propose source changes and choose between eligible implementations. Judge those choices by measured costs across the complete pipeline. Let repeated findings determine which tooling to build.
 

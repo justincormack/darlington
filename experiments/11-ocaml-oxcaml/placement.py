@@ -1,20 +1,18 @@
 """Perturb linked layout with unused code after Grid. Verify real addresses."""
-from tools11 import WORK,run,sha,save,compiler,read
+from tools11 import WORK,run,sha,save,compiler
 from measure11 import sample,analyse,CASES,SOURCES,DEV
 import re
 import sys
 import shutil
-import time
-from statistics import median
 
 BASE=['A-packed','A-edit','B3-packed','B3-edit','C3-edit']
 SOURCES['layout']=[s+suffix+'-pair' for s in BASE for suffix in ('','p','pp')]
 CASES['layout']=[DEV[i] for i in (2,5)]
 
 
-def layout():
+def layout(variants=BASE,name='layout'):
     rows=[]
-    for base in BASE:
+    for base in variants:
         arm,style=base.split('-')
         orig=WORK/(base+'-normal')
         cmd=compiler('A' if arm=='A' else 'B')+([] if arm=='A' else ['-O3'])
@@ -43,7 +41,7 @@ def layout():
             seen.add(addr)
             rows.append([label,n,sha(d/'grid'),addr,size,*symbol('stream'),*symbol('update_packet')])
         assert len(seen)==3,seen
-    save('layout-build','label pads binary apply size stream bytes update_packet length',rows)
+    save(name+'-build','label pads binary apply size stream bytes update_packet length',rows)
 
 
 if __name__=='__main__':

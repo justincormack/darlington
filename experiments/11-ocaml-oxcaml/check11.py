@@ -1,7 +1,6 @@
 """Challenge the resource annotations and exercise the actual logging callback."""
 from tools11 import DATA,HERE,WORK,compiler,run,sha,save,read
 import shutil
-import time
 
 def allocation():
     rows,logs=[],[]
@@ -20,15 +19,18 @@ def allocation():
                 assert 'let '+f+' ' in text
                 (d/'resource.ml').write_text(text.replace('let '+f+' ','let'+attr+' '+f+' '))
                 p=run(cmd+['-opaque','-c','resource.ml'],d,check=False)
+                expected_failure=(module=='reductions' and f=='sum') or (case=='C3-edit' and f=='update')
+                assert bool(p.returncode)==expected_failure,(case,f,level,p.stderr)
                 if p.returncode:
                     assert 'Annotation check for zero_alloc' in p.stderr,p.stderr
                     logs+=[' '.join([case,f,level]),p.stderr.rstrip()]
                 rows.append([case,module,f,level,p.returncode,sha(d/'resource.ml')])
+    d=WORK/'B3-edit-normal'
     for level in ['normal','strict']:
         attr='[@zero_alloc'+(' strict' if level=='strict' else '')+']'
         (d/'resource.ml').write_text('let'+attr+' exceptional x = if x < 0 then raise (Failure (string_of_int x)) else x\n')
         p=run(cmd+['-c','resource.ml'],d,check=False)
-        print(level,p.returncode)
+        assert p.returncode and 'allocation of 24 bytes' in p.stderr,p.stderr
         if p.returncode:
             logs+=['exceptional '+level,p.stderr.rstrip()]
         rows.append(['B3-edit','resource','exceptional',level,p.returncode,sha(d/'resource.ml')])

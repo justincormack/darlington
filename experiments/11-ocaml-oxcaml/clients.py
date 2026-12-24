@@ -1,6 +1,5 @@
 """Compile each client separately. Keep both successful executions and first errors."""
-from tools11 import WORK, DATA, HERE, compiler, run, save
-import sys
+from tools11 import WORK, DATA, compiler, run, save
 import shutil
 
 VIEW = '''type t = { buf : bytes; offset : int; length : int }
@@ -81,4 +80,4 @@ def record(name,tests):
 
 
 if __name__=='__main__':
-    record('views',views())
+    record('view-clients',views())

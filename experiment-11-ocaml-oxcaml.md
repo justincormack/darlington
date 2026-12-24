@@ -1,5 +1,7 @@
 # Experiment 11 — Which optimisation decisions can OCaml and OxCaml retain?
 
+Completed in [five pieces](experiments/11-ocaml-oxcaml/report.md). The original plan follows. The [frozen choices](experiments/11-ocaml-oxcaml/NOTES.md) record the decisions made before testing reserved inputs.
+
 ## Aim
 
 Can we express an efficient implementation, make its resource requirements
