@@ -85,6 +85,9 @@ def decide(arm,src,info,delta,ref):
         apply(ship,sorted((root/'edits').glob('*.patch')))
         assert files(root/'upstream')==ref
     applied=time.monotonic()
+    options=sorted((E/'maintainers'/arm).glob('[0-9][0-9].py'))
+    previous=[p for p in options if int(p.stem)<i]
+    shutil.copy(previous[-1] if previous else E/'maintainers'/arm/'policy.py',root/'policy.py')
     decision=json.loads(run(sys.executable,'policy.py',cwd=root))
     t=time.monotonic()
     row=dict(proposal=identity(files(ship)),decision=decision,policy=sha(root/'policy.py'),
@@ -95,6 +98,14 @@ def decide(arm,src,info,delta,ref):
             print('Review',i,arm,decision,flush=True)
             sys.exit(2)
         row['review']=sha(f)
+        newer=E/'maintainers'/arm/f'{i:02}.py'
+        if newer.exists():
+            start=time.monotonic()
+            shutil.copy(newer,root/'policy.py')
+            row['updated']=sha(newer)
+            row['recheck']=json.loads(run(sys.executable,'policy.py',cwd=root))
+            assert not row['recheck']['review']
+            row['check']+=round(time.monotonic()-start,6)
     return row
 def step(i,seq):
     h=seq[i]

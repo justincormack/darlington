@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "e6a314065b51c6cdd194c8f24dba85b1b3947cef143222c95b2093722ab04ab0",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.0683
+  },
+  "proposal": "5fc975fb4a021aafeccd9cae2e7b4af0178b5516de224c66519cc41b418175ae"
+ },
+ "B": {
+  "check": 0.017781,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "e8bf8537f9ec50542aee83e9e3449aa41b5aa05fcfd2100cae763c02f9b8fbbb",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.07525
+  },
+  "merge": 0.053138,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "9c116f8beaed596bf4a40aee208e05505598cdb5acb5a38fadde8c03ba47f60a"
+ },
+ "C": {
+  "check": 0.022452,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "e8bf8537f9ec50542aee83e9e3449aa41b5aa05fcfd2100cae763c02f9b8fbbb",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.07525
+  },
+  "merge": 0.041829,
+  "policy": "6b41238ec033da4ae7a8873c0aa6bd7869881546c889d043f9acf8503c232cb4",
+  "proposal": "9c116f8beaed596bf4a40aee208e05505598cdb5acb5a38fadde8c03ba47f60a",
+  "shared": "B"
+ },
+ "delta": "01038ba919d442908862c72c898d085757f858b6f1c4ffce9d465c0fd9dc7de0",
+ "input": "e6dc76ac446c9821b9b5ec5e23ef97e358e514f7c16a4d1738f02a98bcbc4a94",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "BC",
+ "parent": "e166f271dff589ec39d21235ef38f792545be37d",
+ "paths": [
+  "crates/ignore/src/default_types.rs"
+ ],
+ "rev": "56d03a1e2f8f12a2a5fe8fcc3b1a4c5039291c9a",
+ "step": 6
+}

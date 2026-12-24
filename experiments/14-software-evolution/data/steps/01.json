@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "6eeb13c5d75220133f6655538f4b960b6eb85458e60bfb7fb9f2885893a89684",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.95685
+  },
+  "proposal": "61561f6e6f7d3940b582f5739f941ac42c7aad9d599745cddd9359202bd9932e"
+ },
+ "B": {
+  "check": 0.01842,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "5e0eed4240979e524a4b910cd6d5c373c699195f4a6fa00c7ad3a9b400f9d006",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.94266
+  },
+  "merge": 0.049665,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "af1113eb6a7fbb5602cf00d359132c606ed41b6ceeaf2b8ec8ddcf0129d0cc8d",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.022306,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "5e0eed4240979e524a4b910cd6d5c373c699195f4a6fa00c7ad3a9b400f9d006",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.94266
+  },
+  "merge": 0.042372,
+  "policy": "6b41238ec033da4ae7a8873c0aa6bd7869881546c889d043f9acf8503c232cb4",
+  "proposal": "af1113eb6a7fbb5602cf00d359132c606ed41b6ceeaf2b8ec8ddcf0129d0cc8d"
+ },
+ "delta": "a85aaa812f2e960a86cb6f2f07212336afec0b1d4f2c4c2138fefb73c4d01105",
+ "input": "97420492473b31945a0bf06c2935c3d42c6c8b60f580e54c206f9b3c3b3abbb3",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "CB",
+ "parent": "2ebd768d404952b5412997555b84b6ca2e20f8b8",
+ "paths": [
+  "build.rs"
+ ],
+ "rev": "00e501b529fc709806a413a88c2f32487e7958cb",
+ "step": 1
+}

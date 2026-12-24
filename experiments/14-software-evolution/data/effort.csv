@@ -1,0 +1,7 @@
+stage,arm,step,calls,seconds,basis
+discovery,shared,0,,144,host span including scripting and waits
+setup,B,0,6,72,dispatch preparation to rationale
+setup,C,0,14,162,dispatch preparation to rationale
+review,B,9,2,13,nearest host stamps before dispatch to written decision rounded up
+review,B,10,2,14,nearest host stamps before dispatch to written decision rounded up
+review,C,10,4,38,nearest host stamps before dispatch to written decision rounded up

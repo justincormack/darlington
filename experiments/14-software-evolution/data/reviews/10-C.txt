@@ -1,0 +1,22 @@
+Step 10 · retain both edits, conditional on the usual reference and ship gates.
+
+Exclude tripped a source check because GlobSet::new now accepts an iterator.
+The builder still starts with an empty vector. GlobSetBuilder::build passes
+self.pats.iter(), whose peekable iterator returns None on the first peek
+when no rules were added. This immediately returns Ok(GlobSet::empty()),
+with len 0 and no strategies. No new failure or diagnostic occurs. A missing
+.git on a stable Linux tree still implies an absent info/exclude, so the
+skipped builder and the replacement matcher both yield no match. The
+compiled set still controls both Pool allocation and the early return.
+For nonempty inputs peek preserves the first element, enumeration counts
+each item and the new AsRef implementation returns the same glob.
+
+I read the local delta and compared the current upstream and ship globset
+library sources byte for byte. I updated policy.py to recognize the iterator
+construction alongside the previous slice version and check GlobSet::empty.
+The policy now passes. Three in-memory mutations (reversed peek test,
+nonzero empty length, changed iterator input) all triggered review.
+No edits or Rust sources changed. Reuse the workload predictions only
+qualitatively. No new timing or cargo run was made.
+
+Cost was four shell calls including this record, under one minute.

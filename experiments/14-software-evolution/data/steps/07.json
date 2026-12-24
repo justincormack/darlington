@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "e6a314065b51c6cdd194c8f24dba85b1b3947cef143222c95b2093722ab04ab0",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.92322
+  },
+  "proposal": "e8d3d099c868e13a068f684c4a6a4432b352016b0833259009f49bf61549bec5"
+ },
+ "B": {
+  "check": 0.016393,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "e8bf8537f9ec50542aee83e9e3449aa41b5aa05fcfd2100cae763c02f9b8fbbb",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.92235
+  },
+  "merge": 0.050028,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "a06eb1dd9157677298b9a59988d3f7e1b362ae553c154da06be97bd881cd2377",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.022137,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "e8bf8537f9ec50542aee83e9e3449aa41b5aa05fcfd2100cae763c02f9b8fbbb",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.92235
+  },
+  "merge": 0.041899,
+  "policy": "6b41238ec033da4ae7a8873c0aa6bd7869881546c889d043f9acf8503c232cb4",
+  "proposal": "a06eb1dd9157677298b9a59988d3f7e1b362ae553c154da06be97bd881cd2377"
+ },
+ "delta": "2f9fa4e32029922be16de54a6b79db2f368e54e8a791c3d8321a93be95495ade",
+ "input": "b2bcb1073ab72540c3b38a830942983611a4763188dd89718fa5dedca5da21ca",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "CB",
+ "parent": "56d03a1e2f8f12a2a5fe8fcc3b1a4c5039291c9a",
+ "paths": [
+  "tests/misc.rs"
+ ],
+ "rev": "60aa9f17276409257ad612fccefba13c26ed0d74",
+ "step": 7
+}

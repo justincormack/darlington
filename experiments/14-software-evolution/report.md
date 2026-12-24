@@ -109,3 +109,28 @@ with the workspace tests and CLI comparisons. C points to A for the
 reference and checks that export by content. Sharing a gate avoids
 duplicate research work. Both methods still incur their own check
 costs, and each gets an independent build in the measurement series.
+
+## 14.3 — Replay one change at a time
+
+### The first ten transitions
+
+**Aim.** Observe manual review and automatic checks when upstream
+changes an indirect dependency. Changes 2–8 touched file type
+definitions in the same crate and required no review.
+
+At [9](data/steps/09.json) upstream made GlobSet::empty a const
+function. [B reviewed](data/reviews/09-B.txt) the unchanged empty
+representation. C's existing conditions still passed. At
+[10](data/steps/10.json) the constructor switched to a peekable
+iterator. [B](data/reviews/10-B.txt) checked the length used by
+Pool. [C](data/reviews/10-C.txt) checked the empty result needed by
+Exclude. Both arguments survived. C's [source check](maintainers/C/10.py)
+needed a repair. Three local mutations triggered its new guard.
+No shipping change was needed. Both gates passed.
+
+**Conclusion.** Evidence can become stale while the implementation
+remains valid. C avoided one manual check but had to maintain a more
+specific guard. [Elapsed effort proxies](data/effort.csv) are coarse.
+The feeder reran gates on resuming these steps, including one extra
+early retry at 10. Final records count one completed gate per distinct
+tree. These duplicate evaluator runs are outside branch costs.

@@ -1,0 +1,77 @@
+{
+ "A": {
+  "gate": {
+   "binary": "5fbfe340b2dd3d01ffa8be18640c6b1e9d137ddf44ba7a64269230b8fca68959",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.51812
+  },
+  "proposal": "7236a2dd5d6f1bff6e299a872cb0a040e0bcf8e564f60c38f2d97a0e17a27549"
+ },
+ "B": {
+  "check": 0.016428,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Check that the built set and the matcher still agree on emptiness.",
+   "review": true
+  },
+  "gate": {
+   "binary": "2307955d9381c9794279b67b815ea9209e2400be2e6e6b983390ce7d44b6c8f8",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.49017
+  },
+  "merge": 0.049709,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "f34079950e5cb3dca49dd02ab776a54e9815fa26470f62e50d7330b1ad409658",
+  "review": "b36c646cbd98bce8dcba41387e77e43a8e818706ec97dbd0a7a70ed36a6ad3e5"
+ },
+ "C": {
+  "check": 0.04635,
+  "decision": {
+   "exclude": "hold for review against upstream: check empty builder result",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; dependency touched, recheck CLI vs upstream",
+   "review": true
+  },
+  "gate": {
+   "binary": "2307955d9381c9794279b67b815ea9209e2400be2e6e6b983390ce7d44b6c8f8",
+   "counts": [
+    1114,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.49017
+  },
+  "merge": 0.045499,
+  "policy": "6b41238ec033da4ae7a8873c0aa6bd7869881546c889d043f9acf8503c232cb4",
+  "proposal": "f34079950e5cb3dca49dd02ab776a54e9815fa26470f62e50d7330b1ad409658",
+  "recheck": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; dependency touched, recheck CLI vs upstream",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; dependency touched, recheck CLI vs upstream",
+   "review": false
+  },
+  "review": "da7d1f7f1706819c92e642eca26052a5e43075739e0f44697c81062683d33bea",
+  "shared": "B",
+  "updated": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8"
+ },
+ "delta": "e59c0a41859ed35284b19ddd42ded043b4cf1038fcdb6933c1aa81cb4ae09cb2",
+ "input": "0e381ae04f6dd5b33b4ce98066c741d5cc247bf4d2d7921a480b32aed10f9c1e",
+ "lock": "7a6df863aac58063fbd8fff7609203339026cba81ff05adb78639198140b025e",
+ "order": "BC",
+ "parent": "33b44812c0a01f4f2a316bac04d4a7477cf41444",
+ "paths": [
+  "crates/globset/src/glob.rs",
+  "crates/globset/src/lib.rs"
+ ],
+ "rev": "859d54270ec19f8ffc98343d9af886c10728d680",
+ "step": 10
+}

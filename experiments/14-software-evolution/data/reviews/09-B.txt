@@ -1,0 +1,1 @@
+Keep Pool unchanged. The sole change makes GlobSet::empty a const fn. Its zero length and empty strategy list are identical. Neither set construction in the builder nor the emptiness check before scratch access changes. Retain Exclude unchanged and run the routine gates.
