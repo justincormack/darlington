@@ -1,0 +1,59 @@
+{
+  "driver": "e28251e01cde3197c03a624054b99c5ae7b3f3ef744b65d106018317328dd266",
+  "jobs": [
+    [
+      "duration",
+      "P",
+      128000,
+      90,
+      4101,
+      "ordinary"
+    ],
+    [
+      "duration",
+      "B",
+      128000,
+      90,
+      4101,
+      "ordinary"
+    ],
+    [
+      "light90",
+      "N",
+      48000,
+      90,
+      4104,
+      "ordinary"
+    ],
+    [
+      "light90",
+      "A",
+      48000,
+      90,
+      4104,
+      "ordinary"
+    ],
+    [
+      "light90",
+      "P",
+      48000,
+      90,
+      4104,
+      "ordinary"
+    ],
+    [
+      "light90",
+      "B",
+      48000,
+      90,
+      4104,
+      "ordinary"
+    ]
+  ],
+  "servers": {
+    "A": "b9662b99fd5230e4d8e63beffb49d67d1504dedc861c630f81a2d31ab72eef08",
+    "B": "bdee0aa1dcd2a53cef690f14cec8ea7b06bff6822d243ebd73597bab39b8c028",
+    "N": "bb0086d9d84b1d41e1520cb6a39fbfee619aab52e84bf5be1f191d27c2137e8f",
+    "P": "528bd5f42bf6a0fcec22ab3d0c60ede160f6e00765472b448cf23fac84941ec3"
+  }
+}

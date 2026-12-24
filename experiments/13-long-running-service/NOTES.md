@@ -46,3 +46,13 @@ return of small-hit p99 to within max(5 µs, 20%) of the corresponding
 time control for at least two consecutive one-second windows. Report
 the full window series when modes switch. Use independent shifted
 training, then 3001–3009 for testing the effect of retraining.
+
+## Follow-up after the first steady rounds
+
+Seed 1001 switched from 17 µs small second-level p99 to over 600 µs
+partway through low A, and to over 250 µs at second eight in busy B.
+Add continuous 90-second checks on B and P at 128k with the same
+inputs as the A/N sustained pair. Also check all four at 48k on
+seed 4104. Single runs, separate from the nine paired comparisons.
+Use a slow-window count (>100 µs p99) to describe persistence.
+Inspect controls before attributing any particular noisy window.
