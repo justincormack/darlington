@@ -1,5 +1,8 @@
 # Experiment 17 — Can source optimisation replace compiler work?
 
+**Completed.** [Results and conclusions](experiments/17-compiler-effort/report.md) ·
+[Reproduction and audit](experiments/17-compiler-effort/reproduce.md)
+
 ## 17.1 — Freeze the comparison
 
 Separate two questions. Can cheaper compilation of improved code meet
@@ -57,7 +60,7 @@ Report stricter sensitivity requiring the eighth ratio to pass.
 Show per-case regressions. Compare against the same reference for
 every source. Report speed and cost tradeoffs even for failures.
 
-For each compiler step form the ratio of faster-profile time to
+For each compiler step form the ratio of higher-effort profile time to
 cheaper-profile time on improved source, divided by the same ratio
 on O. Above one means less return to the extra compiler work. Below
 one means more. Require a change of at least 3% and a paired 95%

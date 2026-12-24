@@ -8,7 +8,7 @@ The main question is **which parts of the improvement workflow transfer between 
 
 Start from the existing activity grid, whose behaviour, workload, source revisions and performance observations are already documented. Use ordinary Rust idioms and a competitive reference. Keep ordinary Cargo builds working without Darlington-specific tooling. Develop small reusable tools only when a recurring requirement becomes apparent.
 
-Experiments 06–16 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
+Experiments 06–17 are complete, including the [OCaml comparison](experiments/11-ocaml-oxcaml/report.md), [profile-guided Rust study](experiments/12-profile-guided-improvement/application-report.md), [long-running cache service](experiments/13-long-running-service/report.md) and three ripgrep studies covering [ordinary maintenance](experiments/14-software-evolution/report.md), [a broken precondition](experiments/15-conditional-evolution/report.md) and [repeated switches](experiments/16-switching/report.md). The [compiler effort study](experiments/17-compiler-effort/report.md) compares the grid, ripgrep and Unicode table generation. Commit each standalone piece with its aim, evidence and conclusions. Keep significant intermediate findings and negative results in the record. Revisit later pieces as the evidence develops.
 
 ## Questions to carry forward
 
@@ -207,7 +207,16 @@ The [plan](experiment-14-software-evolution.md) extends Experiment 12's single b
 2. **16.2 — Price activation.** Measure source recovery, additional preparation, cache hits and actual fallback. Reuse verified deliveries for all methods.
 3. **16.3 — Evaluate the choices.** Compare per-period and per-job selection with fixed strategies and account for extra builds and tests.
 
-Next, compare a fixed default and a rule learned elsewhere with a short calibration on the actual deployment snapshot. Include measurement costs and reserve both new data and independent copies of identical bytes. Check how long each decision remains useful.
+An open question is how to compare a fixed default and a rule learned elsewhere with a short calibration on the actual deployment snapshot. Include measurement costs and reserve both new data and independent copies of identical bytes. Check how long each decision remains useful.
+
+## Experiment 17 — Can source optimisation replace compiler work?
+
+**Completed.** The [plan](experiment-17-compiler-effort.md) separates the cheapest qualifying compiler configuration from the change in marginal benefit of compiler optimisation. The [results](experiments/17-compiler-effort/report.md) show why both measurements matter. The grid benefited more from raising O1 to release after borrowing, yet borrowing also made O2 sufficient for the aggregate objective.
+
+1. **17.1 — Freeze source alternatives.** Compare original, improved and reproducibly derived Rust for three applications. Reanalyse the PGO observations from 12 separately.
+2. **17.2 — Price compilation.** Time clean, unchanged and edited release builds. Check the actual linked executables and include replay costs in the decision.
+3. **17.3 — Measure interaction.** Compare marginal effects in paired rounds, recording both absolute and proportional savings.
+4. **17.4 — Search for qualifying pipelines.** Add O2 where O1 misses. Test sensitivity to the workload guarantee and physical placement.
 
 ## Common measurement and reporting requirements
 
