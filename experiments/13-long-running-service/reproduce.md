@@ -75,3 +75,22 @@ then occur after warm-up, each scored second, halfway through a one-second
 idle period and after final readback and disconnection. A separate
 admin connection stays open throughout. Latencies in result tables
 are µs unless indicated. CPU time comes from Linux thread schedstat.
+
+For the longer PGO follow-up run `python3 duration.py freeze`, then
+`python3 duration.py run` and `python3 score13.py duration`.
+
+## Shifted training and capacity diagnostics
+
+```bash
+bash refresh.sh
+python3 campaign.py freeze refresh
+python3 campaign.py run refresh
+python3 score13.py refresh
+python3 capacity.py
+```
+
+Refresh uses the exact original training executables, overriding
+LLVM_PROFILE_FILE for each new run. The raw directories must be
+empty. Do not run server trials concurrently. Capacity probes have
+different seeds and increase the offered rate in steps. They are
+diagnostics outside the nine paired trials.

@@ -56,3 +56,14 @@ inputs as the A/N sustained pair. Also check all four at 48k on
 seed 4104. Single runs, separate from the nine paired comparisons.
 Use a slow-window count (>100 µs p99) to describe persistence.
 Inspect controls before attributing any particular noisy window.
+
+## Before retraining
+
+Use a shifted training schedule with a middle third of large replies,
+the same nominal rate and length as the original training, with seed
+112 replacing 111. Reuse each matching instrumentation executable
+with a new raw destination. Neither a PGO profile trained on A nor
+request volume alone controlled the long ACK wait. Expect little
+benefit from changing proportions and keep N. Compare Y with B and
+Z with P on four matched builds under the new seeds. Leave H out
+because even the large-reply development runs gave no clear benefit.
