@@ -98,3 +98,58 @@ water mark and a timed final major collection outside the batch. This
 does not measure peak live data or include external Bigarray storage.
 Use `python3 measure11.py service --analyse` to recompute summaries
 from counters and raw times without rebuilding.
+
+## 11.2 — Which boundary causes boxing?
+
+Run `python3 kernels.py` and `python3 stages.py storage` after 11.1.
+Both accept `--analyse`. B3 and C3 mean the same OxCaml switch with
+-O3 throughout. C adds [unboxed results](raw.mli) alongside the
+[portable signatures](reductions.mli). The portable drivers in A and B
+have identical source hashes. Each kernel checks lengths 0–129 at eight
+offsets against a closed-form wrapping sum. The timed case sums 32,768
+high-bit words 32 times per sample, checks its digest and repeats outside
+timing for allocation. Writes complement each word and check the
+restored sum and alternating first word.
+
+| Bigarray operation | Allocated words per pass at 1 / 64 / 4,096 calls | ns/word at 4,096 |
+|---|---:|---:|
+| A opaque int64 | 6 / 195 / 12,291 | 0.819 |
+| A opaque 8-byte slot | 6 / 6 / 6 | 0.876 |
+| C3 opaque int64 | 6 / 195 / 12,291 | 0.806 |
+| C3 opaque 8-byte slot | 6 / 6 / 6 | 0.834 |
+| C3 opaque int64_u result | 3 / 3 / 3 | 0.723 |
+| C3 unboxed recursion and result | 3 / 3 / 3 | 0.632 |
+| C3 fused nested loops | 3 / 192 / 12,288 | 0.683 |
+
+The final boxed answer costs three words. A direct single loop costs
+three words and 0.552 ns/word in A, three and 0.515 in B3. The B
+default costs another three words per read (98,307 total), and six
+per complemented cell plus the last read. B3 inlines access, removing
+that cost. A and B3 boxed arrays allocate three words per overwritten
+cell even when reading an existing box is cheap. With distinct boxes
+they use a pointer plus three words per cell, versus eight payload
+bytes for Bigarray (external), Bytes and [flat](flat.ml) (both managed).
+The portable slot changes the API, adds a store/load and costs three
+words once per pass. Fusing a nested loop eliminated intermediate
+allocation in A, yet B3 still boxed at group boundaries. Keep the simple
+single loop when the caller can absorb it.
+
+Check `kernel-C3-packed/asm` and `kernel.cmm`. The opaque module loads
+feed caml_apply3 for int64 and caml_apply3_RI for int64_u. In Raw.boundary
+at 0xa75c0 the range check precedes a scalar load, add into %rax and a
+return without a result block. Reductions.sum builds an int64 block.
+The [script](kernels.py) checks the caller's module reference and apply
+call because a direct call search also matched runtime stubs. All linked
+[hash pairs](data/kernel-build.csv) agreed. [Kernel medians](data/kernel-summary.csv)
+are diagnostic, with cpu12 idle 95% of sampled ticks. Treat fine timing
+differences as provisional. Allocation slopes were the decision criterion.
+
+[Whole streams](data/storage-cases.csv) passed the same [checks](data/storage-tests.csv).
+Mean sustained Bigarray time fell from 1.464 ms in B to 0.509 ms in
+B3. The dense scheduled case fell from 1,857,796 to 441 managed words.
+Bytes cost 14% more time in A and 20% more in B3 than Bigarray.
+C3 flat averaged a paired 0.984× B3, winning both query-free scans
+but losing sparse distinct by 11% on case medians. Keep Bigarray and
+-O3 as the OxCaml control for the following pieces. The largest change
+here required only a compiler flag. Reserve the unboxed result for the
+maintenance test with a real module boundary.

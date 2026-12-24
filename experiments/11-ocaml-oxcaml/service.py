@@ -36,7 +36,7 @@ def build(arm,store,mode='normal'):
     (d/'grid.ml').write_text(text)
     for src,dst in [(store,'cells'),('observer','observer'),('driver','driver')]:
         shutil.copy(HERE/(src+'.ml'),d/(dst+'.ml'))
-    cmd=compiler(arm)
+    cmd=compiler("B" if arm in ("B3","C3") else arm) + (["-O3"] if arm.endswith("3") else [])
     start=time.monotonic_ns()
     run(cmd+['-c','cells.ml'],d)
     run(cmd+['-opaque','-c','observer.ml'],d)

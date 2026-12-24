@@ -1,0 +1,13 @@
+source,reps,mean_ns,reference,ratio,lo,hi
+A-packed-pair,1,958323.5,A-packed-pair,1.0,1.0,1.0
+A-packed-pair,16,903258.7,A-packed-pair,1.0,1.0,1.0
+B-packed-pair,1,1537601.3,B-packed-pair,1.0,1.0,1.0
+B-packed-pair,16,1464123.5,B-packed-pair,1.0,1.0,1.0
+A-bytegrid-pair,1,1077850.5,A-packed-pair,1.1176,1.1073,1.1242
+A-bytegrid-pair,16,1028177.6,A-packed-pair,1.1412,1.13,1.1485
+B3-packed-pair,1,564336.8,B3-packed-pair,1.0,1.0,1.0
+B3-packed-pair,16,509423.5,B3-packed-pair,1.0,1.0,1.0
+B3-bytegrid-pair,1,647028.3,B3-packed-pair,1.1505,1.1186,1.2345
+B3-bytegrid-pair,16,617002.4,B3-packed-pair,1.2017,1.1362,1.2182
+C3-flat-pair,1,530123.5,B3-packed-pair,0.9673,0.9399,0.9859
+C3-flat-pair,16,505489.6,B3-packed-pair,0.9837,0.9378,0.9988

@@ -120,7 +120,7 @@ def analyse(stage):
         for n in [1,16]:
             def rounds(label):
                 return [mean(times[k,label,n][r] for k in cases) for r in range(5,14)]
-            ref=next((u for u in names if u[0]==v[0] and u.endswith('packed-pair')),names[0])
+            ref=next((u for u in names if u.split("-")[0]==v.split("-")[0].replace("C","B") and u.endswith('packed-pair')),names[0])
             ratios=bench.run.ratio(rounds(v),rounds(ref))
             summary.append([v,n,round(mean(median(times[k,v,n][5:]) for k in cases),1),
                             ref,*[round(x,4) for x in ratios]])
