@@ -1,6 +1,15 @@
 # Experiment 14 — What does keeping an alternative buy?
 
-[Plan](../../experiment-14-software-evolution.md)
+[Plan](../../experiment-14-software-evolution.md) · [Reproduction and audit](reproduce.md) · [Cumulative results](#145--did-the-extra-work-pay-back)
+
+**The edits paid off at sufficient volume. Keeping separate alternatives
+did not improve the outcome here.** Two small ripgrep changes saved
+about 4.5% on the reserved workload across 50 upstream transitions.
+The direct and retained branches shipped identical executables at
+every step. The retained version prompted fewer reviews but took
+longer to set up. Only three upstream changes touched the edited files.
+Neither edit needed a repair. The history gave us limited evidence
+about how to handle a genuinely invalidated assumption.
 
 ## 14.1 — Freeze the comparison
 
@@ -224,7 +233,7 @@ developer runs or the release they ship? Keep repeated measurement
 separate from one build per delivery. [Reproduction](reproduce.md)
 includes the [host](data/host.txt), flags and validation boundaries.
 
-A first parser counted only 24 rustc invocations because Cargo crate
+A first build-log parser counted only 24 rustc invocations because Cargo crate
 descriptions can cross line boundaries. This omitted rg itself.
 Stopped at zero, discarded five records and restarted the matrix with
 fresh targets. The corrected parser found 39 units at zero. The binary
@@ -334,3 +343,11 @@ bytes. At 0 and 50 even the full addresses stayed the same. The
 [raw timings](data/placement/) are useful as repeats only. Use a
 supplementary [explicit section offset](offset.py) instead and check
 the actual function address before accepting each measurement.
+
+The [supplementary runs](data/offset.csv) moved the builder by exactly
+16 and 48 bytes on both sources at 0, 25 and 50. All nine median
+edited/upstream ratios, including default placement at each checkpoint,
+were between 0.944 and 0.959. All eighth ratios stayed below one.
+All [checked outputs](data/offset/) agreed. The gain survived these
+shifts. This control changes the linked layout more broadly and cannot
+isolate the contribution of any one function.
