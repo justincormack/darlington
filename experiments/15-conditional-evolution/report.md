@@ -195,3 +195,11 @@ flags, addresses, sizes, alignment and contents apart from the build
 ID. Keep full identities and raw speed observations. Use one of
 these equivalent deliveries for placement controls. This refinement
 was made during compilation, before any reserve timings.
+
+For sensitivity, also price an extra edited-tree validation at every
+state, as if a project needed to keep testing upstream separately.
+Give each policy the entire cost of a gate shared between them.
+At the unit session price, also replace both commands with two copies
+of either one, holding CLI volume constant. These are extrapolations
+from timed commands. Their query and output modes differ, so compare
+arms within each workload.
