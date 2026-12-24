@@ -34,3 +34,50 @@ fix both reserve pairs independently of the choice. The [host](data/host.txt)
 is the same Ryzen machine as in 15. We reuse known releases to
 measure mechanisms, with a deterministic script in place of fresh
 maintainers.
+
+## 16.2 — What has to be ready at a switch?
+
+### Build and validation costs
+
+**Aim.** Separate making an implementation available from choosing
+it. A always deploys the upstream directory default R. Both source
+policies use the [same edit](mapped.patch) for M. D chooses R or
+passes --mmap to the same executable (F). The edit broadens the
+existing auto-map choice only for explicit text mode on one directory.
+The caller must guarantee a stable snapshot. This private build is
+unsuitable for general deployment on mutable files.
+
+[Build records](data/builds/) · [Preparation](prepare.py) ·
+[CLI checks](validate.py) · [Results](data/checks.json)
+
+Run R then M on the same path at each release, sharing Cargo's
+dependency cache. Use offline locked release builds with eight jobs.
+The developer test cache is separate. Count the current upstream
+build and test as common infrastructure, including an immediately
+available fallback. Charge each additional tree once per release.
+These are measured preparation costs, with a cold start for R only.
+They do not compare intrinsic compiler speed. Source identities match
+across ways to recover each edit, so replay the measured preparation
+costs against their actual demands. Treat cached hits as free of
+recompilation and full retesting for all methods.
+
+| Across five releases | Build s | Workspace and 13 fixtures s | Additional CLI checks s |
+|---|---:|---:|---:|
+| Upstream R | 21.93 | 20.60 | 0.150 |
+| Additional M | 9.33 | 8.44 | 0.153 |
+| Flag F on R | 0 | 0 | 0.150 |
+
+All ten test runs passed 912 tests each through step 21 and 914
+at 30, excluding optional PCRE2 as in 15. The 13 existing fixtures
+matched. The job checks compare exact counts on short, empty,
+unterminated, CRLF and long records, no-match status and missing-path
+diagnostics. Traces confirm explicit overrides in both orders.
+An initial assertion expected exactly four mapped files of five.
+At 30, after a memmap2 update, ripgrep also reported a mapping for
+the empty file. The check now allows either route for that file.
+All four nonempty files used the required strategy on every release.
+The output contract survived a change in the internal observation.
+
+**Decision.** Test whether doing about 3.6 s of extra preparation
+per release ahead of time buys enough at activation. Include the
+roughly 30 ms flag check per release in the comparison.

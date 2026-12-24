@@ -1,0 +1,452 @@
+[
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "R",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    0,
+    5
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.03168825339525938,
+  "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+  "step": 0
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "M",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.0305601479485631,
+  "sha": "9986b553d3f148216862b3271a7436f1bc35a58545d0b01db9a143ef82900380",
+  "step": 0
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "F",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.030733857303857803,
+  "sha": "3e0300210ed836d79d2a7a96ebba986a656c0c274e383d07dd731d464bfbf003",
+  "step": 0
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "R",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    0,
+    5
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.028899033553898335,
+  "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+  "step": 2
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "M",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.030675487592816353,
+  "sha": "5181d9e94ca303cf909b7d874729b9b18917aeccd4a10fb5ad92741a3f5f695c",
+  "step": 2
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "F",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.02922042552381754,
+  "sha": "e7d3303978d4f465c354e871c558e7136b561946d3a80f29e3385dfc71186e19",
+  "step": 2
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "R",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    0,
+    5
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.02977024670690298,
+  "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+  "step": 15
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "M",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.03279234655201435,
+  "sha": "63604beebb9a8dc67b1d1d70210d58bc67413852bd49cda0a08d88a6dbb5c5bb",
+  "step": 15
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "F",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.028537064790725708,
+  "sha": "dc6a309b6aa045e6edf9e2d58506346a56b0acba55d7d4e8994de9df0887ed61",
+  "step": 15
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "R",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    0,
+    5
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.03047534916549921,
+  "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+  "step": 21
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "M",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.029282583855092525,
+  "sha": "b7ff4fab47e43afe046333ca379462ff40745c7ed5e382b382fa042b6faf598a",
+  "step": 21
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "F",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    4,
+    1
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    4,
+    1
+   ],
+   "on": [
+    4,
+    1
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.028530418872833252,
+  "sha": "0993320c3d2a975daac8d915959994a4df8282bed9ed087be04f4ee2b50131d7",
+  "step": 21
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "R",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    0,
+    5
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    5,
+    0
+   ],
+   "on": [
+    5,
+    0
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.02930380031466484,
+  "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+  "step": 30
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "M",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    5,
+    0
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    5,
+    0
+   ],
+   "on": [
+    5,
+    0
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.029332034289836884,
+  "sha": "bd17b5d6c08cd222f7e31a88ab2134d04a0d5f85c8e3284de7d986598cfdb688",
+  "step": 30
+ },
+ {
+  "error": "bba4ce2ded00dc31007f19f798876e3798c1524f0101dddebc458fbadf21a9fa",
+  "mode": "F",
+  "output": "19e298830b9ee0d543d9f1a9a5b1fffc1ea20ae24146e166bc3093707d9bcdba",
+  "paths": {
+   "job": [
+    5,
+    0
+   ],
+   "off": [
+    0,
+    5
+   ],
+   "off_on": [
+    5,
+    0
+   ],
+   "on": [
+    5,
+    0
+   ],
+   "on_off": [
+    0,
+    5
+   ]
+  },
+  "seconds": 0.03258088510483503,
+  "sha": "44f00b08e214892b712f47274ad1c0bc5f795c6e570b768705fbff8504001fac",
+  "step": 30
+ }
+]
