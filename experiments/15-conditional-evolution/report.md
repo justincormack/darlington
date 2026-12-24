@@ -238,3 +238,49 @@ addresses and contents. GNU size's text figure rose by 28 bytes vs
 upstream before 15 and by 412 bytes afterwards, on roughly 3.8 MB.
 C's reference was available via the common upstream build. We did
 not assume a second clean reference build for every C release.
+
+### Which searches still benefit?
+
+[Commands and witness](check.py) · [Raw timings](data/timings/) ·
+[Per-state ratios](data/ratios.csv) · [Cumulative times](data/summary.csv) ·
+[Sibling activity](data/sibling.csv)
+
+**Aim.** Check whether the repair preserves useful work and where
+a fallback would cost nothing. The 93 released binaries matched
+current upstream on all six reserved calls and the four witness
+modes. The reserves have separate seeds and sizes but share a
+directory-heavy generator. The workloads are synthetic, warm and
+single-threaded. Each round measured a fresh process per call on CPU
+4, including taskset and output to /dev/null. Default lists files
+matching rare, relaxed counts hits with --no-require-git, and disabled
+lists files matching hit with --no-ignore-exclude. Compare each
+command with its own upstream result.
+
+| States | Workload | B saved | C saved | B saved ms [paired 95% interval] |
+|---|---|---:|---:|---:|
+| 0–14 | Default | 4.73% | 4.52% | 25.48 [22.49, 28.59] |
+| 0–14 | Relaxed | 4.00% | 4.34% | 20.74 [19.21, 24.92] |
+| 0–14 | Bundle | 4.61% | 4.47% | 48.75 [44.01, 52.38] |
+| 15–30 | Default | 4.20% | 4.63% | 24.20 [21.27, 28.17] |
+| 15–30 | Relaxed | 0.06% | −0.08% | 0.33 [−2.51, 5.53] |
+| 15–30 | Bundle | 2.18% | 2.20% | 24.37 [20.90, 33.77] |
+| All | Bundle | 3.36% | 3.30% | 73.11 [67.65, 83.13] |
+| All | Disabled | −0.11% | 0.38% | −1.14 [−5.44, 6.19] |
+
+One bundle per state took 2.177 s for A, 2.104 for B and 2.105
+for C in total. Medians of sums need not equal sums of medians.
+The same-code control C vs B gave −1.16 ms [−8.64, 5.11]. The
+disabled result from development did not hold across this history.
+Before 15 alone C showed a small disabled gain, but it changed sign
+after 15 and the full interval includes zero.
+
+The sibling recorded 13 active ticks out of 8,423 across 279 timed
+rounds. Keep all observations. The ELF hashing pass ran on CPU 0
+during the first timed state, 23. Excluding that state gives 3.38%
+and 3.33% over the other 30, close to the full results. These
+intervals omit variation across hosts, datasets and histories.
+
+**Conclusion.** The default path still pays for skipping unnecessary
+lookups. The relaxed search lost its advantage at exactly the change
+that invalidated the original argument. A user who runs only that
+search has no measured reason to maintain this repair.
