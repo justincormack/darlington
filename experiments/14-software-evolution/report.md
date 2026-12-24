@@ -115,7 +115,7 @@ costs, and each gets an independent build in the measurement series.
 ### The first ten transitions
 
 **Aim.** Observe manual review and automatic checks when upstream
-changes an indirect dependency. Changes 2–8 touched file type
+changes an indirect dependency. Changes 2–6 touched file type
 definitions in the same crate and required no review.
 
 At [9](data/steps/09.json) upstream made GlobSet::empty a const
@@ -169,3 +169,49 @@ illustrative scenarios. Do not add machine costs already included in
 discovery spans. A comparison between byte-identical executables gets
 zero attributable runtime benefit, irrespective of measured differences.
 Include naive crossovers for comparison.
+
+### Full history
+
+[Ordered manifest](data/order.txt) · [153 branch states](data/branches.csv) ·
+[204 improvement decisions](data/events.csv) · [Per-step evidence](data/steps/)
+
+**Result.** The last upstream tree was 916415857. Both edits were
+active at all 51 states. B integrated once and carried the two files
+by three-way merge. C reconstructed both from [patches](patches/)
+against each new reference. Every pair of delivered trees had the
+same content hash. No textual conflicts, implementation repairs,
+retirements, suspensions or upstream absorption. The changes did not
+remove the unconditional scratch allocation or redundant nested probe
+from upstream. No implementation failure was caught by the public gates.
+
+Only three transitions touched either edited file. At [23](data/steps/23.json)
+the ignore builder gained an option for unclosed classes. The matcher
+still tests the compiled set. Import order changed at 25. At
+[41](data/steps/41.json) a prefix fix for whitelisted hidden files
+changed path matching elsewhere in dir.rs. Neither policy requested
+manual intervention for 23 or 41. Relevant upstream tests changed
+throughout. Each distinct source stream passed 57,356 tests over 51
+states, with one ignored per state. These are repeated runs of many
+of the same tests. The gate wall totals were 132.66 s upstream and
+132.50 s edited, about 265 s of shared validation. Five distinct
+lockfiles were used.
+
+| Work beyond discovery | B | C |
+|---|---:|---:|
+| Setup and review shell calls reported by agents | 13 | 18 |
+| Setup elapsed proxy | 72 s | 162 s |
+| Revisions requiring agent review | 3 | 1 |
+| Review elapsed proxy | 45 s | 38 s |
+| Check scripts including interpreter startup | 0.86 s | 1.19 s |
+| Application and tree checks | 2.55 s | 2.18 s |
+
+**Conclusion.** C needed fewer reviews, but its 90 s of additional
+setup outweighed the approximate 7 s review saving. These order-of-
+magnitude proxies depend on dispatch, reporting and the agents'
+particular choices. They cannot resolve a small labour difference.
+Both wrote automation. The comparison is between these policies,
+with a common feeder, rather than all direct and retained approaches.
+The records exclude feeder copying and history storage for both.
+No elapsed amount is a measured developer salary or agent invoice.
+The critical assumptions faced limited stress. No basis for inferring
+a typical lifetime from these 50 transitions alone.

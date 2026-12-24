@@ -34,7 +34,7 @@ def ledger(dest):
                 assert policy[a]==x['updated']
             for name,path in [('pool','gitignore.rs'),('exclude','dir.rs')]:
                 reason=x['decision'][name]
-                human=reason.lower().startswith(('hold','check','compare','revisit','review'))
+                human=reason.lower().startswith(('hold','check','compare','inspect','revisit','review'))
                 code='initial' if not i else 'unchanged'
                 evidence='rechecked'
                 if human:evidence='repaired check' if 'updated' in x else 'manual revalidation'

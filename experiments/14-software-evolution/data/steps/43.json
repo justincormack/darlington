@@ -1,0 +1,71 @@
+{
+ "A": {
+  "gate": {
+   "binary": "0bf6d26f5921a44e6c270103d1d135bd130175e99dc449814d49539e1f936f4e",
+   "counts": [
+    1134,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.99997
+  },
+  "proposal": "2a7605eeb1dd647079aad1eb62ba21f7ed936cd0bf88cfa0899c4d46e0e68aec"
+ },
+ "B": {
+  "check": 0.017001,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "94f29297d90a5455e34c282a1ff1fc7913a8e64f21ed9fa5fbdbe6012cfc576c",
+   "counts": [
+    1134,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.99138
+  },
+  "merge": 0.050314,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "daedc4015448144c54af7a4eea89a6e762b6a8b64d825ee5cacda02af73a6fb6",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.022862,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "94f29297d90a5455e34c282a1ff1fc7913a8e64f21ed9fa5fbdbe6012cfc576c",
+   "counts": [
+    1134,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 1.99138
+  },
+  "merge": 0.04242,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "daedc4015448144c54af7a4eea89a6e762b6a8b64d825ee5cacda02af73a6fb6"
+ },
+ "delta": "0d8cbe766cfc74214c42a216c49487d684971d3c8a03024276f0ddbc6a509137",
+ "input": "6475a851596bd07b7e1243a341b3288632019fdb78c9f66147df68be1f07fec3",
+ "lock": "57206851276bd4f7c041225b590daaf4e91303ce80e80645b216edfd4cef048d",
+ "order": "CB",
+ "parent": "096f79ab9824753cedd989da92076be12f0904ea",
+ "paths": [
+  ".github/workflows/ci.yml",
+  ".github/workflows/release.yml",
+  "CHANGELOG.md",
+  "tests/misc.rs"
+ ],
+ "rev": "7c2161d68755e2c47db26717f6757f5099d500e4",
+ "step": 43
+}

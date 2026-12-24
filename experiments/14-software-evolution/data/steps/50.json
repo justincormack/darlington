@@ -1,0 +1,68 @@
+{
+ "A": {
+  "gate": {
+   "binary": "700d30aad3c20dc9846f266f5f6c8bfe17a635506b11e181c01ef575d51299cc",
+   "counts": [
+    1137,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.47972
+  },
+  "proposal": "d1bdbad20ae0223d65b35fae6defaa479b43e82a4682be8d15ea7ae57caa1d46"
+ },
+ "B": {
+  "check": 0.016436,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "4b1941ef9e5ffe5464b83df35e6c42a9aad5516dd7946c10950233fcfdfaf1ab",
+   "counts": [
+    1137,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.47065
+  },
+  "merge": 0.049912,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "342d46b0c22d3f47faffb91199ad3bd5f72089b00c194e3df3987ae97361500c"
+ },
+ "C": {
+  "check": 0.023599,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; rerun gates",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "4b1941ef9e5ffe5464b83df35e6c42a9aad5516dd7946c10950233fcfdfaf1ab",
+   "counts": [
+    1137,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.47065
+  },
+  "merge": 0.043489,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "342d46b0c22d3f47faffb91199ad3bd5f72089b00c194e3df3987ae97361500c",
+  "shared": "B"
+ },
+ "delta": "35f721cdded7e7b17eea4b66396ef0b76e3df24966973dbf6e7b91aecfa3fac8",
+ "input": "b8e749854c98b9d3f98e0116ff5b60cb06b65ddf65aca023ead0530aab00e88d",
+ "lock": "57206851276bd4f7c041225b590daaf4e91303ce80e80645b216edfd4cef048d",
+ "order": "BC",
+ "parent": "5c42c8c48f4163ba7c0662cb70dbf61f9d670d9a",
+ "paths": [
+  "crates/core/search.rs"
+ ],
+ "rev": "916415857f084e63efda03cf25a67fe7f6d24244",
+ "step": 50
+}

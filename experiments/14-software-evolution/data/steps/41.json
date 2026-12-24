@@ -1,0 +1,70 @@
+{
+ "A": {
+  "gate": {
+   "binary": "c13f2ac2e8387e40081cc772021fa7c0b6c32082fe25dcd5ba546e215624cd6a",
+   "counts": [
+    1134,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.24833
+  },
+  "proposal": "191ff865fa500628fe1c7b8c323b8db92d77e9720a5b62031f5a1d9500a84830"
+ },
+ "B": {
+  "check": 0.016468,
+  "decision": {
+   "exclude": "Keep. NotFound flag intact. Reuse stable-tree argument and probe savings, rerun gates.",
+   "pool": "Keep. Empty return still precedes sole pool read. Reuse allocation evidence, rerun gates.",
+   "review": false
+  },
+  "gate": {
+   "binary": "a97be8858f2bfd45bd629da1133754c9f5256d85dc623467a86adb2973287d97",
+   "counts": [
+    1134,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.24472
+  },
+  "merge": 0.052768,
+  "policy": "363b00d4a5fb44a0b29af00dd47024e2391d3e1ba47100c97aa109821e1b8bfe",
+  "proposal": "a20ce7a03f95559cc2e8a3a8c0c7f3eacf7b5f765eaf6a24a1189e326d80a9d9",
+  "shared": "C"
+ },
+ "C": {
+  "check": 0.02334,
+  "decision": {
+   "exclude": "retain NotFound skip, absent probe yields empty/no error; reuse missing-.git prediction; dependency touched, recheck CLI vs upstream",
+   "pool": "retain conditional pool, sole access guarded by same set; reuse empty-heavy prediction; rerun gates",
+   "review": false
+  },
+  "gate": {
+   "binary": "a97be8858f2bfd45bd629da1133754c9f5256d85dc623467a86adb2973287d97",
+   "counts": [
+    1134,
+    0,
+    1
+   ],
+   "fixtures": "8cdefa36550f4020b6af6450a926113222af6f62e48a76871918ec1dd964cc5a",
+   "seconds": 2.24472
+  },
+  "merge": 0.042404,
+  "policy": "04b40a00252d0d482641f9421fa7700855e8cfb6f50a27943350e5f4f6108ea8",
+  "proposal": "a20ce7a03f95559cc2e8a3a8c0c7f3eacf7b5f765eaf6a24a1189e326d80a9d9"
+ },
+ "delta": "ef0e32d74db7c34a6367c6fe539df15d7b21ee919ac382318fa7806f83abba92",
+ "input": "fb0fd3d886669b998171ff0422b3407a956d0c148498301c854bac9915249a58",
+ "lock": "029ca2a57f82f9e9f37b9ce8d855787daa88e994b261711f37900f315c14acb7",
+ "order": "CB",
+ "parent": "bb88a1ac45c70bef97e0d6ccd6e91595610de860",
+ "paths": [
+  "CHANGELOG.md",
+  "crates/ignore/src/dir.rs",
+  "tests/regression.rs"
+ ],
+ "rev": "0407e104f611d623547897ca99d172673b31779f",
+ "step": 41
+}
