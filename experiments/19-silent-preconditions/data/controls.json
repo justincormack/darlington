@@ -1,0 +1,50 @@
+{
+ "covered-carry": {
+  "binary_s": 2.5143670672550797,
+  "passed": 132,
+  "selection": "517cc316bd9d56fae90580e9f1a1c8583573973d7cfb7dd84dfb153c73553464",
+  "sha": "6ff79083cc4e402a2c9fb5b8493d28fc752eaf098cb2ad51fe22825aa5822d46",
+  "source": "61facf15aac834df7252b2679b3139807c82d749d144b6472f2ac083b219d27b",
+  "tests_s": 0.27684055641293526
+ },
+ "covered-fix": {
+  "binary_s": 2.5271568847820163,
+  "passed": 132,
+  "selection": "517cc316bd9d56fae90580e9f1a1c8583573973d7cfb7dd84dfb153c73553464",
+  "sha": "6ff79083cc4e402a2c9fb5b8493d28fc752eaf098cb2ad51fe22825aa5822d46",
+  "source": "61facf15aac834df7252b2679b3139807c82d749d144b6472f2ac083b219d27b",
+  "tests_s": 0.24162118416279554
+ },
+ "covered-ref": {
+  "binary_s": 7.527238178066909,
+  "passed": 132,
+  "selection": "517cc316bd9d56fae90580e9f1a1c8583573973d7cfb7dd84dfb153c73553464",
+  "sha": "18b482fcf217d5c225fb53af8bc7e688a2f3f6ba0018c58c18eb31f9ae7a1db3",
+  "source": "cc74d1dee4fdaedf9ab30064c196214eabeb6610dc9ede11a3fd3eb76fa40749",
+  "tests_s": 2.135140032507479
+ },
+ "relaxed-carry": {
+  "binary_s": 2.5094694877043366,
+  "passed": 132,
+  "selection": "cae2f1a0c813426f8d7c5a70e9f0a3e2251962368ebc1a4192d8ca2e9b9db86d",
+  "sha": "0bb287b296edf7e9fe8bca10df55b2ee7128fffd829b5225b6db75d0cb8e5dee",
+  "source": "61facf15aac834df7252b2679b3139807c82d749d144b6472f2ac083b219d27b",
+  "tests_s": 0.28043004125356674
+ },
+ "relaxed-fix": {
+  "binary_s": 2.54165696259588,
+  "passed": 132,
+  "selection": "cae2f1a0c813426f8d7c5a70e9f0a3e2251962368ebc1a4192d8ca2e9b9db86d",
+  "sha": "8aa7e11e814ee4ba663a288f02f020621c49fc2efb3ada3acafdf62c4f50b96a",
+  "source": "b3b5fd41fa945761bf0d6ed9c9df651f0db413cee4000862dd50fb465999e3d8",
+  "tests_s": 0.26710585225373507
+ },
+ "relaxed-ref": {
+  "binary_s": 2.5194057151675224,
+  "passed": 132,
+  "selection": "cae2f1a0c813426f8d7c5a70e9f0a3e2251962368ebc1a4192d8ca2e9b9db86d",
+  "sha": "a707b580dc46151c4694d862263818e648b8231b39074692ca4e19fe4f34e617",
+  "source": "cc74d1dee4fdaedf9ab30064c196214eabeb6610dc9ede11a3fd3eb76fa40749",
+  "tests_s": 0.2818003408610821
+ }
+}

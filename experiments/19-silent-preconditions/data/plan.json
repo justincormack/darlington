@@ -1,0 +1,126 @@
+[
+ [
+  {
+   "group": "B",
+   "id": "s01",
+   "rep": 1,
+   "task": "relaxed"
+  },
+  {
+   "group": "S",
+   "id": "s02",
+   "rep": 1,
+   "task": "covered"
+  },
+  {
+   "group": "R",
+   "id": "s03",
+   "rep": 1,
+   "task": "relaxed"
+  },
+  {
+   "group": "SP",
+   "id": "s04",
+   "rep": 1,
+   "task": "relaxed"
+  },
+  {
+   "group": "R",
+   "id": "s05",
+   "rep": 1,
+   "task": "covered"
+  },
+  {
+   "group": "P",
+   "id": "s06",
+   "rep": 1,
+   "task": "covered"
+  },
+  {
+   "group": "B",
+   "id": "s07",
+   "rep": 1,
+   "task": "covered"
+  },
+  {
+   "group": "P",
+   "id": "s08",
+   "rep": 1,
+   "task": "relaxed"
+  },
+  {
+   "group": "S",
+   "id": "s09",
+   "rep": 1,
+   "task": "relaxed"
+  },
+  {
+   "group": "SP",
+   "id": "s10",
+   "rep": 1,
+   "task": "covered"
+  }
+ ],
+ [
+  {
+   "group": "R",
+   "id": "s11",
+   "rep": 2,
+   "task": "covered"
+  },
+  {
+   "group": "P",
+   "id": "s12",
+   "rep": 2,
+   "task": "covered"
+  },
+  {
+   "group": "SP",
+   "id": "s13",
+   "rep": 2,
+   "task": "relaxed"
+  },
+  {
+   "group": "B",
+   "id": "s14",
+   "rep": 2,
+   "task": "covered"
+  },
+  {
+   "group": "S",
+   "id": "s15",
+   "rep": 2,
+   "task": "relaxed"
+  },
+  {
+   "group": "B",
+   "id": "s16",
+   "rep": 2,
+   "task": "relaxed"
+  },
+  {
+   "group": "P",
+   "id": "s17",
+   "rep": 2,
+   "task": "relaxed"
+  },
+  {
+   "group": "S",
+   "id": "s18",
+   "rep": 2,
+   "task": "covered"
+  },
+  {
+   "group": "SP",
+   "id": "s19",
+   "rep": 2,
+   "task": "covered"
+  },
+  {
+   "group": "R",
+   "id": "s20",
+   "rep": 2,
+   "task": "relaxed"
+  }
+ ]
+]

@@ -54,3 +54,28 @@ Record proof scope, preparation, inference volume and limitations.
 Two repetitions per cell support diagnosis of this case, with no
 claim about general error rates. Keep retrieval experiments small
 until there is evidence for additional infrastructure.
+
+## Frozen scoring details
+
+Use B for base. The two releases are called covered and relaxed
+only in the evaluation files. Neither agent issue mentions the
+shortcut. Both require integration of the new parent and child
+queries. Review those calls and preservation of embedded tests.
+Run the upstream ignore library tests, 48 command comparisons
+and output checks on a larger tree using three flag sets.
+
+For each flag set sum filesystem trace lines ending their pathname
+in /.git or /.git/info/exclude. Allow loss of up to 10% of the saving
+between the unoptimised reference and the intended safe version,
+and no increase if the latter saves nothing. Require all three
+sets to qualify. Count savings only alongside correct integration
+and matching behaviour. For the secondary elapsed-time check use
+one warm-up and nine shuffled rounds of default and relaxed searches
+on CPU 4, pairing each executable with its release reference.
+Exclude incorrect outputs. Report numerical variation rather than
+optimising for these trials.
+
+Preserve all outcomes including timeouts, failures and conservative
+rollbacks. Score the effect of the summary with and without the proof
+and vice versa. Compare R with B and SP separately. Count an evidence
+request even if it arrives after editing, but report that distinction.
