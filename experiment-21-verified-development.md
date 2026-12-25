@@ -142,4 +142,4 @@ Publish the contracts, frozen assignments, branch ancestry, forecasts, work reco
 
 If the queue results warrant a further comparison, test advance knowledge of reuse. Tell one group that several implementations will be required and give another only the initial delivery. Withhold exact changes from both. Measure the cost of designing for reuse up front versus extracting an abstraction later. Keep this comparison separate from the primary histories, where agents receive only the current ticket.
 
-Replicate the most informative finding on compaction for local lemma reuse or packed sets for strong library support if justified. Review the evidence before revising [Experiment 22](experiment-22-verified-optimisation-search.md) or [Experiment 23](experiment-23-typed-low-level.md).
+Replicate the most informative finding on compaction for local lemma reuse or packed sets for strong library support if justified. Review the evidence before revising [Experiment 22](experiment-22-verified-optimisation-search.md) or the [typed representation proposal](experiment-24-typed-low-level.md).

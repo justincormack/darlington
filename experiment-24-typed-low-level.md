@@ -1,6 +1,12 @@
-# Experiment 23 — Typed machine-oriented representations for agents
+# Experiment 24 — Typed machine-oriented representations for agents
 
 The original Darlington experiments established that much useful optimisation is expressible in ordinary source. They did not establish whether that source is the best working representation for agents. This experiment investigates the lower end of the abstraction continuum while preserving meaningful correctness constraints.
+
+## Entry decision from Experiment 23
+
+Review the results of [Experiment 23](experiment-23-property-discovery.md) before choosing a representation. Select at most two properties with demonstrated consequences across computations and an observed difficulty in expressing, checking or preserving them. Carry forward the strongest ordinary source, the cheapest working checker, a known failure and a valid alternative that a restrictive checker might exclude. Compare the cost of enforcing each property in the proposed representation with that existing solution.
+
+If ordinary source and external checks suffice, record that result and reconsider whether to build the typed fixture. A performance correlation alone is insufficient reason to introduce a type. Keep the comparisons below conditional on this review.
 
 ## Question
 
@@ -10,7 +16,7 @@ Distinguish the informational value of symbolic structure and explanatory annota
 
 Relevant precedents include typed assembly languages and [Jasmin](https://jasmin-lang.readthedocs.io/en/stable/), which combines high- and low-level constructs and a verified compiler. Reuse suitable existing semantics, tools or libraries where practicable; any new language should be a small research fixture, not a production compiler.
 
-## 23.1 — Choose equivalent representations
+## 24.1 — Choose equivalent representations
 
 Reuse a computation from 20–22 with meaningful low-level implementation decisions. A packed integer reduction can calibrate the interface and code generation. Include a more demanding example such as stable compaction, bit-packed set operations or in-place traversal to expose memory, control-flow and representation invariants.
 
@@ -26,7 +32,7 @@ For the core comparison select three or four arms with clear distinctions rather
 
 Where possible provide a control in which annotated and typed variants have identical runtime instructions; the type checker, rather than different code quality, should be the planned distinction. If exact equality is not achievable, record differences and avoid attributing their effects to types alone.
 
-## 23.2 — Minimal typed representation and lowering
+## 24.2 — Minimal typed representation and lowering
 
 Start by establishing feasibility with existing machinery. If useful, embed a restricted machine-oriented language in Lean with executable semantics, fixed-width scalar values, bounded arrays or memory regions, structured control flow, symbolic locals and explicit vector/instruction primitives. Index types or use checked contracts to express a few meaningful properties:
 
@@ -44,7 +50,7 @@ Seek a reproducible path to actual executable code. This may use an existing bac
 
 If attempting verified machine-code correspondence, use a restricted target semantics and clearly state the verified theorem, ABI/memory assumptions, trusted assembler/linker/loader components and any remaining correspondence gaps. Never imply end-to-end verification from type checking an abstract IR or from testing generated assembly. A feasibility failure in the machine-code bridge is a legitimate result. Do not expand the experiment into verifying the full Lean compiler.
 
-## 23.3 — Representation comparison
+## 24.3 — Representation comparison
 
 Use independent fresh agents with comparable task descriptions and external correctness requirements. Candidate tasks:
 
@@ -64,7 +70,7 @@ Include an unconstrained arm or a follow-up where agents may translate to anothe
 
 Measure correctness, verification success, time, cached/uncached inference counts, number and nature of failures, required context, implementation performance, code size, generation cost and repair work. Use the frozen input identities, independent sessions, proof grading and measurement discipline of 20–22. Do not use line count to compare representations with different syntax as a proxy for complexity.
 
-## 23.4 — Explicit decisions versus generated implementations
+## 24.4 — Explicit decisions versus generated implementations
 
 For one promising low-level kernel, reconstruct a sequence of important compiler transformations leading to good code. Compare:
 
@@ -77,9 +83,9 @@ Determine whether annotations can refer reliably to transformed values/operation
 
 Introduce a small semantic or target revision and test whether the representation, constraints or recipe can be repaired/reapplied. If a directive cannot be made robust, retaining the generated implementation may be the better choice. If the simpler source suffices, record that as a positive result rather than adding machinery.
 
-## 23.5 — Deliverables and decision
+## 24.5 — Deliverables and decision
 
-Retain the representations, precise semantics/checker or tool configurations, valid and rejected examples, agent tasks and submissions, grading evidence, lowering/assembly examples and performance/generation records under `experiments/23-typed-low-level/`.
+Retain the representations, precise semantics/checker or tool configurations, valid and rejected examples, agent tasks and submissions, grading evidence, lowering/assembly examples and performance/generation records under `experiments/24-typed-low-level/`.
 
 Answer:
 
