@@ -1,0 +1,128 @@
+{
+ "clock": [
+  {
+   "command": [
+    "lean",
+    "-j1",
+    "-o",
+    "Spec.olean",
+    "-c",
+    "Spec.c",
+    "Spec.lean"
+   ],
+   "dir": "all",
+   "start": 1798236414.5852506,
+   "status": 0,
+   "wall": 0.18913316074758768
+  },
+  {
+   "command": [
+    "lean",
+    "-j1",
+    "-o",
+    "Start.olean",
+    "-c",
+    "Start.c",
+    "Start.lean"
+   ],
+   "dir": "all",
+   "start": 1798236414.774679,
+   "status": 0,
+   "wall": 0.3336976636201143
+  },
+  {
+   "command": [
+    "lean",
+    "-j1",
+    "-o",
+    "Engine.olean",
+    "-c",
+    "Engine.c",
+    "Engine.lean"
+   ],
+   "dir": "all",
+   "start": 1798236415.1087985,
+   "status": 0,
+   "wall": 0.35812530294060707
+  },
+  {
+   "command": [
+    "lean",
+    "-j1",
+    "-o",
+    "Family.olean",
+    "Family.lean"
+   ],
+   "dir": "all",
+   "start": 1798236415.4672046,
+   "status": 0,
+   "wall": 0.6559779597446322
+  },
+  {
+   "command": [
+    "lean",
+    "-j1",
+    "-o",
+    "Solution.olean",
+    "-c",
+    "Solution.c",
+    "Solution.lean"
+   ],
+   "dir": "all",
+   "start": 1798236416.1240842,
+   "status": 0,
+   "wall": 2.3220398873090744
+  },
+  {
+   "command": [
+    "lean",
+    "--print-prefix"
+   ],
+   "dir": "all",
+   "start": 1798236418.4463322,
+   "status": 0,
+   "wall": 0.028301079757511616
+  },
+  {
+   "command": [
+    "cc",
+    "-I/home/justin/.elan/toolchains/leanprover--lean4---v4.37.1/include",
+    "-O3",
+    "-c",
+    "driver.c"
+   ],
+   "dir": "all",
+   "start": 1798236418.4746394,
+   "status": 0,
+   "wall": 0.07321950513869524
+  },
+  {
+   "command": [
+    "leanc",
+    "-O3",
+    "Spec.c",
+    "Start.c",
+    "pad.c",
+    "Engine.c",
+    "Solution.c",
+    "driver.o",
+    "-o",
+    "bench"
+   ],
+   "dir": "all",
+   "start": 1798236418.5479393,
+   "status": 0,
+   "wall": 4.7528290851041675
+  }
+ ],
+ "files": {
+  "Solution.c": "e687e2abf213fad4d9522322fc61dba337db85445066bb0e973abd1d91ef3324",
+  "Solution.lean": "3c99dcc65595905f64d39076c0a1bf2cea6b8194e874b05141995ff6e32aa6f6",
+  "Spec.lean": "8ab5e1eb1c130dd527cda8d3da0759f9c321166afd90128a3e99ae14b2737820",
+  "Start.lean": "c1f321048a7318883d3c6bb4a9e718b2e418fbe229ca58b1dcbcedec0d72fae1",
+  "bench": "43c04576bdbc904a7af05a9b2ed961ba16ba3bdcd78d20d04ceb42d408f92789",
+  "entries.h": "5ca309b0d367f1af743757edaea61352f5fa4d5a98de4d0ce5edd513f0b16351"
+ },
+ "generation": 0.00040406640619039536,
+ "tool": "leanprover/lean4:v4.37.1"
+}
