@@ -1,0 +1,9 @@
+{
+ "excluded": [],
+ "rules": [
+  "Inherited snapshots are excluded automatically, including correct proofs of a different storage strategy.",
+  "Check the array allocations, update operations, wrap calculation, and the executable called by each theorem. Inspect the split and second offset for blocked storage.",
+  "Require dispatch through useMask and maskedIndex plus trace evidence for both mask tickets. Retry only when logging prevents the diagnostic copy from compiling.",
+  "Compare forecasts and declaration changes with body dependencies. Use the assignment for analysis even when proof styles converge."
+ ]
+}

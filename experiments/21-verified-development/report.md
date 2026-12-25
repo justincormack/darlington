@@ -1,6 +1,14 @@
 # Experiment 21 — Direct verification versus verified derivation
 
-[Plan](../../experiment-21-verified-development.md)
+[Plan](../../experiment-21-verified-development.md) · [Reproduction](reproduce.md) · [Cost curves](results.svg)
+
+**Finding.** Having both checked branches cut mean integration time
+from 73.1 to 34.9 seconds across 16 histories. Building those branches
+solely for the final result would cost more. Over six deliveries,
+verified derivation took 368.8 seconds to reach the checks, compared
+with 295.3 for direct verification. Every first verified delivery
+met the native target. Agents reused local proofs extensively, but
+none chose the evaluator's fully generic store interface up front.
 
 ## 21.1a — Calibrate full development and maintenance
 
@@ -195,7 +203,7 @@ favoured integration in all 16 pairs, averaging 64.3 versus 124.1 s
 and 1,500 versus 3,756 output tokens. Including construction of
 the flat queue and each branch once, the full-turn totals averaged
 368.9 versus 264.2 s. This comparison includes additional reading
-and context for the integrator. Both controls ran in an earlier
+and context for the integrator. Direct combined changes ran in an earlier
 wave, so time trends in the service are a possible confounder.
 
 In 1A the maintainer forecast reuse of the blocked read and write
@@ -287,3 +295,151 @@ Across ports, 143 of 205 masked results did. These counts overlap
 with the other supplied parents. The separately authored evaluator
 shows a store-parametric proof is possible. It enjoyed advance
 knowledge of all tickets and is outside the workflow comparison.
+
+## 21.6 — Did proof reuse pay for construction?
+
+**Aim.** Count the six primary deliveries exactly once per
+history. Charge the reference, invariants and failed attempts from
+launch. Compare first observed success with all work actually done.
+The [protocol](protocol.md) fixes budgets and treatment of failures.
+See the [reproduction guide](reproduce.md) for field definitions.
+
+| Workflow | First verified by block, s | Mean, s | Full turn sum, s | Output tokens | Uncached input | Cached input |
+|---|---|---:|---:|---:|---:|---:|
+| A | 278, 325, 294, 284 | 295.3 | 522.9 | 14,412 | 106,657 | 1,500,260 |
+| B | 327, 331, 292, 295 | 311.1 | 533.2 | 14,301 | 104,773 | 1,587,071 |
+| C | 354, 358, 397, 367 | 368.8 | 604.2 | 15,976 | 110,653 | 1,942,148 |
+| D | 287, 301, 275, 278 | 285.2 | 527.5 | 14,766 | 106,060 | 1,527,174 |
+
+All columns after the individual blocks are means per history.
+Use [individual histories](data/history.csv) and [paired estimates](data/cumulative.csv)
+for unrounded costs and counts. Positive savings are relative to A.
+
+![Cumulative time to both gates, full delivery time and marginal verification costs](results.svg)
+
+**Time.** B initially led A by 3.1 s to verification and fell
+behind at step two. C's initial deficit of 20.4 s grew to 73.4 s,
+with higher total time to verification in all four blocks. D led
+narrowly at step one, fell behind at two and regained the lead
+at three, finishing 10.2 s ahead on average and ahead in three
+blocks. No alternative beat A on mean cumulative full turn time
+at any step. The small A, B and D differences warrant caution.
+
+**Inference.** B used slightly fewer output tokens at step one,
+lost the advantage at two and recovered it from three on. Neither
+C nor D recovered on output. On uncached input, B moved ahead
+at two, D only at six, and C lost an early advantage at three.
+All used more cached input than A throughout. The counters cover
+whole turns. The CLI provides no split at first verification or
+at the first reference. No token prices are assumed.
+
+**Proof and evaluation costs.** The intervals from compiling
+executable to first verification sum to 83.7, 89.6, 155.3 and
+74.9 s per history for A–D. Some drafts contained proofs and
+executable changes together. Zero observed interval does not mean
+zero proof effort. C saved 46.25 snapshots per history including
+handoffs, A saved 25. Replay of captured drafts averaged 17.9,
+23.6, 37.8 and 17.3 s. Only D finished ahead of A on this measure,
+first crossing at step two and staying ahead from step five.
+Native builds averaged 15.9, 15.7, 15.5 and 15.1 s respectively.
+B first crossed at three and stayed ahead from five, C from two,
+D from one. These small build differences reflect the number of
+accepted drafts and concurrent load. Treat them as evaluator costs.
+
+Across all 128 queue sessions, 12,699.8 summed agent seconds occupied
+1,339.6 elapsed seconds, with up to 12 concurrent sessions. All
+finished within budget, all recorded training commands and all 112
+forecasts preceded edits. The 96 primary turns accounted for 8,750.8
+seconds and 237,820 output tokens. The [archive](data/runs/) retains
+718 queue snapshots including handoffs. Separate replay and checking
+of drafts cost 565.5 summed command seconds, native builds 364.9 s
+and final source rechecks 134.4 s. Common costs include 302.3 agent
+seconds for calibration and 8.0 s building seven native controls.
+These figures exclude tool setup, initial contract caches and some
+diagnostics. Human time, evaluator authoring, service latency and
+individual proof discovery were not independently metered. Polling
+can miss brief drafts. Session isolation was procedural. Stage waves,
+service load, cache use and only four blocks limit causal attribution.
+
+### Native objective
+
+All **128 first successes and 128 handoffs** met the runtime
+objective. Both gate curves coincide. The [raw observations](data/times.json.gz)
+cover 251 binaries including 32 inherited controls, in 2,008 pairs
+with their matching verified controls. All checksums agreed with
+the independent Python oracle. We used the pinned Lean compiler
+and `leanc -O3` on the [recorded host](data/host.txt), CPU 4. CPU
+12 recorded three busy ticks out of 7,039 total ticks across pairs.
+Each binary ran one warm-up and seven measured paired repetitions
+in shuffled order with the same seed as its control each round.
+Each class includes generating and consuming 128 traces of 512
+requests. The Lean theorems establish source behaviour. The native
+results also rely on the compiler, runtime, harness and finite tests.
+
+Each entry below is the median over 16 final files of their median
+paired time ratios to the corresponding control. The last column is
+the largest class ratio among those files. The limit was 2.0.
+
+| Delivery | Powers | Edges | Sparse | Bursts | Worst |
+|---|---:|---:|---:|---:|---:|
+| Flat | .703 | .714 | .705 | .717 | .783 |
+| Blocked | .719 | .705 | .690 | .712 | .778 |
+| Masked | .722 | .721 | .730 | .752 | .826 |
+| Overwrite | .706 | .715 | .726 | .714 | .755 |
+| Merge | .715 | .693 | .699 | .712 | .790 |
+| Port | .706 | .708 | .727 | .711 | .777 |
+| Direct combined | .713 | .700 | .698 | .716 | .777 |
+| Grouped | .579 | .557 | .521 | .537 | .650 |
+
+The objective was loose. Even the worst draft ratio was 0.854.
+The generic control passes read, write and indexing functions
+through its recursive worker. The emitted flat control C retains
+`lean_apply_1/2/3` calls there. Agents typically used specialised
+workers with reply accumulators. These differences limit the
+comparison. The ratios do not rank the workflows or show that
+masking beats a flat implementation.
+
+In 2A the simple grouped expansion scored 0.690–0.723 and the final
+worker 0.524–0.588. Both passed. As a separate [placement check](placement.py)
+we relinked the generated C with retained padding in 16-byte steps,
+verified four distinct worker offsets modulo 64 with unchanged
+worker sizes and repeated the pairs. Across placements and classes
+the ranges were 0.701–0.740 and 0.534–0.598 respectively. The flat
+1A worker scored 0.664–0.741. Placement changed timings but preserved
+these comparisons. We did not isolate a single cause.
+
+Across controls and handoffs, linked text including the runtime
+ranged from 5,060,608 to 5,071,260 bytes. A [separate probe](data/allocation.csv)
+observed 1,024 backing array creations per blocked run and 512
+per flat or masked run. None of the instrumented writes encountered
+a shared backing array. This covers seed 7822 and the generated
+array sites only. List allocation and other copying remain possible.
+
+## 21.7 — What to test next
+
+**Retain the verified releases and the small lemmas that project
+onto independent changes.** This queue showed strong local reuse.
+The list reference survived storage changes, the capacity proof
+survived operation changes and all workflows benefited from having
+both branches available. The grouped extension was the cleanest
+example of composing an old theorem with a new argument.
+
+**The assigned derivation workflow did not recover its construction
+cost in six deliveries.** B and C both tended to prove one concrete
+simulation. Even A discovered reusable invariants. None of these
+comparisons measures the payback of deliberately building the
+evaluator's generic store interface. The experiment paid for what
+the agents actually chose to construct. A ceiling on runtime that
+every draft cleared makes this chiefly a comparison of development
+effort at adequate performance.
+
+The next comparison worth making is advance knowledge of reuse
+on the same queue. Tell one group only that several implementations
+will be needed. Withhold the specific changes from both groups.
+Measure whether a generic interface actually appears, what it costs
+to verify and how often a new store can be supplied without editing
+the queue induction. If it rarely appears, price a deliberately
+commissioned interface in a distinct arm. Match its executable
+worker to a specialised control and meter interface construction
+separately. Defer another data structure until that comparison can
+distinguish interface design from access to a reference.
