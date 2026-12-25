@@ -11,18 +11,30 @@ def calibration():
 def pilot(label,cs,compare):
     CLOCK.clear()
     d=WORK/label
-    engine(d)
-    library(d)
+    initial=label in ('batch','cohort') or label.startswith('solo')
+    if initial:
+        prep(d)
+        for mod,cut in [('Engine','-- Adapted'),('Family','theorem correct')]:
+            text=(ROOT/(mod+'.lean')).read_text().split(cut)[0].rstrip()+'\n'
+            (d/(mod+'.lean')).write_text(text)
+            flags=['-c',mod+'.c'] if mod=='Engine' else []
+            run(d,'lean','-j1','-o',mod+'.olean',*flags,mod+'.lean')
+    else:
+        engine(d)
+        library(d)
     src=source(cs)
     names=list(map(name,cs))
-    if compare:
+    if initial and compare:
+        src+=calibration().replace('import Start','')+'\n'
+        names+=['starter','target']
+    elif compare:
         src+='\nnamespace Cal\n'+calibration().replace('import Start','')+'\nend Cal\n'+'\n'
         names+=['starter','Cal.target']
     files=compile_src(d,src,names)
     out=certify(d,cs)
     if compare:
         from agents import CHECK
-        (d/'CheckCal.lean').write_text(CHECK.replace('target','Cal.target').replace('answer','Cal.answer'))
+        (d/'CheckCal.lean').write_text(CHECK if initial else CHECK.replace('target','Cal.target').replace('answer','Cal.answer'))
         assert run(d,'lean','-j1','CheckCal.lean').endswith('ACCEPT\n')
     ids=range(len(names))
     first=sum(a['wall'] for a in CLOCK)
