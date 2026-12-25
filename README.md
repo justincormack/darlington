@@ -1,221 +1,265 @@
-# A development and improvement environment for software
+# Darlington — Program representation, optimisation and verification
 
-## Motivation
+Darlington is an experimental research project about how software should be represented, improved and verified when development is increasingly performed by language models.
 
-Software optimisation is usually treated as an implicit part of compilation. Compilers repeatedly discover opportunities, apply transformations, and discard most of the reasoning and intermediate representations behind those decisions. Build caches can preserve the resulting binaries, but ordinarily do not preserve reusable, understandable source-level improvements.
+Its starting point is the functional program transformation tradition, including John Darlington's work on deriving efficient programs from simple, obviously correct specifications. That tradition suggests a division of labour: express the intended computation clearly, establish its properties, and derive efficient implementations through transformations.
 
-An alternative is to treat optimisation as an ongoing development activity. Start with a clear implementation or specification, derive better implementations when justified, retain them as intelligible artefacts, and choose between them according to the requirements of a particular deployment. The compiler should increasingly be responsible for efficient lowering and code generation, rather than rediscovering high-level improvements on every build.
+Agents change the economics of this approach. They can understand and modify highly optimised code, explore alternative implementations and use considerable computation to establish correctness. We should not assume that the representations or development workflows best suited to humans are also best suited to agents.
 
-**Our hypothesis is that a substantial share of optimisation work can be done once, retained as understandable source and reused across builds and source changes.** If so, we should be able to reduce recurrent compilation costs while maintaining or improving runtime performance.
+**Our central question is which representations and development processes make it possible to build, optimise, verify and maintain software most effectively, with as much control over performance as is useful.**
 
-This is influenced by the functional program transformation tradition, including John Darlington's work on deriving efficient programs from simple, obviously correct specifications. Coding agents may reduce the cost of exploring and maintaining alternatives. We want to measure how much that changes which improvements are worth pursuing.
+We are interested in an environment for continuing software improvement, not simply an optimisation compiler. Runtime observations should help direct investigation towards the parts of a system that matter; the resulting knowledge should accumulate when it is useful to future work.
 
-The aim is **not just faster compilation**. It is an environment in which engineering effort can accumulate across the lifetime of a changing software system, and can be directed towards the parts of the system that benefit most from improvement.
+## What we have learned so far
 
-## Research aims
+The first nineteen experiments explored Lean, Rust, OCaml/OxCaml, source-level transformations, compiler settings, runtime profiling, implementation selection, software evolution and agent maintenance.
 
-1. **Persistent source-level optimisation.** Investigate how much useful optimisation can be expressed in the original programming language, keeping the resulting implementations readable, editable, independently testable and, where appropriate, formally verifiable.
-2. **Reduce recurrent compiler work.** Investigate whether optimised source can achieve comparable or better performance with cheaper compiler pipelines. Ideally, the remaining compilation task approaches efficient code generation, but the appropriate division of work is an empirical question.
-3. **Compositional optimisation.** Use explicit semantic properties of functions, interfaces and representations to enable transformations without repeatedly inspecting their implementations or performing whole-program analysis.
-4. **Multiple implementations and explicit selection.** Retain alternatives that are appropriate for different input distributions, resource constraints, hardware and operational objectives, rather than assuming there is a single best implementation.
-5. **Selective application of effort.** How many builds or executions does it take to recover the cost of discovering, verifying and maintaining an alternative? How often do changes invalidate it before then?
-6. **Incremental improvement.** Preserve useful derived code and evidence across changes to the original source. Detect invalidated assumptions, repair implementations where economical, and regenerate or retire others.
-7. **Extensibility.** Make the tools for transformation, inspection, benchmarking, verification and selection available to both agents and developers. Allow new tools and techniques to emerge from experiments rather than designing all of them up front.
-8. **Language independence.** Start with Lean, then extend to Rust. Compare OCaml and OxCaml to test which optimisation decisions can be enforced across module boundaries. The long-term environment should not depend on a single compiler or source language, although Lean may serve as a common language for specifications, properties and proofs.
+Several conclusions motivate a change in research emphasis:
 
-## The programming model
+- Ordinary source is a very effective place to express many optimisations. Experiment 10 reconstructed consequential compiler decisions in Rust, sometimes improving on the compiler's result. There was no demonstrated need for persistent derived assembly or IR in those cases. But this does not establish that source is the best representation for agents, nor that it can capture every useful low-level decision.
+- Source improvements and conventional compiler optimisation are often complementary. Reducing compiler work is an interesting possibility, not the defining objective.
+- Types, interfaces and explicit properties matter. In OxCaml, stronger interfaces prevented escaping views and stale handle use, while unboxed results preserved representation across a module boundary. Some of the stronger guarantees had no additional instruction-level cost.
+- Runtime evidence can redirect optimisation effort. In ripgrep, eliminating unnecessary path resolution and matcher construction mattered more than optimising the anticipated formatting costs; in Pelikan, elapsed-time behaviour and controlled experiments revealed a socket-policy trade-off that CPU profiles alone did not explain.
+- Performance observations can be highly context dependent. Instruction placement, allocator behaviour, file populations, arrival order and duration changed implementation rankings even when the apparent computation was otherwise unchanged.
+- Maintaining separate alternatives, extensive historical records or preloaded proofs did not consistently improve the measured agent maintenance outcomes. Simple Git history, source, tests and comparable reference implementations often sufficed. The maintenance studies were small and success rates were already high; they do not establish that proofs or historical knowledge lack value.
 
-### Reference implementations and derived implementations
+These results establish useful mechanisms and constraints, but leave harder questions open.
 
-A reference implementation may be deliberately simple or inefficient if that makes its semantics clear and its properties easy to establish. Derived implementations can include:
+## 1. Which program representations are best for agents?
 
-- Inlined, specialised or partially evaluated functions.
-- Fused pipelines, accumulator-based loops and allocation-reducing transformations.
-- Different algorithms, representations, layouts and data structures.
-- Explicit memory management or carefully selected low-level primitives.
-- Implementations specialised for a particular CPU, instruction set or input regime.
-- Eventually, independently maintained IR, C, Rust or assembly implementations.
-
-Not all improvements warrant a separate reference version. When a transformation makes the original implementation better without compromising clarity, change the original. Keep alternatives when they serve distinct purposes, preserve a useful specification, have different performance characteristics, or depend on a different set of assumptions.
-
-An optimisation need not begin life as a general rewrite rule. A one-off source edit can be useful. If a class of improvements recurs, extract a transformation script, a parameterised procedure, a verified transformation or a language mechanism as appropriate. Avoid forcing every improvement to use a predefined taxonomy.
-
-### Semantics and properties
-
-Properties form part of the useful interface of a component, not just its internal documentation. For example, algebraic identities, associativity, input ranges, representation invariants and independence properties can enable optimisations without inlining the component.
-
-Lean offers a particularly good environment in which to explore this: a reference implementation and a derived implementation can coexist with a theorem relating them. Proofs of conditional equivalence can identify the precise domain on which a specialisation is valid.
-
-Verification should be gradual. Differential tests, property tests and benchmarks can be useful early evidence; proofs give stronger guarantees when feasible and valuable. Record the distinction. A functional equivalence theorem is not automatically a proof of allocation behaviour, timing, memory safety of external code, or correctness of the native compiler. Stronger guarantees require appropriate resource semantics, refinement arguments or verification of the relevant lower-level implementation.
-
-Resource properties such as unique use, non-aliasing, bounded allocation and stack usage are promising research areas. It is not assumed that proving these properties in ordinary Lean automatically changes the generated code. Part of the research is discovering which mechanisms can connect such properties to implementation and compilation decisions.
-
-### Implementation selection
-
-Implementation selection should be explicit and have a known cost. Different decisions can be made at different times:
-
-| Stage | Information available |
-| --- | --- |
-| Improvement | Semantic properties, experiments, accumulated workload evidence |
-| Build | Target hardware, deployment configuration, required capabilities |
-| Initialisation | Actual hardware, configuration and available resources |
-| Request | Input size, shape, characteristics and resource limits |
-| Execution | Changing workload and runtime observations |
-
-Prefer resolving a decision earlier when the information is already known and doing so does not compromise adaptability. For a known homogeneous deployment, build only the relevant CPU implementation; for heterogeneous or input-dependent workloads, select appropriately at runtime.
-
-Correctness conditions are constraints on selection, not performance preferences. An implementation is eligible only where its required assumptions are met, subject to the project's chosen assurance policy. Among eligible implementations there may be trade-offs between latency, throughput, code size, memory use, compilation cost and other objectives. Preserve evidence rather than collapsing these into a universal ranking.
-
-### Example — fusing a collection pipeline
-
-Suppose we want to sum the squares of the even numbers in a list. The reference spells out the three operations. The derived version performs them in one traversal.
-
-```lean
-def sumEvenSquares (xs : List Nat) : Nat :=
-  ((xs.filter (fun x => x % 2 == 0)).map (fun x => x * x)).foldl (· + ·) 0
-
-def sumEvenSquaresFused (xs : List Nat) : Nat :=
-  xs.foldl (fun acc x => if x % 2 == 0 then acc + x * x else acc) 0
-
-theorem sumEvenSquares_eq (xs : List Nat) : sumEvenSquaresFused xs = sumEvenSquares xs := by
-  simp [sumEvenSquaresFused, sumEvenSquares, List.foldl_map, List.foldl_filter]
-```
-
-The proof uses two standard library identities to bring the map and filter into the fold. Both versions add the same squares in the same order. Whether fusion saves allocations depends on how Lean compiles the reference and whether it can reuse the input storage.
-
-For a deployment with a fixed latency target, first establish which implementations meet the correctness requirements. If both meet the latency target on the deployment workload and the fused version is cheaper to build, select it at build time. If Lean already generates equivalent code, keep the simpler reference alone.
-
-## The compilation model
-
-We want to reuse standard compilers initially. The main research emphasis is on expressing improvements and implementation choices at source level, avoiding unnecessary reliance on hidden optimisation heuristics.
-
-A conceptual pipeline is:
+There is a continuum from abstract specification to final machine code:
 
 ```text
-Reference source, specifications and properties
-                 |
-      persistent improvement work
-                 |
-      derived implementations + evidence
-                 |
-      explicit implementation selection
-                 |
-      selected program + compiled artefacts
-                 |
-      conventional lowering/code generation
-                 |
-             executable
-                 |
-       observations and measurements
-                 |
-           improvement backlog
+Mathematical specification
+            |
+High-level executable reference
+            |
+Idiomatic implementation
+            |
+Explicitly optimised source
+            |
+Typed machine-oriented representation / IR
+            |
+Optimised assembly
 ```
 
-The unit of optimisation need not coincide with the unit of compilation. An improvement may affect a function, a pipeline, a representation and all its consumers, or several interacting components. The selected program can subsequently be partitioned into convenient compilation units.
+These are not necessarily successive products of one compiler. Each could be the primary or derived representation used for a particular activity.
 
-Expensive interprocedural work such as some kinds of specialisation and inlining could happen during improvement rather than repeatedly during builds or link-time optimisation. Separately compiled implementation variants could be reused where dependency and ABI constraints permit. Ordinary build caching is complementary, but is not a substitute for retaining understandable transformations and their evidence.
+Historically we have associated higher abstraction with easier reasoning and lower abstraction with greater performance control. It is not clear how this trade-off changes when an agent performs the work. A very abstract representation may itself be difficult to interpret. A concrete, highly optimised implementation may be quite easy for an agent to modify locally. Conversely, reducing a program to assembly can discard important relationships between values, functions and modules.
 
-We do not intend to reimplement register allocation, instruction selection, scheduling or linking at the outset. Nor do we insist that optimisation at source level can express every machine-level improvement. Lower-level replacements or alternative backends are options if experiments reveal significant limitations.
+We want to measure which representations work best for:
 
-### Lean first
+- Understanding a computation and identifying its invariants.
+- Implementing semantic changes and debugging.
+- Discovering and applying optimisations.
+- Establishing correctness.
+- Generating efficient executable code.
+- Maintaining and adapting implementations across revisions, workloads and targets.
 
-Lean provides executable functional source, explicit propositions and proofs, metaprogramming, existing transformation and replacement mechanisms, and an inspectable C compilation output.
+There may be different optima for different activities. We should compare agents working directly in a representation with agents free to translate to another form.
 
-The C output is a particularly useful boundary: it enables studying the transformations performed by Lean separately from the downstream C compiler. It exposes representation, reference counting, allocation, closure calls and control flow. We can compile the same generated C under different optimisation levels and compare alternative Lean implementations using identical C compiler flags.
+### Types and low-level control
 
-Existing facilities such as compiler IR tracing, specialisation and inlining attributes, compiler simplification theorems (`csimp`), and external implementations are worth investigating. We should not modify the compiler before establishing what the standard pipeline already achieves.
+A major reason to prefer a typed language to arbitrary assembly is not merely readability. Types and checked properties constrain the solutions an agent can produce. They can enforce important correctness requirements independently of the agent's reasoning.
 
-### Rust second
+Could a machine-oriented representation retain this advantage while providing much more precise control over implementation?
 
-Rust is a second source-language target, not a different research programme. It brings an existing ownership model, explicit low-level operations, a substantial ecosystem and realistic larger applications.
+Relevant properties include:
 
-Initial integration can use source generation, normal Rust functions/traits and build-time selection, with Cargo's crate-level optimisation settings and rustc's function-level target-feature mechanisms where useful. More precise compilation partitioning or external native artefacts may be investigated later. The objective is explicit, cheap selection and translation, not to build a new Rust optimiser.
+- Integer widths, ranges, overflow semantics and vector types.
+- Memory extents, alignment, ownership, lifetimes and aliasing.
+- Data layout, calling conventions and module contracts.
+- Resource properties such as allocation, copying and stack usage.
+- Explicit instruction selection, scheduling and register constraints where useful.
 
-We may use Lean for specifications of Rust implementations and for proofs against suitable models of their semantics. We must not confuse a proof about a Lean model with a verified correspondence to Rust code: that correspondence is a separate obligation with language-specific trusted assumptions.
+Many of these properties need not have a runtime representation. A low-level programme could retain symbolic structure, types and proof obligations even when the final executable does not.
 
-### OCaml and OxCaml
+Historical typed assembly languages and more recent work such as [Jasmin](https://jasmin-lang.readthedocs.io/en/stable/) provide relevant precedents. We are interested in how these ideas work in an agent-oriented development environment, not committed to inventing a new general-purpose language.
 
-[Experiment 11](experiments/11-ocaml-oxcaml/report.md) ran the same grid on upstream OCaml and OxCaml. Ordinary OCaml could pack cells, traverse packets directly and reuse private storage. OxCaml could also specify an unboxed result at an opaque boundary and reject clients that retained local packet views or reused consumed handles. In 27 reserved workloads the edited services using portable and extended source on the same OxCaml compiler stayed within 5% of each other. The compiler settings mattered more for speed here. A unique handle still needed a private constructor to control aliases to its storage.
+One useful comparison is between unannotated assembly, assembly with explanatory symbolic information, and a typed low-level representation with independently enforced guarantees. This separates the value of additional context from the value of mechanically constraining implementations.
 
-## The improvement loop
+## 2. Explicit optimisation decisions and controlled code generation
 
-The environment should make it easy to:
+There are several ways to retain an optimisation:
 
-1. Observe program behaviour in benchmarks and production.
-2. Identify opportunities and formulate hypotheses.
-3. Decide where additional effort is justified.
-4. Generate or repair an alternative implementation.
-5. Check correctness and evaluate it in realistic conditions.
-6. Retain source, evidence, assumptions and provenance.
-7. Select an implementation for a build or deployment.
-8. Observe the results again and revisit the decision as necessary.
+- Replace the original implementation with its transformed source.
+- Keep a separate derived implementation.
+- Attach properties, annotations and constraints to an implementation.
+- Record an explicit transformation or sequence of transformations.
+- Retain a lower-level representation or compiled artefact.
 
-Performance priorities are not limited to the hottest code. Cold code may benefit from size optimisation, and compile time, memory consumption, startup time and worst-case behaviour can matter. An improvement in an isolated microbenchmark may not improve the larger application.
+We do not yet know which of these is most effective at different levels of abstraction.
 
-Distinguish one-time costs (discovering a transformation, finding or constructing a proof, exploring alternatives) from recurrent costs (validating a changed implementation, compiling, linking, selecting and executing it). When estimating compilation savings, count only builds that actually recompile the affected code.
+Annotations are particularly interesting as a possible mechanism for gradual improvement. We should distinguish their meanings:
 
-For example, an improvement that costs 600 CPU-seconds to generate and validate and saves two CPU-seconds per recompilation breaks even after 300 recompilations, assuming unchanged execution costs and no maintenance. Track how many recompilations occur before revalidation or repair is needed and include that work in the next estimate. Report developer effort, compute usage and elapsed time separately unless there is an explicit basis for comparing them.
+| Kind | Example |
+| --- | --- |
+| Semantic property | An input is aligned, or an operation is associative |
+| Optimisation preference | A call site is hot and should preferably be inlined |
+| Implementation constraint | A function must not allocate, or a loop must not spill |
+| Transformation directive | Specialise a function, fuse traversals, or unroll a particular loop |
+| Explicit implementation choice | Use a particular vector operation, layout or calling convention |
 
-## Artefacts and change over time
+A property needs a justification. A preference may be ignored. A constraint should be checked. A directive should have a clear outcome or report failure. These must not be confused.
 
-Keep the normal source structure of the program. Start with a lightweight collection of readable, versioned artefacts:
+The aim is not to annotate everything. Most code can leave implementation choices to ordinary compilers. A small number of important regions might benefit from progressively more explicit control, including decisions normally made late by a backend.
 
-- Reference source and specifications.
-- Derived implementations and their applicable conditions.
-- Proofs, tests, benchmark observations and explanations.
-- Transformation scripts where useful.
-- Relevant generated C, IR and assembly for inspection.
-- Build/selection choices, including compiler version, flags and target.
-- Dependencies on source definitions, properties, representations and runtime interfaces.
-- A log of potential improvements, unsuccessful experiments and unresolved questions.
+A difficulty is how to refer to an operation that only exists after other transformations. A high-level loop may be split, fused, unrolled or vectorised before a register-allocation decision becomes meaningful. Stable symbolic references, semantic matching, and handles produced by transformations are possible approaches. The [MLIR Transform dialect](https://mlir.llvm.org/docs/Dialects/Transform/) is a useful existing example of programmable transformation control.
 
-Git and simple files are enough for the first experiments. Large or regenerable machine artefacts need not all be committed; retain the information needed to reproduce them, and keep particularly useful examples. Prefer structured formats where they serve a concrete need (benchmark records, provenance, selection), not a rigid schema for every possible transformation.
+An explicit transformation sequence may itself be more fragile or harder to maintain than its result. This is a question for experiments, not an assumption about the architecture.
 
-As a program changes, distinguish correctness validity, applicability, empirical performance relevance and native artefact validity. A proof can remain valid while a performance observation becomes stale; a compiler upgrade can require regenerating native code without invalidating a source-level transformation. Invalidation should be as precise as the evidence allows, with uncertain cases conservatively marked for revalidation rather than silently reused.
+### Compilation as generation, not repeated discovery?
 
-## Evaluation
+Conventional compilers make extensive use of heuristics. Their sequencing and interaction of transformations are not necessarily optimal for a given workload or machine. We should use compiler output as a source of useful implementations and optimisation knowledge, but not assume that reproducing it is the final goal.
 
-We will measure both delivered performance and the work required to obtain it:
+We want to compare:
 
-- Runtime latency, throughput, memory, allocations, code size and relevant hardware counters.
-- Lean elaboration/proof and code-generation costs, downstream compiler time and linking time.
-- Clean and incremental build costs.
-- Discovery, validation and maintenance costs of optimised implementations.
-- Correctness evidence and coverage of assumptions.
-- Ability to reuse an improvement across changes, workloads and targets.
+1. Conventional optimising compilation.
+2. Explicitly transformed source.
+3. Annotated or constrained source.
+4. Stored transformation recipes.
+5. Typed lower-level or machine-specific implementations.
 
-Compare original and transformed source with fixed compiler settings, then vary the settings to measure dependence on the conventional optimiser. Use the ordinary release build to set a runtime target. For each implementation, find the cheapest measured compilation pipeline that meets that target. This separates savings available through compiler flags alone from those that require a source change.
+Can we generate comparably efficient code rapidly from a useful representation, without repeating analyses and searches whose outcomes are already known? How much control is available before it becomes simpler to retain the generated representation itself? How much do we benefit from leaving decisions to the usual backend?
 
-## Initial research sequence
+We will measure both generation cost and executable quality. Register allocation and scheduling need not be replaced simply to move high-level optimisation out of the compiler. But precise control or alternative choices may be valuable in selected cases.
 
-1. **[Lean source-to-C characterisation](experiment-01-lean-source-to-c.md).** The [first results](experiments/01-source-to-c/report.md) show large runtime improvements on some kernels. Reusing a compiled interpreter removed most of the apparent incremental build saving from specialisation. [Reproduce the measurements](experiments/01-source-to-c/method.md).
-2. **[Property-driven transformations](experiment-02-property-driven-updates.md).** [The results](experiments/02-property-driven-updates/report.md) show how moving a caller’s last read removed an array copy. The [implementation contract](experiments/02-property-driven-updates/current_value_update.yaml) separates the schedule proof from the ownership conditions that affect cost.
-3. **[Property-driven static selection](experiment-03-static-selection.md).** The [proved wrapper](experiments/03-static-selection/report.md) compiled identically to a direct call. Removing the index list saved 23% on a dense snapshot pipeline. No fixed current-value choice cleared the 5% threshold across the mixed workload.
-4. **[Efficient primitives, storage and alignment](experiment-04-efficient-primitives.md).** The [measurements](experiments/04-efficient-primitives/report.md) show when fixed-width Lean expressions lower well and how the cost of packing or padding changes the preferred implementation. Direct packed production with native word access saved 30–37% in two update pipelines.
-5. **[Maintaining an activity grid](experiment-05-activity-grid.md).** The [held-out evaluation](experiments/05-activity-grid/report.md#held-out-evaluation) favoured tight packed storage with current updates for scheduled scans and snapshot updates for external reports. The choices survived overlapping queries and audit retention.
-6. **[Rust experiment series](darlington-rust-experiment-series.md).** The [matched activity-grid study](experiments/06-rust-grid/report.md) found that an owned vector was competitive across all eight fresh workload mixes. External report decoding and audit retention left more room for improvement than the isolated Rust reduction.
-7. **[Static choices in Rust](experiments/07-rust-selection/report.md).** Borrowing packet data cut mean time by 40% on 27 fresh workloads. Reusing snapshot storage brought the saving to 55% for eight-stream batches on this allocator. The fixed implementation matched the static choices. Reuse slowed audited scheduled scans.
-8. **[Lean specifications and Rust correspondence](experiments/08-rust-correspondence/report.md).** Lean proved ordered decoder equivalence and atomic first-occurrence updates for the models. Three Rust implementations agreed with the specified observations on 7,500 batches. Swapping fragments in a faulty build changed decoded order in 4,307 batches while leaving every grid unchanged.
-9. **[Rust compilation and application evolution](experiments/09-rust-evolution/report.md).** Recycling receive buffers preserved the Lean proofs and executable oracle. Partial borrowing with explicit O3 gave the cheapest qualifying build. Ordinary release with partial borrowing ran fastest on the reserved workload. Code placement and delivery size changed individual rankings.
-10. **[Reconstructing compiler optimisations in Rust](experiments/10-rust-compiler-optimisations/report.md).** Separate fragment loops, equal-length slices and a stride-one scan reduced mean stream time across four placements on the [reserved mix](experiments/10-rust-compiler-optimisations/report.md#reserved-evaluation). Paired savings were 9–18% at explicit O3 and 2–9% in ordinary release. Individual cases lost up to 27%.
-11. **[Optimisation in OCaml and OxCaml](experiment-11-ocaml-oxcaml.md).** The [results](experiments/11-ocaml-oxcaml/report.md) separate the effects of compiler settings, source representations and enforceable interfaces under changes of caller.
-12. **[Profile-guided improvement and code layout](experiment-12-profile-guided-improvement.md).** On the [grid](experiments/12-profile-guided-improvement/grid-report.md), code placement could reverse the effect of PGO. On [ripgrep](experiments/12-profile-guided-improvement/application-report.md), avoiding unnecessary path resolution and matcher construction saved 19.7% of elapsed time on the first reserved mix. PGO brought the combined saving to 22.6%.
-13. **[Profile-directed improvement in a long-running service](experiment-13-long-running-service.md).** In [Pelikan Segcache](experiments/13-long-running-service/report.md), keeping larger buffers saved allocations with no clear latency benefit. Longer trials exposed a persistent delay that TCP_NODELAY avoided at the cost of CPU and throughput headroom.
-14. **[Replay real software evolution](experiment-14-software-evolution.md).** Across [50 upstream changes to ripgrep](experiments/14-software-evolution/report.md), two edits saved about 4.5% on the reserved searches. Direct integration and retained alternatives shipped identical binaries. Fewer reviews did not repay the extra setup for retaining alternatives.
-15. **[When a caller stops establishing a precondition](experiment-15-conditional-evolution.md).** In a [second ripgrep replay](experiments/15-conditional-evolution/report.md), a cleanly merged optimisation returned an excluded file despite passing the upstream tests. Both maintainers caught the change, made the same repair and saved about 3.3% across the reserved searches. Recording an observed missing path prevented the error.
-16. **[Repeated implementation switches](experiment-16-switching.md).** Across [nine switches in ripgrep](experiments/16-switching/report.md), preparing both versions early reduced the longest modelled switch from 3.7 s to 19 ms. A Git commit worked as well as a retained patch. Switching with an existing flag saved 6.2% on one set of files and cost 1.5% on a byte-identical second set.
-17. **[Can source optimisation replace compiler work?](experiment-17-compiler-effort.md)** In [three Rust applications](experiments/17-compiler-effort/report.md), eight of twelve initial comparisons showed little interaction. Borrowing let the grid meet its average runtime target at O2. Original ripgrep and the Unicode generator already qualified at O1 and O2 respectively. Requiring every workload to pass changed two decisions.
-18. **[What is retained evidence worth?](experiment-18-retained-evidence.md)** In [32 independent maintenance sessions](experiments/18-retained-evidence/report.md), all four evidence conditions passed every hidden test. Extra evidence gave no consistent time saving. One maintainer quickly reused an old performance decision while another found a faster implementation.
-19. **[When a caller quietly stops supplying a guarantee](experiment-19-silent-preconditions.md).** All [20 ripgrep maintainers](experiments/19-silent-preconditions/report.md) compared against the same release reference and kept the shortcut where safe. The summary and proof gave no clear additional benefit. None of the four offered retrieval requested either record.
+Fast development builds remain desirable. Faster compilation alone is not the criterion for whether a representation is useful.
 
-Use performance models to propose source changes and choose between eligible implementations. Judge those choices by measured costs across the complete pipeline. Let repeated findings determine which tooling to build.
+## 3. Verification, invariants and verified derivation
 
-## Non-goals for the initial experiments
+The original Darlington hypothesis is especially interesting in a formal development environment.
 
-- Designing a new general-purpose language, compiler, transformation DSL or optimisation database.
-- Requiring formal proofs of every implementation before collecting useful data.
-- Searching exhaustively for instruction-level superoptimisations.
-- Replacing existing build systems or implementing a production runtime optimiser.
-- Optimising an entire application indiscriminately.
+An intentionally simple specification can make the intended computation and its fundamental properties conspicuous. Optimisation may introduce intermediate state, mutation, ownership obligations, ordering constraints, vector masks and boundary handling that distract from those properties.
 
-The defining objective is an inspectable development and improvement environment in which optimisation effort becomes accumulated engineering work, not merely computation repeated by a compiler.
+Does this make a direct proof of the optimised implementation harder? Is establishing equivalence through a series of local transformations more effective? Or are agents sufficiently capable of discovering invariants retrospectively that starting with optimised code is as effective?
+
+These are separate empirical questions. They may depend on the verification technology and the computation.
+
+Compare several workflows:
+
+- **Direct verification:** write an efficient implementation and prove it satisfies an independently specified contract.
+- **Reference and equivalence:** establish a simple reference, optimise independently, then prove equivalence.
+- **Verified derivation:** construct an efficient implementation through correctness-preserving transformations, discharging the relevant conditions at each step.
+- **Retrospective abstraction:** start from efficient code, discover useful abstractions and invariants, and establish its correctness.
+
+We should measure the total work of producing the implementation and its evidence, not give one workflow a free, already verified reference or transformation library. Distinguish initial infrastructure costs from marginal costs of reuse. Use common external correctness requirements and comparable performance targets. Revisit the proofs after meaningful changes to the specification.
+
+### Full verification as a research setting
+
+Much of the initial research used Lean models and executable oracles alongside ordinary Rust implementations. This is a useful gradual assurance workflow, but it is not a proof of correspondence to the actual compiled implementation.
+
+The stronger hypothesis may be better tested in a development environment where the entire computation is amenable to formal reasoning. We want to investigate full Lean development and verification flows, including verified refinement towards imperative and machine-oriented implementations, and where feasible checked correspondence to assembly.
+
+Lean is a natural initial environment for specifying semantics, defining typed representations, expressing transformations and checking the resulting proofs. We do not assume that its ordinary compiler is verified down to machine code or that proving a model automatically proves a Rust implementation.
+
+A small embedded machine-oriented language, verified transformations and a restricted target instruction semantics may be sufficient for an initial experiment. Do not build a complete compiler before demonstrating that this approach has value. Where suitable, reuse existing verification tools, semantics and verified compilation mechanisms.
+
+Keep the assurance claim precise: tests, proved model properties, source proofs, checked transformation steps, verified compilation and direct machine-code verification establish different things. State trusted assumptions and boundaries explicitly.
+
+Full verification is an important research condition, not a requirement for every practical application of Darlington. Gradual verification of existing code remains useful and is a separate question.
+
+## 4. Optimisation search and cumulative knowledge
+
+Previous experiments usually examined a few plausible alternatives and retained a successful implementation. This is a sparse description of the optimisation space, and may help explain why historical records have provided inconclusive benefits to agents.
+
+A winning implementation tells us relatively little about the surrounding space of possible improvements.
+
+For selected computations, we want to explore a much denser set of alternatives:
+
+- Algorithm and data representation changes.
+- Specialisation, fusion, traversal and allocation strategies.
+- Unrolling, vectorisation, dependency chains and machine-specific operations.
+- Interactions among transformations and compiler choices.
+- Workload and target conditions that change the preferred outcome.
+
+The goal is not exhaustive search over arbitrary programs. Use well-defined, bounded spaces where useful; distinguish equivalent and invalid transformations; allocate effort adaptively. Compare systematic search, sampled alternatives, compiler-derived candidates, agent-directed exploration and model-guided search.
+
+A useful record might describe a performance landscape rather than just one winning variant: where benefits saturate, where interactions matter, which alternatives are near-equivalent, what was unsuccessful, and which costs or constraints dominate.
+
+Can agents exploit this richer knowledge to find good new implementations more efficiently? Can they transfer it to a new version or related computation? Does historical information discourage further useful exploration?
+
+Measure search quality as a function of the effort expended, against the best observed alternatives in a bounded space. Hold out workloads, targets and changes. Include the cost of collecting, retaining, retrieving and revalidating the evidence. A larger historical record is worthwhile only if it improves outcomes.
+
+## 5. The continuing improvement environment
+
+The longer-term aim remains a workflow that repeatedly connects development, runtime behaviour and improvement.
+
+- Observe behaviour in benchmarks and deployments: time, resource use, waiting, workload characteristics and changes in operational state.
+- Use those observations to decide which investigations are worth undertaking.
+- Explore candidate implementations and establish their correctness.
+- Choose and retain implementations, transformations or constraints where they have demonstrated value.
+- Revisit decisions when relevant semantics, workloads, targets or objectives change.
+
+A performance regularity is not a correctness property. A proof can remain valid while its implementation ceases to be the best choice. A workload summary may remain useful after a particular compiler profile is stale. Compilation, linking and code layout are distinct activities that can use ordinary compiler tools, PGO or post-link optimisation where useful.
+
+Select an implementation at the earliest appropriate point, subject to its correctness conditions and measured applicability. Selection may be static, a deployment setting, a connection-level choice, or an input-dependent runtime decision. Price its cost and the cost of keeping alternatives ready.
+
+The initial experiments provide little evidence for a mandatory optimisation database or elaborate variant management system. Ordinary source, tests, Git history, reproducible benchmarks and concise decision records remain good defaults. Keep additional artefacts only when they serve a demonstrated research or engineering need.
+
+## Research programme
+
+The next experiments should address three connected streams:
+
+| Stream | Question | Experimental approach |
+| --- | --- | --- |
+| Program representation | Is there an optimal abstraction level for agents, and can types survive to very low levels? | Compare common computations in abstract, idiomatic, optimised, typed low-level and assembly representations across development, understanding, optimisation and maintenance tasks. |
+| Explicit control and verified development | Can annotations, transformations and typed implementations provide efficient generation and stronger correctness guarantees? Does starting from an obvious specification help? | Compare explicit derivation and direct implementation/verification, including representation changes and checked lowerings. Explore different degrees of control rather than committing to one language or compiler. |
+| Optimisation search | Does a denser exploration of alternatives produce useful cumulative knowledge? | Establish bounded transformation spaces, measure interactions and compare search strategies and knowledge reuse under independent changes. |
+
+Use a common collection of moderately complex computations where practical. Include meaningful representation changes, imperative state, resource properties and nontrivial correctness conditions. Kernels are useful for isolating mechanisms, but add multi-component tasks to test modularity and maintenance. Avoid benchmarks so easy that all agents succeed without engaging with the representation or evidence.
+
+Experiments should report:
+
+- Correctness success and precise strength of guarantees.
+- Performance, code size, memory use and other relevant operational costs.
+- Effort of understanding, implementation, proof, discovery, generation and maintenance.
+- The effects of source, workload and target changes.
+- Negative results, failed searches and unexplained variability.
+
+Use independent agents or repeated trials where relevant, common contracts and held-out evaluation, recorded toolchains and workloads, reproducible source and binary identities, and explicit uncertainty. Distinguish setup from marginal cost. Do not infer broad agent preferences or performance laws from a small number of successful cases.
+
+### Languages and tools
+
+The earlier research began with executable Lean and its C output, then expanded to Rust and OCaml/OxCaml. These remain useful complementary environments.
+
+- **Lean:** formal specifications, full verification, executable semantics, metaprogramming and verified derivation.
+- **Rust:** practical software, a rich type and ownership system, explicit machine primitives and existing compiler infrastructure.
+- **OCaml/OxCaml:** functional representations, modular interfaces and enforceable locality, uniqueness and allocation properties.
+- **IR and machine-oriented languages:** study explicitly controlled lowering, typed low-level representations, compiler decisions and machine-code correspondence.
+
+The programme is not tied to one implementation language. The critical question is which combinations of representations, guarantees and mechanisms work well.
+
+## Experimental record
+
+The [experiments directory](experiments/) contains reports, code, scripts and evidence. The original research established the following starting points; the reports contain the qualifications and reproducibility details.
+
+| Experiment | Subject |
+| --- | --- |
+| [01](experiments/01-source-to-c/report.md) | Lean source-to-C transformations and compilation |
+| [02](experiments/02-property-driven-updates/report.md) | Property-driven updates and ownership |
+| [03](experiments/03-static-selection/report.md) | Proved implementation selection |
+| [04](experiments/04-efficient-primitives/report.md) | Primitives, representations and alignment |
+| [05](experiments/05-activity-grid/report.md) | Maintaining an activity grid |
+| [06](experiments/06-rust-grid/report.md) | Matched Rust and Lean implementations |
+| [07](experiments/07-rust-selection/report.md) | Borrowing, snapshot reuse and selection |
+| [08](experiments/08-rust-correspondence/report.md) | Lean models and Rust correspondence |
+| [09](experiments/09-rust-evolution/report.md) | Compilation and producer evolution |
+| [10](experiments/10-rust-compiler-optimisations/report.md) | Reconstructing compiler optimisations in Rust |
+| [11](experiments/11-ocaml-oxcaml/report.md) | OCaml/OxCaml representations and checked interfaces |
+| [12](experiments/12-profile-guided-improvement/application-report.md) | Profile-guided improvement in [the grid](experiments/12-profile-guided-improvement/grid-report.md) and ripgrep |
+| [13](experiments/13-long-running-service/report.md) | Runtime regimes and latency/throughput trade-offs in Pelikan |
+| [14](experiments/14-software-evolution/report.md) | Maintaining improvements through upstream evolution |
+| [15](experiments/15-conditional-evolution/report.md) | A caller stops establishing a precondition |
+| [16](experiments/16-switching/report.md) | Alternative preparation, switching and performance revalidation |
+| [17](experiments/17-compiler-effort/report.md) | Interaction between source optimisation and compiler effort |
+| [18](experiments/18-retained-evidence/report.md) | Value and costs of retained evidence for agents |
+| [19](experiments/19-silent-preconditions/report.md) | Agent maintenance under silent changes to guarantees |
+
+## What we are not assuming
+
+We have not established that high-level source is always the best representation, that a simple reference always makes verification easier, that a stored recipe is preferable to transformed code, or that retaining more history improves agent performance.
+
+Nor are we committed to replacing existing compilers, defining a universal optimisation language, formally verifying every existing application, or building an elaborate improvement infrastructure.
+
+We want to determine these choices experimentally. The defining objective is to understand how representation, correctness, controllable implementation and accumulated optimisation knowledge can support effective software development by agents.
