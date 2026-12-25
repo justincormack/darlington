@@ -1,5 +1,9 @@
 # Reproduce Experiment 22
 
+For the scored searches, matched proof trials, held-out timings and
+offline audit, see the [study guide](study.md). The instructions
+below reproduce the pilots.
+
 Use a disposable checkout of the repository, including Experiment 21,
 with the pinned Lean, leanc, Python 3 and GNU binutils. Run from this
 directory. The scripts replace their respective records under data/.

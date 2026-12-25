@@ -138,11 +138,17 @@ capacity alongside runtime. An aggregate speed improvement can
 consume considerably more storage. These pilots establish useful
 search variation. They do not determine which search workflow wins.
 
-## Next stage
+## From pilots to live searches
 
-The [proposed scoring protocol](protocol.md) carries the pilot's
-timing, placement and capacity findings into the independent trials.
-The four-way search and matched proof comparisons remain unrun.
+The [frozen protocol](protocol.md) carries the pilot's timing,
+placement and capacity findings into 24 independent searches and
+six matched proof sessions. Each session used a fresh ephemeral
+CLI thread. The model was the CLI default. An exact backend model
+revision was unavailable. Isolation was procedural, with work
+directories and explicit restrictions on outside material. No
+common search cache, pilot proofs or other sessions' results were
+supplied. Shared service and machine caches can still affect elapsed
+times.
 
 ## 22.2a — Dry run and freeze
 
@@ -321,8 +327,8 @@ guide](study.md) describes how to inspect the records.
 | FIFO | C | 167 / 167 | 109 / 109 | 109 | 97 | 147 | 7 | 21,554 |
 | FIFO | D | 46 / 46 | 46 / 46 | 31 | 32 | 43 | 2 | 14,915* |
 
-Totals sum within-session distinct linked fingerprints. The same
-worker can count again in another independent search. *The 2D FIFO
+Worker counts sum within-session distinct linked fingerprints. The same
+worker can count again in another independent search. \*The 2D FIFO
 timeout leaves whole-turn inference counters for only two sessions
 in that cell. [Effort](data/effort.csv) has cached and uncached
 inputs and [commands](data/commands.csv) has stage times. Across
@@ -365,3 +371,179 @@ attribute. C spent more on compilation and verification even with
 similar whole-turn output budgets to A. Automating many submissions
 per decision was feasible. Attributing the gain solely to reusable
 theorems would go beyond the matched evidence.
+
+## 22.5a — What the searches compiled
+
+**Aim.** Check whether the extra coverage delivered different
+implementations and whether generating proofs left residual costs.
+The [linked records](data/replay/) give function sizes, addresses and
+normalised instruction hashes for the first placement. There were
+459 fingerprints across all 704 submissions when pooling sessions.
+Names and unused helpers can change that count. See the [guide](study.md)
+for the grouping rule and the inline exception.
+
+**Compaction.** Two independent searches converged on a fused,
+machine-indexed loop with full reservation. The selective submission
+2B/9 and family submission 3C/5 had identical Solution C, a 1,164-byte
+linked worker and identical fingerprint. Individual submission 1A/2
+and family submission 3C/3 had different C, but the same 1,548-byte
+linked functions for a fold over a pair. Both examples support
+specialisation without residual proof costs in the measured worker.
+
+The three C finalists used a fresh output with capacity for all
+inputs. The 1C/30 block worker unrolled eight steps. In the linked
+2,177-byte `l_block___redArg` there were direct calls to array push
+and allocation, with no indirect calls or vector registers. The
+generic application helpers visible elsewhere in Solution.c give
+a misleading picture of this loop. In 3C the final training choice
+was a single step despite trying multiple widths. Individual choices
+also included processing pairs of elements.
+
+All three D finalists selected paths at runtime. In 1D/9 the program
+chose between a fresh output and writing at a cursor, using the
+threshold, length and agreement of initial predicates. The linked
+642-byte `l_compact___redArg` retains a copy fallback and calls
+`l_trim`. The decision function alone occupied 2,105 bytes. 3D/12
+sampled up to 24 elements. B discovered related alternatives in
+blocks 2 and 3. In contrast, 2D/30 chose between four-step and
+one-step fresh loops according to threshold.
+
+**FIFO.** The public start uses list append. The searches had
+freedom to change representation while retaining the FIFO contract.
+They converged on front and reversed rear lists with occupancy or
+free space cached. Several reuse optional values, prebuild replies
+or recognise a push followed by a pop on an empty queue. That
+shortcut needs positive capacity. The linked 5,511-byte `l_fast`
+in 3C/61 keeps direct list reversal, mapping and allocation calls.
+No indirect calls or vector registers were present there. The
+specialised array baseline and pilot grid would have missed this
+two-list design.
+
+**Decision.** Keep representative function-level checks. Generating
+a family did not force an extra runtime abstraction in the two matched
+examples. Neither check establishes that all generic code disappears,
+or that distinct fingerprints represent distinct algorithms.
+
+## 22.5b — Independent reserve and storage
+
+**Aim.** Compare the choices a search could actually deliver.
+Use elapsed time since reveal and the two completion gates in the
+[frozen protocol](protocol.md). Keep the pilot's strongest generated
+choices separate. Those controls use reserve inputs after the search
+and provide no selection feedback.
+
+The reserve uses Lean 4.37.1 and leanc -O3 on the same Ryzen 7 255
+as the pilot, Linux 6.12.113+deb13-amd64, CPU 4 with sibling 12
+unused by this study. The loops run on new seeds with long and short
+inputs around 40,957 and 381 words and 1,280 queue requests per trace.
+Use the median paired runtime ratio per class, then the geometric
+mean across the ten compaction or four FIFO classes. A score of 1
+equals the fixed reference. The reported score for a nomination is
+the median across four placements. Each placement gets one warm-up
+and ten shuffled pairs. Require all four aggregates at or below 1
+for parity and at or below 0.95 for robust improvement. A class
+can still regress. Treat small margins and rank reversals as
+unresolved.
+
+All 126 distinct nominated submissions and both baselines achieved
+four different start addresses modulo 64 at the same size for the
+largest linked Solution function. The linker pads move code together.
+The largest symbol need not be the hottest and the padding does
+not equalise every instruction address. For retrospective comparisons
+only, include first-placement observations of the other submissions
+except 1C/44, the sole candidate above the training cutoff.
+
+**Storage and size.** All twelve final verified compaction choices
+retained 163,842 array slots for the same 5,234 live words on the
+four sparse unique inputs of the probe. The reference retained
+8,184 slots. This twentyfold difference in capacity could matter
+when results are held for a long time. It does not measure peak
+process memory. The [separate probe](evaluate.py) observed capacity
+after the call, outside all timed binaries. Linked Solution functions
+totalled 1,164–4,567 bytes for these finalists against 731 bytes
+at baseline. FIFO finalists used 6,653–20,475 bytes against 7,560.
+
+**Results.** All 11,891 reserve pairs, including warm-ups, passed
+the independent checksums. This took 337 s including edge tests and
+identity checks. [Removing pairs](data/quiet.csv) with non-idle,
+non-I/O-wait sibling ticks dropped 21 of 960 scored finalist pairs.
+The largest change to a final median was 0.0042 and no robust
+classification changed. [Eight of 36](data/rank.csv) within-block
+finalist comparisons changed order across placements, including A
+versus C in every compaction block. The following table gives the
+three verified nominations at 300 seconds in block order and then
+the medians across the three sessions. See [individual results](data/deliveries.csv)
+for the full ranges, worst class and first qualifying checkpoints.
+
+| Task | Workflow | Block 1 | Block 2 | Block 3 | Median verified | Median tested | Robust verified |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Compact | A individual | 0.811 | 0.808 | 0.802 | 0.808 | 0.808 | 3/3 |
+| Compact | B selective | 0.784 | 0.518 | 0.518 | 0.518 | 0.528 | 3/3 |
+| Compact | C family | 0.789 | 0.792 | 0.800 | 0.792 | 0.792 | 3/3 |
+| Compact | D hybrid | 0.524 | 0.782 | 0.549 | 0.549 | 0.549 | 3/3 |
+| FIFO | A individual | 0.732 | 0.897 | 0.752 | 0.752 | 0.752 | 3/3 |
+| FIFO | B selective | 0.776 | 0.771 | 0.749 | 0.771 | 0.766 | 3/3 |
+| FIFO | C family | 0.920 | 0.826 | 0.804 | 0.826 | 0.826 | 2/3 |
+| FIFO | D hybrid | 0.747 | 0.856 | 0.860 | 0.856 | 0.856 | 3/3 |
+
+The [separate pilot controls](data/known.csv) used the same inputs
+and paired references. The best library calibration point, verified
+gather-full, scored 0.875–0.914. The fastest generated FIFO pilot,
+tested flat-mod-reverse, scored 1.042–1.053. All verified finalists
+beat the respective pilot range. The best new designs were outside
+the evaluator grid. The initial anchors remain unchanged.
+
+![Median tested and verified quality and distinct verified workers](search.svg)
+
+### Compaction
+
+Every workflow reached robust improvement in all three sessions
+by 120 s, with median verified ratios from 0.790 to 0.798.
+Only 2D had done so by 60 s. Even its unchanged start reached
+numerical parity at 30 s (0.996), illustrating the limits of that
+criterion. A and C then plateaued. B and D each found the much
+faster combination of fresh push and in-place writing in two blocks.
+The four finalists using it ranged from 0.505 to 0.566 across all
+placements. The fastest choice in block 1 came from an outside
+D candidate. In block 2 it came from B. In block 3 both B and an
+extended D family found it. This is evidence for the transformation,
+with too few searches to favour B over D.
+
+On random half-retained inputs, the 2B finalist's [class ratios](data/ratios.csv)
+had medians of 0.283 unique and 0.418 with a snapshot, compared
+with 0.724 and 0.871 for 2C. The clustered pair was almost the same
+for both implementations (around 0.77 and 0.72). Sparse inputs
+showed little advantage. The worst individual class at one placement
+of the 3B finalist was 1.170. Prefix sampling and threshold tests
+were performance heuristics. The proofs still cover arbitrary data
+and fallback paths.
+
+At 180 s B had a median tested score of 0.582 against 0.784 verified.
+In block 3 the speculative adaptive worker had not yet qualified.
+Repeating proofs and timings within budget closed much of the gap.
+A tested choice may be slower on reserve than a verified one, since
+they are nominated by separate minima on training data.
+
+### FIFO
+
+At 30 s the proven list starter was roughly 4.2 times the specialised
+reference time. B already had a median tested ratio of 1.12 but
+no verified delivery. At 120 s A and B each had three robust
+improvements, C had two and D had none. D reached two by 180 s,
+then all three. The 2D timeout retained a worker completed at 203 s.
+C's remaining miss, 1C, reached parity at 180 s but its worst
+aggregate remained 0.954. The other 23 final verified deliveries
+across tasks all met the robust target.
+
+Individual and selective medians differed by less than the 5% margin.
+Neither won consistently. For example, 1D's batch shortcut gave
+0.485 on the alternating class but 0.933 at high occupancy. D's
+final queue choice came from a family in block 1 and outside it
+in blocks 2 and 3. On compaction this split was reversed. Across
+both tasks, D spent 128 summed submission seconds on family entries
+and 107 on outside entries, excluding intervening authoring time.
+One final tested worker, 1B FIFO's opaqueOp, never received an
+identical verified fingerprint. Its ratio of 0.771 and the selected
+proof's 0.776 are indistinguishable at this resolution.
+
+![Verified histories by block and matched proof costs](individual.svg)
