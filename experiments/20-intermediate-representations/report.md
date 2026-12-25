@@ -61,3 +61,18 @@ explicit cursors cost more than fresh filtering on this workload.
 The other two candidates show useful savings. These short checks
 establish context for proof tasks, with no allocation guarantee or
 claim about other workloads. Each condition gets the identical target.
+
+## 20.2 — Observe the independent sessions
+
+**Aim.** Compare a common target (A), intermediate code (B), code and
+plain-text claims (C) and those materials plus importable proofs (D).
+See the [frozen rules](protocol.md) and [assignment](data/freeze.json).
+Each block contributes one observation per cell.
+
+**Block 1.** All twelve reached a checked proof. The first passing
+ring proofs took 37.9, 37.3, 38.7 and 24.9 s in A–D order. The first
+three connected array slots directly to the list. D proved a memory
+correspondence and used model_spec. D also used copy_spec on
+compaction, while the packed query session went directly to
+Nat.testBit without inspecting the extra material. Continue unchanged
+to test whether these choices recur.

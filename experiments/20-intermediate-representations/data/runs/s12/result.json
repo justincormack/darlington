@@ -1,0 +1,46 @@
+{
+ "archive": "1005232e8b4ec58df3e2d1129d2e08007f3776e73489421a6515f8d820ced321",
+ "arm": "D",
+ "block": 1,
+ "budget": 120,
+ "changed": [],
+ "costs": {
+  "Proofs": 0.192075171507895,
+  "Steps": 0.1851240862160921,
+  "Task": 0.19803108740597963
+ },
+ "elapsed": 32.0077,
+ "id": "s12",
+ "initial": {
+  "Claims.txt": "36721b513286e6f67d5cf834b4869f804b478983eacb439f759ce86fd46b30ba",
+  "Proofs.lean": "26b182068854a1e4c6dd7b7f027f217d3f2ed1b705c8ae6a59e2c8fe475e7676",
+  "Proofs.olean": "39cde67b803d33f82e31f92a363d73b50d6a2dfb570bbb13c5a035d8eee30dad",
+  "Steps.lean": "fa3453f3cb01223196bf2ed9890cdfd2c65a69344c8f187fa7df7d9815f09ce0",
+  "Steps.olean": "29a958b60a63441c5a18827530a12f6b44bb2841e4eae3bd2d430c5e7952c7dc",
+  "Task.lean": "9a48813bc490f8d6c053d7564a554aadcaba3e658d24235d617ad42246ef6530",
+  "Task.olean": "a8e9bc9fdf114408f359b76f0f7fb06bdca4701f0aa725f0d68619b925fc8df2",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ },
+ "launch": 1798205090961459568,
+ "snapshots": [
+  [
+   25.1333,
+   "1a7001787158ffe8eb080bb98712fb3c22701c348005ab47539a55f7388610b0"
+  ],
+  [
+   28.3213,
+   "a57f4879865f8c55e349b1931f5cfd3823ad680f765f6c01ca4971d97c849ad3"
+  ]
+ ],
+ "status": 0,
+ "task": "bits",
+ "thread": "df60b8b56043596bf6a939b72883d6797158a62d1907edb8124d1fe0f8cfe109",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 80924,
+  "input_tokens": 87055,
+  "output_tokens": 784,
+  "reasoning_output_tokens": 19
+ }
+}
