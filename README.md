@@ -25,6 +25,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 20](experiments/20-intermediate-representations/report.md) required mechanically checked Lean proofs. All 48 sessions succeeded. For the ring queue, supplying checked intermediate proofs alongside their statements cut mean time to first success from 36.2 to 23.1 seconds. Agents reused the queue invariant proof in every such session. Compaction showed smaller gains and packed queries showed none. The study measured reuse of existing material and left its lifetime cost open.
 
+[Experiment 21](experiments/21-verified-development/report.md) charged initial proof construction across 16 queue histories. When both verified branches existed, integrating them took 34.9 seconds on average against 73.1 seconds for a combined change from the baseline. Building both branches solely for the endpoint cost more. Over six deliveries, verified derivation took longer than direct verification in all four blocks despite extensive proof reuse.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -235,11 +237,11 @@ The programme is not tied to one implementation language. The critical question 
 ### Verification and representation experiments
 
 1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md) is [complete](experiments/20-intermediate-representations/report.md). It varied access to programs, property statements and checked proofs for three fixed Lean implementations.
-2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md): compare complete development workflows and subsequent specification changes.
+2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md) is [complete](experiments/21-verified-development/report.md). It measured proof construction, reuse, integration and cumulative costs across a family of verified queues.
 3. [22 — Dense, verified optimisation search](experiment-22-verified-optimisation-search.md): measure reusable transformations, bounded exploration and the value of a richer performance landscape.
 4. [23 — Typed machine-oriented representations](experiment-23-typed-low-level.md): investigate low-level control, independently enforced properties and agent development across representations.
 
-Experiments 21–23 remain proposals. Review the results of Experiment 20 before revising them.
+Experiments 22 and 23 remain proposals pending review of the verification studies.
 
 ## Experimental record
 
@@ -267,6 +269,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [18](experiments/18-retained-evidence/report.md) | Value and costs of retained evidence for agents |
 | [19](experiments/19-silent-preconditions/report.md) | Agent maintenance under silent changes to guarantees |
 | [20](experiments/20-intermediate-representations/report.md) | Intermediate programs, theorem statements and checked proof reuse in Lean |
+| [21](experiments/21-verified-development/report.md) | Cumulative verification effort across queue representations and operation changes |
 
 ## What we are not assuming
 

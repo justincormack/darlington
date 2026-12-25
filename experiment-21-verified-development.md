@@ -1,5 +1,7 @@
 # Experiment 21 — Direct verification versus verified derivation
 
+[Completed report](experiments/21-verified-development/report.md) · [Reproduction and evidence](experiments/21-verified-development/reproduce.md)
+
 ## Question
 
 Does investing in a verified intermediate abstraction reduce the cumulative cost of developing and maintaining a family of efficient queue implementations?
