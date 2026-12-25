@@ -57,3 +57,31 @@ A fresh [matched four-word comparison](data/validation.json.gz) found 40,962 dir
 **Validation.** All 77 unseen workers and three comparators passed the oracle. The [class table](data/validation.csv) counts repeated observations of the same workers across classes. Of 616 long worker/class pairs, 58 were slow against plain filter and fold. Neither excessive copy volume nor frequent constructor calls occurred. Both missed all 58 slowdowns. The mechanism results do not establish predictive coverage. Six of 154 sparse observations triggered the write rule. All six were slow, but it missed 42 others. Four of 154 dense observations triggered the growth rule. None lost to the ordinary reference and all four lost to the fused control. Advice to reserve a full output unconditionally risks over-retention.
 
 **Transfer decision.** Freeze [two sampled limits](rules.py) before adapting the tasks. In each diagnostic invocation allow one input length of non-exclusive indexed write copy volume and at most eight direct constructor calls beyond the number of pair-valued output elements. Test the cost of preventing rare severe failures and intermediate allocations. The sparse rule applied in few designs and depends on output semantics. The growth rule reversed with the comparator. Leave both out, along with unisolated index and branch hypotheses. Neither selected rule guarantees speed. The checker observes only direct indexed updates and constructor calls in generated Solution C. Counts omit other modules, boxes, calls through different primitives and native transformations. An observed violation is a failure of this sampled policy only.
+
+## 23.3 — Calibrate and freeze transfer
+
+**Aim.** Check that all three workloads permit multiple proof attempts
+and that checker failures can be distinguished from wrong programs.
+
+**Results.** The [baselines](data/pilot.json) passed external proof
+and independent oracle checks. The [negative controls](data/controls.json.gz)
+rejected a proof gap, a weak theorem and an incorrect result. The
+sampled checker detected both the eager copy and the pair-building
+loop and admitted the delayed update. The run-length reference makes
+calls into Spec. Its zero direct constructor count is a concrete blind
+spot. Keep the check scoped to generated Solution calls.
+
+Three [unscored 90 s sessions](data/calibration/) reached their first
+eligible proof in 13 s for compaction with the old winner, 12 s for
+partition with feedback and 35 s for run encoding with no evidence.
+Each delivered at least five eligible verified submissions but all
+three exhausted the deadline, so their final token totals are missing.
+
+**Decision.** Use a 135 s hard budget and suggest finishing by 118 s.
+Retain a proved starter in all arms. Use a common sparse storage
+objective and the two frozen sampled limits. The first training
+and reserve seeds are multiples of eight, making the first five
+invocations the sparse or long-run batch. The [protocol](protocol.md)
+and [manifest](data/plan.json) fix the conditions before dispatch.
+Omit the optional combined arm. Use six extra independent sessions
+for wording on partition.

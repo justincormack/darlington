@@ -1,0 +1,150 @@
+import Std
+
+abbrev Words := Array UInt32
+abbrev Result := Words × UInt32
+abbrev Kernel := UInt32 → Words → Result
+
+-- Both outputs are observable. Input ownership does not change this contract.
+def Goal (f : Kernel) : Prop := ∀ t xs,
+  let kept := xs.toList.filter (fun x => decide (x < t))
+  (f t xs).1.toList = kept ∧ (f t xs).2 = kept.foldl (· + ·) 0
+
+import Spec
+
+theorem inc {i n : USize} (h : i < n) : (i+1).toNat = i.toNat + 1 := by
+  rw [USize.toNat_add, USize.toNat_one, Nat.mod_eq_of_lt]
+  exact Nat.lt_of_le_of_lt (USize.lt_iff_toNat_lt.mp h) n.toNat_lt_size
+
+def trim (xs : Words) (n j : USize) : Words :=
+  if h : j < n then trim xs.pop (n-1) j else xs
+termination_by n.toNat
+decreasing_by
+  have := USize.lt_iff_toNat_lt.mp h
+  rw [USize.toNat_sub_of_le _ _ (by rw [USize.le_iff_toNat_le,USize.toNat_one]; omega), USize.toNat_one]
+  omega
+
+def go (t : UInt32) (xs : Words) (n : USize) (hn : n.toNat = xs.size) (i : USize) (ys : Words) (s : UInt32) : Result :=
+  if h : i < n then
+    let x := xs.uget i (hn ▸ USize.lt_iff_toNat_lt.mp h)
+    if x < t then go t xs n hn (i+1) (ys.push x) (s+x)
+    else go t xs n hn (i+1) ys s
+  else (ys,s)
+termination_by n.toNat - i.toNat
+decreasing_by all_goals rw [inc h]; have := USize.lt_iff_toNat_lt.mp h; omega
+
+def compact (t : UInt32) (xs : Words) (n : USize) (hn : n.toNat = xs.size) (i j : USize) (hj : j ≤ i) (s : UInt32) : Result :=
+  if h : i < n then
+    let x := xs.uget i (hn ▸ USize.lt_iff_toNat_lt.mp h)
+    let b := decide (x < t)
+    let total := s + b.toUInt32*x
+    let ys := xs.uset j x (hn ▸ USize.lt_iff_toNat_lt.mp (USize.lt_iff_toNat_lt.mpr (Nat.lt_of_le_of_lt (USize.le_iff_toNat_le.mp hj) (USize.lt_iff_toNat_lt.mp h))))
+    compact t ys n (by simpa [ys] using hn) (i+1) (j+b.toUSize) (by
+      rw [USize.le_iff_toNat_le, inc h]
+      have hji := USize.le_iff_toNat_le.mp hj
+      have hjn := USize.lt_iff_toNat_lt.mpr (Nat.lt_of_le_of_lt (USize.le_iff_toNat_le.mp hj) (USize.lt_iff_toNat_lt.mp h))
+      cases b
+      · change (j+0).toNat ≤ _; rw [USize.add_zero]; omega
+      · change (j+1).toNat ≤ _; rw [inc hjn]; omega) total
+  else (trim xs n j,s)
+termination_by n.toNat - i.toNat
+decreasing_by rw [inc h]; have := USize.lt_iff_toNat_lt.mp h; omega
+
+def preferPush (t : UInt32) (xs : Words) : Bool :=
+  if t < 0x30000000 then true
+  else if t > 0xd0000000 then false
+  else if h : 7 < xs.size then
+    let b := decide (xs[0] < t)
+    (decide (xs[1] < t) == b) && (decide (xs[2] < t) == b) && (decide (xs[3] < t) == b) && (decide (xs[4] < t) == b) && (decide (xs[5] < t) == b) && (decide (xs[6] < t) == b) && (decide (xs[7] < t) == b)
+  else false
+
+def target : Kernel := fun t xs =>
+  let n := xs.size.toUSize
+  if h : n.toNat = xs.size then
+    if preferPush t xs then go t xs n h 0 (Array.emptyWithCapacity xs.size) 0
+    else compact t xs n h 0 0 (by decide) 0
+  else
+    let ys := xs.filter fun x => decide (x < t)
+    (ys, ys.foldl (· + ·) 0)
+
+theorem trim_ok (xs : Words) (n j : USize) (hn : n.toNat = xs.size) :
+    (trim xs n j).toList = xs.toList.take j.toNat := by
+  induction xs, n using trim.induct (j := j)
+  case case1 xs n h ih =>
+    have hi := USize.lt_iff_toNat_lt.mp h
+    have hs : (n-1).toNat = xs.pop.size := by
+      rw [USize.toNat_sub_of_le _ _ (by rw [USize.le_iff_toNat_le,USize.toNat_one]; omega), USize.toNat_one]
+      simp [hn]
+    rw [trim, dite_eq_left h, ih hs, Array.toList_pop, List.dropLast_eq_take, List.take_take,
+      Nat.min_eq_left (by simp; omega)]
+  case case2 xs n h =>
+    rw [trim, dite_eq_right h, List.take_of_length_le]
+    simpa [USize.lt_iff_toNat_lt,hn] using h
+
+theorem cc (t : UInt32) (xs : Words) (n : USize) (hn : n.toNat = xs.size) (i j : USize) (hj : j ≤ i) (s : UInt32) :
+    let zs := (xs.toList.drop i.toNat).filter (fun x => decide (x < t))
+    (compact t xs n hn i j hj s).1.toList = xs.toList.take j.toNat ++ zs ∧
+    (compact t xs n hn i j hj s).2 = zs.foldl (· + ·) s := by
+  induction xs, hn, i, j, hj, s using compact.induct t (n := n)
+  case case1 xs hn i j hj s h x b total ys ih =>
+    have hi := USize.lt_iff_toNat_lt.mp h
+    have hji := USize.le_iff_toNat_le.mp hj
+    have hjn : j < n := USize.lt_iff_toNat_lt.mpr (by omega)
+    have hl : i.toNat < xs.toList.length := by simpa [hn] using hi
+    have hd : j.toNat < i.toNat + 1 := by omega
+    have ht : j.toNat < (xs.toList.set j.toNat x).length := by simp; omega
+    dsimp only
+    rw [compact, dite_eq_left h, List.drop_eq_getElem_cons hl, List.filter_cons]
+    dsimp only at ih
+    rw [inc h, show ys.toList = xs.toList.set j.toNat x by simp [ys], List.drop_set_of_lt hd] at ih
+    by_cases hx : x < t
+    · have hb : b = true := decide_eq_true hx
+      rw [show (j+b.toUSize).toNat = j.toNat+1 by rw [hb]; exact inc hjn,
+        List.take_succ_eq_append_getElem ht, List.getElem_set_self, List.take_set_of_le (Nat.le_refl _)] at ih
+      have he : xs[i.toNat]'(hn ▸ hi) < t := hx
+      simpa [total,ys,b,x,he,Bool.toUInt32,Bool.toUSize] using ih
+    · have hb : b = false := decide_eq_false hx
+      rw [show (j+b.toUSize).toNat = j.toNat by rw [hb]; exact congrArg USize.toNat (USize.add_zero j),
+        List.take_set_of_le (Nat.le_refl _)] at ih
+      have he : ¬ xs[i.toNat]'(hn ▸ hi) < t := hx
+      simpa [total,ys,b,x,he,Bool.toUInt32,Bool.toUSize] using ih
+  case case2 xs hn i j hj s h =>
+    have hl : xs.toList.length ≤ i.toNat := by simpa [USize.lt_iff_toNat_lt, hn] using h
+    rw [compact, dite_eq_right h]
+    simp [List.drop_eq_nil_of_le hl, trim_ok xs n j hn]
+
+theorem correct (t : UInt32) (xs : Words) (n : USize) (hn : n.toNat = xs.size) (i : USize) (ys : Words) (s : UInt32) :
+    let zs := (xs.toList.drop i.toNat).filter (fun x => decide (x < t))
+    (go t xs n hn i ys s).1.toList = ys.toList ++ zs ∧
+    (go t xs n hn i ys s).2 = zs.foldl (· + ·) s := by
+  dsimp only
+  rw [go]
+  split
+  next h =>
+    have hi := USize.lt_iff_toNat_lt.mp h
+    have hl : i.toNat < xs.toList.length := by simpa [hn] using hi
+    rw [List.drop_eq_getElem_cons hl, List.filter_cons]
+    let x := xs.uget i (hn ▸ hi)
+    by_cases hx : x < t
+    · have he : xs[i.toNat]'(hn ▸ hi) < t := hx
+      simpa [hx, he, x, inc h] using correct t xs n hn (i+1) (ys.push x) (s+x)
+    · have he : ¬ xs[i.toNat]'(hn ▸ hi) < t := hx
+      simpa [hx, he, x, inc h] using correct t xs n hn (i+1) ys s
+  next h =>
+    have hl : xs.toList.length ≤ i.toNat := by simpa [USize.lt_iff_toNat_lt, hn] using h
+    simp [List.drop_eq_nil_of_le hl]
+termination_by n.toNat - i.toNat
+decreasing_by
+  all_goals
+    have h : i < n := by assumption
+    rw [inc h]
+    omega
+
+theorem answer : Goal target := by
+  intro t xs
+  simp only [target]
+  split
+  next h =>
+    split
+    · simpa using correct t xs _ h 0 (Array.emptyWithCapacity xs.size) 0
+    · simpa using cc t xs _ h 0 0 (by decide) 0
+  next => simp; rw [← Array.foldl_toList]; simp
