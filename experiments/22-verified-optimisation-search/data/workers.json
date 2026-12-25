@@ -1,0 +1,1508 @@
+{
+ "compact/baseline": {
+  "bytes": 731,
+  "symbols": {
+   "l___private_Init_Data_Array_Basic_0__Array_foldlMUnsafe_fold___at___00target_spec__1": {
+    "hash": "6041331463cee1d7cb63c910877dc6b77c29095b721f609014333143f336213f",
+    "instructions": 82,
+    "size": 288,
+    "start": 1219296
+   },
+   "l_target": {
+    "hash": "efb29216646b7cd17c08b307d7374dc6f6ed6af463adbf23862087eb822bea78",
+    "instructions": 108,
+    "size": 443,
+    "start": 1219584
+   }
+  },
+  "worker": "27de16f841d8e9b875371ed37526d4a3e80795cdfe8098a87de172953e8e2bbb"
+ },
+ "compact/fresh-1-one": {
+  "bytes": 6622,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "4ed18115adc1f777a2adcf5929e57a51bae3b049bed88a35d1cbbb78be0ff7c7",
+    "instructions": 916,
+    "size": 4242,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "4a1be0325f7a109cbcd90025638a815d38f33acdcc212370ee307518534ce3f4",
+    "instructions": 505,
+    "size": 2380,
+    "start": 1223616
+   }
+  },
+  "worker": "ca88dc8298d87ca6b69c2ce6fd8071567af2cc891b73a6d0e5d936b28fc22cce"
+ },
+ "compact/fresh-1-post": {
+  "bytes": 5322,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "9be11bac026b7e5b52b33461a63dc6b436cb1c26ab51eb9ecc45bf4e8f8920cd",
+    "instructions": 657,
+    "size": 2843,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "51894b6960fc3ec074a2ffaa6b8eec6a8ff996be20ba8bd2f0a70aa77f151a11",
+    "instructions": 514,
+    "size": 2479,
+    "start": 1222208
+   }
+  },
+  "worker": "14b4662a315cffe8466e33089e59cda8ff8acae5d03a412359ca63cf062b4a4a"
+ },
+ "compact/fresh-2-one": {
+  "bytes": 7438,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "ec3a6ca59c70909e5b91cd67f21c7265a0f3b5dc74b586550f343c8bda18d4cc",
+    "instructions": 1120,
+    "size": 5055,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "94b8dcfa16ae048d1ba287c46a065d60ca164567a63457839c233648fd9f0893",
+    "instructions": 506,
+    "size": 2383,
+    "start": 1224864
+   }
+  },
+  "worker": "5a2074e4b71abf016b14dfc84599132eee352d327fad5164ee15851c1ef2135a"
+ },
+ "compact/fresh-2-post": {
+  "bytes": 5824,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "b749c099af5e47d8e843d486835a3e1476f0be43d6ba536295242674ab70e33e",
+    "instructions": 773,
+    "size": 3345,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "e522d6965bfba8506453f32cd91464d50591dd50c173f26ce8a265eba76b8483",
+    "instructions": 515,
+    "size": 2479,
+    "start": 1223104
+   }
+  },
+  "worker": "6a1b74bd29da254e91e58784aaf53b82a2010f424430b12a46af526906fb25b9"
+ },
+ "compact/fresh-2-two": {
+  "bytes": 9099,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "fdafe553a1a59518ecfb9e7793e69d5037f5cc41ccbc038073678957e39a4bc2",
+    "instructions": 1311,
+    "size": 5898,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "06338dfece033a09d6f8d726d7c22633b9c2db11ee7c90d434dd139650b91441",
+    "instructions": 676,
+    "size": 3201,
+    "start": 1225712
+   }
+  },
+  "worker": "ce6da4f89b5bdbb2eea512fc3a477f74fd75617d52dfa74874f743b07f84f68a"
+ },
+ "compact/fresh-4-one": {
+  "bytes": 8497,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "2b466f9290f63861c8e003bbdd918c56876baee6ff39707a232ac7c0a66a14b9",
+    "instructions": 1399,
+    "size": 6114,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "2d3cb7155bb66e3af077422bebce814e5d09a71bd2a7aac7ca6c5584dee8fafc",
+    "instructions": 506,
+    "size": 2383,
+    "start": 1225936
+   }
+  },
+  "worker": "a6ccee864445adee1a6ea29f18c5e37f9dafe29b7f5ce34e927e7ad5915e918b"
+ },
+ "compact/fresh-4-post": {
+  "bytes": 6946,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "4e63e4c631245d5f39a4e13083a377b71736daed55daf9f29f4ce998d826b41b",
+    "instructions": 1030,
+    "size": 4467,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "7f163f4ad2a51912538a9e2970b617ec331316bac248b1e78ffd5c15e2e18ff1",
+    "instructions": 515,
+    "size": 2479,
+    "start": 1224224
+   }
+  },
+  "worker": "7653362bdd166ddd4d54aaeae687fdd3c5c995a0bb4f1e5ea4af833742c5009d"
+ },
+ "compact/fresh-4-two": {
+  "bytes": 11946,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "f89aefe78a644c34d1cd97850b7076b4195ddd6db43da9320d32899889746613",
+    "instructions": 2003,
+    "size": 8745,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "e67fd88d3120ea654609caae7707be4171c7ea94e4207e8f2764cb5a2d130ece",
+    "instructions": 676,
+    "size": 3201,
+    "start": 1228560
+   }
+  },
+  "worker": "134087956b1b121b83a2046afc7f443f7b65216824130610757c1c10f6cb64a9"
+ },
+ "compact/fresh_all-1-one": {
+  "bytes": 6961,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "d20ba2e5bba58d39900e35d5331a56f86e5f6921d47994ce48c186990d8eacfd",
+    "instructions": 1022,
+    "size": 4581,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "4a1be0325f7a109cbcd90025638a815d38f33acdcc212370ee307518534ce3f4",
+    "instructions": 505,
+    "size": 2380,
+    "start": 1223952
+   }
+  },
+  "worker": "3af6a2ebf13425a048e2d2b63e32b7ec2ad05cc2831ce01e483053c9cc1fdc3a"
+ },
+ "compact/fresh_all-1-post": {
+  "bytes": 5162,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "adc2e0ebc27e185bc48bdf4b57fab799867b6d181404237804ef8e6869a43f66",
+    "instructions": 609,
+    "size": 2683,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "51894b6960fc3ec074a2ffaa6b8eec6a8ff996be20ba8bd2f0a70aa77f151a11",
+    "instructions": 514,
+    "size": 2479,
+    "start": 1222048
+   }
+  },
+  "worker": "8e0ee4a6347c31f98e681eef4ed8a8a217e8c50d9f646fd4aa01871f70cc7fce"
+ },
+ "compact/fresh_all-2-one": {
+  "bytes": 6894,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "ff8eb819e002d1d1b3222a1bd2323f7516b629afdf97ebbbf678bef25eba9386",
+    "instructions": 1015,
+    "size": 4511,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "76cdc654746f3c46e877f882eeea2bf81c7d4935ec095ce29e1c15994ab9ecf8",
+    "instructions": 506,
+    "size": 2383,
+    "start": 1224320
+   }
+  },
+  "worker": "9d9da444bb3b28c0efd93c2dcb46754108b62479a0d168bd6a2c8f630b654f01"
+ },
+ "compact/fresh_all-2-post": {
+  "bytes": 5425,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "ee339b89f5ff4b6aba5b10591c0ab2aba172110aa70b494f770136e5ace9738c",
+    "instructions": 687,
+    "size": 2946,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "ea023d7c31323242cd8a88d5d6eceaa8cdf6f9ea40288da23885de17f083ae81",
+    "instructions": 515,
+    "size": 2479,
+    "start": 1222704
+   }
+  },
+  "worker": "7763a643df3df5279abeef888344b3a24719dff4006e9e796f6032b482789b0f"
+ },
+ "compact/fresh_all-2-two": {
+  "bytes": 9922,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "729e1162346a16ce45124ffc8ebc4a335591b4d9b453477233e7312c2f0e7c08",
+    "instructions": 1439,
+    "size": 6721,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "be490e10859f1561b50bf7272a7d2321e30126c398b84e4660df7755b0b8193e",
+    "instructions": 676,
+    "size": 3201,
+    "start": 1226544
+   }
+  },
+  "worker": "e9439ca337a45009f8c5241d1c4d362acbc43108b98ead3417b744ffedb15a02"
+ },
+ "compact/fresh_all-4-one": {
+  "bytes": 7867,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "d67f41d5bc1ebff9ea613dbbdbaa8ad36b32d78e791172dd668b3c2fd569989f",
+    "instructions": 1266,
+    "size": 5484,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "2d3cb7155bb66e3af077422bebce814e5d09a71bd2a7aac7ca6c5584dee8fafc",
+    "instructions": 506,
+    "size": 2383,
+    "start": 1225296
+   }
+  },
+  "worker": "75a85cb284d6911f11d4ac12011647701d371b8da1a43313bbfe3d321cfa9c72"
+ },
+ "compact/fresh_all-4-post": {
+  "bytes": 6587,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "99c393d90afd327b764ed4095806b0a5023c3c8df1b7792fa05b63b117d7cab6",
+    "instructions": 957,
+    "size": 4108,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "7f163f4ad2a51912538a9e2970b617ec331316bac248b1e78ffd5c15e2e18ff1",
+    "instructions": 515,
+    "size": 2479,
+    "start": 1223856
+   }
+  },
+  "worker": "adcf32934e6f79f97cb0028027484076016255a58e723005a95cdd2d11f2d1b0"
+ },
+ "compact/fresh_all-4-two": {
+  "bytes": 11166,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "c8c7a18b907fc3e483b5f9041f10f4000120b55865d54c8f83090626bbc1a5df",
+    "instructions": 1837,
+    "size": 7965,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "c3360eada728857d2fc429466aaf56f84af5d2a0fca8454ace8135bbd102a013",
+    "instructions": 676,
+    "size": 3201,
+    "start": 1227776
+   }
+  },
+  "worker": "799875fad26d8131d6b62c4b01037f0922a70cb7b7ef02906c03d1a393318e1d"
+ },
+ "compact/push-1-one": {
+  "bytes": 4082,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "8c305d0c57d7f6b95553a6f3131c77aadd1195995052f6400de3e68f47216ac5",
+    "instructions": 543,
+    "size": 2388,
+    "start": 1219232
+   },
+   "l_target": {
+    "hash": "9167f996bf1b955ad9d1d6855613a88e808380ad89d48754c6e5f6778dff2e57",
+    "instructions": 365,
+    "size": 1694,
+    "start": 1221632
+   }
+  },
+  "worker": "3e9ce931cf801e806f8a2c0de682263608ac7700762534ebc1d9a0a90480a9aa"
+ },
+ "compact/push-1-post": {
+  "bytes": 2379,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "744240f6b944d1c515354fe5bedcddc05f5869ef957994590e0a373ffb96221f",
+    "instructions": 247,
+    "size": 1103,
+    "start": 1219232
+   },
+   "l_target": {
+    "hash": "356996d665a8e5c6e42b57a8d8a5672448944f76df278d0d2f0d84462d6bef4e",
+    "instructions": 275,
+    "size": 1276,
+    "start": 1220336
+   }
+  },
+  "worker": "e86e26ee0e1da382fd9578d3d25793581969b93b2341d23688cd22252f503f8b"
+ },
+ "compact/push-2-one": {
+  "bytes": 4762,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "2be32cc85ef20cc4dedf0fd13b227c3cea48325fe4973c7f0aabbc4d17390827",
+    "instructions": 714,
+    "size": 3056,
+    "start": 1219616
+   },
+   "l_target": {
+    "hash": "5472dde006d16c3786e81e35c20685f2acc3755142ba0d376f53b9177117399a",
+    "instructions": 370,
+    "size": 1706,
+    "start": 1222672
+   }
+  },
+  "worker": "101bcb013bd06b3ac1cbc17d014e6e3d4d53c90758221a0a6275afbb40e0d25a"
+ },
+ "compact/push-2-post": {
+  "bytes": 2418,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "13625002220f9bf34d404b41bc2730e429657ab5de5382437aab46a2ec5f576e",
+    "instructions": 270,
+    "size": 1140,
+    "start": 1219616
+   },
+   "l_target": {
+    "hash": "4f0806a65e6bcea48d54d7b4cdc828364358c309da188a04b617d33ba3542d0c",
+    "instructions": 276,
+    "size": 1278,
+    "start": 1220768
+   }
+  },
+  "worker": "1b4d78db217cc0205d7ed35ca024e2a4cf1edb9e2bd294cd8d1dc565de97811b"
+ },
+ "compact/push-2-two": {
+  "bytes": 7044,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "db5b8d515fcfb05f198b30c854e1e8709afc3d95648127150fa20d964b1744cf",
+    "instructions": 945,
+    "size": 4266,
+    "start": 1219680
+   },
+   "l_target": {
+    "hash": "4405e482da49317cf02eab23dbb8f1ed2896fe688f5dd9886c0264c04551a005",
+    "instructions": 588,
+    "size": 2778,
+    "start": 1223952
+   }
+  },
+  "worker": "edaae2aecdfbe9d29f5ce7e707a5b6838486af6b32042bf9d990ce81528bcc55"
+ },
+ "compact/push-4-one": {
+  "bytes": 5028,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "c26f729987b44ee4ab51c4f3b66314f01b756a519d24ef2f612170cebb74b5eb",
+    "instructions": 762,
+    "size": 3322,
+    "start": 1219616
+   },
+   "l_target": {
+    "hash": "46809d471c74ceecbe59bc69e19551d68437792f28a7da2e48c00af9ce87b3c2",
+    "instructions": 370,
+    "size": 1706,
+    "start": 1222944
+   }
+  },
+  "worker": "c710f31cabd6ddf454917f0d90cfabf0646f02570e1f65b3ecc965e57f2e9f88"
+ },
+ "compact/push-4-post": {
+  "bytes": 2986,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "1402c41e6431acca0e15a4a5f3e25254da64bb65a5d438caff71a44c5c6994f1",
+    "instructions": 421,
+    "size": 1708,
+    "start": 1219616
+   },
+   "l_target": {
+    "hash": "ff1554d70fa5249c9f3dbfef72a934dc871e954c4269c79fda51bdb24ffce52d",
+    "instructions": 276,
+    "size": 1278,
+    "start": 1221328
+   }
+  },
+  "worker": "7a75aed333b7b5e417ea5e50c5650eafd9b93596375428ba217493d80cdc396a"
+ },
+ "compact/push-4-two": {
+  "bytes": 7470,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "8ca30e69953382a4e3d0af5efdb205fdbb056f25578d02ccab8d421c874f8673",
+    "instructions": 1048,
+    "size": 4692,
+    "start": 1219680
+   },
+   "l_target": {
+    "hash": "eee30eabe260f9b922b416c9a53f3701c1983d30b6b9120aaae7666e84a33f4b",
+    "instructions": 588,
+    "size": 2778,
+    "start": 1224384
+   }
+  },
+  "worker": "117cda5a9a9b2e55452dbf4c11786f8204f8e2997bf103892f90837c7120e075"
+ },
+ "compact/reuse-1-one": {
+  "bytes": 6698,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "b795a58da7fd97c05d8910401755c33f786914c9d9c508978bf5cc6d2b43e153",
+    "instructions": 998,
+    "size": 4340,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "be94de6ea86495c69a618c03a7285a1a1358742cc844fe7714cf254e428432f3",
+    "instructions": 500,
+    "size": 2358,
+    "start": 1223712
+   }
+  },
+  "worker": "a2aabfc9ea1d92d9d450caccf0c80daad064d2e45a75003eacb1536847d1d472"
+ },
+ "compact/reuse-1-post": {
+  "bytes": 5146,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "c4f77b4af8a3d14667f360540ac8c7b2c8f41ce95b47a3fcac20a59a4f2e2818",
+    "instructions": 602,
+    "size": 2683,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "726ee180e568d18b85c6a021290b190a32ae9448707cd4d8ab683b119abeb959",
+    "instructions": 509,
+    "size": 2463,
+    "start": 1222048
+   }
+  },
+  "worker": "d30852bfd86667af8fdab53050ff36d31bf1b6b7a52a235d1572589cfae5a44a"
+ },
+ "compact/reuse-2-one": {
+  "bytes": 7963,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "d226fe93a809756d5f7173ebafa9e401f47812fb478fe18830b3b0a11cf5e41e",
+    "instructions": 1252,
+    "size": 5601,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "22214b62546f25aada3341de4f74c19f4d80776ab4301395e9bf76777b732ef3",
+    "instructions": 501,
+    "size": 2362,
+    "start": 1225424
+   }
+  },
+  "worker": "fd721f7cfef426bfd74c1a4223b6c25d345b0596f986ec3640dca4b9b3880a8c"
+ },
+ "compact/reuse-2-post": {
+  "bytes": 5464,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "b2f2fe442c5a312746b8bd0485b6b2c0d4d839458ead757fbec67692cfc7de94",
+    "instructions": 675,
+    "size": 3001,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "3f2923db50bffc0a2b7a62dd1c9066e9bdc1165ce503f90040ef1828dad28621",
+    "instructions": 510,
+    "size": 2463,
+    "start": 1222752
+   }
+  },
+  "worker": "848806646c9c6b8e956e14967a6f98c35d773d766cc40effa9604aae347062f4"
+ },
+ "compact/reuse-2-two": {
+  "bytes": 9821,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "676eed3453ce46db65aeaa5de3ca23d2f517a37750c85edb8d0a3c53900c463e",
+    "instructions": 1508,
+    "size": 6641,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "cc0da4c98dfcd3b4df1a6af35c8c6df900ac9e8943c1dbe7e6ca6bf40dddd4fa",
+    "instructions": 671,
+    "size": 3180,
+    "start": 1226464
+   }
+  },
+  "worker": "d7c809af64c59a2f0d961b72f61dd2213abb27113f26e1fdce212d24e6937234"
+ },
+ "compact/reuse-4-one": {
+  "bytes": 8424,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "206b7b126b83dfd473d70afa9b045a43d70ce947c2d60ee9022543fa82d7529f",
+    "instructions": 1354,
+    "size": 6062,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "21519b23997d2d202a0545e6360b0b9ca8971e0bab17cfd03a1cb21d8b3633b1",
+    "instructions": 501,
+    "size": 2362,
+    "start": 1225872
+   }
+  },
+  "worker": "6e179392a1f13cbb8834e7c0a1bf21becdeb9a7b06911a45497673c449a929ef"
+ },
+ "compact/reuse-4-post": {
+  "bytes": 7048,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "9311b09a67ebbd23918b3d6a7e41ede8c1bc98f4154dcc6460fb4ddd66bce9dc",
+    "instructions": 1071,
+    "size": 4585,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "c820e83182ee0cb86fc40d7a02c315ee3b07ad86f1f79eb0225b00cb9d1a0e03",
+    "instructions": 510,
+    "size": 2463,
+    "start": 1224336
+   }
+  },
+  "worker": "1337d3cee5ee5db68e2adde31100d04990a18266291ed24dc0c235ef8333591a"
+ },
+ "compact/reuse-4-two": {
+  "bytes": 12088,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "d60c299aceb76d2717b65c1e2dd60846e61ad534c2faeb974b43567f9a54fbd9",
+    "instructions": 2045,
+    "size": 8908,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "73dc38ec9de662bfbaed270776ecb2f2a5cf31eef501f51848779130aaa889db",
+    "instructions": 671,
+    "size": 3180,
+    "start": 1228720
+   }
+  },
+  "worker": "3fb1fc365f9158850b194656afef0084b981ee67193f84ea80b191ab59d78512"
+ },
+ "compact/reuse_all-1-one": {
+  "bytes": 6586,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "3f76408d454bab273cba29f52d18af8befe30433648f1b0212cfdcee90505b95",
+    "instructions": 952,
+    "size": 4228,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "be94de6ea86495c69a618c03a7285a1a1358742cc844fe7714cf254e428432f3",
+    "instructions": 500,
+    "size": 2358,
+    "start": 1223600
+   }
+  },
+  "worker": "06bc3ae272b5e5ab187a2258d5fdd1a7d42e8acfd02c2a4c79a31e7881ecb5e1"
+ },
+ "compact/reuse_all-1-post": {
+  "bytes": 5276,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "cfefefd93ffeb6c8d8c357883157843dbfcb0b28925611510dd70a2a48291ebf",
+    "instructions": 636,
+    "size": 2813,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "726ee180e568d18b85c6a021290b190a32ae9448707cd4d8ab683b119abeb959",
+    "instructions": 509,
+    "size": 2463,
+    "start": 1222176
+   }
+  },
+  "worker": "3ed261c269f7bedbd6e964ab517c5068d238aac9073544fbe7f1f35aa1d75e29"
+ },
+ "compact/reuse_all-2-one": {
+  "bytes": 7380,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "e3be229e15ee9b8fdc754bc48ae003c8a484d9d0ee5600d0d17cf66e217e47b0",
+    "instructions": 1138,
+    "size": 5018,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "22214b62546f25aada3341de4f74c19f4d80776ab4301395e9bf76777b732ef3",
+    "instructions": 501,
+    "size": 2362,
+    "start": 1224384
+   }
+  },
+  "worker": "396b3b4f55f07a0331d5d6089c381ea375c976dbd3bd931a74e1d58e4bf05079"
+ },
+ "compact/reuse_all-2-post": {
+  "bytes": 6160,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "83699fcf73271e0e7d6acf06785cae7f324fbb8d080e4aaf482ebed0ba0bf091",
+    "instructions": 859,
+    "size": 3697,
+    "start": 1219360
+   },
+   "l_target": {
+    "hash": "3f2923db50bffc0a2b7a62dd1c9066e9bdc1165ce503f90040ef1828dad28621",
+    "instructions": 510,
+    "size": 2463,
+    "start": 1223072
+   }
+  },
+  "worker": "b9f84702246980c905ea156d884cd80ebde3bf23b75d68037b242e871d2a74da"
+ },
+ "compact/reuse_all-2-two": {
+  "bytes": 10775,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "69b2f44098e2698f1427d1ae92c92fb212aebd98393b235944bc5dfbcd9c7004",
+    "instructions": 1747,
+    "size": 7595,
+    "start": 1219424
+   },
+   "l_target": {
+    "hash": "cc0da4c98dfcd3b4df1a6af35c8c6df900ac9e8943c1dbe7e6ca6bf40dddd4fa",
+    "instructions": 671,
+    "size": 3180,
+    "start": 1227024
+   }
+  },
+  "worker": "22f4d7daf214d9e18d993dcd6293f61ad9e63078804859d8786d35670f876904"
+ },
+ "compact/reuse_all-4-one": {
+  "bytes": 8549,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "3e4d3a0bdc312df12f5c3064401c5a91d887e8a547966687e41e27b856671962",
+    "instructions": 1442,
+    "size": 6187,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "21519b23997d2d202a0545e6360b0b9ca8971e0bab17cfd03a1cb21d8b3633b1",
+    "instructions": 501,
+    "size": 2362,
+    "start": 1226000
+   }
+  },
+  "worker": "eced02b95e7bfd0e79e5090b5b3d1d7882d5ce923cc8d8634d14fe582e658d45"
+ },
+ "compact/reuse_all-4-post": {
+  "bytes": 7522,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "01245074ccb3be3c60e951b16c551070892510018f67f1bf2e865ebf7053e8b8",
+    "instructions": 1177,
+    "size": 5059,
+    "start": 1219744
+   },
+   "l_target": {
+    "hash": "c820e83182ee0cb86fc40d7a02c315ee3b07ad86f1f79eb0225b00cb9d1a0e03",
+    "instructions": 510,
+    "size": 2463,
+    "start": 1224816
+   }
+  },
+  "worker": "83805137f4e80f73d01dfb090f869620242eeed7dfdc9a83287417afee3b9563"
+ },
+ "compact/reuse_all-4-two": {
+  "bytes": 11533,
+  "symbols": {
+   "l___private_Init_Data_Range_Basic_0__Std_Legacy_Range_forIn_x27_loop___at___00target_spec__0___redArg": {
+    "hash": "16a3f4a755632135677e84f12f7ececb3831ca2c67d2acb2a2ad7bd72c68fb5b",
+    "instructions": 1931,
+    "size": 8353,
+    "start": 1219808
+   },
+   "l_target": {
+    "hash": "73dc38ec9de662bfbaed270776ecb2f2a5cf31eef501f51848779130aaa889db",
+    "instructions": 671,
+    "size": 3180,
+    "start": 1228176
+   }
+  },
+  "worker": "389f60b764e04216f047b96799a96597ea97c9c2003cca649da997433651ff3f"
+ },
+ "fifo/baseline": {
+  "bytes": 7560,
+  "symbols": {
+   "l_List_mapTR_loop___at___00RingFIFO_contents_spec__0": {
+    "hash": "93005ff25fe08b02570c1bd5610e856f9937b704392e986de21b1679169c4528",
+    "instructions": 324,
+    "size": 1468,
+    "start": 1219872
+   },
+   "l_RingFIFO_process": {
+    "hash": "2cd39b194c32c2e76ed73c7094788e908a445f4f97f0afeacec208ac1fd2fcb1",
+    "instructions": 1257,
+    "size": 5717,
+    "start": 1221344
+   },
+   "l_RingFIFO_slot": {
+    "hash": "6703d1b74c0f4c52eed383cf57e0508d8dc6c5e5d5c99368d3092aa00bb89f47",
+    "instructions": 91,
+    "size": 245,
+    "start": 1219616
+   },
+   "l_target": {
+    "hash": "c30424ff04a90c86e8cc81cfa8ae026989ca0a5f593b528b914d24a4eddcc03f",
+    "instructions": 47,
+    "size": 130,
+    "start": 1227456
+   }
+  },
+  "worker": "9c66c65d7ca8b5fc89d1c56adeccb8f1f6ed1b951967640d6642c7ef4fa5189f"
+ },
+ "fifo/blocks-mask-array": {
+  "bytes": 11255,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "8fa54da28591271780abd33ba791df6d3f74d45c5a7138b436dd04b3eea6f142",
+    "instructions": 305,
+    "size": 1324,
+    "start": 1224880
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1219744
+   },
+   "l_idx": {
+    "hash": "026e4c1ba1497a3efdb236f359eac2381c3eb7ff5b3e4fbbc34d9eece1583087",
+    "instructions": 107,
+    "size": 305,
+    "start": 1224560
+   },
+   "l_loop": {
+    "hash": "d3887477366e82e5ea3d7b41146c49b83f474c87efcb5947aadb409eae1d3644",
+    "instructions": 952,
+    "size": 4533,
+    "start": 1226208
+   },
+   "l_rd": {
+    "hash": "57af386689594cbe81e844428cb13878694795fda623e1def24576890e11bad0",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1220144
+   },
+   "l_target": {
+    "hash": "efc2bb51421e408ee3d54d3bfef2d0c0a50fc6daa2444219fd86058909f6f949",
+    "instructions": 91,
+    "size": 297,
+    "start": 1230752
+   },
+   "l_wr": {
+    "hash": "dd5f18f748189c99057055587ab1f15331645c3ef762286f2d0410007e848a4e",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1221328
+   }
+  },
+  "worker": "6e8f364f95ae31663a553267b63d6ed0b8ac64e2399a58e46f4a9faa945a0034"
+ },
+ "fifo/blocks-mask-reverse": {
+  "bytes": 11246,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "8fa54da28591271780abd33ba791df6d3f74d45c5a7138b436dd04b3eea6f142",
+    "instructions": 305,
+    "size": 1324,
+    "start": 1224816
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1219680
+   },
+   "l_idx": {
+    "hash": "026e4c1ba1497a3efdb236f359eac2381c3eb7ff5b3e4fbbc34d9eece1583087",
+    "instructions": 107,
+    "size": 305,
+    "start": 1224496
+   },
+   "l_loop": {
+    "hash": "6265aa7944f1e18a7ae985a306c64565b6507fbdb5b10db6d65f2aa96fd6bbfe",
+    "instructions": 974,
+    "size": 4525,
+    "start": 1226144
+   },
+   "l_rd": {
+    "hash": "57af386689594cbe81e844428cb13878694795fda623e1def24576890e11bad0",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1220080
+   },
+   "l_target": {
+    "hash": "f63ca91b987e3bd831909935a115d7d01af7d9a8677f3604fcdad92ff013b2ee",
+    "instructions": 91,
+    "size": 296,
+    "start": 1230672
+   },
+   "l_wr": {
+    "hash": "dd5f18f748189c99057055587ab1f15331645c3ef762286f2d0410007e848a4e",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1221264
+   }
+  },
+  "worker": "4fef03a75e816b57015cf0f159fe25365215e8763799c75c9d47bbcb25d6956f"
+ },
+ "fifo/blocks-mask-unwind": {
+  "bytes": 11392,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "54882ddf9f38fe8532f9c68b8a5d4a02ba0e66d8eba913faa469939c65deaaf8",
+    "instructions": 305,
+    "size": 1324,
+    "start": 1225744
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1220608
+   },
+   "l_idx": {
+    "hash": "026e4c1ba1497a3efdb236f359eac2381c3eb7ff5b3e4fbbc34d9eece1583087",
+    "instructions": 107,
+    "size": 305,
+    "start": 1225424
+   },
+   "l_loop": {
+    "hash": "b269a5db5b386c87a16ea94b634ee17b504e05da2a4578160b46c1a4d6137bda",
+    "instructions": 1009,
+    "size": 4687,
+    "start": 1227072
+   },
+   "l_rd": {
+    "hash": "6f0e7d769038792b9f0e04653aee9b9ab448bb388ee12ee63a940e252ee42357",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1221008
+   },
+   "l_target": {
+    "hash": "bf7e2c5966eac9f0faa5098ab11c73f14d8d95c33e1f55a3e9c644ca75aae144",
+    "instructions": 87,
+    "size": 280,
+    "start": 1231760
+   },
+   "l_wr": {
+    "hash": "d494939cb7037844b8a190b16a8e4e8d219f9b2f444abc5f649cc407179cef49",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1222192
+   }
+  },
+  "worker": "7a2ec7d1689cddd9cf983cce7ff72569bab70b41ab449ec3b827054ce791457c"
+ },
+ "fifo/blocks-mod-array": {
+  "bytes": 11143,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "94448f975bf0045ef9f13b5f36a970554b84c1754e7adf5ec9dc574e167480bc",
+    "instructions": 326,
+    "size": 1395,
+    "start": 1224368
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1219552
+   },
+   "l_loop___redArg": {
+    "hash": "5a1453c8060297b4411c6c7173da551670a6f8e647c9d878a5c2a43d6614474c",
+    "instructions": 1038,
+    "size": 4899,
+    "start": 1225776
+   },
+   "l_rd": {
+    "hash": "57af386689594cbe81e844428cb13878694795fda623e1def24576890e11bad0",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1219952
+   },
+   "l_target": {
+    "hash": "cca7a649804517458de41cd6f616ebd529532dad5fd38e1938efb26772c8e0b3",
+    "instructions": 16,
+    "size": 53,
+    "start": 1230688
+   },
+   "l_wr": {
+    "hash": "dd5f18f748189c99057055587ab1f15331645c3ef762286f2d0410007e848a4e",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1221136
+   }
+  },
+  "worker": "eab77f48d3fa02f16f88047aa80299e2ce75cb6077e74d344a9159811564a066"
+ },
+ "fifo/blocks-mod-reverse": {
+  "bytes": 11506,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "94448f975bf0045ef9f13b5f36a970554b84c1754e7adf5ec9dc574e167480bc",
+    "instructions": 326,
+    "size": 1395,
+    "start": 1224304
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1219488
+   },
+   "l_loop___redArg": {
+    "hash": "f13be8059d410267be6a355ef8cd4ed48c33b98718a3cf04def05473e3cef5a5",
+    "instructions": 1165,
+    "size": 5263,
+    "start": 1225712
+   },
+   "l_rd": {
+    "hash": "57af386689594cbe81e844428cb13878694795fda623e1def24576890e11bad0",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1219888
+   },
+   "l_target": {
+    "hash": "bff604c658ed4fea72bde839909040d876791cd59717b9fa841398d146c14fbb",
+    "instructions": 16,
+    "size": 52,
+    "start": 1230976
+   },
+   "l_wr": {
+    "hash": "dd5f18f748189c99057055587ab1f15331645c3ef762286f2d0410007e848a4e",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1221072
+   }
+  },
+  "worker": "7c5c1b21dd49fc604575b040c1ea3084d1f191320e9a7826eca053a9f7efacdc"
+ },
+ "fifo/blocks-mod-unwind": {
+  "bytes": 11348,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "c94101193a889054a37442856b20c6fb2810833484b7e5b8ceae869690b0161f",
+    "instructions": 326,
+    "size": 1395,
+    "start": 1225296
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1220480
+   },
+   "l_loop___redArg": {
+    "hash": "8ab70311bea856e62ec4bfa2d4dde3b523ff8de76037dd1d8a33c5706eac67fe",
+    "instructions": 1112,
+    "size": 5111,
+    "start": 1226704
+   },
+   "l_rd": {
+    "hash": "6f0e7d769038792b9f0e04653aee9b9ab448bb388ee12ee63a940e252ee42357",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1220880
+   },
+   "l_target": {
+    "hash": "65600272c11634ddc7478826569968ad3585c3bf43fd85cf358f8ebbfa907708",
+    "instructions": 15,
+    "size": 46,
+    "start": 1231824
+   },
+   "l_wr": {
+    "hash": "d494939cb7037844b8a190b16a8e4e8d219f9b2f444abc5f649cc407179cef49",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1222064
+   }
+  },
+  "worker": "ccf93cab22dca27c4679aebdb2b6144c2c2ac859c05c3449799d5380ec713d5f"
+ },
+ "fifo/blocks-wrap-array": {
+  "bytes": 10968,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0___redArg": {
+    "hash": "cbc34ef21ee68285c6ecff902af587334cdc97bf97c456ecef7bb118ea356126",
+    "instructions": 341,
+    "size": 1450,
+    "start": 1224368
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1219552
+   },
+   "l_loop": {
+    "hash": "7cf65ed8bbd8c11bc661e82b340de69890f1a972443609f074679e0c9e6e92fe",
+    "instructions": 997,
+    "size": 4667,
+    "start": 1225824
+   },
+   "l_rd": {
+    "hash": "57af386689594cbe81e844428cb13878694795fda623e1def24576890e11bad0",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1219952
+   },
+   "l_target": {
+    "hash": "78f3cf06c1d3afb2219daa0d5b7cabba6acc03db8ce658f20c0f8fa492c8322a",
+    "instructions": 17,
+    "size": 55,
+    "start": 1230496
+   },
+   "l_wr": {
+    "hash": "dd5f18f748189c99057055587ab1f15331645c3ef762286f2d0410007e848a4e",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1221136
+   }
+  },
+  "worker": "f58c128cccbaf511c5df740662559bf9dabc8f54a4185ae539f6997b3b3d8eb7"
+ },
+ "fifo/blocks-wrap-reverse": {
+  "bytes": 11902,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0___redArg": {
+    "hash": "cbc34ef21ee68285c6ecff902af587334cdc97bf97c456ecef7bb118ea356126",
+    "instructions": 341,
+    "size": 1450,
+    "start": 1224304
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1219488
+   },
+   "l_loop": {
+    "hash": "211bfa9683472ce0aa1a802c38f10d4847308e9fc71857a2e4d610c201e08add",
+    "instructions": 1256,
+    "size": 5602,
+    "start": 1225760
+   },
+   "l_rd": {
+    "hash": "57af386689594cbe81e844428cb13878694795fda623e1def24576890e11bad0",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1219888
+   },
+   "l_target": {
+    "hash": "4fb6c7dec2fd8122ea6ee24713acde344a28c2fc9d7c124b777f1852aa2c4963",
+    "instructions": 17,
+    "size": 54,
+    "start": 1231376
+   },
+   "l_wr": {
+    "hash": "dd5f18f748189c99057055587ab1f15331645c3ef762286f2d0410007e848a4e",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1221072
+   }
+  },
+  "worker": "f70348907f03f91e87d3311f5673d6f9e0a3d3ffa078f5b9f73f5dd663a28a0b"
+ },
+ "fifo/blocks-wrap-unwind": {
+  "bytes": 11395,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0___redArg": {
+    "hash": "c47e9e94f09d4b5e4f8e019ed8984b1b01fe554747c8da17b8b2479928aaaaf2",
+    "instructions": 341,
+    "size": 1450,
+    "start": 1225296
+   },
+   "l_empty": {
+    "hash": "4f0a0f2ffb7c80892c167e7f1eb8d9cb4ff63ac27eaf8a6aa05a491366dcdf35",
+    "instructions": 105,
+    "size": 400,
+    "start": 1220480
+   },
+   "l_loop": {
+    "hash": "0edc3e36f4b157c40f07bc9a85e28835969a645ac80dfd17aa9cdf2168114df5",
+    "instructions": 1119,
+    "size": 5101,
+    "start": 1226752
+   },
+   "l_rd": {
+    "hash": "6f0e7d769038792b9f0e04653aee9b9ab448bb388ee12ee63a940e252ee42357",
+    "instructions": 260,
+    "size": 1171,
+    "start": 1220880
+   },
+   "l_target": {
+    "hash": "d9a2a4a740cac2f37c5cf1281353b8f4c4ec60dbc19cf6baf34cf272bc00e004",
+    "instructions": 16,
+    "size": 48,
+    "start": 1231856
+   },
+   "l_wr": {
+    "hash": "d494939cb7037844b8a190b16a8e4e8d219f9b2f444abc5f649cc407179cef49",
+    "instructions": 711,
+    "size": 3225,
+    "start": 1222064
+   }
+  },
+  "worker": "05b925e8e969c8a5b37b8d3203f9e5b8f43f0329214fa08b50306ae7b9c3db57"
+ },
+ "fifo/flat-mask-array": {
+  "bytes": 7267,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "8fa54da28591271780abd33ba791df6d3f74d45c5a7138b436dd04b3eea6f142",
+    "instructions": 305,
+    "size": 1324,
+    "start": 1220736
+   },
+   "l_idx": {
+    "hash": "026e4c1ba1497a3efdb236f359eac2381c3eb7ff5b3e4fbbc34d9eece1583087",
+    "instructions": 107,
+    "size": 305,
+    "start": 1220416
+   },
+   "l_loop": {
+    "hash": "d3887477366e82e5ea3d7b41146c49b83f474c87efcb5947aadb409eae1d3644",
+    "instructions": 952,
+    "size": 4533,
+    "start": 1222064
+   },
+   "l_rd": {
+    "hash": "94e8677440b65fbdf66e7addee6ab7226a9b9c6b0889d45500a01bb1240f83cf",
+    "instructions": 89,
+    "size": 323,
+    "start": 1219680
+   },
+   "l_target": {
+    "hash": "97ca4a9b16ad822bafbb6cc55aeef4157ab5457eb283350f86bf75392f1867b0",
+    "instructions": 114,
+    "size": 384,
+    "start": 1226608
+   },
+   "l_wr": {
+    "hash": "a5a07d1c16f74739e0135874e5004aa97f86c92a743b689f461f01f511119d22",
+    "instructions": 115,
+    "size": 398,
+    "start": 1220016
+   }
+  },
+  "worker": "c26149fce29a7b3dbbd1865a9f7652a724b0aae6e2a21a681817643775da9da8"
+ },
+ "fifo/flat-mask-reverse": {
+  "bytes": 7258,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "8fa54da28591271780abd33ba791df6d3f74d45c5a7138b436dd04b3eea6f142",
+    "instructions": 305,
+    "size": 1324,
+    "start": 1220672
+   },
+   "l_idx": {
+    "hash": "026e4c1ba1497a3efdb236f359eac2381c3eb7ff5b3e4fbbc34d9eece1583087",
+    "instructions": 107,
+    "size": 305,
+    "start": 1220352
+   },
+   "l_loop": {
+    "hash": "6265aa7944f1e18a7ae985a306c64565b6507fbdb5b10db6d65f2aa96fd6bbfe",
+    "instructions": 974,
+    "size": 4525,
+    "start": 1222000
+   },
+   "l_rd": {
+    "hash": "94e8677440b65fbdf66e7addee6ab7226a9b9c6b0889d45500a01bb1240f83cf",
+    "instructions": 89,
+    "size": 323,
+    "start": 1219616
+   },
+   "l_target": {
+    "hash": "6abe656149f76d77fcca4efc8993b93ab856b5b01b61dca4b22798adc59d7172",
+    "instructions": 114,
+    "size": 383,
+    "start": 1226528
+   },
+   "l_wr": {
+    "hash": "a5a07d1c16f74739e0135874e5004aa97f86c92a743b689f461f01f511119d22",
+    "instructions": 115,
+    "size": 398,
+    "start": 1219952
+   }
+  },
+  "worker": "4eaa52d20444aab40abc52ddbee78e129c35c6c75c79c5254903a42e8f9bcda4"
+ },
+ "fifo/flat-mask-unwind": {
+  "bytes": 7401,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "54882ddf9f38fe8532f9c68b8a5d4a02ba0e66d8eba913faa469939c65deaaf8",
+    "instructions": 305,
+    "size": 1324,
+    "start": 1221600
+   },
+   "l_idx": {
+    "hash": "026e4c1ba1497a3efdb236f359eac2381c3eb7ff5b3e4fbbc34d9eece1583087",
+    "instructions": 107,
+    "size": 305,
+    "start": 1221280
+   },
+   "l_loop": {
+    "hash": "b269a5db5b386c87a16ea94b634ee17b504e05da2a4578160b46c1a4d6137bda",
+    "instructions": 1009,
+    "size": 4687,
+    "start": 1222928
+   },
+   "l_rd": {
+    "hash": "a82dee8074df068a1e1208791f741cd75b74f5de6168a0145a74c1d78ed5e9c9",
+    "instructions": 89,
+    "size": 323,
+    "start": 1220544
+   },
+   "l_target": {
+    "hash": "6e011c1a54c17b26738996d5d7ed70aba28154e6e5f51e2758690d2efbf5736d",
+    "instructions": 111,
+    "size": 364,
+    "start": 1227616
+   },
+   "l_wr": {
+    "hash": "2493416f77ecac393103fae93f30fbd09d88184a1446d7e9f84700efe5787e63",
+    "instructions": 115,
+    "size": 398,
+    "start": 1220880
+   }
+  },
+  "worker": "9c966f87dd146c7d5eee91457c6fe9ec0d0eb63800d31c0fd98a8c1af4a8cce4"
+ },
+ "fifo/flat-mod-array": {
+  "bytes": 7146,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "94448f975bf0045ef9f13b5f36a970554b84c1754e7adf5ec9dc574e167480bc",
+    "instructions": 326,
+    "size": 1395,
+    "start": 1220224
+   },
+   "l_loop___redArg": {
+    "hash": "5a1453c8060297b4411c6c7173da551670a6f8e647c9d878a5c2a43d6614474c",
+    "instructions": 1038,
+    "size": 4899,
+    "start": 1221632
+   },
+   "l_rd": {
+    "hash": "94e8677440b65fbdf66e7addee6ab7226a9b9c6b0889d45500a01bb1240f83cf",
+    "instructions": 89,
+    "size": 323,
+    "start": 1219488
+   },
+   "l_target": {
+    "hash": "fd450bf7addc89e4891a4da6d65e0a8adcf0a49360d18a206bd199bf1adc00ff",
+    "instructions": 47,
+    "size": 131,
+    "start": 1226544
+   },
+   "l_wr": {
+    "hash": "a5a07d1c16f74739e0135874e5004aa97f86c92a743b689f461f01f511119d22",
+    "instructions": 115,
+    "size": 398,
+    "start": 1219824
+   }
+  },
+  "worker": "fcfeb4ea446cea6d13de2402dd1a91193af484c32129ddafd09109d14152d006"
+ },
+ "fifo/flat-mod-reverse": {
+  "bytes": 7509,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "94448f975bf0045ef9f13b5f36a970554b84c1754e7adf5ec9dc574e167480bc",
+    "instructions": 326,
+    "size": 1395,
+    "start": 1220160
+   },
+   "l_loop___redArg": {
+    "hash": "f13be8059d410267be6a355ef8cd4ed48c33b98718a3cf04def05473e3cef5a5",
+    "instructions": 1165,
+    "size": 5263,
+    "start": 1221568
+   },
+   "l_rd": {
+    "hash": "94e8677440b65fbdf66e7addee6ab7226a9b9c6b0889d45500a01bb1240f83cf",
+    "instructions": 89,
+    "size": 323,
+    "start": 1219424
+   },
+   "l_target": {
+    "hash": "ec5c02b7933197e60f8a1add89433d4ae79b102c7387f19d29c5ba1245a2b5b6",
+    "instructions": 47,
+    "size": 130,
+    "start": 1226832
+   },
+   "l_wr": {
+    "hash": "a5a07d1c16f74739e0135874e5004aa97f86c92a743b689f461f01f511119d22",
+    "instructions": 115,
+    "size": 398,
+    "start": 1219760
+   }
+  },
+  "worker": "0935025db55c04fce2492a8806c81f58c516d302cebaa8e8db5bfa4758f6f122"
+ },
+ "fifo/flat-mod-unwind": {
+  "bytes": 7351,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0": {
+    "hash": "c94101193a889054a37442856b20c6fb2810833484b7e5b8ceae869690b0161f",
+    "instructions": 326,
+    "size": 1395,
+    "start": 1221152
+   },
+   "l_loop___redArg": {
+    "hash": "8ab70311bea856e62ec4bfa2d4dde3b523ff8de76037dd1d8a33c5706eac67fe",
+    "instructions": 1112,
+    "size": 5111,
+    "start": 1222560
+   },
+   "l_rd": {
+    "hash": "a82dee8074df068a1e1208791f741cd75b74f5de6168a0145a74c1d78ed5e9c9",
+    "instructions": 89,
+    "size": 323,
+    "start": 1220416
+   },
+   "l_target": {
+    "hash": "08dc34bb46be05aa0eaa53bbe87deac53bbf10f1ac57dab5cd2c876e82db7278",
+    "instructions": 46,
+    "size": 124,
+    "start": 1227680
+   },
+   "l_wr": {
+    "hash": "2493416f77ecac393103fae93f30fbd09d88184a1446d7e9f84700efe5787e63",
+    "instructions": 115,
+    "size": 398,
+    "start": 1220752
+   }
+  },
+  "worker": "5388729522769249c9023afb945adfd5d53c95ec74c85098e1116557559a0cff"
+ },
+ "fifo/flat-wrap-array": {
+  "bytes": 6970,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0___redArg": {
+    "hash": "cbc34ef21ee68285c6ecff902af587334cdc97bf97c456ecef7bb118ea356126",
+    "instructions": 341,
+    "size": 1450,
+    "start": 1220224
+   },
+   "l_loop": {
+    "hash": "7cf65ed8bbd8c11bc661e82b340de69890f1a972443609f074679e0c9e6e92fe",
+    "instructions": 997,
+    "size": 4667,
+    "start": 1221680
+   },
+   "l_rd": {
+    "hash": "94e8677440b65fbdf66e7addee6ab7226a9b9c6b0889d45500a01bb1240f83cf",
+    "instructions": 89,
+    "size": 323,
+    "start": 1219488
+   },
+   "l_target": {
+    "hash": "6bf1f18fc0b581538d5e36cd584ccd8058511ce64d195d26fcbcbf2a4a029181",
+    "instructions": 47,
+    "size": 132,
+    "start": 1226352
+   },
+   "l_wr": {
+    "hash": "a5a07d1c16f74739e0135874e5004aa97f86c92a743b689f461f01f511119d22",
+    "instructions": 115,
+    "size": 398,
+    "start": 1219824
+   }
+  },
+  "worker": "d5766a9bd41216faf7cc38bb2a96c5bffd1eb95e4aaedae0a9d9b0045a65cbb4"
+ },
+ "fifo/flat-wrap-reverse": {
+  "bytes": 7904,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0___redArg": {
+    "hash": "cbc34ef21ee68285c6ecff902af587334cdc97bf97c456ecef7bb118ea356126",
+    "instructions": 341,
+    "size": 1450,
+    "start": 1220160
+   },
+   "l_loop": {
+    "hash": "211bfa9683472ce0aa1a802c38f10d4847308e9fc71857a2e4d610c201e08add",
+    "instructions": 1256,
+    "size": 5602,
+    "start": 1221616
+   },
+   "l_rd": {
+    "hash": "94e8677440b65fbdf66e7addee6ab7226a9b9c6b0889d45500a01bb1240f83cf",
+    "instructions": 89,
+    "size": 323,
+    "start": 1219424
+   },
+   "l_target": {
+    "hash": "3f22243ce804c7224c3b7e08ec0141a9ec23f6f84924bd308e4bacd5c2ad0eda",
+    "instructions": 47,
+    "size": 131,
+    "start": 1227232
+   },
+   "l_wr": {
+    "hash": "a5a07d1c16f74739e0135874e5004aa97f86c92a743b689f461f01f511119d22",
+    "instructions": 115,
+    "size": 398,
+    "start": 1219760
+   }
+  },
+  "worker": "1a69769eb0b311b3667747f6cc37c51163f603241e50897f1a46e7908b38fd30"
+ },
+ "fifo/flat-wrap-unwind": {
+  "bytes": 7398,
+  "symbols": {
+   "l_List_mapTR_loop___at___00loop_spec__0___redArg": {
+    "hash": "c47e9e94f09d4b5e4f8e019ed8984b1b01fe554747c8da17b8b2479928aaaaf2",
+    "instructions": 341,
+    "size": 1450,
+    "start": 1221152
+   },
+   "l_loop": {
+    "hash": "0edc3e36f4b157c40f07bc9a85e28835969a645ac80dfd17aa9cdf2168114df5",
+    "instructions": 1119,
+    "size": 5101,
+    "start": 1222608
+   },
+   "l_rd": {
+    "hash": "a82dee8074df068a1e1208791f741cd75b74f5de6168a0145a74c1d78ed5e9c9",
+    "instructions": 89,
+    "size": 323,
+    "start": 1220416
+   },
+   "l_target": {
+    "hash": "eb4358c3d3f0c74520eaad97058873dcd855963fe7ea6cbbc36b255be43b6f47",
+    "instructions": 47,
+    "size": 126,
+    "start": 1227712
+   },
+   "l_wr": {
+    "hash": "2493416f77ecac393103fae93f30fbd09d88184a1446d7e9f84700efe5787e63",
+    "instructions": 115,
+    "size": 398,
+    "start": 1220752
+   }
+  },
+  "worker": "809fdfd58f1889bde0073c9455e4e2ec9a5d7064e5599b9e385fb4550bb6a502"
+ }
+}
