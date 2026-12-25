@@ -247,6 +247,7 @@ The programme is not tied to one implementation language. The critical question 
 3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) is [complete](experiments/22-verified-optimisation-search/report.md). It measured verified performance against total development cost for four workflows on compaction and FIFO queues.
 4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
 5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) is [complete](experiments/24-typed-low-level/report.md). It compared stated limits, diagnostics and enforcement, then tested the effect of spare input capacity on storage reuse.
+6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is planned. It compares individual and reusable proof costs on a matched implementation space, then tests whether verified generation improves dense exploration against test-first, selective-proof and unrestricted-agent workflows.
 
 ## Experimental record
 
