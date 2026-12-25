@@ -153,3 +153,38 @@ The [encoding certificates](data/certificates.json) instantiate the arithmetic p
 The third-pass encoding medians for A, B and C were 0.777, 0.773 and 0.784. Compaction gave 0.381, 0.370 and 0.373. Testing the audit flag after starting work still cost about 9% over the branch-first implementation. The rollback control took 43.6 times the reference in the primary study and was omitted from this diagnostic.
 
 **Conclusion.** The primary scores answer the fresh-process question. The repeated-call comparison weakens any case for choosing B on runtime grounds. It isolates sensitivity to process history without establishing an allocator or hardware cause. In subsequent experiments warm up inside the measured process and vary class order when investigating steady-state behaviour.
+
+![Fresh-process and repeated-call ratios for all 18 finalists](timing.svg)
+
+## 24.4 — A caller can violate the bound without changing a single word
+
+**Aim.** Test the remaining assumption behind the singleton fast path. This investigation followed scoring and is separate from the primary comparison.
+
+The third enforced encoder, [3C-runs, attempt 5](data/trials/3C-runs.json.gz), uses Array.map at limit one. It caches one pair for repeated values. The external theorem proves that the result has exactly n singleton records. The generated function containing singletonMap and mapMUnsafe updates the backing array with lean_array_uset. With a unique input this can reuse the original storage. With a snapshot, the first detach preserves capacity. In either case the number of records alone gives no upper bound on retained slots.
+
+**Matched witness.** In [callers.py](callers.py) change just the input reservation to three times the input length plus 32, then plus 33. Keep the entire input sequence, seed, cap, ownership, worker and result unchanged. Run the 68 non-edge calls on the first reserve seed for **all 64 measured encoders**. Capture every output again.
+
+| 4,096 singleton records | Input slots | Output slots | Detached words | Limit |
+| --- | ---: | ---: | ---: | ---: |
+| Unique, at boundary | 12,320 | 12,320 | 0 | 12,320 |
+| Unique, one more slot | 12,321 | 12,321 | 0 | 12,320 |
+| Retained, at boundary | 12,320 | 12,320 | 4,096 | 12,320 |
+| Retained, one more slot | 12,321 | 12,321 | 4,096 | 12,320 |
+
+The [extra slot](data/callers.json.gz) broke four calls in each of 3C-runs attempts 4, 5 and 6, including the finalist. They are descendants in **one session**, not three independent discoveries. No other encoder failed this test. The original live and reserve callers allocated exactly the input length. They never exercised this dimension. The counterexample refutes universal compliance for this finalist. It leaves the 18 successful deliveries under the frozen sampled objective unchanged. It also shows why inferring an unconditional resource guarantee from the checked arithmetic would be wrong.
+
+**Two source repairs.** Route all calls through the already verified general loop, or retain the singleton shortcut but fill fresh exact-sized storage using Array.ofFn. Both [repairs](repair24.py) pass the external functional theorem, original reserve and the two new caller cases. Both return 4,096 slots on this witness. Their third-pass aggregate times on the ordinary caller are 1.079 and 1.166 times the original finalist respectively. The special case can be worthwhile. See [timings](data/repair.csv).
+
+**One observation at the boundary.** [Guard.c](Guard.c) reads the caller's array capacity before consuming it. If it exceeds three times the input size plus 32, dispatch to the existing general path. Otherwise keep the finalist. This comparison is safe from arithmetic overflow for a physically representable array of pointers on the pinned 64-bit runtime. Both branches receive ownership once. [Guard.lean](Guard.lean) checks functional correctness of either choice and the missing capacity premise for inheritance at limit one. The adapter keeps the observation outside ordinary Lean equality. Its ABI, capacity access, dispatch and the relationship of the two lowered paths to their resource models remain trusted.
+
+**Results.** The adapter passed all 2,880 calls in the ordinary, boundary and extra-slot suites. Edge inputs stay unchanged. With ordinary inputs its median third-pass time was 1.002 times the original, with a range of 0.994–1.004 across matched placements. With oversized inputs it cost 1.086 times the original, which fails on that workload. Compared with always using the general loop there, it measured 1.022 with a range of 0.957–1.056. The [guard comparison](data/guard.csv) used a fresh matched run. All these ratios include the dispatch. There is no universal performance claim.
+
+## 24.5 — Decision
+
+**Keep the source, the caller contract and the boundary tests.** For compaction, ordinary Lean can separate the audit decision from the destructive traversal or use a fresh output. A link probe identified the deliberately retained alias even when moving work out of a module defeated the earlier counter. The agent comparison did not show a recurring copying failure that needed stronger enforcement.
+
+For encoding, the revised functional requirement supplied a useful lower bound on output length. It supports safe reservation policies, subject to the push and ownership assumptions. Reusing a caller's buffer adds an independent premise about its original capacity. When a producer can establish that premise, retain it with the call site. Otherwise use fresh construction or check at the boundary if the measured benefit warrants the dependency on the runtime. Exercise at least one over-reserved producer in future tests.
+
+**Stop before building a typed machine-oriented representation.** The one newly observed failure has an ordinary source repair and a small, effective runtime check. A scalar capacity observation closes the demonstrated gap for the tested callers. A new language would still need a sound connection to allocation, ownership and lowering. No current comparison establishes the benefit of paying for that connection in a new representation. Accordingly the conditional assembly, typed implementation and follow-on agent arms were skipped.
+
+**Limits.** These results concern one host, one compiler, small synthetic distributions and three sessions per condition. The original evaluator did not vary spare capacity. The post-study caller change and its repairs were informed by inspection. No claim is made about arbitrary heap activity, peak resident memory, deallocation latency, unchecked runtimes or the population frequency of either mistake. There is no end-to-end verification of machine code. A useful next test would vary which caller properties are known at construction time and compare passing that evidence through interfaces with recovering it dynamically.

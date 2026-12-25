@@ -66,3 +66,17 @@ python3 -c "from replay24 import trial; print(trial('3C-runs')['attempts'][4]['s
 ## Repeat inside the process
 
 After scoring and with the local replay objects present, use `python3 warm24.py` or inspect with `python3 warm24.py --check`. This generates the separate data/warm.json.gz and data/warm.csv. Ratios use the same pass of the paired reference. Absolute first-class times sum two invocations.
+
+Use `python3 figure.py` with Matplotlib to reproduce timing.svg from the two sets of tables.
+
+## Caller stress and repairs
+
+After the main replay and scoring, execute in this order with the same W. The first command creates the general-path control. The second creates the fresh-array repair and the paired repeat drivers. The last links the caller adapter with the original finalist object.
+
+```sh
+python3 callers.py
+python3 repair24.py
+python3 guard.py
+```
+
+Use the same commands with `--check` for the archived data alone. For the guard theorem use the generated directory W/replay/3C-runs-5 containing the finalist, Spec, Bounds and Reservation modules. To repeat the proof there, set LEAN_PATH to the current directory and run the pinned Lean on Guard.lean. The record in data/guard.json.gz includes the proof output. In data/repair.csv the denominator is always the original finalist. In data/guard.csv the ref column identifies the denominator. Extra zero denotes the ordinary caller. Extra 33 means capacity of three times input length plus 33. Column unique and retained refer to the cap-one workloads. These diagnostics do not feed back into training or replace the primary evaluation.
