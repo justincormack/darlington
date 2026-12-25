@@ -23,6 +23,8 @@ Several conclusions motivate a change in research emphasis:
 - Performance observations can be highly context dependent. Instruction placement, allocator behaviour, file populations, arrival order and duration changed implementation rankings even when the apparent computation was otherwise unchanged.
 - Maintaining separate alternatives, extensive historical records or preloaded proofs did not consistently improve the measured agent maintenance outcomes. Simple Git history, source, tests and comparable reference implementations often sufficed. The maintenance studies were small and success rates were already high; they do not establish that proofs or historical knowledge lack value.
 
+[Experiment 20](experiments/20-intermediate-representations/report.md) required mechanically checked Lean proofs. All 48 sessions succeeded. For the ring queue, supplying checked intermediate proofs alongside their statements cut mean time to first success from 36.2 to 23.1 seconds. Agents reused the queue invariant proof in every such session. Compaction showed smaller gains and packed queries showed none. The study measured reuse of existing material and left its lifetime cost open.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -230,14 +232,14 @@ The earlier research began with executable Lean and its C output, then expanded 
 
 The programme is not tied to one implementation language. The critical question is which combinations of representations, guarantees and mechanisms work well.
 
-### Proposed next experiments
+### Verification and representation experiments
 
-1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md): hold the final implementation and contract fixed, vary access to intermediate programs and checked proof material.
+1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md) is [complete](experiments/20-intermediate-representations/report.md). It varied access to programs, property statements and checked proofs for three fixed Lean implementations.
 2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md): compare complete development workflows and subsequent specification changes.
 3. [22 — Dense, verified optimisation search](experiment-22-verified-optimisation-search.md): measure reusable transformations, bounded exploration and the value of a richer performance landscape.
 4. [23 — Typed machine-oriented representations](experiment-23-typed-low-level.md): investigate low-level control, independently enforced properties and agent development across representations.
 
-The plans are staged research proposals, not completed experiments. Use the preceding results to calibrate later tasks and avoid building infrastructure before its value is demonstrated.
+Experiments 21–23 remain proposals. Review the results of Experiment 20 before revising them.
 
 ## Experimental record
 
@@ -264,6 +266,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [17](experiments/17-compiler-effort/report.md) | Interaction between source optimisation and compiler effort |
 | [18](experiments/18-retained-evidence/report.md) | Value and costs of retained evidence for agents |
 | [19](experiments/19-silent-preconditions/report.md) | Agent maintenance under silent changes to guarantees |
+| [20](experiments/20-intermediate-representations/report.md) | Intermediate programs, theorem statements and checked proof reuse in Lean |
 
 ## What we are not assuming
 

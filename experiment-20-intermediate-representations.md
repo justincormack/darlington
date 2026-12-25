@@ -1,5 +1,7 @@
 # Experiment 20 — Do intermediate representations help verification?
 
+**Completed.** [Results](experiments/20-intermediate-representations/report.md) · [Reproduction and audit](experiments/20-intermediate-representations/reproduce.md)
+
 ## Question
 
 Given the same specification and optimised Lean implementation, what helps an agent produce a mechanically checked correctness proof? Separate the value of seeing intermediate programs, knowing which properties to establish and having checked proofs available for reuse.
