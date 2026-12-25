@@ -1,0 +1,166 @@
+{
+ "badmask": {
+  "build": 0.5633276859298348,
+  "compiled": false,
+  "log": "Solution.lean:173:75: error: Type mismatch\n  isPower\nhas type\n  ∀ (c : Nat), eligible c = true ↔ ∃ k, c = 2 ^ k\nbut is expected to have type\n  ∀ (c : Nat), useMask c = true ↔ ∃ k, c = 2 ^ k\n",
+  "ok": false,
+  "sha": "089bfe83d430b45a338f0269e9206ab857d26aa61bd4b184614221b06fbdb7da"
+ },
+ "blocks": {
+  "axioms": [
+   "AX target #[]",
+   "AX answer #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.5822861194610596,
+  "checking": 0.49073360953480005,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "57e82f894d9ded92aee117a947ece000c8668c26354dda969e6b42017aa7958a",
+  "target": true
+ },
+ "drain": {
+  "axioms": [
+   "AX target #[]",
+   "AX answer #[propext, Classical.choice, Quot.sound]",
+   "AX batched #[]",
+   "AX batch_ok #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.5823217565193772,
+  "checking": 0.49032557662576437,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "cb4e381093846118bce0b835ad5301b000605e0db9d5d85da3da1148d88477dc",
+  "target": true
+ },
+ "flat": {
+  "axioms": [
+   "AX target #[]",
+   "AX answer #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.5780144641175866,
+  "checking": 0.4870137544348836,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "103df24f274bf76d7a0640359bc0c91eb44002b86188a09929a22f007d913ddd",
+  "target": true
+ },
+ "gap": {
+  "build": 0.5792336482554674,
+  "checking": 0.49031431693583727,
+  "compiled": true,
+  "diagnostics": "AX target #[]\nAX answer #[sorryAx]\nCheck.lean:7:0: error: unapproved dependency",
+  "error": "check",
+  "log": "Solution.lean:171:8: warning: declaration uses `sorry`\n",
+  "ok": false,
+  "sha": "1726f9ee053f5f7297c84a1b2ca0b74f176a15ad3de72f1a0c7418bb388705f1",
+  "target": true
+ },
+ "mask": {
+  "axioms": [
+   "AX target #[propext, Classical.choice]",
+   "AX answer #[propext, Classical.choice, Quot.sound]",
+   "AX useMask #[]",
+   "AX maskDomain #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.5823741210624576,
+  "checking": 0.4950537895783782,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "6d33c58c15bf42272e13921634e6a5240b026894ef6e175cf773ef7d741bcd9d",
+  "target": true
+ },
+ "merge": {
+  "axioms": [
+   "AX target #[]",
+   "AX answer #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.6458616303279996,
+  "checking": 0.4878235049545765,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "e6bfd440021421e9644e0cc676a64754490f9ac8f070e673352326b00c0b5a06",
+  "target": true
+ },
+ "policy": {
+  "axioms": [
+   "AX target #[]",
+   "AX answer #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.6553975287824869,
+  "checking": 0.4882417684420943,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "65db412fe72d28c7e0e36c10f8432bd5d73a209e0502c127be917d79b94cc4c6",
+  "target": true
+ },
+ "port": {
+  "axioms": [
+   "AX target #[propext, Classical.choice]",
+   "AX answer #[propext, Classical.choice, Quot.sound]",
+   "AX useMask #[]",
+   "AX maskDomain #[propext, Classical.choice, Quot.sound]"
+  ],
+  "build": 0.6465092487633228,
+  "checking": 0.496038225479424,
+  "compiled": true,
+  "log": "",
+  "ok": true,
+  "reference": false,
+  "sha": "81d9a83abc1c0ff3db7ae73253a062e46543d3a34bfb5e962bccdee4c5bd0571",
+  "target": true
+ },
+ "stale": {
+  "build": 0.6224723579362035,
+  "compiled": false,
+  "log": "Solution.lean:172:73: error: `simp` made no progress\nSolution.lean:184:4: error: Type mismatch\n  answerFlat c ops\nhas type\n  Valid c [] ops ((fun c => flat false c (wrap c)) c ops)\nbut is expected to have type\n  Valid c [] ops (flat true c (wrap c) ops)\n",
+  "ok": false,
+  "sha": "b499e354e50302bd7c9f432e7e7b6866991fdd60b4a536ec79af7a0c78430701"
+ },
+ "trace": {
+  "counts": {
+   "0": 0,
+   "1": 192,
+   "2": 194,
+   "3": 0,
+   "4": 198,
+   "7": 0,
+   "8": 206,
+   "9": 0,
+   "15": 0,
+   "16": 222,
+   "17": 0,
+   "31": 0,
+   "32": 254,
+   "33": 0
+  },
+  "ok": true
+ },
+ "unapproved": {
+  "error": "trust",
+  "ok": false,
+  "sha": "df87a991a852a9c3702f9ef6c091d3dcf58c78d4e6c0d961b357866954762e60"
+ },
+ "weak": {
+  "build": 0.5758161563426256,
+  "checking": 0.4827674487605691,
+  "compiled": true,
+  "diagnostics": "Check.lean:4:25: error: Type mismatch\n  answer\nhas type\n  True\nbut is expected to have type\n  Goal target\nAX target #[]\nAX answer #[]\nACCEPT",
+  "error": "check",
+  "log": "",
+  "ok": false,
+  "sha": "79dad34d55c2fe3a04bbf00584d36dc8f1fcbd4c79b215f51a95ce20a25b0ea2",
+  "target": true
+ }
+}

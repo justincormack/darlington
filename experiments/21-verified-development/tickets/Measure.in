@@ -1,0 +1,37 @@
+namespace Measuring
+-- A single checksum consumes every reply and every item.
+def mix (s x : Nat) := (s*131 + x + 1) % 1000000007
+def consume (s : Nat) (out : Result) :=
+  let replies := out.1.foldl (fun z r =>
+    mix (mix z (if r.1 then 1 else 0)) ((r.2.map (·+1)).getD 0)) s
+  out.2.foldl mix (mix replies 991)
+
+def requests (seed n kind : Nat) : List Request :=
+  (List.range n).map fun i =>
+    let v := i * 137 + seed * 17
+    let push := match kind with
+      | 0 => decide (i < 150 ∨ v%7 < 4)
+      | 1 => i%2 == 0
+      | 2 => decide ((i+seed)%41 < 14)
+      | _ => decide (i%257 < 128)
+    if push then some (v%43) else none
+
+@[noinline] def measure (seed n repeats kind : Nat) : Nat := Id.run do
+  let caps : Array Nat := CAPS
+  let mut z := 0
+  for i in [:repeats] do
+    let c := caps[(i+seed)%caps.size]!
+    let xs := requests (seed+i) n kind
+    let out := CALL
+    z := consume z out
+  return z
+
+def run (args : List String) : IO Unit := do
+  let seed := args[0]!.toNat!
+  for kind in [:4] do
+    let t ← IO.monoNanosNow
+    let z := measure seed args[1]!.toNat! args[2]!.toNat! kind
+    let endTime ← IO.monoNanosNow
+    IO.println s!"{kind} {z} {endTime-t}"
+end Measuring
+def main := Measuring.run

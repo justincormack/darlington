@@ -1,0 +1,88 @@
+import Laws
+variable {S : Type} {c : Nat} {idx : Nat → Nat} {ok : S → Prop}
+    {get : S → Nat → Nat} {put : S → Nat → Nat → S}
+
+def Live (idx : Nat → Nat) (get : S → Nat → Nat) (a : S) (h : Nat) (q : List Nat) :=
+  ∀ i (hi : i < q.length), get a (idx (h+i)) = q[i]
+
+theorem push (ad : Addr c idx) (s : Store c ok get put) (a : S) (h x : Nat) (q : List Nat)
+    (hd : h < c) (fits : q.length < c) (o : ok a) (data : Live idx get a h q) :
+    ok (put a (idx (h+q.length)) x) ∧
+    Live idx get (put a (idx (h+q.length)) x) h (q ++ [x]) := by
+  have bd : ∀ i, i < c → idx (h+i) < c := by
+    intro i hi
+    rw [ad _ (by omega),wrap]; split <;> omega
+  refine ⟨s.closed _ _ _ o (bd _ fits), ?_⟩
+  intro i hi
+  have le : i ≤ q.length := by simp at hi; omega
+  rw [s.update _ _ _ _ o (bd _ fits) (bd _ (by omega))]
+  by_cases e : i < q.length
+  · have ne : idx (h+q.length) ≠ idx (h+i) := by
+      rw [ad _ (by omega),ad _ (by omega)]
+      unfold wrap; split <;> split <;> omega
+    rw [ite_eq_right ne, data i e, List.getElem_append_left e]
+  · have eq : i = q.length := by omega
+    subst i; simp
+
+theorem pop (ad : Addr c idx) (a : S) (h y : Nat) (ys : List Nat)
+    (hd : h < c) (fits : ys.length < c) (data : Live idx get a h (y::ys)) :
+    get a h = y ∧ idx (h+1) < c ∧ Live idx get a (idx (h+1)) ys := by
+  have front := data 0 (by simp)
+  rw [Nat.add_zero, ad _ (by omega), wrap, ite_eq_left hd] at front
+  have nh := ad (h+1) (by omega)
+  refine ⟨front, by rw [nh,wrap]; split <;> omega, ?_⟩
+  intro i hi
+  have eq : idx (idx (h+1)+i) = idx (h+(i+1)) := by
+    rw [nh,ad _ (by unfold wrap; split <;> omega),ad _ (by omega)]
+    unfold wrap; (repeat' split) <;> omega
+  rw [eq]
+  exact data (i+1) (by simp [hi])
+
+theorem correct (ad : Addr c idx) (s : Store c ok get put)
+    (ops : List Request) (a : S) (h : Nat) (q : List Nat)
+    (hd : h < c ∨ c = 0) (fits : q.length ≤ c) (o : ok a) (data : Live idx get a h q) :
+    Valid c q ops (execute FLAG c idx get put a h q.length ops) := by
+  induction ops generalizing a h q with
+  | nil =>
+    rw [execute,Valid]
+    congr 1
+    apply List.ext_getElem
+    · simp
+    · intro i ha hb; rw [List.getElem_ofFn]; exact data i hb
+  | cons op ops ih =>
+    cases op with
+    | some x =>
+      rw [execute,Valid]
+      split
+      · rename_i small
+        have ⟨oa,la⟩ := push ad s a h x q (by omega) small o data
+        have r := ih _ _ _ hd (by simp; omega) oa la
+        exact ⟨_,rfl,by simpa using r⟩
+      · FULL
+    | none =>
+      rw [execute, Valid]
+      cases q with
+      | nil => simp only [List.length_nil, ↓reduceIte]; exact ⟨_,rfl,ih _ _ [] hd fits o data⟩
+      | cons y ys =>
+        simp only [List.length_cons] at fits
+        have ⟨front,hh,l⟩ := pop ad a h y ys (by omega) (by omega) data
+        simp only [List.length_cons, Nat.succ_ne_zero, ↓reduceIte, front, Nat.add_sub_cancel]
+        exact ⟨_,rfl,ih _ _ ys (.inl hh) (by omega) o l⟩
+
+theorem plain (c : Nat) : Addr c (wrap c) := fun _ _ => rfl
+
+theorem answerFlat : Goal (fun c => flat FLAG c (wrap c)) := by
+  intro c ops
+  exact correct (plain c) (flatOk c) ops _ 0 [] (by omega) (by simp) (by simp) (by simp [Live])
+
+theorem answerBlocks : Goal (blocked FLAG) := by
+  intro c ops
+  exact correct (plain c) (blockOk c (mid c)) ops _ 0 [] (by omega) (by simp) (by simp) (by simp [Live])
+
+theorem answerMask : Goal (masked FLAG) := by
+  intro c ops
+  unfold masked
+  split
+  · rename_i h
+    exact correct (maskOk c h) (flatOk c) ops _ 0 [] (by omega) (by simp) (by simp) (by simp [Live])
+  · exact answerFlat c ops

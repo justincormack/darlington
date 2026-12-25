@@ -65,3 +65,9 @@ if __name__=='__main__' and 'pilot' in sys.argv:
         for stage in ['stack','batch']:
             jobs=[dict(id=a+stage,stage=stage,arm=a,budget=150,parent=None if stage=='stack' else a+'stack') for a in 'ABCD']
             list(pool.map(dispatch,jobs))
+if __name__=='__main__' and 'main' in sys.argv:
+    plan=load(D/'freeze.json')
+    assert all(sha((E/f).read_bytes())==h for f,h in plan['identity'].items())
+    with concurrent.futures.ThreadPoolExecutor(plan['parallel']) as pool:
+        for wave in plan['waves']:
+            list(pool.map(dispatch,wave))

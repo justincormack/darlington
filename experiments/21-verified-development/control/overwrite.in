@@ -1,0 +1,17 @@
+by_cases pos : c > 0
+        · simp only [pos, decide_true, Bool.and_self, ↓reduceIte]
+          cases q with
+          | nil => simp at *; omega
+          | cons y ys =>
+            simp only [List.length_cons] at *
+            have ⟨front,hh,l⟩ := pop ad a h y ys (by omega) (by omega) data
+            have ⟨oa,la⟩ := push ad s a (idx (h+1)) x ys hh (by omega) o l
+            have eq : idx (idx (h+1)+ys.length) = h := by
+              rw [ad (h+1) (by omega),ad _ (by unfold wrap; split <;> omega)]
+              unfold wrap; (repeat' split) <;> omega
+            rw [eq] at oa la
+            rw [front]
+            have r := ih _ _ _ (.inl hh) (by simp; omega) oa la
+            exact ⟨_,rfl,by simpa using r⟩
+        · simp only [pos, decide_false, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+          exact ⟨_,rfl,ih _ _ _ hd fits o data⟩

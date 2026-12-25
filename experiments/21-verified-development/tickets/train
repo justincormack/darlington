@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+export LEAN_PATH=.
+lean -j2 -c Spec.c Spec.lean
+lean -j2 -o Solution.olean -c Solution.c Solution.lean
+lean -j2 -c Training.c Training.lean
+leanc -O3 Spec.c Solution.c Training.c -o sample
+./sample 59 512 128
