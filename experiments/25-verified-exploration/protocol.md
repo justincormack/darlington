@@ -28,3 +28,25 @@ Use independent native evaluation against a scalar oracle including short,
 boundary and wrapping cases. Pilot seeds 11/13, development 17, training
 101–199, independent confirmation 201–299, reserve 301–399. No pilot results
 fed to scored sessions. Keep working binaries under .lake/e25.
+
+## Freeze after second pilot
+
+U is post/pre/mask/scale × full/half/zero/reuse × widths 1–12, plus
+post/pre/mask/scale × direct write/skip (width one only). No run-time
+selector. Also test zero width as a rejected grammar input. Apply the held-out
+rule to mask on every in-place path including both direct paths. Apply
+reduced to half and zero, grouped to widths above one. Width seven controls
+exclude those interactions. Freeze Engine, Family and gen before those tests.
+Allow 90 s for repairs. Keep the original starter and ordinary lemmas for
+all. Include the calibration result in the competitive reference, equally
+hidden from all searches apart from the admitted direct algorithm in U.
+Report separately how much was gained simply by adopting it.
+
+For I/T use two isolated fresh sessions with 260 seconds each for a 36-worker
+cohort. Use training seed 101, one best linked representative per strategy
+and width band where possible, include both direct decisions, fill by fastest
+remaining distinct fingerprints. Use target order shuffled with seed 2525
+for I, best-first for T and L. Check at 1/5/10/20/36 in the submitted order.
+Permit general automation in every arm. Report partial coverage at timeout,
+no second batch. Check F on all 200 too. For comparison use cold first
+materialisation and separate checked batch cost. Include failures.
