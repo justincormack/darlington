@@ -2,6 +2,12 @@
 
 [Plan](../../experiment-23-property-discovery.md)
 
+**Result.** In 69 fresh searches, the clearest benefit came from supplying a previous winner with its Lean proof. Against searches given only the starter, median final runtime fell by 31% on changed compaction and 13% on run-length encoding. Stable partition remained unresolved. Both groups needed 16 distinct measured workers in total to meet the target across nine searches each.
+
+The two discovered rules detected costly failures in controlled examples. Neither fired during search. A separate stress test exposed a failure that both missed. Moving nine singleton runs to the front made all three adaptive encoders exceed the storage limit while preserving the exact result.
+
+[Protocol](protocol.md) · [Finalists](final.svg) · [Search curves](curves.svg) · [Reproduction](reproduce.md)
+
 ## 23.1 — Discovery
 
 **Aim.** Test whether independent readers of Experiment 22 can propose useful rules for unseen compaction implementations. Split the archive before asking for predictions.
@@ -330,3 +336,19 @@ The aggregate improved at all twelve placements. The largest effect was on uniqu
 All three adaptive implementations reserved space for every input word after seeing the unusual prefix. The [recorded counters](data/stress.json.gz) show why knowing the number of runs is insufficient to predict capacity under this policy. A correct encoder can exceed a storage objective by a factor of 17. The public budget covered a particular batch. This test extends the same formula to a different batch. It does not invalidate the original scores.
 
 **Conclusion.** The previous winner offered an example of sampling a prefix to select an algorithm. The new implementations sample a prefix to allocate storage. Giving the example and seeing that decision recur is suggestive. The matched test establishes a performance consequence of the decision. It cannot establish which part of the packet inspired the agents. Retain the counterexample with the implementation.
+
+## 23.7 — What should Darlington keep?
+
+**Aim.** Identify properties worth preserving, the appropriate way to check them and the implications for representation work.
+
+| Observation | Transfer and limits | Recommended treatment |
+| --- | --- | --- |
+| Repeated copying across indexed writes can dominate a loop. | The matched alias edit removed quadratic copying. One legitimate snapshot copy survived. No unseen validation or transfer worker exceeded the sampled limit. | Retain both examples and an optional copy-volume probe. Ordinary Lean can shorten the lifetime of an alias. Requiring exclusive ownership at every store would rule out useful callers. |
+| Per-iteration tuples can cost more than the traversal. | The paired state experiment showed a large cost. Passing separate arguments sufficed. Direct counts miss imported work and encoding must allocate result pairs. | Keep the explanation and diagnostic as a warning. A general allocation ban would conflate results with temporary state. |
+| Sparse rejected writes sometimes predict slow compaction. | Six hits, 42 misses. Partition has to emit both sides. | Retain the workload and counterexamples. Apply the test only where a rejected word need not be stored. |
+| Reservation can avoid growth at the cost of retaining excess capacity. | A useful encoding policy passed the original budget but failed on a permutation. Capacity is directly observable even when the allocator is hidden. | Keep the capacity objective separate from correctness. Check contrasting orders whenever storage matters. For a universal requirement, specify a bound and justify the implementation's growth behaviour first. |
+| Index width and branch choice appeared in discovery. | Successful programs used machine indices, but this study did not isolate their effects. | Keep as leads for matched tests. No enforcement. |
+
+**Scope and deviations.** The common capacity objective gave even A a resource signal. C received 224 rows of coarse measurements. Reading them consumed the same short budget as implementation and proof. The result concerns that delivery format. We found no changed supplied files, repeated session identifiers or flags in the command and source screen. The [frozen schedule](data/plan.json) ran the two framing sessions alongside compaction and partition in each block. The protocol prose incorrectly names compaction and encoding. The schedule was followed throughout. Unique and retained classes have equal score weight, with two unique and three retained calls per long class pair. This varies the batch mix without testing a range of ownership frequencies.
+
+**Recommendation for [Experiment 24](../../experiment-24-typed-low-level.md).** Keep the worked source and proof alongside a short account of when the decision fails. Start with the alias pair and the capacity counterexample as tests for an existing toolchain. Ask whether one can express a linear bound on copied elements while allowing a snapshot, or bound retained space independently of input order. Check how a proposed guarantee connects to generated operations, including calls across module boundaries. Compare it with ordinary Lean and the external probe. A reason to add representation support would be a recurring costly failure that agents struggle to prevent and a checker can reliably distinguish from valid alternatives. Neither sampled rule met that standard here.

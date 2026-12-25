@@ -29,6 +29,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 22](experiments/22-verified-optimisation-search/report.md) compared 24 five-minute optimisation searches in Lean. The verified family workflow explored 210 distinct workers across six sessions, against 79 with individual verification. Selective and hybrid searches found the fastest compaction designs by choosing between two algorithms at runtime. All twelve compaction finalists retained about twenty times the baseline array capacity on sparse inputs. Extra search coverage alone did not reliably improve the final choice.
 
+[Experiment 23](experiments/23-property-discovery/report.md) compared 69 fresh searches with different evidence from compaction. Giving agents a previous winner and proof reduced median final runtime by 31% on changed compaction and 13% on run-length encoding compared with starter-only searches. Stable partition remained unresolved. Neither sampled resource rule triggered during search. Reordering the same runs later exposed a storage failure in all three adaptive encoders from the previous-winner group.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -241,10 +243,10 @@ The programme is not tied to one implementation language. The critical question 
 1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md) is [complete](experiments/20-intermediate-representations/report.md). It varied access to programs, property statements and checked proofs for three fixed Lean implementations.
 2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md) is [complete](experiments/21-verified-development/report.md). It measured proof construction, reuse, integration and cumulative costs across a family of verified queues.
 3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) is [complete](experiments/22-verified-optimisation-search/report.md). It measured verified performance against total development cost for four workflows on compaction and FIFO queues.
-4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) will test whether knowledge from compaction helps fresh agents optimise related computations and whether mechanically enforcing properties improves search.
+4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
 5. [24 — Typed machine-oriented representations](experiment-24-typed-low-level.md) will use the findings from Experiment 23 to decide which low-level guarantees warrant new representation support.
 
-Experiments 23 and 24 are proposals.
+Experiment 24 remains a proposal.
 
 ## Experimental record
 
@@ -274,6 +276,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [20](experiments/20-intermediate-representations/report.md) | Intermediate programs, theorem statements and checked proof reuse in Lean |
 | [21](experiments/21-verified-development/report.md) | Cumulative verification effort across queue representations and operation changes |
 | [22](experiments/22-verified-optimisation-search/report.md) | Verified optimisation search, family construction and matched proof costs |
+| [23](experiments/23-property-discovery/report.md) | Property discovery, search with retained evidence and limits of resource checks |
 
 ## What we are not assuming
 

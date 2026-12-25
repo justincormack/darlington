@@ -1,5 +1,7 @@
 # Experiment 23 — Property discovery and constraint-guided optimisation
 
+**Completed.** See the [report](experiments/23-property-discovery/report.md), [frozen protocol](experiments/23-property-discovery/protocol.md) and [reproduction guide](experiments/23-property-discovery/reproduce.md). The original plan follows.
+
 ## Question
 
 **Can fresh agents use a few properties discovered during one optimisation search to find faster verified implementations of related computations in fewer trials? When does enforcing those properties help?**
