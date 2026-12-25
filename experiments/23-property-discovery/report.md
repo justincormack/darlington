@@ -37,3 +37,23 @@ full reservation fused loop as a second reference where a design
 can lose to a specialist while beating the original. Include the
 historical 2A/6 and 2A/7 four-word loops as a separate matched
 contrast for allocation. Leave branch and index predictions exploratory.
+
+## 23.2 — Which mechanisms warrant testing?
+
+**Aim.** Separate the consequences of a property violation from its frequency and usefulness as a predictor.
+
+**Interventions.** [Four proved builds](mechanism.py) passed the external Lean gate and independent checksums. Moving only the tentative update of 1C/44 into the keep branch removes a destination reference increment immediately before the indexed store in generated C. Both linked loops still call the copy routine. On random half input the [probe and timings](data/mechanism.json) give the following observations. Times are medians of eight fresh-process trials after warm-up at one placement.
+
+| Length | Eager copied slots, unique | Delayed copied slots, unique / retained | Eager / delayed µs, unique |
+| ---: | ---: | ---: | ---: |
+| 128 | 16,128 | 0 / 128 | 12.5 / 0.6 |
+| 512 | 261,120 | 0 / 512 | 170.5 / 2.1 |
+| 2,048 | 4,182,016 | 0 / 2,048 | 2,596 / 8.0 |
+
+Requiring every write to be exclusive would exclude the successful retained case. The edit also avoids unused stores. The observed copy volume establishes a quadratic risk independently of their cost. Changing only initial reservation in 2B/9 from full to empty gave nine growth events at 2,048 and retained 1,022 rather than 2,048 slots. Timing differences were variable across ownership modes.
+
+A fresh [matched four-word comparison](data/validation.json.gz) found 40,962 direct constructor calls versus four across four sparse inputs in 2A/6 versus 2A/7, with 5,201 pushes each. The intermediate pair version took 3.03 times the plain reference on sparse unique input versus 0.95 with separate state. On random half the corresponding ratios were 1.34 and 0.78. This comparison changes the way the state is threaded. Counts describe generated calls before native optimisation, not all heap activity.
+
+**Validation.** All 77 unseen workers and three comparators passed the oracle. The [class table](data/validation.csv) counts repeated observations of the same workers across classes. Of 616 long worker/class pairs, 58 were slow against plain filter and fold. Neither excessive copy volume nor frequent constructor calls occurred. Both missed all 58 slowdowns. The mechanism results do not establish predictive coverage. Six of 154 sparse observations triggered the write rule. All six were slow, but it missed 42 others. Four of 154 dense observations triggered the growth rule. None lost to the ordinary reference and all four lost to the fused control. Advice to reserve a full output unconditionally risks over-retention.
+
+**Transfer decision.** Freeze [two sampled limits](rules.py) before adapting the tasks. In each diagnostic invocation allow one input length of non-exclusive indexed write copy volume and at most eight direct constructor calls beyond the number of pair-valued output elements. Test the cost of preventing rare severe failures and intermediate allocations. The sparse rule applied in few designs and depends on output semantics. The growth rule reversed with the comparator. Leave both out, along with unisolated index and branch hypotheses. Neither selected rule guarantees speed. The checker observes only direct indexed updates and constructor calls in generated Solution C. Counts omit other modules, boxes, calls through different primitives and native transformations. An observed violation is a failure of this sampled policy only.
