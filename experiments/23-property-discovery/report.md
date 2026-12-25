@@ -132,3 +132,39 @@ file by name.
 effects of assigning information, actually consulting it and
 reusing it. A low rate of observed violations limits the power
 to distinguish advice, feedback and enforcement.
+
+## 23.4c — Complete the search histories
+
+**Aim.** Close the third independent block and assess who actually
+received and used each form of evidence before scoring the reserve.
+
+| Task | Attempts | Measured | Proved |
+| --- | ---: | ---: | ---: |
+| Changed compaction | 58 | 48 | 43 |
+| Stable partition | 75 | 62 | 50 |
+| Run encoding | 71 | 48 | 44 |
+
+**Results.** All 69 scored sessions completed within 135 s. Every
+session had a storage-eligible proof at 60 s. Across the 63 main
+searches, 437 submissions passed training and 383 included proofs.
+The six framing searches contributed 44 and 36 respectively. The
+other 123 submissions failed source elaboration. Only the common
+storage budget rejected a successful submission. The reserve
+attempt in 3F1 partition used 43,087 slots for 15,314 live words.
+
+The [assigned packets](launch.py) added 6,889 bytes for B's
+previous winner and 28,504 bytes for C's measurement table, on
+top of each prompt. All nine B sessions named the file in a command
+versus seven of nine in C. The two missing queries were both on run
+encoding. Command counts do not establish how much was read. Keep
+these sessions in their assigned arms. D and E received short
+inline descriptions. F1 and F2 received the exact E statement with
+the same live diagnostic, advisory in F1 and binding in F2.
+
+**Decision.** No live warning fired in 120 measured F1 and F2
+submissions. The agents knew their policies in advance. No
+candidate reached the point of a distinct enforcement decision,
+so neither a benefit nor a cost from actual rejection can be
+estimated from these sessions. Keep the assigned comparison, check
+all submissions on the reserve, and count any useful alternatives
+the checker would have excluded.
