@@ -1,0 +1,13 @@
+theorem slot_bound (c h i : Nat) (hh : h < c) (hi : i < c) :
+    slot c h i < c
+
+theorem slot_ne (c h i j : Nat) (hi : i < j) (hj : j < c) :
+    slot c h j ≠ slot c h i
+
+theorem slot_next (c h i : Nat) (_hh : h < c) (hi : i+1 < c) :
+    slot c (advance c h) i = slot c h (i+1)
+
+theorem model_spec (c : Nat) (m : Nat → Option Nat) (h : Nat) (q : List Nat)
+    (ops : List (Option Nat)) (head : h < c ∨ c = 0) (size : q.length ≤ c)
+    (live : ∀ i, i < q.length → m (slot c h i) = q[i]?) :
+    model c m h q.length ops = fifo c q ops

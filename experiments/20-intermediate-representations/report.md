@@ -20,3 +20,44 @@ their proofs and finished in 41–42 s.
 **Decision.** Allow 120 s per main turn, roughly three times a rotation
 turn for the more involved representation obligations. Run the four
 planned blocks, keeping all pilots out of the comparison.
+
+## 20.1b — Check the tasks and grader
+
+**Aim.** Give each problem a public contract, an executable alternative
+and a genuine last step left to the maintainer. Use the pinned Std
+library in all sessions. [Prepare](prepare.py) extracts the catalogue
+from the checked theorem headers. The intermediate modules use
+structural recursion with no additional termination lemmas, custom
+tactics, global simplification rules or axioms.
+
+| Task | Supplied intermediate step | Still to prove | Common automation |
+|---|---|---|---|
+| [Compaction](compact/Task.lean) | [Write into a separate destination](compact/Steps.lean) | Writing behind the reader preserves unread input | [1 of 4](data/compact-checks.json) |
+| [Packed symmetric difference](bits/Task.lean) | [Fuse words in Nat](bits/Steps.lean) | Connect word shifts, masked offsets, truncation and the low bit to membership | [2 of 3](data/bits-checks.json) |
+| [Ring queue](ring/Task.lean) | [Move from a list to functional memory](ring/Steps.lean) | Show that array indexing and updates implement this memory | [0 of 4](data/ring-checks.json) |
+
+**Results.** After introductions and simplification with the relevant
+definitions, grind closed fresh_spec, project_bit and project_xor.
+None of the three final contracts closed. These are small probes of
+default automation. The hidden controls proved all contracts. The
+[grader](grade.py) rejected a changed target, weakened theorem, gap
+and extra axiom in each task. Replay of the six pilot sessions found
+one already passing first rotation draft and two that needed repair.
+
+The [native checks](data/benchmark.json) passed 511 compaction cases,
+32,175 packed queries (including indices beyond 64 bits) and 24,576
+queue traces. The [benchmark](bench.py) builds one binary per problem
+with Lean and leanc -O3. After one warm-up use nine shuffled pairs on
+CPU 4, including process startup, input generation and checksum.
+
+| Workload | Median target / reference time |
+|---|---:|
+| 150 arrays of 20,000 values, about 3/7 retained | 1.106 |
+| One million queries over 256-word sets | 0.216 |
+| 60 traces of 1,024 queue operations at capacity 128 | 0.234 |
+
+**Decision.** Keep compaction as a negative performance case. Its
+explicit cursors cost more than fresh filtering on this workload.
+The other two candidates show useful savings. These short checks
+establish context for proof tasks, with no allocation guarantee or
+claim about other workloads. Each condition gets the identical target.

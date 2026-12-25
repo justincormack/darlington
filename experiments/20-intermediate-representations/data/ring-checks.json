@@ -1,0 +1,79 @@
+{
+ "altered": {
+  "ok": false,
+  "reason": "changed packet"
+ },
+ "axiom": {
+  "costs": {
+   "build": 0.17832502629607916,
+   "check": 0.48036670684814453
+  },
+  "log": "AXIOMS #[substitute]\nCheck.lean:8:0: error: unapproved dependency\n",
+  "ok": false,
+  "reason": "check"
+ },
+ "control": {
+  "axioms": "AXIOMS #[propext, Classical.choice, Quot.sound]",
+  "costs": {
+   "build": 0.210592994466424,
+   "check": 0.5306892255321145
+  },
+  "log": "",
+  "ok": true
+ },
+ "gap": {
+  "costs": {
+   "build": 0.17758321575820446,
+   "check": 0.48145480174571276
+  },
+  "log": "AXIOMS #[sorryAx]\nCheck.lean:8:0: error: unapproved dependency\n",
+  "ok": false,
+  "reason": "check"
+ },
+ "goal": {
+  "claim": "example : Goal",
+  "log": "Probe.lean:5:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+  "ok": false,
+  "unfold": "Goal, target"
+ },
+ "setup_s": {
+  "Proofs": 0.2973263403400779,
+  "Steps": 0.1894470527768135,
+  "Task": 0.2046514544636011
+ },
+ "steps": [
+  {
+   "claim": "example  (c h i : Nat) (hh : h < c) (hi : i < c) :\n    slot c h i < c",
+   "log": "Probe.lean:6:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+   "ok": false,
+   "unfold": "store, model"
+  },
+  {
+   "claim": "example  (c h i j : Nat) (hi : i < j) (hj : j < c) :\n    slot c h j ≠ slot c h i",
+   "log": "Probe.lean:6:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\nProbe.lean:5:12: warning: This simp argument is unused:\n  store\n\nHint: Omit it from the simp argument list.\n  [apply] simp [model]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProbe.lean:5:19: warning: This simp argument is unused:\n  model\n\nHint: Omit it from the simp argument list.\n  [apply] simp [store]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+   "ok": false,
+   "unfold": "store, model"
+  },
+  {
+   "claim": "example  (c h i : Nat) (_hh : h < c) (hi : i+1 < c) :\n    slot c (advance c h) i = slot c h (i+1)",
+   "log": "Probe.lean:6:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+   "ok": false,
+   "unfold": "store, model"
+  },
+  {
+   "claim": "example  (c : Nat) (m : Nat → Option Nat) (h : Nat) (q : List Nat)\n    (ops : List (Option Nat)) (head : h < c ∨ c = 0) (size : q.length ≤ c)\n    (live : ∀ i, i < q.length → m (slot c h i) = q[i]?) :\n    model c m h q.length ops = fifo c q ops",
+   "log": "Probe.lean:8:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+   "ok": false,
+   "unfold": "store, model"
+  }
+ ],
+ "weaker": {
+  "costs": {
+   "build": 0.17865939810872078,
+   "check": 0.4790702676400542
+  },
+  "log": "Check.lean:5:18: error: Type mismatch\n  answer\nhas type\n  Goal → Goal\nbut is expected to have type\n  Goal\nAXIOMS #[]\nEDGE [\"answer\",\"type\",\"Goal\",\"Task\"]\nEDGE [\"answer\",\"body\",\"id\",\"Init.Prelude\"]\nEDGE [\"answer\",\"body\",\"Goal\",\"Task\"]\nACCEPT\n",
+  "ok": false,
+  "reason": "check"
+ }
+}

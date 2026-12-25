@@ -1,0 +1,73 @@
+{
+ "altered": {
+  "ok": false,
+  "reason": "changed packet"
+ },
+ "axiom": {
+  "costs": {
+   "build": 0.17099935840815306,
+   "check": 0.4768418027088046
+  },
+  "log": "AXIOMS #[propext, substitute, Classical.choice, Quot.sound]\nCheck.lean:8:0: error: unapproved dependency\n",
+  "ok": false,
+  "reason": "check"
+ },
+ "control": {
+  "axioms": "AXIOMS #[propext, Classical.choice, Quot.sound]",
+  "costs": {
+   "build": 0.20430728886276484,
+   "check": 0.49084660317748785
+  },
+  "log": "",
+  "ok": true
+ },
+ "gap": {
+  "costs": {
+   "build": 0.1677884878590703,
+   "check": 0.4826069911941886
+  },
+  "log": "AXIOMS #[propext, sorryAx, Classical.choice, Quot.sound]\nCheck.lean:8:0: error: unapproved dependency\n",
+  "ok": false,
+  "reason": "check"
+ },
+ "goal": {
+  "claim": "example : Goal",
+  "log": "Probe.lean:5:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+  "ok": false,
+  "unfold": "Goal, target"
+ },
+ "setup_s": {
+  "Proofs": 0.19382611569017172,
+  "Steps": 0.18249609880149364,
+  "Task": 0.2104860097169876
+ },
+ "steps": [
+  {
+   "claim": "example  (x i : Nat) :\n    project x i = x.testBit (i % 64)",
+   "log": "Probe.lean:5:21: warning: This simp argument is unused:\n  fused\n\nHint: Omit it from the simp argument list.\n  [apply] simp [project]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+   "ok": true,
+   "unfold": "project, fused"
+  },
+  {
+   "claim": "example  (x y i : Nat) :\n    project (x ^^^ y) i = (project x i ^^ project y i)",
+   "log": "Probe.lean:5:21: warning: This simp argument is unused:\n  fused\n\nHint: Omit it from the simp argument list.\n  [apply] simp [project]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+   "ok": true,
+   "unfold": "project, fused"
+  },
+  {
+   "claim": "example  (n : Nat) (a b : Array UInt64) (i : Nat) :\n    fused n a b i = (member n a i ^^ member n b i)",
+   "log": "Probe.lean:6:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+   "ok": false,
+   "unfold": "project, fused"
+  }
+ ],
+ "weaker": {
+  "costs": {
+   "build": 0.17673745285719633,
+   "check": 0.4861268699169159
+  },
+  "log": "Check.lean:5:18: error: Type mismatch\n  answer\nhas type\n  Goal → Goal\nbut is expected to have type\n  Goal\nAXIOMS #[propext, Classical.choice, Quot.sound]\nEDGE [\"answer\",\"type\",\"Goal\",\"Task\"]\nEDGE [\"answer\",\"body\",\"id\",\"Init.Prelude\"]\nEDGE [\"answer\",\"body\",\"Goal\",\"Task\"]\nACCEPT\n",
+  "ok": false,
+  "reason": "check"
+ }
+}

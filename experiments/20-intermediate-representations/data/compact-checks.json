@@ -1,0 +1,79 @@
+{
+ "altered": {
+  "ok": false,
+  "reason": "changed packet"
+ },
+ "axiom": {
+  "costs": {
+   "build": 0.18030652031302452,
+   "check": 0.48004402592778206
+  },
+  "log": "AXIOMS #[substitute]\nCheck.lean:8:0: error: unapproved dependency\n",
+  "ok": false,
+  "reason": "check"
+ },
+ "control": {
+  "axioms": "AXIOMS #[propext, Classical.choice, Quot.sound]",
+  "costs": {
+   "build": 0.2290477016940713,
+   "check": 0.5051391134038568
+  },
+  "log": "",
+  "ok": true
+ },
+ "gap": {
+  "costs": {
+   "build": 0.17967595253139734,
+   "check": 0.48038526624441147
+  },
+  "log": "AXIOMS #[sorryAx]\nCheck.lean:8:0: error: unapproved dependency\n",
+  "ok": false,
+  "reason": "check"
+ },
+ "goal": {
+  "claim": "example : Goal",
+  "log": "Probe.lean:5:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+  "ok": false,
+  "unfold": "Goal, target"
+ },
+ "setup_s": {
+  "Proofs": 0.21391824260354042,
+  "Steps": 0.18807984981685877,
+  "Task": 0.19970137160271406
+ },
+ "steps": [
+  {
+   "claim": "example  {α : Type} (p : α → Bool) (a : Array α) :\n    (fresh p a).toList = a.toList.filter p",
+   "log": "Probe.lean:5:19: warning: This simp argument is unused:\n  copyKept\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fresh]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+   "ok": true,
+   "unfold": "fresh, copyKept"
+  },
+  {
+   "claim": "example  {α : Type} (dst : Array α) (w : Nat) (x : α) (h : w < dst.size) :\n    (dst.setIfInBounds w x).toList.take (w+1) = dst.toList.take w ++ [x]",
+   "log": "Probe.lean:6:12: error: `grind` has failed after reaching the threshold `(ematch := 5)`, use `+verbose` to obtain diagnostic information\nProbe.lean:5:12: warning: This simp argument is unused:\n  fresh\n\nHint: Omit it from the simp argument list.\n  [apply] simp [copyKept]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\nProbe.lean:5:19: warning: This simp argument is unused:\n  copyKept\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fresh]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+   "ok": false,
+   "unfold": "fresh, copyKept"
+  },
+  {
+   "claim": "example  {α : Type} (p : α → Bool) (dst : Array α) (w : Nat)\n    (xs : List α) (h : w + xs.length ≤ dst.size) :\n    (copyKept p dst w xs).toList = dst.toList.take w ++ xs.filter p",
+   "log": "Probe.lean:7:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\n",
+   "ok": false,
+   "unfold": "fresh, copyKept"
+  },
+  {
+   "claim": "example  {α : Type} (p : α → Bool) (a dst : Array α) (h : a.size ≤ dst.size) :\n    copyKept p dst 0 a.toList = fresh p a",
+   "log": "Probe.lean:6:12: error: `grind` has failed, use `+verbose` to obtain diagnostic information\nProbe.lean:5:19: warning: This simp argument is unused:\n  copyKept\n\nHint: Omit it from the simp argument list.\n  [apply] simp [fresh]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`\n",
+   "ok": false,
+   "unfold": "fresh, copyKept"
+  }
+ ],
+ "weaker": {
+  "costs": {
+   "build": 0.17887661140412092,
+   "check": 0.4790787687525153
+  },
+  "log": "Check.lean:5:18: error: Type mismatch\n  answer\nhas type\n  Goal → Goal\nbut is expected to have type\n  ∀ (p : α✝ → Bool) (a : Array α✝), (target p a).toList = List.filter p a.toList\nthe following variables have been introduced by the implicit lambda feature\n  α✝ : Type\nyou can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.\nAXIOMS #[]\nEDGE [\"answer\",\"type\",\"Goal\",\"Task\"]\nEDGE [\"answer\",\"body\",\"id\",\"Init.Prelude\"]\nEDGE [\"answer\",\"body\",\"Goal\",\"Task\"]\nACCEPT\n",
+  "ok": false,
+  "reason": "check"
+ }
+}

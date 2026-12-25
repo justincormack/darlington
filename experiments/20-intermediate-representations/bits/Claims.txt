@@ -1,0 +1,8 @@
+theorem project_bit (x i : Nat) :
+    project x i = x.testBit (i % 64)
+
+theorem project_xor (x y i : Nat) :
+    project (x ^^^ y) i = (project x i ^^ project y i)
+
+theorem fused_spec (n : Nat) (a b : Array UInt64) (i : Nat) :
+    fused n a b i = (member n a i ^^ member n b i)
