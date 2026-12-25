@@ -9,3 +9,17 @@ python3 baseline.py
 ```
 
 The first command reads the archived measurements. The second rebuilds and reruns the alias, reservation and order controls without modifying the earlier experiments. Only run after reviewing the archived sources.
+
+After baseline.py has created W/mechanism, use the following commands. The control check alone reads committed records and needs no builds.
+
+```sh
+lean Bounds.lean
+python3 controls.py
+python3 controls.py --check
+for sym in lean_array_push lean_copy_expand_array lean_copy_expand_array_nonlinear l_Array_shrink___redArg
+do
+  objdump -d --disassemble="$sym" "$W/mechanism/late/bench"
+done
+```
+
+Inspect the capacity and size loads at offsets 16 and 8 respectively, the shared push comparison with doubled size and the expansion arithmetic. Check lean_array_uset, lean_array_pop and lean_ensure_exclusive_array in the pinned include/lean/lean.h. The library and header hashes are in data/controls.json. Check Array.emptyWithCapacity_eq in Init/Data/Array/Basic.lean for the source-level erasure.
