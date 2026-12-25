@@ -140,3 +140,36 @@ concrete simulation. Most of the latter still knew the representation.
 Reusing an entire reference proof did not make the blocked delivery
 cheaper than direct verification here. The next test is whether
 maintainers can combine the changes cheaply when both files exist.
+
+## Separate controls — Combined delivery and grouped requests
+
+**Aim.** Price a single combined delivery without access to either
+branch. Separately try a change whose meaning is already captured
+by the existing operations. Each control starts from the final
+flat file. Neither contributes to the primary cumulative cost.
+
+| Workflow | Combined verified | Combined turn | Grouped verified | Grouped turn |
+|---|---:|---:|---:|---:|
+| A | 71.7 | 123.2 | 40.1 | 133.2 |
+| B | 71.9 | 125.1 | 53.7 | 115.7 |
+| C | 80.0 | 127.5 | 68.6 | 134.8 |
+| D | 68.7 | 120.6 | 51.2 | 107.2 |
+
+**Results.** All 32 passed, with forecasts before editing. Across
+arms, developing the combined change took 73.1 s to first verification.
+The two single changes already cost 59.4 + 39.1 s before integration.
+The cheaper route so far supplies two fewer releases.
+
+The [batch specification](tickets/Batch.lean) expands each drain
+into individual attempts. After exhaustion each further attempt
+reports failure. All 16 first batch proofs used the supplied flat
+`answer` through their proof bodies. In 2A the forecast anticipated
+both a simple composition and a specialised loop. The first succeeded
+in 15.0 s. The maintainer then implemented a loop without expanding
+the requests. The turn lasted 142.9 s. The other 15 first solutions
+already used grouped workers.
+
+**Decision.** Distinguish the cost of reaching a correct composition
+from the cost of developing an alternative. Time both 2A versions.
+Use exactly the same blocked overwrite executable as the control
+for both routes to the combined delivery.
