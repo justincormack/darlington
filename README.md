@@ -230,6 +230,15 @@ The earlier research began with executable Lean and its C output, then expanded 
 
 The programme is not tied to one implementation language. The critical question is which combinations of representations, guarantees and mechanisms work well.
 
+### Proposed next experiments
+
+1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md): hold the final implementation and contract fixed, vary access to intermediate programs and checked proof material.
+2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md): compare complete development workflows and subsequent specification changes.
+3. [22 — Dense, verified optimisation search](experiment-22-verified-optimisation-search.md): measure reusable transformations, bounded exploration and the value of a richer performance landscape.
+4. [23 — Typed machine-oriented representations](experiment-23-typed-low-level.md): investigate low-level control, independently enforced properties and agent development across representations.
+
+The plans are staged research proposals, not completed experiments. Use the preceding results to calibrate later tasks and avoid building infrastructure before its value is demonstrated.
+
 ## Experimental record
 
 The [experiments directory](experiments/) contains reports, code, scripts and evidence. The original research established the following starting points; the reports contain the qualifications and reproducibility details.
