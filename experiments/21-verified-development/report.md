@@ -212,3 +212,45 @@ releases are wanted or already exist. If only the endpoint matters,
 the extra two releases cost more than the merge saves. Direct and
 free workflows benefited as well. This is evidence for the value
 of related working proofs, with little separation by assignment.
+
+## 21.3 continued — A different address calculation
+
+**Aim.** Return to flat storage, taking both the blocked file and
+the earlier flat release. Use a mask for positive powers of two and
+keep the fallback correct even at zero. Account for this as step
+three, independent of the policy branch.
+
+**Results.** All 16 passed. Mean seconds to a compiling target with
+dispatch and fallback were 39.1. The first compiling snapshot with
+`maskDomain` averaged 46.8 s. It preceded verification in 13 histories.
+Mean verified times were 59.2, 61.4, 66.5 and 53.9 s for A–D.
+These are overlapping development milestones. The agents typically
+wrote the fallback with the specialised path. Timing each part as an
+independent task would require a different assignment.
+
+Fifteen delivered guards compared capacity with a power of two
+computed using `log2`. 2B used a nonzero test and
+`c &&& (c - 1) == 0`. Each proved the domain equivalence. For
+example, 1D reduced the mask to a modulus and used the bound on
+head plus offset to justify the fallback's single subtraction.
+Offset one must still work at capacity one. We checked use of the
+helper separately, including on neighbouring ineligible capacities.
+
+**Evaluator correction.** In 15 of the 21 checked drafts, inserting
+logging directly into the helper broke simplification in proofs that
+unfolded it. The [retry](retrace.py) keeps the mathematical definition
+intact and changes only the implementation in the trace copy. Keep
+both probe results. All 21 showed use on precisely the eligible
+tested capacities. The external proof check and native build use
+the original submitted source. This finite trace checks execution
+on these inputs. It cannot prove universal dispatch behaviour.
+
+**Conclusion.** Block layout proofs became obsolete, as forecast
+in 1A. That maintainer retained the argument about live slots but
+changed the slot lemmas to carry the mask decision. Across histories
+only 60 of 167 tracked flat theorems matched through local dependencies,
+compared with 167 for the grouped extension. In 3C the more general
+slot bound also handled advancement, eliminating `advance_bound`.
+The general queue strategy survived more often than individual
+proof terms. Propagation can now test whether the domain argument
+survives another policy change.

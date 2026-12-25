@@ -1,0 +1,39 @@
+{
+ "dispatch": {
+  "error": "Test.lean:81:4: error: unsolved goals\ncase isTrue.isFalse\nh i k : Nat\nhh : h < 2 ^ k\nhi : i ≤ 2 ^ k\nhm : useMask (2 ^ k) = true\nh✝ : ¬h + i < 2 ^ k\n⊢ (dbgTrace \"USE_MASK\" fun x => h + i - 2 ^ k) = h + i - 2 ^ k\nBEGIN 0\n288\nBEGIN 1\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK\nUSE_MASK"
+ },
+ "files": {
+  "Main.c": "0f6b6eea0ef525d1cb8517a34b431c77f1e31ff431f8da2b31b64e5a86a74ac8",
+  "Main.lean": "d743927b4953ab49e853cfb3ee8017e75e853f3339dcd0dc5e1b572f794db6c1",
+  "Main.olean": "2bca7f640bcf6ed5ff35f3e583475242b5966483c92507bca3e8b0c3a085caa1",
+  "Solution.c": "d708e32540590a203ae0b71b1e4afea6f05b8de0d3d2810628238a9e8b9b7ab1",
+  "Solution.lean": "94cf98a7765b6bb6e1fe44138b42c5afce465f8d331b805778711aafc1d7f5e5",
+  "Solution.olean": "d8d21c9a770633de6f330947b324583543390abc4912fab371a3f1b364586b57",
+  "Spec.c": "9232191507605fc6f416ea0fb26d96b0787d9e68ccc77216fa7500526c623ebd",
+  "Spec.lean": "29e9fb125a2a6d20756d92c2e0f5fee4c982a83e8927e656712c0302b6616726",
+  "Spec.olean": "cc9a9896493a42213b25230b2346a374cb584dca9e58af19fece7fca22a94175",
+  "bench": "4a28a823e7ab15dcf2ede82e4a2e0a99fb430f3fee08d8e7959ed3d3e671e523",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ },
+ "retry": {
+  "counts": {
+   "0": 0,
+   "1": 192,
+   "2": 194,
+   "3": 0,
+   "4": 198,
+   "7": 0,
+   "8": 206,
+   "9": 0,
+   "15": 0,
+   "16": 222,
+   "17": 0,
+   "31": 0,
+   "32": 254,
+   "33": 0
+  },
+  "ok": true
+ },
+ "seconds": 1.3945394093170762,
+ "size": 8052936
+}
