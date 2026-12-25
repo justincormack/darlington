@@ -1,0 +1,17 @@
+{
+ "files": {
+  "Main.c": "0f6b6eea0ef525d1cb8517a34b431c77f1e31ff431f8da2b31b64e5a86a74ac8",
+  "Main.lean": "d743927b4953ab49e853cfb3ee8017e75e853f3339dcd0dc5e1b572f794db6c1",
+  "Main.olean": "2bca7f640bcf6ed5ff35f3e583475242b5966483c92507bca3e8b0c3a085caa1",
+  "Solution.c": "acbfdffa4136fcd730dacff658d5785e748b451495297f5147ebe548781adf7b",
+  "Solution.lean": "8e3b580c0f68c47c92d3dbcd6526c371dd8ea9a6deb78c90a2c548c75d48d42c",
+  "Solution.olean": "9d3417c8dd03b142b01e45491be24825ea68bd3c0e312ed4dc2de3ae5b9b46a1",
+  "Spec.c": "9232191507605fc6f416ea0fb26d96b0787d9e68ccc77216fa7500526c623ebd",
+  "Spec.lean": "df6f828bb578701b2023d2eb06ad0df1b5fc70b0b30caad1a3af0be0568081d0",
+  "Spec.olean": "958dd93787c6fc495db992aecc52a1b954f825ed7d487ac93cdb64c3a989e6de",
+  "bench": "cebcba5b6903a28ce100bccab3e2a499d7ae04aaa830fa2ab964e48b5a97ad10",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ },
+ "seconds": 1.3913446431979537,
+ "size": 8053472
+}

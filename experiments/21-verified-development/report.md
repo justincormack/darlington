@@ -173,3 +173,42 @@ already used grouped workers.
 from the cost of developing an alternative. Time both 2A versions.
 Use exactly the same blocked overwrite executable as the control
 for both routes to the combined delivery.
+
+## 21.5a — Is integrating two checked changes cheaper?
+
+**Aim.** Reach the same blocked overwrite contract as the combined
+control. Start from the revised flat file with the original baseline
+and verified blocked sibling available. All 16 pairs had two
+successful parents. No repair of a failed parent was required.
+
+| Workflow | Merge verified, s | Direct combined, s | Incremental saving, s | All four releases, s | Baseline and combined, s |
+|---|---:|---:|---:|---:|---:|
+| A | 32.3 | 71.7 | 39.4 | 197.8 | 148.4 |
+| B | 35.2 | 71.9 | 36.7 | 209.7 | 145.5 |
+| C | 41.1 | 80.0 | 39.0 | 252.2 | 177.1 |
+| D | 31.0 | 68.7 | 37.7 | 197.4 | 144.8 |
+| Mean | 34.9 | 73.1 | 38.2 | 214.3 | 154.0 |
+
+**Results.** All 16 integrations passed and saved time to first
+verification, ranging from 24.8 to 55.0 s per pair. Full turns also
+favoured integration in all 16 pairs, averaging 64.3 versus 124.1 s
+and 1,500 versus 3,756 output tokens. Including construction of
+the flat queue and each branch once, the full-turn totals averaged
+368.9 versus 264.2 s. This comparison includes additional reading
+and context for the integrator. Both controls ran in an earlier
+wave, so time trends in the service are a possible confounder.
+
+In 1A the maintainer forecast reuse of the blocked read and write
+proofs and a change to overwrite. The merged `Fits.overwrite`
+takes the blocked pop proof, shows that after advancing the head
+the new tail is the old head, then uses the blocked push proof.
+This adapts the flat overwrite result. The arithmetic survived.
+Across histories the first successful merges introduced no new
+detected theorem names beyond those in their inputs. All required
+some editing. In 3D it was concentrated in `run_valid`.
+
+**Conclusion.** The savings are useful when both intermediate
+releases are wanted or already exist. If only the endpoint matters,
+the extra two releases cost more than the merge saves. Direct and
+free workflows benefited as well. This is evidence for the value
+of related working proofs, with little separation by assignment.
