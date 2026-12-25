@@ -34,3 +34,7 @@ python3 boundary.py --check
 ```
 
 Compare l_target and l_loop___redArg in W/compact0 through W/compact3, especially reference increments before l_work and l_store___redArg. The old probe injects a direct counter only in Solution.c. The link probe observes shared push and nonexclusive copy calls from other objects too.
+
+Inspect the unscored sessions under data/pilot. Run `python3 calibration.py --check` for archived retries, or `python3 calibration.py` to repeat the affected submissions after reviewing them. The pilot originally used meter.py from the commit before the freeze. Its only change accepts the reduced-arity target symbol.
+
+New trials incur inference costs. In a disposable checkout, move data/trials outside the repository first. Run `python3 launch24.py run` with codex-cli 0.177.3 and the frozen CPU topology. The launcher checks the manifest and skips existing sessions. For new pilots, move data/pilot first and use `python3 launch24.py pilot`. Freeze only a new study with `python3 launch24.py freeze`. A replay cannot reproduce service state or model responses.

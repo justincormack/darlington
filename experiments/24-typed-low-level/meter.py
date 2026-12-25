@@ -10,7 +10,7 @@ def driver(src,task):
         if task=='compact':a=f'lean_ctor_get(lean_ctor_get({a},0),0)'
         if task=='old':a=f'lean_ctor_get({a},0)'
         return 'start_meter();\n'+m[0]+f'\nend_meter({a});'
-    c,n=re.subn(r'(\w+) = l_target\([^;]*;',hook,src)
+    c,n=re.subn(r'(\w+) = l_target(?:___redArg)?\([^;]*;',hook,src)
     if n!=1:raise ValueError('expected one non-inline target call')
     return 'extern void start_meter(void); extern void end_meter(void *);\n'+c
 

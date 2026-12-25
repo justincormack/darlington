@@ -65,3 +65,11 @@ Two source formulations of the tentative update now behave differently. Lean mov
 A second change matters inside the allowed region. Constructing the result before looking at the audit flag inserts a reference increment even for callers who decline the snapshot. Branching first removes that increment on the unaudited path. The 1,752-word example falls from one full copy to zero there and still takes one copy with auditing. Both pass the limit. Keep this distinction in the performance results.
 
 **Decision.** The controls establish an opportunity for a decision on both tasks, particularly the apparently modest reservation of 64. The compiler also avoids one of the proposed failures by itself. Score the common change starting from compliant code. Keep the deliberately broken controls out of the recurrence counts.
+
+## 24.3b — Calibration and freeze
+
+**Aim.** Exercise the proof, training and diagnostic path on two smaller changes, a fixed chunk cap of seven and a snapshot always returned.
+
+**Results.** Both [pilot sessions](data/pilot/) found verified deliveries within 54 seconds, producing five successful submissions. Five earlier functional successes lost eligibility when Lean eliminated the unused runtime parameter and the caller probe failed to find the reduced-arity entry point. Both agents found ways to keep the parameter live. Accepting the reduced-arity symbol in the probe fixed all five [replays](data/retry.json.gz) without source edits. The remaining two attempts failed elaboration. No resource warning fired. The two pilot turns cost 173 summed seconds and 3,842 output tokens.
+
+**Decision.** Use 150 seconds with a suggested finish by 135. Both changed tasks have working compliant and violating controls. The audit branch also distinguishes a free unique path from a needless but permitted copy. Run the [18 scheduled sessions](data/manifest.json) using the [frozen scoring rules](protocol.md). Rare violations may leave enforcement untested again.

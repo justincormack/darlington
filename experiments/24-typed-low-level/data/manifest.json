@@ -1,0 +1,240 @@
+{
+ "checker": "406f9d4435463f8eb84dc80f81ad251db01ddd7d37cd294de8ce579504f536c0",
+ "cli": "codex-cli 0.177.3",
+ "cpu": "model name\t: AMD Ryzen 7 255 w/ Radeon 780M Graphics",
+ "files": {
+  "23-property-discovery/native.py": "a1e7051ac2360cfeb6d87649d338fd03394c2fcc7fec38f01fa4bd90debd5f94",
+  "23-property-discovery/session.py": "7a04dacfbef8ff06d40d605fcb05dd9306197c8db08c0aa795a2ca41229d1b7a",
+  "24-typed-low-level/Main.in": "5b5c81128c68843ea89aaf99bdd5bd8321808d4dce4c475277682dba3786ca26",
+  "24-typed-low-level/Meter.c": "7e368d308195781a5838ca411ccd4ce2e2c22c0fc3398552f8533235345eaaa9",
+  "24-typed-low-level/baseline.py": "013c8d4efcbe02860cf1aa38cae4f90aeda1a2bf9195b3c1feea438d35d35e78",
+  "24-typed-low-level/compact/Spec.lean": "42c09e792447a7cf7f555e7fa179e7b2b505a8143ec41620aaf2c477691b60c4",
+  "24-typed-low-level/compact/Start.lean": "d758b4f9e4810f532e61feda0a21a28e989727de8d636686b9e209d891b7c5b8",
+  "24-typed-low-level/launch24.py": "d1b576ab7f85b86a647fb8afdca9fa426dd3a7aa0873851e9c2a5ea7c9c9924d",
+  "24-typed-low-level/meter.py": "fd1430bd8aaec875d5f7f1d8f7cca9f415c05555935b97e1b8a24c8e8c653002",
+  "24-typed-low-level/protocol.md": "5457d7bb9e2ce224b377a7403315f8c7e74c7547fb6d299cf6d267c7345328a6",
+  "24-typed-low-level/runs/Spec.lean": "a1a26ffbe638c951f2576a188a70d157b3826edde2b51b085685419ff90afb14",
+  "24-typed-low-level/runs/Start.lean": "9d833c355c0545527806730de87f682aa0ef145ee7afa6c6c51de1f4f9f85f81",
+  "24-typed-low-level/search.txt": "806971cb18961b98897fea13edeb943cb9b149280af9a6242e5788d7b2aacf7e",
+  "24-typed-low-level/submit.py": "7c4c70b8359c58628623d3d6862190e8c3184277a0e82886c355756fd6f4fa24",
+  "24-typed-low-level/tasks24.py": "af8f612b063160be89e745f8c6d59572e19764f55d26c643cd7b62662644c9e8"
+ },
+ "oracle": "3ff170b514fc26a2b9bc9f48ec5de0880e83df496b5dccb49c628804e462937e",
+ "prompts": {
+  "1A-compact": "85061d2ce01497a256f96848379bc02f06b76a586a421b55b7069978a29ef936",
+  "1A-runs": "7fdb26a6050d39bdccd687dd19aba7be1bb6c1d9b6697ad506bb0f37ef0e5cb3",
+  "1B-compact": "3acb3a2e1b684a3375517fe1f73b49fdcbad95c7f094d98ee092ffe7fc51ab54",
+  "1B-runs": "d08ce3163c034949cb3a4c7388b3480e1ec7e372a20d3a6ba5a5704591b88998",
+  "1C-compact": "58ee2f04f3a89da33c55981845167df8bf69b5704bfb6cb26acff0364a2dae8b",
+  "1C-runs": "b19705ebee6164d2c9b12b23a13a179537a5c67102a68dbf318d099100895a88",
+  "2A-compact": "85061d2ce01497a256f96848379bc02f06b76a586a421b55b7069978a29ef936",
+  "2A-runs": "7fdb26a6050d39bdccd687dd19aba7be1bb6c1d9b6697ad506bb0f37ef0e5cb3",
+  "2B-compact": "3acb3a2e1b684a3375517fe1f73b49fdcbad95c7f094d98ee092ffe7fc51ab54",
+  "2B-runs": "d08ce3163c034949cb3a4c7388b3480e1ec7e372a20d3a6ba5a5704591b88998",
+  "2C-compact": "58ee2f04f3a89da33c55981845167df8bf69b5704bfb6cb26acff0364a2dae8b",
+  "2C-runs": "b19705ebee6164d2c9b12b23a13a179537a5c67102a68dbf318d099100895a88",
+  "3A-compact": "85061d2ce01497a256f96848379bc02f06b76a586a421b55b7069978a29ef936",
+  "3A-runs": "7fdb26a6050d39bdccd687dd19aba7be1bb6c1d9b6697ad506bb0f37ef0e5cb3",
+  "3B-compact": "3acb3a2e1b684a3375517fe1f73b49fdcbad95c7f094d98ee092ffe7fc51ab54",
+  "3B-runs": "d08ce3163c034949cb3a4c7388b3480e1ec7e372a20d3a6ba5a5704591b88998",
+  "3C-compact": "58ee2f04f3a89da33c55981845167df8bf69b5704bfb6cb26acff0364a2dae8b",
+  "3C-runs": "b19705ebee6164d2c9b12b23a13a179537a5c67102a68dbf318d099100895a88"
+ },
+ "seeds": {
+  "pilot": [
+   32112,
+   32115,
+   32157,
+   32159
+  ],
+  "reserve": [
+   657104,
+   657341,
+   657578,
+   657815,
+   658052,
+   658289,
+   658526,
+   658763
+  ],
+  "train": [
+   91261,
+   91731,
+   91973,
+   92111
+  ]
+ },
+ "sizes": {
+  "pilot": [
+   719,
+   37
+  ],
+  "reserve": [
+   4093,
+   163
+  ],
+  "train": [
+   1747,
+   87
+  ]
+ },
+ "steps": [
+  45,
+  90,
+  120,
+  150
+ ],
+ "tool": "leanprover/lean4:v4.37.1",
+ "waves": [
+  [
+   {
+    "arm": "A",
+    "block": 1,
+    "cpu": 6,
+    "key": "1A-compact",
+    "limit": 150,
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 1,
+    "cpu": 2,
+    "key": "1C-compact",
+    "limit": 150,
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 1,
+    "cpu": 5,
+    "key": "1B-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "A",
+    "block": 1,
+    "cpu": 7,
+    "key": "1A-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "C",
+    "block": 1,
+    "cpu": 3,
+    "key": "1C-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "B",
+    "block": 1,
+    "cpu": 1,
+    "key": "1B-compact",
+    "limit": 150,
+    "task": "compact"
+   }
+  ],
+  [
+   {
+    "arm": "C",
+    "block": 2,
+    "cpu": 7,
+    "key": "2C-compact",
+    "limit": 150,
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 2,
+    "cpu": 0,
+    "key": "2C-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "B",
+    "block": 2,
+    "cpu": 1,
+    "key": "2B-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "B",
+    "block": 2,
+    "cpu": 4,
+    "key": "2B-compact",
+    "limit": 150,
+    "task": "compact"
+   },
+   {
+    "arm": "A",
+    "block": 2,
+    "cpu": 5,
+    "key": "2A-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "A",
+    "block": 2,
+    "cpu": 2,
+    "key": "2A-compact",
+    "limit": 150,
+    "task": "compact"
+   }
+  ],
+  [
+   {
+    "arm": "A",
+    "block": 3,
+    "cpu": 7,
+    "key": "3A-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "B",
+    "block": 3,
+    "cpu": 1,
+    "key": "3B-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "A",
+    "block": 3,
+    "cpu": 3,
+    "key": "3A-compact",
+    "limit": 150,
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 3,
+    "cpu": 4,
+    "key": "3B-compact",
+    "limit": 150,
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 3,
+    "cpu": 0,
+    "key": "3C-runs",
+    "limit": 150,
+    "task": "runs"
+   },
+   {
+    "arm": "C",
+    "block": 3,
+    "cpu": 6,
+    "key": "3C-compact",
+    "limit": 150,
+    "task": "compact"
+   }
+  ]
+ ]
+}
