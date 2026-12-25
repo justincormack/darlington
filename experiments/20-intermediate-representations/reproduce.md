@@ -54,6 +54,7 @@ python3 prepare.py freeze
 python3 bench.py
 python3 score.py
 python3 reading.py
+python3 reuse.py
 OPENBLAS_NUM_THREADS=1 python3 plot.py
 python3 audit.py
 ```

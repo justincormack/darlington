@@ -1,0 +1,16 @@
+task,file,source_bytes,builds,mean_prebuild
+compact,Task.lean,551,16,0.20707
+compact,Steps.lean,377,12,0.20369
+compact,Claims.txt,605,0,
+compact,Proofs.lean,1208,4,0.26047
+compact,Control.lean,824,0,
+bits,Task.lean,714,16,0.20364
+bits,Steps.lean,303,12,0.19088
+bits,Claims.txt,277,0,
+bits,Proofs.lean,489,4,0.21016
+bits,Control.lean,619,0,
+ring,Task.lean,1008,16,0.21358
+ring,Steps.lean,625,12,0.20697
+ring,Claims.txt,544,0,
+ring,Proofs.lean,2135,4,0.32343
+ring,Control.lean,655,0,

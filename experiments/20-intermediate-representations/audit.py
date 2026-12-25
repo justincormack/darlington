@@ -1,6 +1,8 @@
 """Offline consistency checks. No Lean execution or CLI inference."""
 from score import *
 from prepare import schedule, statements
+from reading import reading
+from reuse import reuse
 
 def audit():
     plan=read(D/'freeze.json')
@@ -59,6 +61,8 @@ def audit():
             assert live<=plan['parallel']
     with tempfile.TemporaryDirectory() as tmp:
         score(Path(tmp))
+        reuse(Path(tmp))
+        table(Path(tmp)/'displayed.csv',reading())
         for path in Path(tmp).glob('*.csv'):assert path.read_bytes()==(D/path.name).read_bytes(),path
     print(len(threads),'distinct threads, four balanced blocks, packet identities, grades and tables checked')
 if __name__=='__main__':audit()

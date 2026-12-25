@@ -1,0 +1,9 @@
+task,start,end,setup_seconds,net_seconds,uses,min_uses,max_uses
+compact,B,C,60,2.34237,26,19,38
+compact,B,C,300,2.34237,129,95,187
+compact,C,D,60,2.54363,24,18,49
+compact,C,D,300,2.54363,118,87,243
+bits,A,B,60,1.75028,35,23,69
+bits,A,B,300,1.75028,172,113,345
+ring,C,D,60,12.77002,5,4,7
+ring,C,D,300,12.77002,24,20,31
