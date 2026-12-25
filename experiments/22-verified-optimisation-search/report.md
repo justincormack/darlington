@@ -232,3 +232,42 @@ accepted submissions. Two FIFO plan snapshots first appeared within
 13 ms after submission start, inside the 50 ms polling interval.
 The tool captured the plan with the submission. No search explicitly
 overrode training selection. Use the frozen default rule throughout.
+
+## 22.3 — Matched proof effort
+
+**Aim.** Isolate proof reuse from the choice of algorithm. Six fresh
+sessions each received the same six [fixed functions](tickets.py),
+in order, with 180 seconds to prove them. The first three gather
+then reduce. The last three fuse these passes. Within each trio the
+initial reservation varies. All proofs through each milestone had
+to check together. Every session reached all six. Independent replay
+also accepted all 36 cumulative milestones.
+
+| Seconds from launch | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Individual mean | 21.3 | 27.6 | 32.1 | 42.1 | 47.4 | 52.9 |
+| Shared mean | 20.6 | 24.9 | 29.4 | 41.0 | 45.3 | 50.2 |
+| Paired wins for shared | 1 | 2 | 2 | 2 | 2 | 2 |
+
+**Results.** The [individual trials](data/matched.csv) adapted
+near-identical local inductions. The shared trials supplied a generic
+lemma per traversal and instantiated it at different capacities.
+Changing traversal still cost a further 11.7 s on average with sharing,
+versus 10.0 s individually. Mean cumulative cost favoured sharing
+from the first result, but the pairs disagreed. In block 1 sharing
+recovered its initial cost at definition 2 and finished in 52.4 vs
+57.7 s. Individual proof had two failed submissions there. In block
+2 sharing never caught up (50.5 vs 45.3 s). In block 3 sharing led
+throughout (47.5 vs 55.8 s).
+
+Mean submission command time was 4.74 s shared vs 5.30 s individual,
+including 3.32 vs 3.50 s for the external checker. Mean complete turns
+used 54.3 vs 56.7 s and 1,234 vs 1,183 output tokens. These totals
+include authoring and service delays. No participant received a proof
+from the pilot. The matched sessions ran concurrently, with independent
+replay of the earlier searches on the two remaining physical cores.
+
+**Conclusion.** The mean saving was 2.8 s over six deliveries, smaller
+than the variation across blocks. These proofs were cheap to adapt
+either way. This comparison provides no reliable break-even count
+and cannot explain a several-fold difference in search throughput.
