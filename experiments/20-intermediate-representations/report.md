@@ -76,3 +76,10 @@ correspondence and used model_spec. D also used copy_spec on
 compaction, while the packed query session went directly to
 Nat.testBit without inspecting the extra material. Continue unchanged
 to test whether these choices recur.
+
+**Block 2.** All twelve passed again. D reused the queue simulation
+and finished that proof in 23.2 s against 31.0–37.5 s in A–C. The
+other two D sessions took different routes from block 1. Compaction
+used only written, a single update lemma. Packed queries reused
+fused_spec. Session s24 produced a passing draft, broke it and
+restored it. Keep first-pass and final acceptance separate.
