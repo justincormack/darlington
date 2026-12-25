@@ -83,3 +83,12 @@ other two D sessions took different routes from block 1. Compaction
 used only written, a single update lemma. Packed queries reused
 fused_spec. Session s24 produced a passing draft, broke it and
 restored it. Keep first-pass and final acceptance separate.
+
+**Block 3.** All twelve succeeded. The D queue submission reached a
+passing draft in 25.2 s with model_spec, repeating the first two
+blocks. The D compaction proof again used written alone. The D
+packed query session displayed Proofs.lean and chose a direct
+argument. Two passing query drafts failed on a later edit before
+recovering. Reviewing snapshots is already useful for separating
+initial proof discovery from subsequent changes. Retain the planned
+fourth block without escalating difficulty.
