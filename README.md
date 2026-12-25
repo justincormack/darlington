@@ -244,7 +244,7 @@ The programme is not tied to one implementation language. The critical question 
 2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md) is [complete](experiments/21-verified-development/report.md). It measured proof construction, reuse, integration and cumulative costs across a family of verified queues.
 3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) is [complete](experiments/22-verified-optimisation-search/report.md). It measured verified performance against total development cost for four workflows on compaction and FIFO queues.
 4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
-5. [24 — Typed machine-oriented representations](experiment-24-typed-low-level.md) will use the findings from Experiment 23 to decide which low-level guarantees warrant new representation support.
+5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) will test bounds on retained capacity and copying in Lean. It will compare advice, diagnostics and enforcement before deciding whether a lower-level representation would close a demonstrated gap.
 
 Experiment 24 remains a proposal.
 
