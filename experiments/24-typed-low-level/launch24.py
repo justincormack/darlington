@@ -82,6 +82,6 @@ if __name__=='__main__':
         write(DATA/'manifest.json',manifest())
     if 'run' in sys.argv:
         m=read(DATA/'manifest.json')
-        assert m==manifest()
+        assert m==json.loads(json.dumps(manifest()))
         for wave in m['waves']:
             with cf.ThreadPoolExecutor(6) as p:list(p.map(dispatch,wave))
