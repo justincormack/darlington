@@ -104,7 +104,7 @@ if __name__=='__main__':
         save('study.json',freeze())
     if 'run' in sys.argv:
         plan=json.loads((DATA/'study.json').read_text())
-        assert plan==freeze()
+        assert plan==json.loads(json.dumps(freeze()))
         RESULTS.mkdir(exist_ok=True)
         with concurrent.futures.ThreadPoolExecutor(8) as pool:
             for wave in plan['waves']:
