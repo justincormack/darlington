@@ -1,5 +1,10 @@
 # Experiment 22 — The economics of verified optimisation search
 
+Completed. See the [report](experiments/22-verified-optimisation-search/report.md),
+[frozen scoring protocol](experiments/22-verified-optimisation-search/protocol.md)
+and [study guide](experiments/22-verified-optimisation-search/study.md).
+The following is the research plan.
+
 ## Question
 
 **Can reusable, verified transformations make a large enough search practical to produce faster verified implementations within a fixed total development budget?**

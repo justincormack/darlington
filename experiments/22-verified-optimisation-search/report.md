@@ -2,6 +2,23 @@
 
 [Plan](../../experiment-22-verified-optimisation-search.md) · [Reproduction](reproduce.md)
 
+## Main finding
+
+**The family workflow explored 2.66 times as many distinct verified
+workers as individual proof in the same budget. The extra coverage
+did not reliably yield faster programs.** In 24 five-minute searches,
+the largest compaction gains came from switching between two algorithms.
+Selective and hybrid searches each found that combination in two of
+three blocks. On FIFO the individual and selective workflows finished
+within the 5% comparison margin. In six separate proof sessions,
+sharing saved an average of 2.8 seconds across six functions, with
+one pair favouring individual proofs throughout.
+
+Read the [held-out results](#225b--independent-reserve-and-storage),
+[search curves](search.svg), [individual trials](individual.svg) and
+[conclusions](#226--conclusions). The [study guide](study.md) links
+the source submissions, measurements and audit commands.
+
 ## 22.1a — Establish the contracts and timing references
 
 **Aim.** Check that the same external gate accepts ordinary Lean
@@ -504,8 +521,8 @@ numerical parity at 30 s (0.996), illustrating the limits of that
 criterion. A and C then plateaued. B and D each found the much
 faster combination of fresh push and in-place writing in two blocks.
 The four finalists using it ranged from 0.505 to 0.566 across all
-placements. The fastest choice in block 1 came from an outside
-D candidate. In block 2 it came from B. In block 3 both B and an
+placements. The fastest choice in block 1 came from a D candidate
+outside its family. In block 2 it came from B. In block 3 both B and an
 extended D family found it. This is evidence for the transformation,
 with too few searches to favour B over D.
 
@@ -547,3 +564,99 @@ identical verified fingerprint. Its ratio of 0.771 and the selected
 proof's 0.776 are indistinguishable at this resolution.
 
 ![Verified histories by block and matched proof costs](individual.svg)
+
+## 22.5c — More trials, better choices?
+
+**Aim.** Separate the diversity of the implementations, the order in
+which they were tried and the quality of the training choice. Use
+first-placement results for comparisons requiring the larger pool.
+These are retrospective diagnostics. The four-placement decisions
+above remain the primary results.
+
+**Diversity.** In compaction, C's 191 verified sources gave 122
+different Solution C files, 101 linked fingerprints and 21 descriptive
+5% performance bands. A's 39 sources gave 38, 38 and 14. For FIFO,
+C's 167 sources gave 140, 109 and 36 against A's 41, 41 and 25.
+The [counts](data/counts.csv) sum within sessions. Bands include
+slow variants and noise. For example, at pad zero C had 86 distinct
+verified compaction workers meeting 0.95, yet its best scores were
+still near A's plateau. Merely counting improvements relative to a
+baseline would hide this.
+
+**Order.** In the [simulations](data/orders.csv) charge 137–192 s
+up front for each C session's time outside successful submissions
+through its last success. This includes design work done during the search.
+Reorder the actual successful submissions with their observed costs.
+The table gives the score of the best training choice after five
+distinct workers. Random denotes the median of 256 seeded shuffles.
+
+| Family | Observed order | Systematic by name | Random |
+| --- | ---: | ---: | ---: |
+| 1C compact | 1.005 | 0.803 | 0.789 |
+| 2C compact | 0.771 | 0.778 | 0.778 |
+| 3C compact | 0.779 | 0.796 | 0.801 |
+| 1C FIFO | 1.342 | 1.146 | 0.954 |
+| 2C FIFO | 1.777 | 2.202 | 0.842 |
+| 3C FIFO | 0.897 | 0.922 | 0.825 |
+
+Random order was ahead early on FIFO. It could start with a late
+specialisation before trying the slow list starter. By 20 distinct
+workers the observed and shuffled medians were within 5% in five
+of six sessions. At 300 s the whole realised pool fits by construction.
+These controls cannot sample missing members of an incompletely
+explored family. They also assume later discoveries were available
+at the outset. They measure order conditional on the pool and do
+not establish a better live search policy.
+
+**Selection.** The best verified result in hindsight at pad zero
+beat the final nomination by over 5% in three of 24 sessions.
+In 3C FIFO, okfuz scored 0.736 versus 0.810 for okfuzi. In 1C FIFO,
+a0100111 scored 0.862 versus 0.954 for a0100100. In 3A compact,
+hits scored 0.771 against 0.820 for revb. The unselected alternatives
+lack the four-placement check. A minimum over many noisy observations
+can exaggerate the available gain. In particular, neither missed
+FIFO alternative establishes a robust win.
+
+**Costs.** At 30 summed submission-step seconds, the median verified
+first-placement compaction scores were 0.779, 0.524, 0.796 and 0.529
+in A–D order. FIFO gave 0.769, 0.802, 0.892 and 0.860. These
+[secondary cuts](data/command-cuts.csv) omit the costs of deciding
+what to try, and carry a finished search's result forward. They
+preserve the main pattern. At the whole-turn level C used fewer
+output tokens than A on both tasks while running far more checks.
+The CLI supplied no checkpoint token breakdown. Equal-token
+performance curves would require assumptions the records cannot test.
+
+## 22.6 — Conclusions
+
+1. **Dense verified exploration was affordable here.** Even after
+   charging family preparation, C evaluated 2.66 times as many
+   distinct verified workers as A. Most additional variants
+   occupied an already explored performance range. The matched
+   proof comparison gives little evidence of a large saving from
+   abstracting six straightforward proofs alone.
+2. **Changing the algorithm mattered more than sweeping its settings.**
+   The largest gains came from combining two compaction algorithms
+   and from leaving the queue pilot's array representation. B and
+   D both found the adaptive combination. Neither workflow did so
+   in every block. A's direct queue implementations remained
+   competitive. No single workflow won both tasks reliably.
+3. **Retain an escape from a declared family.** For another search,
+   start with a small set of different algorithms, check that the
+   generated workers really differ and reserve time to leave the
+   family when scores flatten. Recheck close training finalists
+   across placements before spending the remaining budget on more
+   variants. These are follow-up hypotheses, not measured policies.
+4. **For the next representation study**, carry forward the two
+   observable costs of compaction, array copy paths and retained
+   capacity. Compare a few already strong verified workers under
+   matched ownership obligations. Measure the price of any new
+   lowering controls against the ordinary source that produced
+   identical linked code here.
+
+The units of replication are three sessions per workflow per task.
+They shared one host, one compiler configuration and the same class
+distributions between training and reserve. The reserve varied lengths
+and seeds. It did not test workload drift. The study supports a claim
+about achievable exploration here, with limited evidence about the
+relative success rates of the workflows on new programs.

@@ -27,6 +27,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 21](experiments/21-verified-development/report.md) charged initial proof construction across 16 queue histories. When both verified branches existed, integrating them took 34.9 seconds on average against 73.1 seconds for a combined change from the baseline. Building both branches solely for the endpoint cost more. Over six deliveries, verified derivation took longer than direct verification in all four blocks despite extensive proof reuse.
 
+[Experiment 22](experiments/22-verified-optimisation-search/report.md) compared 24 five-minute optimisation searches in Lean. The verified family workflow explored 210 distinct workers across six sessions, against 79 with individual verification. Selective and hybrid searches found the fastest compaction designs by choosing between two algorithms at runtime. All twelve compaction finalists retained about twenty times the baseline array capacity on sparse inputs. Extra search coverage alone did not reliably improve the final choice.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -238,10 +240,10 @@ The programme is not tied to one implementation language. The critical question 
 
 1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md) is [complete](experiments/20-intermediate-representations/report.md). It varied access to programs, property statements and checked proofs for three fixed Lean implementations.
 2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md) is [complete](experiments/21-verified-development/report.md). It measured proof construction, reuse, integration and cumulative costs across a family of verified queues.
-3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) compares four workflows on stable compaction with reduction and on a circular queue. It measures verified performance against total cost, including construction of transformation families.
+3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) is [complete](experiments/22-verified-optimisation-search/report.md). It measured verified performance against total development cost for four workflows on compaction and FIFO queues.
 4. [23 — Typed machine-oriented representations](experiment-23-typed-low-level.md): investigate low-level control, independently enforced properties and agent development across representations.
 
-Experiments 22 and 23 remain proposals.
+Experiment 23 remains a proposal.
 
 ## Experimental record
 
@@ -270,6 +272,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [19](experiments/19-silent-preconditions/report.md) | Agent maintenance under silent changes to guarantees |
 | [20](experiments/20-intermediate-representations/report.md) | Intermediate programs, theorem statements and checked proof reuse in Lean |
 | [21](experiments/21-verified-development/report.md) | Cumulative verification effort across queue representations and operation changes |
+| [22](experiments/22-verified-optimisation-search/report.md) | Verified optimisation search, family construction and matched proof costs |
 
 ## What we are not assuming
 
