@@ -91,5 +91,15 @@ def aggregate(rows):
 def score(out):
     rows,uses=collect()
     cells,effects=aggregate(rows)
+    by_draft={(r['id'],r['draft']):r for r in uses}
+    changes=[]
+    for r in rows:
+        row=dict(id=r['id'],task=r['task'],arm=r['arm'])
+        for label,key in [('first','winner'),('final','drafts')]:
+            dep=by_draft.get((r['id'],r[key]),{})
+            for name in ['claims','steps']:
+                row[label+'_'+name]=dep.get(name,'')
+        changes.append(row)
+    table(out/'transitions.csv',changes)
     for k,v in zip(['attempts','dependencies','cells','contrasts'],[rows,uses,cells,effects]):table(out/(k+'.csv'),v)
 if __name__=='__main__':score(D)

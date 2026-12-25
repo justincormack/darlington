@@ -87,7 +87,7 @@ to test whether these choices recur.
 
 **Block 2.** All twelve passed again. D reused the queue simulation
 and finished that proof in 23.2 s against 31.0–37.5 s in A–C. The
-other two D sessions took different routes from block 1. Compaction
+other two D sessions took different routes from block 1. The first passing compaction draft
 used only written, a single update lemma. Packed queries reused
 fused_spec. Session s24 produced a passing draft, broke it and
 restored it. Keep first-pass and final acceptance separate.
@@ -154,8 +154,9 @@ reference can come from automation. Independently recreating a
 lemma with the same name does not count as reuse. No B or C first
 success depended on a supplied intermediate program. For D, nine of
 twelve first successes used at least one catalogue theorem and seven
-used a supplied intermediate function. The same counts held at final
-submission.
+used a supplied intermediate function. At final submission these
+counts were **eight and seven**. The [first and final comparison](data/transitions.csv)
+identifies the change in s15.
 
 #### Ring queue
 
@@ -191,9 +192,15 @@ name. Seeing a similar lemma in a submission is weak evidence of
 influence.
 
 In D, s06 and s41 linked the final cursor loop to copyKept and reused
-its proof. Sessions s15 and s28 kept the direct invariant and borrowed
-only [written](compact/Proofs.lean). Both forms of reuse avoided
-some local reasoning. D finished ahead of C in all blocks, although
+its proof. The first successes in s15 and s28 kept the direct
+invariant and borrowed only [written](compact/Proofs.lean). In s15,
+the first proof imported that lemma at 21.7 s. By 28.9 s the agent
+had removed the import and proved the same fact locally using the
+same sequence of list lemmas. Inspecting the final dependency graph
+alone would miss this reuse. The record cannot establish why the
+agent made the change.
+
+D finished ahead of C in all blocks, although
 one pair differed by under 0.1 s. Omitting one block leaves 1.5–3.8 s
 saved. C also finished ahead of B in three blocks. Small differences
 and incomplete inspection make the mechanism less clear here.
