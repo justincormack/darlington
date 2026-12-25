@@ -187,3 +187,22 @@ timings of unselected candidates whose median training process spent
 over one second inside workers. Keep these candidates in the cost,
 proof and diversity counts. Record any such omissions. This supplemental
 cutoff was chosen after observing training, before reserve evaluation.
+
+## 22.2c — Repeat with fresh searches
+
+**Aim.** Check how much the number of trials and the time of the best
+training candidate vary across sessions given the same tasks.
+
+| Workflow | Compaction tested | Verified | FIFO tested | Verified |
+| --- | ---: | ---: | ---: | ---: |
+| A | 12 | 12 | 14 | 14 |
+| B | 22 | 5 | 25 | 4 |
+| C | 69 | 69 | 42 | 42 |
+| D | 28 | 23 | 9 | 9 |
+
+**Results and decision.** C again completed the most verified
+submissions. The third successful compaction submission in 2C had
+the best training time of its 69. In 2B the selective search's best
+verified compaction submission came last. The 2D FIFO session ran
+out of time. Keep its nine completed submissions and leave inference
+counters missing. Do not infer a winning strategy from training.
