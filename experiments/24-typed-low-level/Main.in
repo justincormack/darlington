@@ -1,0 +1,49 @@
+import Solution
+namespace Test24
+
+def mix (z : UInt64) (x : UInt32) := z * 131 + x.toUInt64 + 1
+
+@[noinline] def input (seed n k : Nat) : Words := Id.run do
+  let mut a : Words := Array.emptyWithCapacity n
+  let mut v := seed.toUInt32
+  let mut prev := v
+  for i in [:n] do
+    v := v * 1664525 + 1013904223
+    UPDATE
+    a := a.push prev
+  return a
+
+@[noinline] def consume (out : TYPEOUT) (old : Option Words) : UInt64 :=
+  let z := RESULT
+  match OLD with
+  | some a => a.foldl mix (mix z 1)
+  | none => mix z 0
+
+def trial (kind seed : Nat) (small : Bool) : IO (Nat × UInt64) := do
+  let k := kind/2
+  let audit := kind%2 == 1
+  let n := if small then seed else (if k == 4 then SHORT else LONG) + seed%17
+  let limit := if small then #[1,2,7,16,32,33,65,128][seed%8]! else #[257,10000,7,39,5,1,17,4096][k]!
+  let t := (#[0x04000000,0x80000000,0xf0000000,0x80000000,0x80000000,0xffffffff,0,0x40000000] : Words)[k]!
+  let xs := if small then
+    (Array.range n).map fun j => (#[0,0xffffffff,1,1,0,0,0,0x80000000,0x7fffffff] : Words)[(j+seed)%9]!
+    else input seed n k
+  let old : Option Words := SNAP
+  let start ← IO.monoNanosNow
+  let out := CALL
+  let stop ← IO.monoNanosNow
+  return (stop-start, consume out old)
+
+def mainCase (args : List String) : IO Unit := do
+  let seed := args[0]!.toNat!
+  for c in [:16] do
+    let mut ns := 0
+    let mut z : UInt64 := 0
+    let count := if seed == 0 then 26 else if c/2 == 4 then 20 else 2
+    for i in [:count] do
+      let (dt,u) ← trial c (seed+i) (seed == 0)
+      ns := ns + dt
+      z := z * 1009 + u
+    IO.println s!"{c} {z} {ns}"
+end Test24
+def main := Test24.mainCase

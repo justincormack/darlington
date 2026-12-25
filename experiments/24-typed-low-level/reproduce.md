@@ -23,3 +23,14 @@ done
 ```
 
 Inspect the capacity and size loads at offsets 16 and 8 respectively, the shared push comparison with doubled size and the expansion arithmetic. Check lean_array_uset, lean_array_pop and lean_ensure_exclusive_array in the pinned include/lean/lean.h. The library and header hashes are in data/controls.json. Check Array.emptyWithCapacity_eq in Init/Data/Array/Basic.lean for the source-level erasure.
+
+Recreate the starter files, build the eight changed reference implementations with the external Lean check, then compare probes. Build suffixes 0–3 follow report table order within each task.
+
+```sh
+python3 prepare.py
+python3 examples.py
+python3 boundary.py
+python3 boundary.py --check
+```
+
+Compare l_target and l_loop___redArg in W/compact0 through W/compact3, especially reference increments before l_work and l_store___redArg. The old probe injects a direct counter only in Solution.c. The link probe observes shared push and nonexclusive copy calls from other objects too.

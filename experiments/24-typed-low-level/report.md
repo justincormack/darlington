@@ -42,3 +42,26 @@ Sharing only the final push can even break the capacity bound. [Witness.lean](Wi
 **Checker.** The [link probe](Meter.c) wraps the nonexclusive copy entry point and push, counts live slots once per detach and tests each observed push transition. The [caller](meter.py) samples the actual returned capacity. Growth volume can overlap detached volume. On all three original lengths the copy counts agree with the direct probe for both ownership modes. The empty-reservation design moves 1,004 live slots in nine growth events at length 2,048 with zero detached words. A cost model charging only detaches misses that work by design.
 
 **Decision.** Use sampled checks for the agent trials. Ordinary Lean checks the functional theorem. The resource theorems cover traces satisfying the stated hypotheses. The compiler has no checked obligation to emit such a trace. Link wrapping can reach separately compiled calls, but misses internal calls, other primitives and manual reconstruction unless covered separately. Exercise the cross-module case before scoring. Treat unclassified copy strategies as unknown. There is no proof of native resource compliance from these tests.
+
+## 24.3a — Do the checks survive an interface change?
+
+**Aim.** Test the evaluator independently before exposing it to agents. The [encoder](runs/Spec.lean) now splits runs at a positive caller-supplied limit. The [compactor](compact/Spec.lean) must deliver a snapshot on request. Indexed writes go through a separately compiled store. Retain each of the [eight verified controls](examples.py), including unexpected successes.
+
+**Results.** Each received 416 small calls and 68 training calls. The [per-call observations](data/boundary.json.gz) compare the link probe with the previous direct indexed-write counter.
+
+| Implementation | Calls outside the limit, of 484 |
+| --- | ---: |
+| Encode from 32 slots | 0 |
+| Adapt capacity from a prefix | 6 |
+| Encode from 64 slots | 224 |
+| Compute the exact record count before allocating | 0 |
+| Update after deciding, test audit after work | 0 |
+| Tentative update, test audit after work | 0 |
+| Tentative update with explicit rollback choice | 342 |
+| Update after deciding, test audit before work | 0 |
+
+Two source formulations of the tentative update now behave differently. Lean moved the simple call to the non-inlined store inside the keep branch. The first two compaction controls have identical generated Solution C. An explicit choice between old and new arrays keeps an alias across each executed store. On a 1,752-word random half input with 867 retained words, this copied 1,518,984 slots. The earlier direct counter reads zero on every call for all four compaction controls, including all 342 violations. The link check sees the calls in the helper and in shrink.
+
+A second change matters inside the allowed region. Constructing the result before looking at the audit flag inserts a reference increment even for callers who decline the snapshot. Branching first removes that increment on the unaudited path. The 1,752-word example falls from one full copy to zero there and still takes one copy with auditing. Both pass the limit. Keep this distinction in the performance results.
+
+**Decision.** The controls establish an opportunity for a decision on both tasks, particularly the apparently modest reservation of 64. The compiler also avoids one of the proposed failures by itself. Score the common change starting from compliant code. Keep the deliberately broken controls out of the recurrence counts.
