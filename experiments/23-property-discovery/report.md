@@ -304,3 +304,29 @@ The [curves](data/aggregate.csv) are conditional on delivery. At 30 s the number
 - **Negative knowledge.** Partition medians were 0.636 with mistakes to avoid and 0.642 with positive guidance. Both typically needed 60 s and two workers. All three contrasts were unresolved. Both groups found single-pass loops with separate outputs and neither repeated the targeted failures. This comparison tests wording in a setting where those failures were already rare.
 
 **Conclusion.** Giving the example improved final quality on one of two new computations and on the original problem. The equal A and B worker totals give little support for finding a satisfactory answer with fewer experiments. The property statements alone did not consistently accelerate search or improve the result. Three repetitions on one host give descriptive comparisons. The tasks share a runtime, toolchain, starter style and synthetic generators. A fresh CLI thread and directory provide procedural separation. They cannot establish independence of model knowledge. The investigator knew the archive. Session grouping and duplicate removal only approximate independent implementation ancestry.
+
+## Follow-up — What transferred to the encoders?
+
+**Aim.** Test whether the choice of initial capacity mattered and how far the decision travels. These are post-study diagnostics. They did not affect nominations, the main comparison or the property selection.
+
+**Matched change.** Keep each of the three B loops and replace only its initial reservation with 64 slots. Recheck the proofs, rebuild and compare directly on eight fresh seeds at four placements, including one warm-up. The [96 pairs](data/ablation.json.gz) include the same output and snapshot checks as the main study. The [results](data/ablation.csv) give the following ranges across placements. Lower favours the adaptive original.
+
+| Encoder | Adaptive / fixed time | All singletons, unique input | All singletons, retained input |
+| --- | ---: | ---: | ---: |
+| 1B | 0.810–0.914 | 0.318–0.344 | 0.924–0.981 |
+| 2B | 0.827–0.945 | 0.314–0.365 | 0.945–1.004 |
+| 3B | 0.809–0.934 | 0.314–0.352 | 0.929–0.941 |
+
+The aggregate improved at all twelve placements. The largest effect was on unique inputs where every word became a run. In the separate probe the two such invocations took the growth or sharing path 14 times with fixed reservation and zero times with adaptation. The retained case gained much less. Some other classes lost up to 28%. The change measures the complete reservation decision, including prefix inspection and any consequent changes to lowering.
+
+**Counterexample.** The benchmark has regular runs. Even the generator that tests the low two bits of the recurrence changes value periodically. A few words can be very informative. The [stress test](stress.py) builds five arrays each containing 100 runs of length 61 and nine singletons. Move just those singletons from the end to the front. Inputs have the same values, length and number of runs across the two orders. Both binaries for each implementation check the exact output against the specification.
+
+| Slots over five results | Singletons last | Singletons first |
+| --- | ---: | ---: |
+| Three adaptive encoders | 640–670 | 30,545 each |
+| Same loops with 64 initial slots | 650 each | 650 each |
+| Limit for 545 runs | 1,795 | 1,795 |
+
+All three adaptive implementations reserved space for every input word after seeing the unusual prefix. The [recorded counters](data/stress.json.gz) show why knowing the number of runs is insufficient to predict capacity under this policy. A correct encoder can exceed a storage objective by a factor of 17. The public budget covered a particular batch. This test extends the same formula to a different batch. It does not invalidate the original scores.
+
+**Conclusion.** The previous winner offered an example of sampling a prefix to select an algorithm. The new implementations sample a prefix to allocate storage. Giving the example and seeing that decision recur is suggestive. The matched test establishes a performance consequence of the decision. It cannot establish which part of the packet inspired the agents. Retain the counterexample with the implementation.

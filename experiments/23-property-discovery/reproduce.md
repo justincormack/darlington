@@ -71,3 +71,23 @@ The [launcher](session.py) pins each process, creates a new ephemeral thread and
 - [Candidates](data/candidates.csv) includes the measured pool. A non-nominee normally has just one placement and cannot earn robust status retrospectively. [Points](data/points.csv) includes misses and the independent score at each checkpoint. [Aggregate](data/aggregate.csv) reports conditional medians. At worker checkpoints reached counts only searches reaching that many workers.
 - [Sessions](data/sessions.csv) gives individual outcomes and charged seconds to the first qualifying checkpoint. Success is the final result. Ever in the [cumulative table](data/cumulative.csv) counts successes at any checkpoint. Its command and inference totals charge whole sessions even after a qualifying delivery.
 - [Contrasts](data/contrasts.csv) records within-block comparisons at the matching pads. The relative column divides the two placement medians. A faster label requires a margin of at least 5% at each matched pad, with both candidates inside the storage budget. This descriptive criterion is stricter than comparing the medians. No multiple-comparison significance claims are made.
+
+## Follow-up on encoding
+
+After scoring, [ablation.py](ablation.py) extracts each B encoder and changes only the reservation argument to 64 slots. [stress.py](stress.py) checks the same six programs on two permutations of identical runs. Both use temporary builds in W. With a writable W, run the following to repeat the builds on the original host. Each command replaces its own data.
+
+```sh
+python3 ablation.py
+python3 stress.py
+```
+
+To inspect the archived results without building, use the following commands.
+
+```sh
+python3 ablation.py --check
+python3 stress.py --check
+```
+
+The first command regenerates the paired score table in memory and compares it with the published CSV. The second verifies source and driver identities and prints capacity totals with the singleton runs last, then first. The timing and stress archives are separate from the scored trials.
+
+The original host retains a local compressed copy of reserve and validation build products under `.lake/lean23/build-products.tar.zst` outside Git. To check the linked files again, extract into an empty W with about 12 GiB free using `tar --zstd -xf /path/to/build-products.tar.zst -C "$W"`, then run `python3 audit.py --local`.
