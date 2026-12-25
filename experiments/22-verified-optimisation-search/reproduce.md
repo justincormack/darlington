@@ -57,3 +57,36 @@ weighted geometric mean. Q1 and Q3 refer to the nine per-round
 geometric means. These describe dispersion, not confidence intervals.
 Blank trailing class columns are inapplicable to the queue. Worker
 bytes sum linked function sizes. Text bytes include the runtime.
+
+## Checked library pilot
+
+```sh
+python3 library.py
+python3 analyse.py --library --local
+python3 sensitivity.py
+python3 capacity.py
+python3 robustness.py
+python3 plot.py
+```
+
+Run the full sequence in the same W. The library run regenerates
+the identical compaction baseline. Each candidate file embeds one
+of the two proofs from compact/ and defines a capacity function,
+target and proof instance. See [builds](data/library-builds.json),
+[linked workers](data/library-workers.json) and [times](data/library-times.json).
+
+The [sensitivity run](sensitivity.py) uses x86-64 text padding of
+0, 16, 32 or 48 bytes ahead of Solution.c and checks the linked
+fold symbol with nm. It changes Main.lean to rotate the classes
+and records one warm-up and ten measured rounds in
+[data/sensitivity.json](data/sensitivity.json). The [capacity probe](capacity.py)
+uses a separate harness with C instrumentation after the target
+call. It checks the output again at seed 227001. The plot needs
+matplotlib. Check both sets of published summaries without building,
+timing or using any model service with the following commands.
+
+```sh
+python3 analyse.py --check
+python3 analyse.py --library --check
+python3 robustness.py --check
+```

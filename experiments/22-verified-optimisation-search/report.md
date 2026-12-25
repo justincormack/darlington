@@ -77,3 +77,63 @@ baseline C uses a machine-sized index and `lean_array_uget_borrowed`.
 The width-four push worker uses `lean_array_get_borrowed` with
 natural-number indices. This observation suggests an experiment,
 without isolating the cause of the difference.
+
+## 22.1c — Can a checked family exploit the library traversal?
+
+**Aim.** Keep the filter decision inside the array library's traversal.
+Compare [compaction followed by reduction](compact/Reserve.lean) with
+[a single fused fold](compact/Fused.lean). Each proof quantifies over
+the complete capacity policy, including dependence on the threshold
+and input. The accumulator invariant permits an arbitrary existing
+output prefix and, for fusion, a starting sum.
+
+**Results.** The [12 instances](library.py) all passed a separate
+Lean replay of the exact target and answer, then native checksum
+checks on new seeds. The two shared proofs cover empty, 1/32, half,
+full, threshold-proportional and rounded initial reservations.
+The [first measurements](data/library-summary.csv) favoured a
+full reservation with separate reduction (0.836). A fused fold
+with the same reservation scored 0.977. Empty reservation and a
+separate sum scored 1.009, close to the ordinary library baseline.
+
+The original sparse, unique class always ran first in a new process.
+Its 0.431 ratio with full reservation warranted a check. We repeated
+three candidates with fresh seeds, rotating all ten classes through
+first position and varying code placement. The four builds of each
+worker had the same symbol size and distinct addresses modulo 64.
+
+![Relative time at four placements and capacity retained on sparse inputs](pilot.svg)
+
+| Traversal | Reservation | Aggregate range, four placements | Faster than reference |
+| --- | --- | ---: | ---: |
+| Separate sum | Full | 0.826–0.938 | 4/4 |
+| Separate sum | Half | 0.825–0.915 | 4/4 |
+| Fused sum | Full | 0.909–1.107 | 1/4 |
+
+The sparse unique ratio for the first row varied from 0.79 to
+1.11. The extreme original effect did not repeat. Both order and
+placement changed in this diagnostic, so the difference cannot be
+assigned to either alone. Half and full traded places. Fusion's
+ranking crossed the baseline. These are [paired observations](data/sensitivity.csv)
+on one host, with the candidate and baseline shifted together.
+
+The [capacity probe](data/capacity.json) found 131,072 slots with
+full reservation versus 7,160 at baseline across four unique sparse
+arrays holding 4,138 live words. Half reserved 65,535 slots. These
+are capacities at return, before consumption and destruction. They
+do not measure peak process memory. At high selectivity the same
+full policy used 131,072 slots versus 131,064 at baseline.
+
+Native build plus separate proof replay for the 12 instances and
+reference took 6.5 elapsed seconds with four jobs. The 12 external
+replays alone totalled 8.3 command seconds, including recompiling
+the proof in each file. Authoring was unmetered in this calibration.
+No scored workflow can claim these proofs or their setup time.
+
+**Decision.** Keep compaction as the primary case. Library traversal
+and initial capacity deserve inclusion in the evaluator space. Retain
+the negative explicit loops. Rotate workload order in future runs,
+check contenders under more than one placement and report output
+capacity alongside runtime. An aggregate speed improvement can
+consume considerably more storage. These pilots establish useful
+search variation. They do not determine which search workflow wins.

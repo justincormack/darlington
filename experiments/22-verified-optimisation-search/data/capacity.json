@@ -1,0 +1,678 @@
+{
+ "baseline": [
+  {
+   "live": 4138,
+   "slots": 7160,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7160,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114680,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114680,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98296,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98296,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131064,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131064,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 75008,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 75008,
+   "traces": 384
+  }
+ ],
+ "fused-empty": [
+  {
+   "live": 4138,
+   "slots": 7160,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7160,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114680,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114680,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98296,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98296,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131064,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131064,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 75008,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 75008,
+   "traces": 384
+  }
+ ],
+ "fused-estimate": [
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 222208,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 222208,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  }
+ ],
+ "fused-full": [
+  {
+   "live": 4138,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 98305,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 98305,
+   "traces": 384
+  }
+ ],
+ "fused-half": [
+  {
+   "live": 4138,
+   "slots": 65535,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 65535,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131078,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131078,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  }
+ ],
+ "fused-rounded": [
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  }
+ ],
+ "fused-small": [
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114840,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114840,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 82024,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 82024,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131256,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131256,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 58320,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 58320,
+   "traces": 384
+  }
+ ],
+ "gather-empty": [
+  {
+   "live": 4138,
+   "slots": 7160,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7160,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114680,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114680,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98296,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98296,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131064,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131064,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 75008,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 75008,
+   "traces": 384
+  }
+ ],
+ "gather-estimate": [
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 222208,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 222208,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  }
+ ],
+ "gather-full": [
+  {
+   "live": 4138,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 98305,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 98305,
+   "traces": 384
+  }
+ ],
+ "gather-half": [
+  {
+   "live": 4138,
+   "slots": 65535,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 65535,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131078,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131078,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  }
+ ],
+ "gather-rounded": [
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114691,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 98306,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131072,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 71229,
+   "traces": 384
+  }
+ ],
+ "gather-small": [
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 4138,
+   "slots": 7171,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114840,
+   "traces": 4
+  },
+  {
+   "live": 65779,
+   "slots": 114840,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 82024,
+   "traces": 4
+  },
+  {
+   "live": 65726,
+   "slots": 82024,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131256,
+   "traces": 4
+  },
+  {
+   "live": 126989,
+   "slots": 131256,
+   "traces": 4
+  },
+  {
+   "live": 48936,
+   "slots": 58320,
+   "traces": 384
+  },
+  {
+   "live": 48936,
+   "slots": 58320,
+   "traces": 384
+  }
+ ]
+}

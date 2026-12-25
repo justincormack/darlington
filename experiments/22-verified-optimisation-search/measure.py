@@ -29,23 +29,23 @@ def trial(task, name, seed, sums, small=False):
     return [dt for _,_,dt in rows]
 
 
-def measure():
+def measure(build_file="builds.json", output="times.json", tasks=TASKS, seeds=SEEDS, order_seed=ORDER):
     os.sched_setaffinity(0, {CPU})
     start = time.monotonic()
     topology = Path(f'/sys/devices/system/cpu/cpu{CPU}/topology/thread_siblings_list').read_text().strip()
     assert topology == f'{CPU},{SIBLING}'
-    builds = json.loads((DATA / 'builds.json').read_text())['builds']
-    edge = {t:expected(t, 0, True) for t in TASKS}
+    builds = json.loads((DATA / build_file).read_text())['builds']
+    edge = {t:expected(t, 0, True) for t in tasks}
     for b in builds:
         task, key = b['task'], b['name']
         assert digest((WORK/task/key/'bench').read_bytes()) == b['files']['bench']
         trial(task, key, 0, edge[task], True)
     print(len(builds), 'passed small cases', flush=True)
-    sums = {t:[expected(t,s) for s in SEEDS] for t in TASKS}
-    rng = random.Random(ORDER)
+    sums = {t:[expected(t,s) for s in seeds] for t in tasks}
+    rng = random.Random(order_seed)
     cases = [(r['task'],r['name']) for r in builds if r['name'] != 'baseline']
     rows = []
-    for rep, seed in enumerate(SEEDS):
+    for rep, seed in enumerate(seeds):
         for task, name in rng.sample(cases, len(cases)):
             order = rng.sample(['baseline', name], 2)
             before = sibling()
@@ -55,10 +55,10 @@ def measure():
         print('round', rep, flush=True)
     model = next(l.split(':')[1].strip() for l in Path('/proc/cpuinfo').read_text().splitlines()
                  if l.startswith('model name'))
-    save('times.json', dict(rounds=rows, seeds=SEEDS, edge=edge, sums=sums, cpu=CPU,
+    save(output, dict(rounds=rows, seeds=seeds, edge=edge, sums=sums, cpu=CPU,
                             processor=model, sibling=SIBLING, wall=time.monotonic()-start,
-                            host=platform.platform(), shuffle=ORDER,
-                            builds=digest((DATA/'builds.json').read_bytes())))
+                            host=platform.platform(), shuffle=order_seed,
+                            builds=digest((DATA/build_file).read_bytes())))
 
 
 if __name__ == '__main__':

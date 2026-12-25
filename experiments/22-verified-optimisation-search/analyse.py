@@ -16,28 +16,32 @@ def read(file):
     return json.loads((DATA / file).read_bytes())
 
 
-def summary(local=False):
+def summary(local=False, second=False):
+    from library import family, SEEDS as EXTRA, ORDER as SHUFFLE
+    prefix = "library-" if second else ""
+    tasks = ("compact",) if second else TASKS
+    seeds, order = (EXTRA, SHUFFLE) if second else (SEEDS, ORDER)
     c = read('controls.json')
     assert c['checker'] == digest(checker())
-    builds = read('builds.json')
-    times = read('times.json')
-    workers = read('workers.json')
-    assert times['builds'] == digest((DATA/'builds.json').read_bytes())
-    assert times['seeds'] == SEEDS and times['shuffle'] == ORDER
-    sources = {(t,k):src for t in TASKS for k,src in space(t)}
+    builds = read(prefix+'builds.json')
+    times = read(prefix+'times.json')
+    workers = read(prefix+'workers.json')
+    assert times['builds'] == digest((DATA/(prefix+'builds.json')).read_bytes())
+    assert times['seeds'] == seeds and times['shuffle'] == order
+    sources = {(t,k):src for t in tasks for k,src in (family() if second else space(t))}
     cases = [(t,k) for t,k in sources if k != 'baseline']
     assert [(b['task'],b['name']) for b in builds['builds']] == list(sources)
-    for task in TASKS:
+    for task in tasks:
         test = c['tasks'][task]
         assert test['spec'] == digest((ROOT/task/'Spec.lean').read_bytes())
         for name, src in fixtures(task):
             g = test['tests'][name]
             assert digest(src) == g['source'] and g['ok'] == (name == 'baseline')
         assert times['edge'][task] == expected(task, 0, True)
-        assert times['sums'][task] == [expected(task, s) for s in SEEDS]
+        assert times['sums'][task] == [expected(task, s) for s in seeds]
     rows = times['rounds']
     assert Counter((r['task'],r['name'],r['rep']) for r in rows) == Counter(
-        (t,k,j) for t,k in cases for j in range(len(SEEDS)))
+        (t,k,j) for t,k in cases for j in range(len(seeds)))
     for r in rows:
         assert sorted(r['order']) == sorted(r['ns']) == sorted(['baseline', r['name']])
         assert all(len(ts)==len(times['sums'][r['task']][r['rep']]) and min(ts)>0
@@ -53,6 +57,8 @@ def summary(local=False):
         assert files['Spec.lean'] == c['tasks'][t]['spec']
         assert files['Main.lean'] == digest((ROOT/t/'Main.lean').read_bytes())
         w = workers[t+'/'+k]
+        if second:
+            assert b['gate']['ok'] and b['gate']['source']==files['Solution.lean']
         if local:
             assert w == identify(WORK/t/k, files)
         if k == 'baseline':
@@ -68,8 +74,9 @@ def summary(local=False):
 
 if __name__ == '__main__':
     import sys
-    out = summary('--local' in sys.argv)
-    path = DATA/'summary.csv'
+    second = '--library' in sys.argv
+    out = summary('--local' in sys.argv, second)
+    path = DATA/('library-summary.csv' if second else 'summary.csv')
     if '--check' in sys.argv:
         assert path.read_text() == out
     else:

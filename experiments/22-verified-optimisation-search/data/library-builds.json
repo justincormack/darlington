@@ -1,0 +1,384 @@
+{
+ "builds": [
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "dffed4ba4565a542349773a5f124ac19a7235dbffb6c05f35a9ea2ff44f77a83",
+    "Solution.lean": "e3485ef21f20f383ed19a2c575bea8655c8214602af261e2d09720eccf8f98fa",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "9e63d4006d0bcb55c773e7808a6e81aa37cf9faa808c8ed8adbb279da6afdf41"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.5060122543945909,
+    "ok": true,
+    "source": "e3485ef21f20f383ed19a2c575bea8655c8214602af261e2d09720eccf8f98fa",
+    "source_s": 0.18211229145526886
+   },
+   "name": "baseline",
+   "seconds": {
+    "elaborate": 0.1847940804436803,
+    "harness": 0.21943808067589998,
+    "native": 0.4686820013448596
+   },
+   "task": "compact",
+   "text": 5063436
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "2aedf6ea26cedcda445021d5cebe2806706b28043b89f57bb39486e0ba35381f",
+    "Solution.lean": "15813a698bac8adcb2e01a19021e641cfe546a48d93e46ddd3bdc28392b1ed8a",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "655cfa67f259ed3c32fd4cc4b8d0cb87f762eec9140082742d7ef69d777e54c6"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.48732820339500904,
+    "ok": true,
+    "source": "15813a698bac8adcb2e01a19021e641cfe546a48d93e46ddd3bdc28392b1ed8a",
+    "source_s": 0.19140413030982018
+   },
+   "name": "gather-empty",
+   "seconds": {
+    "elaborate": 0.19227712135761976,
+    "harness": 0.22126313857734203,
+    "native": 0.46628173254430294
+   },
+   "task": "compact",
+   "text": 5063464
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "b3eed4630c3899eef471ca576bf199f907c014915bacf247056d846a555c25b3",
+    "Solution.lean": "0e65ed49cc011f0548630562e6520a6052a6595ba0baec323ccc56fe9dcbef9f",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "ed8c95429f519d8d4b74639d7cd919a795625c95340bea4dddd1edee5968a320"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.4876502472907305,
+    "ok": true,
+    "source": "0e65ed49cc011f0548630562e6520a6052a6595ba0baec323ccc56fe9dcbef9f",
+    "source_s": 0.19065444637089968
+   },
+   "name": "gather-small",
+   "seconds": {
+    "elaborate": 0.19305900391191244,
+    "harness": 0.22357528563588858,
+    "native": 0.4835621826350689
+   },
+   "task": "compact",
+   "text": 5063548
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "38d0e552a2f87396f0d54fbcce550cdd2115710c23279a2632a8eacd4fff8da0",
+    "Solution.lean": "d3207741d67f0d9fb9be96ccb8325f5318fabbd8468b90a108f9b03ac1e9fd7d",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "caad1bd3eb06ad9eda4460504da8d2cadb1f541e450b20ce1316c457a0ab3e12"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.4879202041774988,
+    "ok": true,
+    "source": "d3207741d67f0d9fb9be96ccb8325f5318fabbd8468b90a108f9b03ac1e9fd7d",
+    "source_s": 0.19059483613818884
+   },
+   "name": "gather-half",
+   "seconds": {
+    "elaborate": 0.19276522286236286,
+    "harness": 0.2195335766300559,
+    "native": 0.4675788749009371
+   },
+   "task": "compact",
+   "text": 5063552
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "c5242262a059f41c5d649c19a08e7f92e31779cf67a388cb8ea810d76ec919fe",
+    "Solution.lean": "0b83230d6ab1e91692cc0fa7f2385224edcbf914628cc7797b5fa0e3dc48b4a2",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "03fa79e38afd3f76e759272ec28fd183b34fe993e6508588ee7d3baa4ea339f6"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.4875747486948967,
+    "ok": true,
+    "source": "0b83230d6ab1e91692cc0fa7f2385224edcbf914628cc7797b5fa0e3dc48b4a2",
+    "source_s": 0.19062740914523602
+   },
+   "name": "gather-full",
+   "seconds": {
+    "elaborate": 0.1913957977667451,
+    "harness": 0.21827615704387426,
+    "native": 0.4664096590131521
+   },
+   "task": "compact",
+   "text": 5063548
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "0e1406057be9e6f80ec958ef832a5b878fbc439ab8db11ad0a0e11534f8f4486",
+    "Solution.lean": "7fbbcb9321409fc1bf032a4d2246591b74e5c28ba3e0f1dcc20c0c1895453f10",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "95fc21c07356eb2481d4c3964f088c911c2a99c2ede01f79fe5c114abbe8db45"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.4868183247745037,
+    "ok": true,
+    "source": "7fbbcb9321409fc1bf032a4d2246591b74e5c28ba3e0f1dcc20c0c1895453f10",
+    "source_s": 0.1924333507195115
+   },
+   "name": "gather-estimate",
+   "seconds": {
+    "elaborate": 0.19154975190758705,
+    "harness": 0.21753504872322083,
+    "native": 0.4671226153150201
+   },
+   "task": "compact",
+   "text": 5063828
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "25573d41dfd1e80ff1f2359709f169960c16ee60f195020c334e34c5f86f4070",
+    "Solution.lean": "6dbefa3023d2966a51bdbed66f341a36945c68dfc02b6fcec939cf80f7271733",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "2ffa84aae320f4e5cdfb3282dd782d591a2c587dc1138f698e727b3266fbeed1"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.48743497114628553,
+    "ok": true,
+    "source": "6dbefa3023d2966a51bdbed66f341a36945c68dfc02b6fcec939cf80f7271733",
+    "source_s": 0.19125231262296438
+   },
+   "name": "gather-rounded",
+   "seconds": {
+    "elaborate": 0.1908932812511921,
+    "harness": 0.21800638735294342,
+    "native": 0.46644397266209126
+   },
+   "task": "compact",
+   "text": 5063676
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "07e8c77eb950af365334b41d1ec8765666a8396c8486e8683934df69b7ac44a3",
+    "Solution.lean": "d429ad18860209818d6bfd93a7b100850391853987543a86f79d599619c986cb",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "6cb8d9d82d9a75f6d567babfeced84bab640d7f0792d91bb82f55c2c51946c85"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.5033281845971942,
+    "ok": true,
+    "source": "d429ad18860209818d6bfd93a7b100850391853987543a86f79d599619c986cb",
+    "source_s": 0.21212752722203732
+   },
+   "name": "fused-empty",
+   "seconds": {
+    "elaborate": 0.21299441903829575,
+    "harness": 0.23242004215717316,
+    "native": 0.49613409861922264
+   },
+   "task": "compact",
+   "text": 5064456
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "c506b936fcc78d9afab014034bb1d146e7c8a3ddce3cb230da95c8a590c6b947",
+    "Solution.lean": "29ac5e4e8bbaac6933e89f8947090dba400606dc83a61e39bcb5f23a15230c55",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "c1dbe534c1ee56f43c2257ad8a70be0e6955dbb3330a71866cf8079db1173424"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.48558882903307676,
+    "ok": true,
+    "source": "29ac5e4e8bbaac6933e89f8947090dba400606dc83a61e39bcb5f23a15230c55",
+    "source_s": 0.20777062885463238
+   },
+   "name": "fused-small",
+   "seconds": {
+    "elaborate": 0.2067364901304245,
+    "harness": 0.21672898344695568,
+    "native": 0.4703111229464412
+   },
+   "task": "compact",
+   "text": 5064640
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "fdc78e9305348104636b74e13361f6f92e6b88cade13981eb44149dd01280ac3",
+    "Solution.lean": "87a65d5225cb2d5eeb60e4d20902d02862fe2760dce97384c80f41881f0a2a5d",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "87eba0995888a4eba9b4f8451609c9ff0abceddcbec1a8b4a04572848d98ff0d"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.48435922898352146,
+    "ok": true,
+    "source": "87a65d5225cb2d5eeb60e4d20902d02862fe2760dce97384c80f41881f0a2a5d",
+    "source_s": 0.20800061244517565
+   },
+   "name": "fused-half",
+   "seconds": {
+    "elaborate": 0.20021298993378878,
+    "harness": 0.2232251539826393,
+    "native": 0.46762519609183073
+   },
+   "task": "compact",
+   "text": 5064636
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "103affc69d05e0d4bd800f78574057a73348e8de7e03e188b3d3820127d49fd4",
+    "Solution.lean": "41e01420f375570d310fd5ee7da9dd48c249693f89da215fb25e310ce50986b2",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "c8d2c03fa2dbff307c9cc1622e3c9de16a2b80ec1853979a0f3852fbb56d363f"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.48484229017049074,
+    "ok": true,
+    "source": "41e01420f375570d310fd5ee7da9dd48c249693f89da215fb25e310ce50986b2",
+    "source_s": 0.20800259709358215
+   },
+   "name": "fused-full",
+   "seconds": {
+    "elaborate": 0.21078638546168804,
+    "harness": 0.21603927947580814,
+    "native": 0.4770749555900693
+   },
+   "task": "compact",
+   "text": 5064640
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "805d6574bcf96d1de3539e8dcbe4a7a79637202f4f44207ac33281037f43b556",
+    "Solution.lean": "9c3f3a8b6d09edecb5a0888524a75fe8e61be59f43a691046ae33813dceeab25",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "975271c2031c7ee4487dbcc43e591e975b0679190906a32436697fd3e83c8d8c"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.5056671844795346,
+    "ok": true,
+    "source": "9c3f3a8b6d09edecb5a0888524a75fe8e61be59f43a691046ae33813dceeab25",
+    "source_s": 0.21203694306313992
+   },
+   "name": "fused-estimate",
+   "seconds": {
+    "elaborate": 0.216804351657629,
+    "harness": 0.23322217352688313,
+    "native": 0.4970477093011141
+   },
+   "task": "compact",
+   "text": 5064912
+  },
+  {
+   "files": {
+    "Main.c": "90e653bb549a7c0cc6a9dfb4aa8b75520dfcb384a8e0cb51a026d97b743eaa27",
+    "Main.lean": "7d30ddcd7acef7f5af0fe0b82052f81e499eff28c64a448a1b475d335cc6f36e",
+    "Solution.c": "4a5084c972a797b4425f1194de3f65ce78e650557b09f2c440c374d177e103f2",
+    "Solution.lean": "dd89d997529130dafecdcb6e3ee1e81633fea07cd010935a28667ee51385f9fc",
+    "Spec.c": "64fc0b5165ef68af2cf7d9b8ebf59966f4174894456e40ea1445d571c3a2b4da",
+    "Spec.lean": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+    "bench": "49036821b876340eaee8c10d26c6c80cdb7db04c5c3a50eb8aa143f465de28a0"
+   },
+   "gate": {
+    "axioms": [
+     "AX target #[]",
+     "AX answer #[propext, Quot.sound]"
+    ],
+    "contract_s": 0.4915660936385393,
+    "ok": true,
+    "source": "dd89d997529130dafecdcb6e3ee1e81633fea07cd010935a28667ee51385f9fc",
+    "source_s": 0.22253991849720478
+   },
+   "name": "fused-rounded",
+   "seconds": {
+    "elaborate": 0.2091854615136981,
+    "harness": 0.2262198617681861,
+    "native": 0.4409543154761195
+   },
+   "task": "compact",
+   "text": 5064768
+  }
+ ],
+ "setup": 0.2006731778383255,
+ "toolchain": "leanprover/lean4:v4.37.1",
+ "wall": 6.535769063979387
+}
