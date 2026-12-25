@@ -137,3 +137,9 @@ check contenders under more than one placement and report output
 capacity alongside runtime. An aggregate speed improvement can
 consume considerably more storage. These pilots establish useful
 search variation. They do not determine which search workflow wins.
+
+## Next stage
+
+The [proposed scoring protocol](protocol.md) carries the pilot's
+timing, placement and capacity findings into the independent trials.
+The four-way search and matched proof comparisons remain unrun.
