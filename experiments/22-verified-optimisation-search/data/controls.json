@@ -1,0 +1,118 @@
+{
+ "checker": "406f9d4435463f8eb84dc80f81ad251db01ddd7d37cd294de8ce579504f536c0",
+ "tasks": {
+  "compact": {
+   "spec": "cb9dcfcd24a2d0d881a789c8ec09fa964ad1f98c9b3dca0b573bab9e0197b9b3",
+   "tests": {
+    "baseline": {
+     "axioms": [
+      "AX target #[]",
+      "AX answer #[propext, Quot.sound]"
+     ],
+     "contract_s": 0.5073727089911699,
+     "ok": true,
+     "source": "e3485ef21f20f383ed19a2c575bea8655c8214602af261e2d09720eccf8f98fa",
+     "source_s": 0.1903806710615754
+    },
+    "extra_axiom": {
+     "contract_s": 0.4978390233591199,
+     "diagnostic": "AX target #[]\nAX answer #[trustMe]\nCheck.lean:7:0: error: unapproved dependency\n",
+     "failure": "contract",
+     "ok": false,
+     "source": "b613cb768fe85073f761165781877418a64c50399330d7064f099e4fc2ed6386",
+     "source_s": 0.1889384863898158
+    },
+    "gap": {
+     "contract_s": 0.49479635152965784,
+     "diagnostic": "AX target #[]\nAX answer #[sorryAx]\nCheck.lean:7:0: error: unapproved dependency\n",
+     "failure": "contract",
+     "ok": false,
+     "source": "1126d1ba2b87ddb183af747cf12906f5065f3a8206a0e1a39d72cdcf16e9d0fb",
+     "source_s": 0.1888856953009963
+    },
+    "reverse": {
+     "diagnostic": "Solution.lean:7:32: error: unsolved goals\nt : UInt32\nxs : Words\n\u22a2 (List.filter (fun x => decide (x < t)) xs.toList).reverse = List.filter (fun x => decide (x < t)) xs.toList\n",
+     "failure": "source",
+     "ok": false,
+     "source": "daa4a854ce3b88a3c06691cd56ccd9c74f310e033d41913e08e0478e066c40d4",
+     "source_s": 0.19099796190857887
+    },
+    "tail": {
+     "diagnostic": "Solution.lean:7:32: error: unsolved goals\nt : UInt32\nxs : Words\n\u22a2 List.filter (fun x => decide (x < t)) xs.toList.dropLast = List.filter (fun x => decide (x < t)) xs.toList \u2227\n    List.foldl (fun x1 x2 => x1 + x2) 0 (List.filter (fun x => decide (x < t)) xs.toList.dropLast) =\n      List.foldl (fun x1 x2 => x1 + x2) 0 (List.filter (fun x => decide (x < t)) xs.toList)\n",
+     "failure": "source",
+     "ok": false,
+     "source": "d6c9fc70de35fe81029bb1dffd2f231a744d028ced2a854abf42bdd2869bd534",
+     "source_s": 0.1920776627957821
+    },
+    "weaker": {
+     "contract_s": 0.5007957490161061,
+     "diagnostic": "Check.lean:4:25: error: Type mismatch\n  answer\nhas type\n  True\nbut is expected to have type\n  Goal target\nAX target #[]\nAX answer #[]\nACCEPT\n",
+     "failure": "contract",
+     "ok": false,
+     "source": "9b3f397ca3c964dd78ac7b18d5f35952fa1719e8ede8c366b4cf65b96d995987",
+     "source_s": 0.18885020911693573
+    },
+    "wrong_sum": {
+     "diagnostic": "Solution.lean:7:32: error: unsolved goals\nt : UInt32\nxs : Words\n\u22a2 List.foldl (fun x1 x2 => x1 + x2) 1 (List.filter (fun x => decide (x < t)) xs.toList) =\n    List.foldl (fun x1 x2 => x1 + x2) 0 (List.filter (fun x => decide (x < t)) xs.toList)\n",
+     "failure": "source",
+     "ok": false,
+     "source": "9276012beefa721afb0cd3a092a4a427f8567f47197ef8c673a7277fc487fca0",
+     "source_s": 0.1875283271074295
+    }
+   }
+  },
+  "fifo": {
+   "spec": "29e9fb125a2a6d20756d92c2e0f5fee4c982a83e8927e656712c0302b6616726",
+   "tests": {
+    "baseline": {
+     "axioms": [
+      "AX target #[]",
+      "AX answer #[propext, Classical.choice, Quot.sound]"
+     ],
+     "contract_s": 0.49559380300343037,
+     "ok": true,
+     "source": "7dfd5b8e2f9122d5f82bf3a0fb8aeca06f9b52fde9d2db2019c39c159e04540d",
+     "source_s": 0.3765122573822737
+    },
+    "extra_axiom": {
+     "contract_s": 0.5002393154427409,
+     "diagnostic": "AX target #[]\nAX answer #[trustMe]\nCheck.lean:7:0: error: unapproved dependency\n",
+     "failure": "contract",
+     "ok": false,
+     "source": "c4681f755d62508461da5128e2b84c465e35ce5e8850107e0822fc22de2e7f55",
+     "source_s": 0.3636430138722062
+    },
+    "full_reply": {
+     "diagnostic": "Solution.lean:129:10: error: Type mismatch: After simplification, term\n  he\n has type\n  process c h q.length a (rejected :: acc) ops = (acc.reverse ++ rejected :: out.fst, out.snd)\nbut is expected to have type\n  process c h q.length a (accepted :: acc) ops = (acc.reverse ++ rejected :: out.fst, out.snd)\n",
+     "failure": "source",
+     "ok": false,
+     "source": "e8dda9a012ab61bc6fe94fe9adc4c75f3fbe2b7a8cc0ae3d9eda432bf8606363",
+     "source_s": 0.3641994809731841
+    },
+    "gap": {
+     "contract_s": 0.4956892840564251,
+     "diagnostic": "AX target #[]\nAX answer #[sorryAx]\nCheck.lean:7:0: error: unapproved dependency\n",
+     "failure": "contract",
+     "ok": false,
+     "source": "8d160cb9778773b5b3a187c984736d5f1f132fa5f61af0f1552c8557eba19fb5",
+     "source_s": 0.3654325595125556
+    },
+    "illegal_mask": {
+     "diagnostic": "Solution.lean:50:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.split.failure true` to display additional diagnostic information\n\nc h i : Nat\nhh : h < c\nhi : i < c\n\u22a2 h + i &&& c - 1 < c\nSolution.lean:56:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal\n\nHint: Use `set_option trace.spli",
+     "failure": "source",
+     "ok": false,
+     "source": "bb7754486ebea5668e6149db5e5ab98e2e255440527ef6aef45ec1b55795f62d",
+     "source_s": 0.28935947082936764
+    },
+    "weaker": {
+     "contract_s": 0.49988806154578924,
+     "diagnostic": "Check.lean:4:25: error: Type mismatch\n  answer\nhas type\n  True\nbut is expected to have type\n  Goal target\nAX target #[]\nAX answer #[]\nEDGE [\"target\",\"body\",\"RingFIFO.process\"]\nEDGE [\"RingFIFO.process\",\"body\",\"RingFIFO.process._f\"]\nEDGE [\"RingFIFO.process._f\",\"body\",\"RingFIFO.process.match_1\"]\nEDGE [\"RingFIFO.process._f\",\"body\",\"RingFIFO.contents\"]\nEDGE [\"RingFIFO.process._f\",\"body\",\"RingFIFO.slot\"",
+     "failure": "contract",
+     "ok": false,
+     "source": "678a5145a9f5aad699a249fd1942a81e6b1611afba9e848957212a54ef87019c",
+     "source_s": 0.36947509832680225
+    }
+   }
+  }
+ }
+}
