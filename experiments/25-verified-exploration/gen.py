@@ -5,6 +5,7 @@ def name(c):
     op,store,k=c
     return f'w{op}{store}{k}'
 def group(k):
+    if not 1 <= k <= 12:raise ValueError(k)
     return 'a' if k==1 else f'(twiceWith {group(k-1)} a)'
 def expr(c):
     op,store,k=c
