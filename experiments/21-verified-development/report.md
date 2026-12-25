@@ -85,3 +85,58 @@ work, not the marginal effect of supplying a reference. Initial
 implementation, invariant design and proof often overlap. The
 interval after the first executable includes other work and cannot
 be attributed wholly to proof discovery.
+
+## 21.3–4 — Two independent changes from the same baseline
+
+**Aim.** Change just the physical store or just the full-queue policy.
+For each history, start fresh sessions with the identical final flat
+file. Preserve previous releases as independently buildable snapshots.
+Ask each maintainer to predict the consequences before editing.
+
+**Results.** All 32 forecasts preceded the first edit. All 32 changes
+passed at first success and at handoff. Times below use the same
+units and denominators as the initial delivery.
+
+| Workflow | Blocked verified | Blocked turn | Overwrite verified | Overwrite turn |
+|---|---:|---:|---:|---:|
+| A | 51.5 | 86.6 | 37.3 | 64.4 |
+| B | 64.5 | 99.9 | 36.5 | 63.3 |
+| C | 67.5 | 111.7 | 46.5 | 76.4 |
+| D | 54.2 | 87.3 | 36.1 | 68.3 |
+
+The inherited flat file still proved the blocked ticket's public
+contract in **16/16** histories. Its storage was wrong for that
+ticket. Reviewing the split, two arrays and offset updates is
+essential. Exclude those inherited drafts from both gates.
+The original proof failed to compile against the overwrite contract
+in **16/16** histories. Its rejection case was invalidated.
+
+Across the 16 baselines we tracked 167 named source theorems reached
+through proof bodies. Comparing each handoff with its first successful
+child, 95 declarations had identical normalised source after the
+storage change and 143 after the policy change. With a stricter test
+of matching Lean term fingerprints including local dependencies, 73
+and 112 survived respectively. Every history retained some material
+on both branches. These are descriptive counts, sensitive to lemma
+granularity, elaboration and naming.
+
+* **Storage.** As forecast in 1B and 1C, all eight B/C reference
+  theorems retained matching dependencies. All eight bridges needed
+  changes. In 1C the simulation script `Ring.run_eq` survived word
+  for word, but elaborated against a different state type. Push and
+  pop needed adaptations. The initial proof had no generic store
+  parameter to instantiate. A's 1A also kept the request induction
+  script while changing the state invariant and updates.
+* **Operations.** In 1C, the forecast correctly identified push with
+  room, pop and collection as reusable. A new eviction lemma joined
+  them. Both the model proof and simulation changed. The eight B/C
+  bridges retained their terms but depended on revised code or
+  lemmas. Even all 16 final `answer` scripts survived this edit,
+  despite the failure of every unedited baseline.
+
+**Conclusion.** The two changes preserved different arguments.
+The clearest boundary was between the list reference and the
+concrete simulation. Most of the latter still knew the representation.
+Reusing an entire reference proof did not make the blocked delivery
+cheaper than direct verification here. The next test is whether
+maintainers can combine the changes cheaply when both files exist.
