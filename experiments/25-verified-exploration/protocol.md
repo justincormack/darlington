@@ -100,3 +100,28 @@ and report construction are study costs. These are elapsed bounds including
 waits, not estimates of human effort. Preserve a marginal view with the
 existing infrastructure. Additional CLI budget for transfer up to 100 s per
 condition. No general pruning trial without a reproducible property.
+
+## Bounded follow-ups
+
+For description, compare all 200 on three confirmation seeds with one
+canonical worker per fingerprint on reserve. Count a worker as confirmed
+when the median of three ratios to the eligible best is within 5% on
+both splits. Require removal losses above 5% in both splits. Group by
+direct decision or grouped storage and reset lowering (post/pre or
+mask/scale) for a second removal view. Replay systematic index order,
+random order, round-robin by strategy and local greedy (next closest
+configuration to current training leader by differing axes then width).
+Show counts 1/5/10/20/50/100. These are descriptive policies, no new agents.
+
+Extension packets continue the last training decision with a fresh 75 s
+agent per workflow and block. New decision for knowledge transfer is
+all resets, retained spare arrays, one session per condition at 90 s,
+same four-worker portfolio, hidden seeds 381 and 382. Predictions only,
+suggested extensions unevaluated. No inferential claim from one pair.
+
+Test the observed backing-store constraint prospectively on a separate
+held-out caller. At 12,289 words with retained input, required bound n,
+predict that only full reservation is safe for a caller with spare capacity.
+Compare that conservative ranking/filter against unpruned on both 4x and
+exact capacity and evaluate lost opportunities. This is an empirical
+policy, not permission to skip the actual resource check.
