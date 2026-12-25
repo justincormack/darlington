@@ -71,3 +71,9 @@ if __name__=='__main__':
         jobs=[dict(id=f'p{i}',arm='A',budget=150,task=t) for i,t in enumerate(['fusion','prefix','prefix'],1)]
         if 'rotation' in sys.argv:jobs=[dict(id=f'p{i}',arm='A',budget=150,task='shift') for i in (4,5,6)]
         with concurrent.futures.ThreadPoolExecutor(3) as pool:list(pool.map(dispatch,jobs))
+    elif 'score' in sys.argv:
+        frozen=read(D/'freeze.json')
+        assert all(digest((E/f).read_bytes())==h for f,h in frozen['files'].items())
+        with concurrent.futures.ThreadPoolExecutor(frozen['parallel']) as pool:
+            for block in frozen['blocks']:
+                list(pool.map(dispatch,block))

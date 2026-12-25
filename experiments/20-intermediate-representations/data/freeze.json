@@ -1,0 +1,451 @@
+{
+ "blocks": [
+  [
+   {
+    "arm": "A",
+    "block": 1,
+    "budget": 120,
+    "id": "s01",
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 1,
+    "budget": 120,
+    "id": "s02",
+    "task": "ring"
+   },
+   {
+    "arm": "A",
+    "block": 1,
+    "budget": 120,
+    "id": "s03",
+    "task": "bits"
+   },
+   {
+    "arm": "D",
+    "block": 1,
+    "budget": 120,
+    "id": "s04",
+    "task": "ring"
+   },
+   {
+    "arm": "B",
+    "block": 1,
+    "budget": 120,
+    "id": "s05",
+    "task": "ring"
+   },
+   {
+    "arm": "D",
+    "block": 1,
+    "budget": 120,
+    "id": "s06",
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 1,
+    "budget": 120,
+    "id": "s07",
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 1,
+    "budget": 120,
+    "id": "s08",
+    "task": "bits"
+   },
+   {
+    "arm": "C",
+    "block": 1,
+    "budget": 120,
+    "id": "s09",
+    "task": "bits"
+   },
+   {
+    "arm": "C",
+    "block": 1,
+    "budget": 120,
+    "id": "s10",
+    "task": "compact"
+   },
+   {
+    "arm": "A",
+    "block": 1,
+    "budget": 120,
+    "id": "s11",
+    "task": "ring"
+   },
+   {
+    "arm": "D",
+    "block": 1,
+    "budget": 120,
+    "id": "s12",
+    "task": "bits"
+   }
+  ],
+  [
+   {
+    "arm": "B",
+    "block": 2,
+    "budget": 120,
+    "id": "s13",
+    "task": "bits"
+   },
+   {
+    "arm": "B",
+    "block": 2,
+    "budget": 120,
+    "id": "s14",
+    "task": "compact"
+   },
+   {
+    "arm": "D",
+    "block": 2,
+    "budget": 120,
+    "id": "s15",
+    "task": "compact"
+   },
+   {
+    "arm": "A",
+    "block": 2,
+    "budget": 120,
+    "id": "s16",
+    "task": "bits"
+   },
+   {
+    "arm": "A",
+    "block": 2,
+    "budget": 120,
+    "id": "s17",
+    "task": "compact"
+   },
+   {
+    "arm": "D",
+    "block": 2,
+    "budget": 120,
+    "id": "s18",
+    "task": "ring"
+   },
+   {
+    "arm": "D",
+    "block": 2,
+    "budget": 120,
+    "id": "s19",
+    "task": "bits"
+   },
+   {
+    "arm": "C",
+    "block": 2,
+    "budget": 120,
+    "id": "s20",
+    "task": "ring"
+   },
+   {
+    "arm": "A",
+    "block": 2,
+    "budget": 120,
+    "id": "s21",
+    "task": "ring"
+   },
+   {
+    "arm": "C",
+    "block": 2,
+    "budget": 120,
+    "id": "s22",
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 2,
+    "budget": 120,
+    "id": "s23",
+    "task": "ring"
+   },
+   {
+    "arm": "C",
+    "block": 2,
+    "budget": 120,
+    "id": "s24",
+    "task": "bits"
+   }
+  ],
+  [
+   {
+    "arm": "D",
+    "block": 3,
+    "budget": 120,
+    "id": "s25",
+    "task": "bits"
+   },
+   {
+    "arm": "C",
+    "block": 3,
+    "budget": 120,
+    "id": "s26",
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 3,
+    "budget": 120,
+    "id": "s27",
+    "task": "ring"
+   },
+   {
+    "arm": "D",
+    "block": 3,
+    "budget": 120,
+    "id": "s28",
+    "task": "compact"
+   },
+   {
+    "arm": "A",
+    "block": 3,
+    "budget": 120,
+    "id": "s29",
+    "task": "ring"
+   },
+   {
+    "arm": "B",
+    "block": 3,
+    "budget": 120,
+    "id": "s30",
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 3,
+    "budget": 120,
+    "id": "s31",
+    "task": "bits"
+   },
+   {
+    "arm": "A",
+    "block": 3,
+    "budget": 120,
+    "id": "s32",
+    "task": "compact"
+   },
+   {
+    "arm": "A",
+    "block": 3,
+    "budget": 120,
+    "id": "s33",
+    "task": "bits"
+   },
+   {
+    "arm": "B",
+    "block": 3,
+    "budget": 120,
+    "id": "s34",
+    "task": "bits"
+   },
+   {
+    "arm": "D",
+    "block": 3,
+    "budget": 120,
+    "id": "s35",
+    "task": "ring"
+   },
+   {
+    "arm": "C",
+    "block": 3,
+    "budget": 120,
+    "id": "s36",
+    "task": "ring"
+   }
+  ],
+  [
+   {
+    "arm": "A",
+    "block": 4,
+    "budget": 120,
+    "id": "s37",
+    "task": "bits"
+   },
+   {
+    "arm": "D",
+    "block": 4,
+    "budget": 120,
+    "id": "s38",
+    "task": "bits"
+   },
+   {
+    "arm": "A",
+    "block": 4,
+    "budget": 120,
+    "id": "s39",
+    "task": "ring"
+   },
+   {
+    "arm": "C",
+    "block": 4,
+    "budget": 120,
+    "id": "s40",
+    "task": "compact"
+   },
+   {
+    "arm": "D",
+    "block": 4,
+    "budget": 120,
+    "id": "s41",
+    "task": "compact"
+   },
+   {
+    "arm": "B",
+    "block": 4,
+    "budget": 120,
+    "id": "s42",
+    "task": "ring"
+   },
+   {
+    "arm": "D",
+    "block": 4,
+    "budget": 120,
+    "id": "s43",
+    "task": "ring"
+   },
+   {
+    "arm": "B",
+    "block": 4,
+    "budget": 120,
+    "id": "s44",
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 4,
+    "budget": 120,
+    "id": "s45",
+    "task": "ring"
+   },
+   {
+    "arm": "A",
+    "block": 4,
+    "budget": 120,
+    "id": "s46",
+    "task": "compact"
+   },
+   {
+    "arm": "C",
+    "block": 4,
+    "budget": 120,
+    "id": "s47",
+    "task": "bits"
+   },
+   {
+    "arm": "B",
+    "block": 4,
+    "budget": 120,
+    "id": "s48",
+    "task": "bits"
+   }
+  ]
+ ],
+ "files": {
+  "Check.lean": "25174a7e80bfcbe3f104847a3ccc82683292ad3f33476e591ff8a1604cd66c33",
+  "common.py": "bb8c9d510c81a1a5623b80a090815d431495f4901c4473aad28f9460b8da1d31",
+  "dispatch.py": "645849e4ab6127fe929149131bf6f694633f1e96d61cc326385d94959ab58aff",
+  "grade.py": "c2b221e240bf246c9f76d9a88710e655b8e29037c98fa8e290c6c3aebf8d6c45",
+  "prepare.py": "d56dcaf23f1164d2cb0857e9052edcab73c95f5ba245fda1b58a8f3998a2347f",
+  "prompt.txt": "a77411d6ed01c34c2dacfd4f543d0e036c5eba2728c32912161a3ab54b46f61b",
+  "protocol.md": "bae10f2217c41c7168207264a82a017669a1d2a7eb92b204eef47f23d17e112c"
+ },
+ "packets": {
+  "bitsA": {
+   "Task.lean": "9a48813bc490f8d6c053d7564a554aadcaba3e658d24235d617ad42246ef6530",
+   "Task.olean": "a8e9bc9fdf114408f359b76f0f7fb06bdca4701f0aa725f0d68619b925fc8df2",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "bitsB": {
+   "Steps.lean": "fa3453f3cb01223196bf2ed9890cdfd2c65a69344c8f187fa7df7d9815f09ce0",
+   "Steps.olean": "29a958b60a63441c5a18827530a12f6b44bb2841e4eae3bd2d430c5e7952c7dc",
+   "Task.lean": "9a48813bc490f8d6c053d7564a554aadcaba3e658d24235d617ad42246ef6530",
+   "Task.olean": "a8e9bc9fdf114408f359b76f0f7fb06bdca4701f0aa725f0d68619b925fc8df2",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "bitsC": {
+   "Claims.txt": "36721b513286e6f67d5cf834b4869f804b478983eacb439f759ce86fd46b30ba",
+   "Steps.lean": "fa3453f3cb01223196bf2ed9890cdfd2c65a69344c8f187fa7df7d9815f09ce0",
+   "Steps.olean": "29a958b60a63441c5a18827530a12f6b44bb2841e4eae3bd2d430c5e7952c7dc",
+   "Task.lean": "9a48813bc490f8d6c053d7564a554aadcaba3e658d24235d617ad42246ef6530",
+   "Task.olean": "a8e9bc9fdf114408f359b76f0f7fb06bdca4701f0aa725f0d68619b925fc8df2",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "bitsD": {
+   "Claims.txt": "36721b513286e6f67d5cf834b4869f804b478983eacb439f759ce86fd46b30ba",
+   "Proofs.lean": "26b182068854a1e4c6dd7b7f027f217d3f2ed1b705c8ae6a59e2c8fe475e7676",
+   "Proofs.olean": "39cde67b803d33f82e31f92a363d73b50d6a2dfb570bbb13c5a035d8eee30dad",
+   "Steps.lean": "fa3453f3cb01223196bf2ed9890cdfd2c65a69344c8f187fa7df7d9815f09ce0",
+   "Steps.olean": "29a958b60a63441c5a18827530a12f6b44bb2841e4eae3bd2d430c5e7952c7dc",
+   "Task.lean": "9a48813bc490f8d6c053d7564a554aadcaba3e658d24235d617ad42246ef6530",
+   "Task.olean": "a8e9bc9fdf114408f359b76f0f7fb06bdca4701f0aa725f0d68619b925fc8df2",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "compactA": {
+   "Task.lean": "15637ebe700ca30060a1021accd4c3132a722da419d81427cf20e6847141e52e",
+   "Task.olean": "02517b99a6dee03860259b6a0962401b0f43364ba9b25a49e26e704388f8956f",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "compactB": {
+   "Steps.lean": "92279bcab15801edde4500eb2fc5fb9ef61d985984c26a60947772ae9b7d4b88",
+   "Steps.olean": "e23e6a7c25b6e4cfa65c7d2508c986b6cf4629171af17092355f7cda7fe5717f",
+   "Task.lean": "15637ebe700ca30060a1021accd4c3132a722da419d81427cf20e6847141e52e",
+   "Task.olean": "02517b99a6dee03860259b6a0962401b0f43364ba9b25a49e26e704388f8956f",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "compactC": {
+   "Claims.txt": "8469f52e14009d5d7771b581b44b8e4ed9b1212ca880cf4260bb684906e3a693",
+   "Steps.lean": "92279bcab15801edde4500eb2fc5fb9ef61d985984c26a60947772ae9b7d4b88",
+   "Steps.olean": "e23e6a7c25b6e4cfa65c7d2508c986b6cf4629171af17092355f7cda7fe5717f",
+   "Task.lean": "15637ebe700ca30060a1021accd4c3132a722da419d81427cf20e6847141e52e",
+   "Task.olean": "02517b99a6dee03860259b6a0962401b0f43364ba9b25a49e26e704388f8956f",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "compactD": {
+   "Claims.txt": "8469f52e14009d5d7771b581b44b8e4ed9b1212ca880cf4260bb684906e3a693",
+   "Proofs.lean": "e9376d74a9f2716f3f94ea11f89db4c907ccd9677d41838610c9201b57448e8e",
+   "Proofs.olean": "3e11a9ba13e04310327488ecdee40317c894fe775994034239bebbcf5303ffc7",
+   "Steps.lean": "92279bcab15801edde4500eb2fc5fb9ef61d985984c26a60947772ae9b7d4b88",
+   "Steps.olean": "e23e6a7c25b6e4cfa65c7d2508c986b6cf4629171af17092355f7cda7fe5717f",
+   "Task.lean": "15637ebe700ca30060a1021accd4c3132a722da419d81427cf20e6847141e52e",
+   "Task.olean": "02517b99a6dee03860259b6a0962401b0f43364ba9b25a49e26e704388f8956f",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "ringA": {
+   "Task.lean": "25d001531431eeb186a2e0898ff762d4808a5da71f271e0e0d86b8ebc5e1ed53",
+   "Task.olean": "2345237488121377f8305e5ad859654b7f399b052ec0ff14dbeb251d7a0da08a",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "ringB": {
+   "Steps.lean": "502b843a1b5acf4098786dfa378efe67ae01a510bffc1d84f20cb5cee2914c41",
+   "Steps.olean": "5ae42297d2f58f244737e16c229246a7e2ff27f47249d11eb3c3951a8fde021e",
+   "Task.lean": "25d001531431eeb186a2e0898ff762d4808a5da71f271e0e0d86b8ebc5e1ed53",
+   "Task.olean": "2345237488121377f8305e5ad859654b7f399b052ec0ff14dbeb251d7a0da08a",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "ringC": {
+   "Claims.txt": "a600d8d742059b9a4c0d9882a5b0024243182c5815cc549170221eec89b40658",
+   "Steps.lean": "502b843a1b5acf4098786dfa378efe67ae01a510bffc1d84f20cb5cee2914c41",
+   "Steps.olean": "5ae42297d2f58f244737e16c229246a7e2ff27f47249d11eb3c3951a8fde021e",
+   "Task.lean": "25d001531431eeb186a2e0898ff762d4808a5da71f271e0e0d86b8ebc5e1ed53",
+   "Task.olean": "2345237488121377f8305e5ad859654b7f399b052ec0ff14dbeb251d7a0da08a",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  },
+  "ringD": {
+   "Claims.txt": "a600d8d742059b9a4c0d9882a5b0024243182c5815cc549170221eec89b40658",
+   "Proofs.lean": "f86cb5493e7a63e28e72a10ea36239bd7da8e7ccdacb61f3120cc6f5f375c5ce",
+   "Proofs.olean": "a14995dc230a2cc3494ed3a2c380c6a720d58c44e8316923462192f479d409a6",
+   "Steps.lean": "502b843a1b5acf4098786dfa378efe67ae01a510bffc1d84f20cb5cee2914c41",
+   "Steps.olean": "5ae42297d2f58f244737e16c229246a7e2ff27f47249d11eb3c3951a8fde021e",
+   "Task.lean": "25d001531431eeb186a2e0898ff762d4808a5da71f271e0e0d86b8ebc5e1ed53",
+   "Task.olean": "2345237488121377f8305e5ad859654b7f399b052ec0ff14dbeb251d7a0da08a",
+   "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+  }
+ },
+ "parallel": 6,
+ "seed": 202041
+}
