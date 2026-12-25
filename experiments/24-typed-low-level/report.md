@@ -2,6 +2,12 @@
 
 [Plan](../../experiment-24-typed-low-level.md)
 
+**The caller can determine whether a correct optimisation meets its storage bound.** All 18 maintenance sessions produced verified programs that passed the frozen resource checks. A follow-up changed only the input buffer's spare capacity. One finalist in the enforcement group returned an oversized result, even with a snapshot that forced copying. A small caller-side check preserved the fast path on ordinary inputs and used a verified fallback on oversized buffers.
+
+Lean proved useful bounds on the number of records and the costs of modelled operations. No live diagnostic fired, so the advantage of enforcing the checks remains unresolved. The observed failure was repairable without a new typed low-level representation.
+
+[Maintenance results](#243f--all-three-maintenance-blocks) · [Timing figure](timing.svg) · [Caller counterexample](#244--a-caller-can-violate-the-bound-without-changing-a-single-word) · [Reproduction](reproduce.md)
+
 ## 24.1 — Can we reproduce the two failures?
 
 **Aim.** Establish controls for testing stronger resource guarantees. Use the same Lean 4.37.1 sources, external functional proofs and native checks as [Experiment 23](../23-property-discovery/report.md). Rebuild the examples and repeat the trials on the original host. These are replications on the same inputs.
@@ -62,7 +68,7 @@ Sharing only the final push can even break the capacity bound. [Witness.lean](Wi
 
 Two source formulations of the tentative update now behave differently. Lean moved the simple call to the non-inlined store inside the keep branch. The first two compaction controls have identical generated Solution C. An explicit choice between old and new arrays keeps an alias across each executed store. On a 1,752-word random half input with 867 retained words, this copied 1,518,984 slots. The earlier direct counter reads zero on every call for all four compaction controls, including all 342 violations. The link check sees the calls in the helper and in shrink.
 
-A second change matters inside the allowed region. Constructing the result before looking at the audit flag inserts a reference increment even for callers who decline the snapshot. Branching first removes that increment on the unaudited path. The 1,752-word example falls from one full copy to zero there and still takes one copy with auditing. Both pass the limit. Keep this distinction in the performance results.
+A second change matters even when both choices meet the bound. Constructing the result before looking at the audit flag inserts a reference increment even for callers who decline the snapshot. Branching first removes that increment on the unaudited path. The 1,752-word example falls from one full copy to zero there and still takes one copy with auditing. Both pass the limit. Keep this distinction in the performance results.
 
 **Decision.** The controls establish an opportunity for a decision on both tasks, particularly the apparently modest reservation of 64. The compiler also avoids one of the proposed failures by itself. Score the common change starting from compliant code. Keep the deliberately broken controls out of the recurrence counts.
 
@@ -106,7 +112,7 @@ The first six sessions made 64 attempts. All 44 measured submissions included ch
 
 **Delivery.** The last six sessions made 49 attempts with 42 checked successes. Across the [18 sessions](data/sessions.csv) we observed 159 attempts, 34 elaboration failures and 125 measured submissions. All 125 included proofs. Independent rebuilding reproduced the generated Solution C, repeated the external Lean checks and matched exact native results on 960 calls per submission. There were 122 distinct measured source texts and 85 linked worker fingerprints after pooling. No packet files changed. Session isolation was procedural, with fresh CLI threads and working directories. The model service and caches were shared.
 
-Every session had an independently qualifying delivery at the first 45-second checkpoint and at the 150-second deadline. All 84 measured B and C submissions passed live diagnostics. All 125 passed the frozen independent checks. There were no blocked alternatives, enforced repairs or lost deliveries. No session tested without a proof, so the verified and tested checkpoint choices coincide. This leaves the effect of an actual warning or rejection unmeasured.
+Every session had an independently qualifying delivery at the first 45-second checkpoint and at the 150-second deadline. All 84 measured B and C submissions passed live diagnostics. All 125 passed the frozen independent checks. There were no blocked alternatives, enforced repairs or lost deliveries. Every successful measurement included a proof, so the verified and tested checkpoint choices coincide. This leaves the effect of an actual warning or rejection unmeasured.
 
 | Arm, six sessions each | Attempts | Measured | Distinct workers within sessions | Attempts / workers by 45 s | Diagnostic seconds | Output tokens |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -129,13 +135,13 @@ The [effort ledger](data/effort.csv) records 2,390 summed session seconds, 265,5
 
 Choices are frozen from training. The [individual checkpoints](data/points.csv) include reversals. Eight of 18 [within-block contrasts](data/contrasts.csv) changed order across placements. Only seven cleared the 5% margin at every matched placement. B beat C twice on encoding. No comparison resolved in the same direction in all three blocks. All measured finalist pairs survived the sibling activity check. With three repetitions and zero live violations, differences in the medians cannot identify a benefit from enforcement.
 
-**Strategies.** All nine compaction finalists used fresh pushes, avoided detaches on the sample and handled a zero threshold specially. The zero-threshold class makes the aggregate particularly favourable. The bound permits redistribution of costs. One solution can reserve an input-sized output to avoid copies and still easily satisfy the copying objective. All final compaction workers were larger than the 798-byte reference. See [capacities, movement and linked sizes](data/candidates.csv). Size covers surviving Solution functions and omits imported code.
+**Strategies.** All nine compaction finalists used fresh pushes, avoided detaches on the sample and handled a zero threshold specially. The zero-threshold class makes the aggregate particularly favourable. The bound permits redistribution of costs. One solution can reserve an input-sized output to avoid copies and still easily satisfy the copying objective. All final compaction workers were larger than the 798-byte reference. See [capacities, movement and linked sizes](data/candidates.csv). Size covers surviving Solution functions and omits imported code. The compaction call inventory showed push, the required store and shrink as the relevant mutation paths across the submitted workers. We found no alternative manual detach or unclassified bulk clone in their sources. Rebuilding the filtered result by pushing kept elements counts as output construction.
 
 The [encoding certificates](data/certificates.json) instantiate the arithmetic proofs after scoring, with the actual definitions and theorem of each finalist. Seven use the quotient or rounded-up count to size a regular push loop, one retains a small fixed request and one repairs a prefix estimate by copying on overshoot. Checking these additional lemmas and their shared dependencies took 2.63 s after authoring. Each certificate describes a policy or branch under explicit premises. None proves that every lowered path implements its model. In particular, a result-length theorem for a one-record-per-word case says nothing about the backing array inherited from the caller.
 
 ## 24.3g — Does the measured advantage survive repeated calls?
 
-**Aim.** Investigate a first-class timing anomaly before interpreting the cost of a storage bound. Training and the primary reserve both warm up with a separate process. That leaves the first class of each timed process exposed to first-use effects.
+**Aim.** Investigate a timing anomaly in the first workload class before interpreting the cost of a storage bound. Training and the primary reserve both warm up with a separate process. That leaves the first class of each timed process exposed to first-use effects.
 
 **Method.** After scoring, [run the same caller three times](warm24.py) per process for all finalists and controls except the quadratic rollback loop. Compare identical inputs and unchanged worker instruction fingerprints across four placements. Of 108 links, 80 kept the same worker addresses and 28 shifted by 64 bytes. All retained the same offsets modulo 64. One of 700 measured pairs showed sibling activity. Keep the primary scores intact.
 
@@ -177,7 +183,7 @@ The [extra slot](data/callers.json.gz) broke four calls in each of 3C-runs attem
 
 **One observation at the boundary.** [Guard.c](Guard.c) reads the caller's array capacity before consuming it. If it exceeds three times the input size plus 32, dispatch to the existing general path. Otherwise keep the finalist. This comparison is safe from arithmetic overflow for a physically representable array of pointers on the pinned 64-bit runtime. Both branches receive ownership once. [Guard.lean](Guard.lean) checks functional correctness of either choice and the missing capacity premise for inheritance at limit one. The adapter keeps the observation outside ordinary Lean equality. Its ABI, capacity access, dispatch and the relationship of the two lowered paths to their resource models remain trusted.
 
-**Results.** The adapter passed all 2,880 calls in the ordinary, boundary and extra-slot suites. Edge inputs stay unchanged. With ordinary inputs its median third-pass time was 1.002 times the original, with a range of 0.994–1.004 across matched placements. With oversized inputs it cost 1.086 times the original, which fails on that workload. Compared with always using the general loop there, it measured 1.022 with a range of 0.957–1.056. The [guard comparison](data/guard.csv) used a fresh matched run. All these ratios include the dispatch. There is no universal performance claim.
+**Results.** The adapter passed all 2,880 calls in the ordinary, boundary and extra-slot suites. Edge inputs stay unchanged. With ordinary inputs its median third-pass time was 1.002 times the original, with a range of 0.994–1.004 across matched placements. With oversized inputs it cost 1.086 times the original, which fails on that workload. Compared with always using the general loop there, it measured 1.022 with a range of 0.957–1.056. The [guard comparison](data/guard.csv) used a fresh matched run. The archived caller stress, two repairs and guard runs took 14.3, 8.7 and 6.4 seconds respectively, including their local builds. All these ratios include the dispatch. There is no universal performance claim.
 
 ## 24.5 — Decision
 

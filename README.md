@@ -31,6 +31,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 23](experiments/23-property-discovery/report.md) compared 69 fresh searches with different evidence from compaction. Giving agents a previous winner and proof reduced median final runtime by 31% on changed compaction and 13% on run-length encoding compared with starter-only searches. Stable partition remained unresolved. Neither sampled resource rule triggered during search. Reordering the same runs later exposed a storage failure in all three adaptive encoders from the previous-winner group.
 
+[Experiment 24](experiments/24-typed-low-level/report.md) tested copying and retained capacity across 18 Lean maintenance sessions. Every session passed the frozen tests. Giving the caller one extra slot beyond the output budget then broke a finalist's storage guarantee without changing any input value. A caller-side capacity check preserved the fast path on ordinary inputs. Lean proved the arithmetic bounds under explicit assumptions about allocation and ownership. Connecting those assumptions to native code still required inspection and testing.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -244,9 +246,7 @@ The programme is not tied to one implementation language. The critical question 
 2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md) is [complete](experiments/21-verified-development/report.md). It measured proof construction, reuse, integration and cumulative costs across a family of verified queues.
 3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) is [complete](experiments/22-verified-optimisation-search/report.md). It measured verified performance against total development cost for four workflows on compaction and FIFO queues.
 4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
-5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) will test bounds on retained capacity and copying in Lean. It will compare advice, diagnostics and enforcement before deciding whether a lower-level representation would close a demonstrated gap.
-
-Experiment 24 remains a proposal.
+5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) is [complete](experiments/24-typed-low-level/report.md). It compared stated limits, diagnostics and enforcement, then tested the effect of spare input capacity on storage reuse.
 
 ## Experimental record
 
@@ -277,6 +277,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [21](experiments/21-verified-development/report.md) | Cumulative verification effort across queue representations and operation changes |
 | [22](experiments/22-verified-optimisation-search/report.md) | Verified optimisation search, family construction and matched proof costs |
 | [23](experiments/23-property-discovery/report.md) | Property discovery, search with retained evidence and limits of resource checks |
+| [24](experiments/24-typed-low-level/report.md) | Resource bounds in Lean, caller capacity, native probes and enforcement |
 
 ## What we are not assuming
 

@@ -80,3 +80,7 @@ python3 guard.py
 ```
 
 Use the same commands with `--check` for the archived data alone. For the guard theorem use the generated directory W/replay/3C-runs-5 containing the finalist, Spec, Bounds and Reservation modules. To repeat the proof there, set LEAN_PATH to the current directory and run the pinned Lean on Guard.lean. The record in data/guard.json.gz includes the proof output. In data/repair.csv the denominator is always the original finalist. In data/guard.csv the ref column identifies the denominator. Extra zero denotes the ordinary caller. Extra 33 means capacity of three times input length plus 33. Column unique and retained refer to the cap-one workloads. These diagnostics do not feed back into training or replace the primary evaluation.
+
+## Audit and local storage
+
+Run `./check.sh` here for a complete archive check, including the post-study comparisons. It does not launch agent sessions. Allow about 6 GiB of scratch space for a full native rebuild. The original host also has a local copy of the replay tree in `.lake/lean24/replay.tar.zst` outside Git. To use those objects for the local binary audit, extract the archive into an empty W with `tar --zstd -xf /path/to/replay.tar.zst -C "$W"` and run `python3 audit24.py --local`. This archive is optional for reproduction from source.

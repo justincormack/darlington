@@ -1,5 +1,7 @@
 # Experiment 24 — Resource guarantees and typed machine-oriented representations
 
+**Completed.** See the [report](experiments/24-typed-low-level/report.md), [frozen protocol](experiments/24-typed-low-level/protocol.md) and [reproduction guide](experiments/24-typed-low-level/reproduce.md). The conditional typed representation stage stopped after testing the smaller caller-side check. The original plan follows.
+
 **Can agents preserve a bound on retained storage or copying while optimising real executable code? Where does ordinary Lean need help from a lower-level representation?**
 
 [Experiment 23](experiments/23-property-discovery/report.md) found a useful optimisation and a counterexample. Three run-length encoders estimated output capacity from a prefix. Against the same loops with a fixed reservation, they saved 5.5–19% in aggregate time. Moving nine singleton runs to the front of otherwise identical data increased retained capacity from 640–670 slots to 30,545 across five results. All three still returned exactly the right runs.
