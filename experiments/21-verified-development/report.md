@@ -45,3 +45,43 @@ tested positive powers of two. All seven compiled controls matched
 the Python oracle. Freeze the [rules](protocol.md) and
 [assignments](data/freeze.json). Keep control code, the evaluation
 workloads and future changes outside the session directories.
+
+## 21.2 — Price the first verified delivery
+
+**Aim.** Measure development from a common relational contract. A
+builds directly. B verifies a reference before independently building
+an efficient implementation. C uses verified derivation, choosing
+which steps to retain. D is free to choose. The prompt requires B
+and C to compose a reference theorem and an equivalence. Beyond
+that, agents design their own abstractions. No one sees the controls.
+
+**Results.** Each of the 16 initial histories produced a passing
+proof and a checked final source. The table gives arithmetic means
+in seconds from launch over four histories per arm. The reference
+column uses the first separately checked reference. Executable is
+the first observed compiling file with the target definition.
+Verified includes the external theorem check on the captured source,
+timed at capture. Turn includes later changes and local training.
+
+| Workflow | Reference | Executable | Verified | Turn |
+|---|---:|---:|---:|---:|
+| A · direct | — | 30.6 | 76.7 | 128.0 |
+| B · reference | 16.2 | 36.5 | 73.6 | 131.2 |
+| C · derivation | 17.6 | 46.0 | 97.1 | 154.9 |
+| D · free | — | 29.7 | 76.1 | 146.1 |
+
+All D submissions proved the contract directly. B and C both used
+their checked reference and bridge. Their implementations converged
+on a list model and a concrete array simulation. Some wrote separate
+lemmas for the live prefix and queue transitions. None initially
+proved a queue theorem parametric in an arbitrary store, as the
+evaluator did. The four histories per arm are small samples of
+workflows with substantial overlap.
+
+**Decision.** Follow every branch. C starts 20.4 s behind A to first
+verification. B has already absorbed its reference work in the
+mean time to that gate. The separate reference intervals are measured
+work, not the marginal effect of supplying a reference. Initial
+implementation, invariant design and proof often overlap. The
+interval after the first executable includes other work and cannot
+be attributed wholly to proof discovery.
