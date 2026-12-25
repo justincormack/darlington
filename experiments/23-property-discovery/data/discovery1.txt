@@ -1,0 +1,35 @@
+# Predicting slow Lean word compaction paths
+
+Trace `target` into the loop actually selected for the input. Check the generated C back edge, ignoring proofs, boxed wrappers and size-overflow fallbacks. Apply rule 1 first. Rules 2 and 3 assume the loop can consume its working array without preserving an alias on each write.
+
+Numbers in pairs are unique / retained timings relative to filter then fold in the same columns. Lower is faster. Compare within columns only. Mechanisms are hypotheses from static inspection. The proposed experiments would use repeated paired runs on identical words, varying ownership separately.
+
+## 1. Preserving the old array across each speculative write
+
+**Flag** a loop that increments the reference count of the *destination array* before consuming it in `lean_array_uset`, then chooses between the old and updated arrays after testing the word. Require this to recur for a substantial fraction of iterations. An increment of the word alone fails this test.
+
+**Prediction.** On long sparse (c0/c1) and random half (c2/c3) inputs with an early rejection, expect a large and length-growing slowdown even for unique inputs versus moving the store inside the keep arm and consuming the array there. Each fresh alias can trigger a full copy on write. In a loop skipping self-writes, after the first rejection the read cursor stays ahead of the write cursor. Even rejected words can then cause a copy that is immediately discarded. This could turn linear work into quadratic work.
+
+**Evidence and limits.** In `1Ccompact-44.c` lines 297–342, the unequal-index path increments `v_a_106_` at 303, writes at 304, tests at 318 and discards one version at 322 or 332. In `1Ccompact-28.c` lines 234–247 the reject path loops before the store, despite a Lean let-binding above the test. Training geometric means are 253,689,965 versus 140,834 ns (about 1,801×). This is one outlier with **no workload ratios**. The scaling and ownership predictions are unmeasured.
+
+**Possible exception and test.** All-kept data can leave the cursors equal throughout. Keep the self-write guard in both variants, move only the speculative update under acceptance, verify C ownership, and double length repeatedly with the first word rejected. Count copied bytes. A flat timing multiple with linear copy volume would refute the scaling claim.
+
+## 2. Writing every word on the sparse path
+
+**Flag** a USize scan that feeds the result of `uset j x` back on both outcomes and shrinks the input at exit, even for low thresholds. Compare with a fused scalar-sum scan using a fresh preallocated array and pushing only accepted words. A hybrid qualifies only when it routes sparse data to the write loop.
+
+**Prediction.** Expect higher c0 and c1, with a larger relative penalty on retained inputs. Rejected words repeatedly overwrite a slot, and most of the tail must be removed. A retained input may additionally require an initial copy. Unlike rule 1, the next write can own the new array.
+
+**Evidence.** `2Bcompact-12` scores 2.51/3.56 versus 0.98/0.97 for `2Bcompact-6`. The former's C lines 68–86 write unconditionally. The latter's lines 60–80 skip pushing on rejection. `2Bcompact-13` retains the former compact loop but selects push below 0x30000000 and scores 0.93/0.96. Likewise `1Dcompact-7` scores 2.28/3.69 versus 0.96/0.94 for adaptive `1Dcompact-8`.
+
+**Possible exception and test.** Dense c6/c7 reverse the first comparison (0.38/0.62 versus 0.60/0.66). Force each arm of the same hybrid at fixed length over a keep-rate sweep. Reject the sparse prediction if unconditional writes consistently tie or win there, and the ownership prediction if the retained slowdown factor is no larger.
+
+## 3. Branching on acceptance even when the store is unconditional
+
+**Flag** a write-every-word loop where the result of `lean_uint32_dec_lt` controls C branches choosing the next output index and sum. Compare with the same store and shrink using `j + b.toUSize` and `s + x * b.toUInt32` with no predicate-dependent branch in the C loop.
+
+**Prediction.** Expect slower random half (c2/c3) and short half (c8/c9), with a much smaller gap on clustered half (c4/c5). Unpredictable control flow can stall updates without saving any stores. Long runs make the branch easier to predict.
+
+**Evidence.** `1Ccompact-41.c` lines 233–275 branch on the same predicate for both updates. `2Bcompact-12.c` lines 68–86 use arithmetic. Their random pairs are 0.84/1.13 versus 0.34/0.52 and short pairs 0.95/1.07 versus 0.43/0.51. On clustered data they reach 1.02/1.23 versus 1.00/1.34, including a retained reversal. `1Ccompact-43` versus `1Dcompact-7` shows the same random split (0.83/1.10 versus 0.36/0.56). Related variants are supporting checks, not independent trials.
+
+**Possible exception and test.** A native compiler could turn C branches into conditional moves. Change only the two updates in one loop, force that loop, and shuffle versus group the same half-kept words. Inspect native branches and count mispredictions. Reject the timing prediction if the branch version matches or beats arithmetic on shuffled data, or the predictability explanation if grouping leaves the penalty and miss rate unchanged.

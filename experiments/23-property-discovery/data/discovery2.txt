@@ -1,0 +1,43 @@
+# Three predictors of slow word compaction
+
+Apply these tests to the loop reached from `target` on the workload in question. Follow the generated C through helpers and jumps back to `_start`. Ignore proof code, unused helpers, size fallbacks and allocations confined to returns.
+
+Each cell below divides the first design's c-value by the second's **in the same column** of observations.csv. Thus 2.00 means twice the comparator's time. Each pair gives unique / retained. IDs omit `compact`, so 2A-6 means 2Acompact-6. These are descriptive comparisons, with no missing values imputed. Similar implementations across families may repeat the same compiled loop.
+
+| Design vs comparator | Sparse c0/1 | Random half c2/3 | Clustered half c4/5 | Dense c6/7 | Short half c8/9 |
+|---|---|---|---|---|---|
+| 2A-6 vs 2A-7 | 3.16 / 3.47 | 1.80 / 1.72 | 2.76 / 3.05 | 2.36 / 2.49 | 1.73 / 1.71 |
+| 1C-41 vs 1C-28 | 1.43 / 1.36 | 1.10 / 1.12 | 1.25 / 1.16 | 1.04 / 1.01 | 1.09 / 1.09 |
+| 2B-12 vs 2B-6 | 2.57 / 3.67 | 0.46 / 0.58 | 1.34 / 1.91 | 0.64 / 0.93 | 0.49 / 0.59 |
+| 1B-2 vs 1B-4 | 1.52 / 1.67 | 1.09 / 1.20 | 1.44 / 1.61 | 1.32 / 1.43 | 1.15 / 1.16 |
+| 2B-5 vs 2B-6 | 1.45 / 1.65 | 1.12 / 1.14 | 1.41 / 1.52 | 1.27 / 1.35 | 1.11 / 1.10 |
+
+## 1. A temporary result pair survives even when a whole block is rejected
+
+In an unrolled USize push loop, trace a full block with every comparison false. Flag a `lean_alloc_ctor(0, 2, 0)` holding the array and sum whose fields are read again before the next iteration. Predict slower times under both ownership modes than equal-width code carrying separate array and UInt32 locals. Expect a larger relative penalty on sparse and clustered half than random half.
+
+Both 2A-6 and 2A-7 process four words with full output reservation. In 2A-6.c lines 200–237 even the first rejection builds a pair. The loop later projects fields and manages references. In 2A-7 the main loop builds results only at exits. Two-wide 2A-5 also materializes the pair and reaches 4.05 / 4.98 times filter then fold on sparse inputs. Rejections normally cost little, so even one allocation per block can dominate them.
+
+**Possible exception.** A downstream optimizer could eliminate the temporary. Also, 2A-7 contains a pair-producing helper outside the hot loop, a false positive for file-wide searches.
+
+**Test.** Generate paired two- and four-wide versions differing only in intermediate state representation. Verify the C paths, count allocations per full block and time identical inputs in alternating order. A reproducible sparse tie or win with the temporary present would falsify the slowdown. Unchanged allocation counts would weaken the mechanism.
+
+## 2. Rejected words overwrite the input buffer
+
+Flag a scan if the array passed to the next iteration comes from `uset j x` on **both** outcomes, only keeps advance j, and the final array is shrunk to j. Predict a sparse loss against keep-only updates, and a larger loss against fresh preallocated keep-only push on retained sparse arrays than on unique ones.
+
+In 1C-41.c line 235 the store precedes the decision. In 1C-28.lean the binding looks similar but rejection recurs on the original array, skipping the store in C lines 235–247. Their gap nearly disappears on dense data. Repeatedly writing the same output position wastes work on skips. Compared with fresh push, shrinking a long tail adds work and a retained input may require a full copy at first mutation. Both in-place variants can incur that copy.
+
+**Counterexample.** 2B-12 uses arithmetic updates for the cursor and sum. It beats push in 2B-6 on random half and dense unique inputs, where avoiding unpredictable branches or output allocation can pay. A dispatcher such as 2B-13 can bypass overwrite for low thresholds.
+
+**Test.** Force unconditional store, keep-only store and fresh push on the same sparse masks, separately with and without a live alias. Hold index type and sum logic fixed. Reject the store prediction if guarding stores consistently fails to improve sparse time. Reject the ownership prediction if the overwrite-to-push ratio does not rise with aliasing.
+
+## 3. Generic Nat operations execute for every input index
+
+For single-word fused scans with separate sum and full-capacity push, flag a cursor tested by `lean_nat_dec_lt`, read via `lean_array_fget_borrowed` and advanced by `lean_nat_add` even on skips. Compare with a cached USize bound, `size_t` cursor and `lean_array_uget_borrowed`. Predict slower sparse and clustered half times for both ownership modes, with a smaller relative loss on random half.
+
+The 1B and 2B pairs above agree. Generic arithmetic and repeated size handling add work for every word, even when nothing is pushed. This explanation requires no heap allocation for small Nat values. Random branch costs could dilute the difference.
+
+**Possible exception.** A compiler specializing small indices and hoisting the bound could erase the gap. A Nat check only at entry, as in 1B-4, falls outside the condition.
+
+**Test.** Cross Nat versus USize with cached versus recomputed bounds, keeping capacity, predicate and recursion width fixed. Check generated operations and measure repeated paired times. Consistent sparse parity or a Nat win against the cached USize loop would refute the prediction. If caching alone closes the gap, attribute the effect to bound handling.

@@ -1,0 +1,41 @@
+# Three predictions for unseen word compactors
+
+Follow the ordinary size path from `target` through the Lean and generated C. Ignore proofs, uncalled helpers and the fallback when size conversion fails. Classify the path actually selected for each workload. These predictions concern elapsed time within a column. A multiplier below is the flagged design's CSV value divided by its comparator's value in that column, so **above 1 means slower**. Pairs give unique then retained. IDs abbreviate e.g. `1Acompact-9` to 1A-9.
+
+## 1. Building an intermediate Result even when a word fails the test
+
+**Flag** an unrolled, fused push loop if, on a full block of rejects, it constructs an array/sum pair between steps and takes it apart again before recurring. In C trace a path back to `goto _start` with `lean_box_uint32` of the running sum, `lean_alloc_ctor(0, 2, 0)`, field stores and subsequent projections. Exclude pairs built only for return. Compare with the same unroll width and input-length reserve carrying the array and raw UInt32 separately.
+
+**Prediction.** Expect a large slowdown on sparse c0/c1, larger proportionally than on random half c2/c3. The pair incurs allocation, field access and ownership checks per block even when the scalar loop skips every push. On random half, both loops already pay for less predictable decisions and more output.
+
+| Pair vs separate state | Width | Sparse | Random half |
+|---|---:|---:|---:|
+| 1A-9 vs 1A-10 | 4 | 3.07× / 3.45× | 1.72× / 1.72× |
+| 2A-6 vs 2A-7 | 4 | 3.16× / 3.47× | 1.80× / 1.72× |
+| 2A-5 vs 1A-7 | 2 | 4.34× / 5.21× | 1.91× / 1.93× |
+
+The width-four examples are near duplicates. See 1A-9.c lines 199–251 for the first pair and loop restart. A text search would also catch 1A-10's unused pair helper. A compiler that eliminates the temporary downstream could defeat the prediction even if it appears in C.
+
+**Falsify** by generating matched two- and four-word loops changing only intermediate state representation. Check the reject path, then measure allocations per block and time. Consistent sparse parity or a win for materialized pairs refutes the slowdown. Equal allocation counts would weaken the proposed explanation.
+
+## 2. Writing every word into the input and shrinking it on sparse data
+
+**Flag** a path that executes `xs.uset j x` on both outcomes, advances the write cursor by the keep bit, and calls `Array.shrink` at the end. Compare with a single-word USize scan that conditionally pushes into a fresh input-length buffer and accumulates the sum in the same pass.
+
+**Prediction.** Expect slower sparse c0/c1 and clustered half c4/c5, with a greater relative penalty under retention. 1D-7 vs 3C-5 costs **2.37× / 3.84× sparse** and **1.33× / 1.90× clustered**. Rejects still incur stores and leave a suffix to discard. A retained alias can force a full copy on the first update. Predictable runs make conditional push cheap.
+
+**Boundary.** Random half reverses the comparison at 0.49× / 0.63×. Masked updates can avoid unpredictable branches. Also, 1D-8 contains the overwrite loop but routes low thresholds (t ≤ 0x20000000) to push. Its sparse CSV values are 0.96 / 0.94 against filter then fold, versus 2.28 / 3.69 for 1D-7. Evidence for always overwriting is limited to one main example. A cheap truncation implementation could narrow the gap.
+
+**Falsify** by forcing each arm of 1D-8 separately, holding the values and threshold fixed and toggling a live alias outside the timed region. Compare sparse and clustered inputs against random permutations of the same values. Reject the predicted penalty on any named workload where overwrite consistently ties or wins. Check bytes copied to test the retention mechanism.
+
+## 3. Starting a large dense push result at a small constant capacity
+
+**Flag** a fused conditional push scan starting with a fixed 0–256 slots and no further explicit reservation. Compare with the same loop starting at input length. Restrict to large arrays whose dense output greatly exceeds 256 words.
+
+**Prediction.** Both dense c6/c7 should slow down, more proportionally than retained sparse c1. Repeated growth can move increasingly large prefixes. Full reservation avoids those moves at the cost of keeping excess capacity when few words survive.
+
+For 3C designs, compare 12/13/14 against 5 (one word), 51/52/55 against 26 (three), and 78/79/82 against 29 (eight). These test 0, 16 and 256 slots within each width. All nine comparisons are slower in both dense columns. Median multipliers are **1.41× / 1.27× dense** versus **1.03× retained sparse**. These are related variants, not nine independent replications.
+
+**Boundary and test.** A short result may fit, as suggested by 3C-14 vs 3C-5 at 0.97× on c9. An allocator able to extend in place may also erase the dense penalty. Sweep only initial capacity and input length at fixed dense selectivity, recording growth events and moved bytes. Consistent parity or faster small buffers far beyond capacity would refute this prediction.
+
+For each proposed experiment, interleave repeated paired trials on fresh inputs with the same compiler settings, verify equal results, and compare median within-workload time ratios. Treat differences within timing noise as inconclusive.
