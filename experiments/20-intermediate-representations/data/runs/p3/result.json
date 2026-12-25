@@ -1,0 +1,34 @@
+{
+ "archive": "069efb7cbc23715dc0905208b7c590a457003216bb9332b7de17cc89f007e8d2",
+ "arm": "A",
+ "budget": 150,
+ "changed": [],
+ "costs": {
+  "Task": 0.18552149832248688
+ },
+ "elapsed": 18.3846,
+ "id": "p3",
+ "initial": {
+  "Task.lean": "22b22de877e814a201794e413b560353c21eaec582bb11e364acea9e19655881",
+  "Task.olean": "33aa2108451d82cb33c8f3f4386d947c980adc159fa8f67cdbbb73ce79f26840",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ },
+ "launch": 1798204669883140353,
+ "snapshots": [
+  [
+   11.7662,
+   "0bed53860bda0fd7b98a36cabbaa0e1ad3d24a389efd12b9122145e09a4d6336"
+  ]
+ ],
+ "status": 0,
+ "task": "prefix",
+ "thread": "03e0c5481cda362036fbdff04fce352a27a245a5d31b6c44a20c8bdc337b12f5",
+ "timeout": false,
+ "usage": {
+  "cache_write_input_tokens": 0,
+  "cached_input_tokens": 50470,
+  "input_tokens": 55188,
+  "output_tokens": 378,
+  "reasoning_output_tokens": 39
+ }
+}
