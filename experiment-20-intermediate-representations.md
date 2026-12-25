@@ -2,73 +2,88 @@
 
 ## Question
 
-Does starting with a simple specification and retaining intermediate program representations make it easier for agents to verify a highly optimised implementation?
+Given the same specification and optimised Lean implementation, what helps an agent produce a mechanically checked correctness proof? Separate the value of seeing intermediate programs, knowing which properties to establish and having checked proofs available for reuse.
 
-Earlier experiments supplied agents with optional proof material during ordinary Rust maintenance. All or nearly all agents succeeded without using it. This is a different question: the deliverable here is a mechanically checked correctness proof, not a patch that passes tests.
+In [Experiment 18](experiments/18-retained-evidence/report.md) and [Experiment 19](experiments/19-silent-preconditions/report.md), maintainers could succeed by delivering a Rust patch that passed the acceptance checks. Some opened Lean sources, but those tasks did not require a proof. Here the proof is the deliverable. Hold the final implementation and its intended behaviour fixed throughout each comparison.
 
-Start entirely in Lean. Hold the final implementation and its intended behaviour fixed, so implementation quality cannot confound the comparison. This experiment is a calibration and a first test of the Darlington hypothesis, not a demand to build a new verification language.
+## 20.1 — Prepare and calibrate the problems
 
-## 20.1 — Prepare a problem and a common contract
+### Choose distinct proof obligations
 
-Choose a small but nontrivial computation. Start with stable array filtering/compaction:
+Use a fused filter/map/reduction for initial calibration. Reserve three problems for scoring.
 
-- An abstract list specification describes which elements survive and in what order.
-- A straightforward executable implementation produces a new array.
-- A fused or explicitly indexed implementation makes the traversal and partial results visible.
-- A final imperative-style implementation compacts into the existing array representation with read/write indices, then returns the live prefix (or its length).
+| Scored problem | Public behaviour to specify | Main proof difficulty |
+| --- | --- | --- |
+| Stable array compaction | Return exactly the elements satisfying a predicate, in order and with multiplicities preserved | Relate the written prefix to the processed input while preserving unread elements |
+| Bit-packed sets | Relate operations on packed words to membership in a finite set, defining invalid indices and the partial final word | Connect logical indices, word boundaries, masks and finite-width arithmetic |
+| Ring buffer | Relate sequences of queue operations to a list model, including returned values and behaviour at capacity and on empty input | Preserve the representation invariant across wraparound and successive state changes |
 
-Specify precisely what happens to the suffix, the grid/array length, and the returned data. The public contract should describe the complete observable behaviour needed by callers, not dictate the algorithm. Keep the predicate and data domain general enough to require a real invariant. If the actual Lean representation uses persistent arrays and uniqueness-based runtime reuse, do not claim that the semantic proof establishes in-place allocation behaviour.
+For compaction, start with a list specification, then a fresh-array implementation and an indexed traversal with explicit partial results. The fixed target uses read and write indices to compact into the input array representation. Freeze what callers observe, including the live length and whether the suffix is accessible. A length alone cannot establish which elements survived. Keep the predicate and element domain general.
 
-Use two or three other candidate computations to calibrate difficulty: a fused filter/map/reduction, bit-packed set operations, or stateful ring-buffer/sliding-window operations. Select a small number of scored problems with different proof obligations. Use independent calibration instances; do not select scored problems based on which information condition happened to win.
+For the other problems, freeze the operation set, size and capacity domains, boundary cases and observable state. Choose meaningful changes of algorithm or representation at each intermediate step. Record the reasoning each step might simplify. Keep internal invariants out of the public contract unless callers rely on them.
 
-For each scored problem prepare:
+### Audit the common Lean environment
 
-1. A common specification, fixed target implementation and externally chosen theorem(s).
-2. One or more semantically meaningful intermediate implementations. They must be different algorithms or representations, not just formatting variations. Record why each intermediate might make the proof easier.
-3. Checked proofs of the earlier refinement steps, ending immediately before the final target implementation.
-4. An independent completed proof of the final contract, retained outside the agent workspace as a feasibility control. Do not expose the final proof, its private lemmas or evaluator tests to any condition.
+Pin the Lean toolchain and imports. Before finalising the tasks, inventory library results and try ordinary automation on the proposed refinement steps and final goals. Save the probes, outcomes and remaining obligations. For example, with Lean 4.37.1 and `import Std`, `simp` proves `(xs.filter p).toList = xs.toList.filter p`, and `Array.foldl_filter` supplies a filter/fold fusion law. Neither check establishes preservation of unread elements in a compaction loop.
 
-The intermediate proof bundle must not already contain the target equivalence theorem or a specialised lemma that simply states it under another name. It may contain general reusable lemmas and the previous equivalences. Audit precisely what it provides.
+Keep these facilities available to every arm. Flag steps already covered by the library and identify the new work the supplied material would save. If a proposed final goal collapses to an existing result, use it for calibration and revise the scored task before freezing it.
 
-Ensure all implementations satisfy the common contract, including boundary cases. Run executable differential tests as a sanity check. The final proof, rather than the tests, is the acceptance criterion.
+### Establish feasibility and set the budget
 
-## 20.2 — Compare proof material, not target quality
+For each problem prepare a common specification, executable target and externally chosen theorem statements. Construct and check the intermediate relationships up to, but excluding, the last step to the target. Audit the exported definitions, lemmas and automation. Exclude the target result and any specialised lemma that restates it under another name.
 
-Randomise independent fresh agent sessions within each problem and condition:
+Independently complete the final proof as a feasibility control. Keep it, its private lemmas and the evaluator tests outside all session environments. Differentially test the implementations on ordinary and boundary inputs. Benchmark the reference and target on a documented workload to establish the optimisation's practical relevance. All arms prove the same source semantics. A proof about Lean arrays establishes neither physical storage reuse nor correctness of the compiled binary.
 
-| Arm | Material supplied |
-| --- | --- |
-| A | Specification, fixed target implementation, common libraries and theorem statement |
-| B | A plus intermediate executable representations, without their proofs |
-| C | B plus mechanically checked proofs of earlier relationships |
+Pilot on separate instances, including a stateful case if fusion proves too easy to calibrate proof work. Check for both immediate success and a lack of meaningful progress. Use the pilots to set a common wall-time budget and resource limits. Record task revisions and the reasons for them. Do not select tasks according to which arm won a pilot.
 
-All arms have the same Lean version, libraries, resources, permitted tools, task statement, and budget. Agents can invent their own intermediate programs or lemmas and use any proof strategy. Do not impose a direct proof style on A. The task is to prove the specified target, not to reproduce the evaluator's solution.
+## 20.2 — Compare four information conditions
 
-Use a small calibration block to set a realistic wall-time or inference budget for proof work; the 110-second patch tasks in 18–19 need not be appropriate here. Freeze the budget, scored problems, evaluator and allocation before starting the comparison. Aim for at least several independent repetitions per problem/condition (e.g. four initially), more for noisy or ambiguous results. Report individual sessions rather than treating theorem checks as independent trials.
+| Arm | Material supplied | Incremental question |
+| --- | --- | --- |
+| A | Common specification, fixed target, required theorem statements and common libraries | What can agents discover from the endpoints? |
+| B | A plus executable intermediate implementations | Does seeing the intermediate programs help? |
+| C | B plus statements of intermediate invariants, properties and equivalences | Does identifying useful proof obligations help? |
+| D | C plus the checked Lean proofs of those statements, available to inspect and import | What further benefit comes from supplying completed proofs? |
 
-Keep environments isolated from other sessions, the repository's hidden evaluator and earlier answers. Record CLI/model identifiers and limits where available. Preserve successful and failed proof attempts, tool errors and intermediate drafts. If acceptance saturates, report the ceiling rather than claiming no effect; use a separately calibrated harder case in a subsequent block.
+Give C and D the same catalogue of names and fully quantified propositions, rendered as plain text from the checked declarations. In C these are suggestions. Supply no proof bodies, importable theorem declarations, axioms or placeholders for them. Agents in C must establish any result they rely on, including by using common library results. In D document any additional helper dependencies or automation introduced by importing the proofs.
 
-## 20.3 — Acceptance and measurements
+Keep B's executable definitions identical across B–D. Audit any proofs needed to define them, such as termination and bounds proofs. Count this evidence as part of B. Check the differences between packets and import paths before dispatch. All arms may invent intermediate programs, lemmas or invariants, use any permitted proof strategy and ignore supplied material. Only the final contract is compulsory.
 
-Fix the target implementation, specification, theorem statements and their dependency interface outside the writable solution area. Build the proofs from a clean grading environment using the pinned toolchain. Verify the exact required result about the fixed implementation, rather than merely accepting successful Lean execution. Reject weakened hypotheses, altered definitions, unchecked proof gaps, additional unapproved axioms or tactics that bypass the agreed trust boundary. Check the transitive axioms of each required theorem against a predeclared policy. Record the standard trusted components and any explicitly approved computation/oracle mechanisms. Review proofs for their actual correspondence; do not conflate source semantics with verified compilation.
+### Allocation and stopping rule
 
-Measure:
+Freeze the tasks, packets, evaluator, trust policy, budget, randomisation seed and scoring rules before dispatch. Run four randomised complete blocks. Each block contains one fresh session for each of three problems and four arms, giving **48 scored sessions**. Use the same prompt, toolchain, common libraries, model settings, permitted tools, cache policy and resource limits. Isolate workspaces from other sessions, earlier answers and hidden material. Record available model and CLI identifiers, start order, concurrency and limits.
 
-- Proof completion rate, time to first accepted proof and full-turn time.
-- Cached and uncached input, output/inference counts where available.
-- Number and character of additional definitions, invariants and lemmas.
-- Which intermediate implementations/proofs were consulted or independently rediscovered.
-- Whether the proof decomposes the same way as the supplied derivation or takes a different route.
-- Environment preparation, generation, checking and maintenance costs of the common reference and supplied material, separately from per-session effort.
+Stop after four blocks regardless of the observed ranking. Retain timeouts and failed proof attempts. Replace only documented infrastructure failures under a rule fixed before dispatch, keeping the original records. Report any ceiling or floor. A harder or easier follow-up requires separate calibration and a new comparison.
 
-Proof length and tactic counts are diagnostic, not measures of mathematical difficulty in isolation. Record actual code and failed proof obligations. A shorter proof could rely on a considerable library; account for that where relevant. All arms verify the same target, so no performance claim follows from proof success. Benchmark its runtime only to establish that the optimisation is meaningful on a real workload.
+## 20.3 — Grade the proofs and trace evidence use
 
-## 20.4 — Decision and report
+### Acceptance and timing
 
-Report results by problem and information condition. Did the intermediate executable programs help? Did checked intermediate equivalences add value beyond those programs? Did agents supplied only with the endpoints reconstruct similar abstractions themselves? Is any observed gain large relative to authoring and checking the extra material?
+Keep the specification, implementation, required theorem types and permitted dependencies outside the writable solution area. Rebuild in a clean environment with the assigned packet. Have the grader check each submission against the exact external propositions about the fixed definitions. Check transitive axioms against the frozen policy. Record trusted components and any approved computation mechanisms. Before dispatch, test the grader with the feasibility proof and negative controls including a weakened theorem, altered target, proof gap and unapproved axiom.
 
-A result in which everyone proves the theorem, or in which the direct route wins, is valuable. Do not claim that the best way to build a program has been identified: supplying a fixed derivation is deliberately different from generating one from scratch.
+Timestamp and archive distinct observed solution snapshots, including supporting files, through the deadline. Preserve failed checks, tool errors and unresolved goals. Replay the snapshots in order after the session. The first accepted snapshot must satisfy **all** required theorems together. Record the capture method and resolution, since transient edits can be missed.
 
-Retain the common contract, problem generators, frozen manifests, intermediate representations/proofs, evaluator feasibility proof (released after scoring), agent submissions, grading scripts and raw results under `experiments/20-intermediate-representations/`. Keep the protocol reproducible without the hidden evaluator entering any agent packet.
+Report two primary outcomes per problem and arm.
 
-Use the findings to choose problems and proof mechanisms for [Experiment 21](experiment-21-verified-development.md). The next experiment will charge the cost of constructing the implementations and derivations and introduce changed specifications.
+- **Completion within budget.** Count a session once if any snapshot captured by the deadline passes offline grading. Also report whether the final submission passes and retain any subsequent regression.
+- **Time to first accepted proof.** Measure from launch to the earliest passing snapshot, charging the full budget to sessions without one. Report the mean across all assigned sessions alongside individual observations. Record full-turn time and evaluator replay cost separately.
+
+Record cached and uncached input, output and available inference counters, Lean checking time and failed attempts. For incomplete work, describe independently checked partial results, remaining obligations and recurring failure points. Give no partial credit towards acceptance. Proof length and tactic counts are descriptive only.
+
+### Which material was used?
+
+For each accepted proof, inspect the elaborated proof term and follow declaration dependencies transitively. Distinguish references through proof bodies from names appearing only in types or in the fixed target. Record direct and indirect dependencies on supplied programs, supplied theorems and relevant common library results. Compare the first accepted and final proofs if they differ.
+
+Separately review commands, drafts and new definitions for evidence that agents inspected a file, reconstructed an equivalent invariant, adopted the supplied decomposition or took a different route. Record these observations independently. A file read cannot establish influence, and an absent dependency cannot rule out an idea learned from reading. Report the number and role of new definitions, invariants and lemmas, including those invented in A.
+
+## 20.4 — Interpret the results and price reuse
+
+Report individual sessions and within-problem comparisons for B versus A, C versus B and D versus C. Show variation across blocks. The session is the unit of replication. Four repetitions per cell support an exploratory comparison. D gives access to proof source as well as reusable theorems, so use dependency evidence to qualify any attribution to mechanical reuse.
+
+Record common environment and reference preparation separately from the incremental cost of each intermediate implementation, property statement and proof. Include authoring, generation, checking and observed upkeep. Separate research-only controls and grading from costs a future user would incur. Avoid charging the same work twice when statements were extracted from proofs.
+
+Where success rates are comparable, estimate the number of similar uses needed to recover each investment. Divide incremental setup cost by the positive per-use saving after recurring checking and revalidation, rounding up. Use consistent units and show sensitivity to observed variation. If savings are absent or too uncertain, report that no break-even point was established. Where success rates differ, show additional completions at equal budget alongside costs. Reuse across future tasks remains a projection.
+
+Retain the contracts, library probes, generators, frozen manifests, intermediate programs, statement catalogues, proofs, submissions, grading scripts and raw observations under `experiments/20-intermediate-representations/`. Release the feasibility proofs after scoring.
+
+Identify which abstractions were rediscovered, which proof obligations remained difficult and which supplied results saved enough work to merit further study. Use those findings to revisit [Experiment 21](experiment-21-verified-development.md) before committing to a development workflow comparison. This experiment measures the value of supplying an existing derivation. Constructing and maintaining one through a specification change remains a separate question.
