@@ -72,3 +72,5 @@ f.text(
     fontsize=9,
 )
 f.savefig(ROOT / "delivery.svg", metadata={"Date": None})
+svg = ROOT / "delivery.svg"
+svg.write_text("".join(line.rstrip() + "\n" for line in svg.read_text().splitlines()))
