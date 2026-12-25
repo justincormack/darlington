@@ -85,3 +85,25 @@ invocations the sparse or long-run batch. The [protocol](protocol.md)
 and [manifest](data/plan.json) fix the conditions before dispatch.
 Omit the optional combined arm. Use six extra independent sessions
 for wording on partition.
+
+## 23.4a — First transfer block
+
+**Aim.** Compare all seven evidence arms once on each task and
+check the transfer workflow with the two extra framing sessions.
+All 23 sessions completed with an eligible proof. Counts below
+include repeated workers and both framing sessions.
+
+| Task | Attempts | Measured | Proved |
+| --- | ---: | ---: | ---: |
+| Changed compaction | 65 | 53 | 43 |
+| Stable partition | 84 | 68 | 55 |
+| Run encoding | 55 | 47 | 42 |
+
+**Results and decision.** No completed measurement exceeded the
+training capacity limit. Neither live checker arm reported a
+violation. Every agent was told the capacity objective and could
+adapt. The old-winner agent in compaction tried reducing sparse
+reservation, while giving the measurement file did not ensure it
+was explicitly opened on every task. Keep the next two blocks and
+the rules unchanged. Check all arms offline for violations and
+do not use training timings to rank methods.
