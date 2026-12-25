@@ -1,0 +1,6 @@
+{
+ "A":"Direct workflow. Implement the efficient target and prove its correctness directly. Helpers and reusable lemmas are welcome.",
+ "B":"Verified reference workflow. First develop a simple executable def reference with theorem reference_ok : Goal reference. Check this before working on the efficient code. Then implement the efficient target independently and establish theorem bridge : ∀ c ops, target c ops = reference c ops. Compose these results in answer. Reuse prior work if available.",
+ "C":"Verified derivation workflow. First build and check a simple executable def reference and theorem reference_ok : Goal reference. Derive the efficient target from it through checked refinements, seeking reusable abstractions where useful. Save and check each retained step before building on it. One substantial step is fine. Provide theorem bridge : ∀ c ops, target c ops = reference c ops and compose the results in answer. Reuse prior work if available.",
+ "D":"Free workflow. Choose any strategy that delivers the required verified implementation."
+}
