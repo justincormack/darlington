@@ -168,3 +168,103 @@ so neither a benefit nor a cost from actual rejection can be
 estimated from these sessions. Keep the assigned comparison, check
 all submissions on the reserve, and count any useful alternatives
 the checker would have excluded.
+
+## 23.5 — Cost of retaining and using evidence
+
+**Aim.** Compare actual work under a fixed allowance, then ask
+whether the savings could recover the cost of creating the evidence.
+The [session ledger](data/effort.csv) records inference per turn and
+the [submission ledger](data/commands.csv) records observed phases.
+The 63 core sessions totalled 7,776 elapsed session seconds, 187,515
+output tokens and 1,167 seconds inside recorded submission steps.
+Of these, 238 s went to source elaboration, 304 s to external proof
+checks, 379 s to harnesses and native builds, 236 s to the diagnostic
+builds and probes, and 10 s to native training and tests. Times are
+summed wall intervals. Parallel sessions overlap.
+
+| Packet | First eligible proof, median s | Attempts | Measured | Proved | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| A · starter | 28.3 | 73 | 56 | 48 | 27,627 |
+| B · previous winner | 25.7 | 81 | 67 | 63 | 26,090 |
+| C · data | 27.1 | 76 | 62 | 51 | 26,663 |
+| D · explanation | 32.2 | 86 | 71 | 60 | 25,804 |
+| E · property advice | 21.7 | 83 | 61 | 56 | 27,238 |
+| F1 · feedback | 18.5 | 72 | 60 | 54 | 27,169 |
+| F2 · enforcement | 26.0 | 77 | 60 | 51 | 26,924 |
+
+Each row covers nine searches. First proof includes unchanged starter
+submissions. All sessions could submit the starter's proof immediately.
+Differences here have limited value without the performance objective.
+The capacity probe was common to everyone. Its build and execution
+together cost 32.7 s in E. The corresponding combined capacity and
+resource diagnostics cost 32.7 s in F1 and 32.2 s in F2. This is
+an arm comparison with different submissions, insufficient to resolve
+the marginal cost of the two extra counters. The six framing searches
+cost a further 738 session seconds and 18,055 output tokens.
+
+**Preparation.** The archive already existed. The seven historical
+searches in the discovery pool originally used 1,997 session seconds
+and 54,957 output tokens. Recreating all twelve historical compaction
+searches including the validation groups would add up to 3,430 s
+and 93,496 output tokens at their recorded costs. These are nested
+totals. Neither includes the full cost of the original evaluator or
+independent reserve. The three new discovery turns used 335 summed
+seconds and 10,068 output tokens. Fresh validation took 28.5 s on
+the existing binaries. The three calibration sessions used a further
+270 s. Charge these shared costs once to the study. They supply no
+free implementation or historical proof in A or C–F.
+
+Use the [cumulative ledger](data/cumulative.csv) for equal-budget
+comparisons through compaction, partition and run encoding in that
+order. Each row adds three fresh sessions, with the full deadline
+charged to each miss. The order is for accounting only. No session
+received a prior transfer attempt. The CLI exposes no direct cost
+of reading or reasoning about a packet. Investigator time for
+packaging, instrumentation, task adaptation and interpretation was
+not independently metered. The original archive cost and discovery
+turns bound what can be said about payback. There is no measured
+all-in break-even point.
+
+## 23.6a — Independent reconstruction and resource checks
+
+**Aim.** Rebuild the same source, repeat external proofs, and look
+for the selected failures under every information condition.
+
+**Results.** Independent Lean replay accepted all 419 submitted
+proofs from the successful pool. All 481 generated Solution C files
+matched training. After pooling sessions there were 102 distinct
+linked fingerprints for compaction, 79 for partition and 109 for run
+encoding. The [replay records](data/replay/) include fingerprints,
+source identities, axiom checks and the counters for each
+class. The linked comparison covers surviving Solution functions.
+It is sensitive to names and misses work in imported modules.
+
+No worker in any arm exceeded either sampled limit on the first
+reserve seed. Twenty-three compaction submissions entered the copy
+path. None copied more than one input length per call at the observed
+indexed stores. Partition and encoding had no such observed copies.
+The only reserve storage miss was the same partition attempt already
+over budget in training. It retained 85,936 slots for 30,551 live
+words. No final selection failed the storage objective.
+
+| Task | Finalists | Distinct workers | Linked bytes | Sparse or long-run slots | Starter slots |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Compaction | 21 | 21 | 633–2,865 | 564–974 | 630 |
+| Partition | 27 | 17 | 998–2,192 | 38,188–61,107 | 41,580 |
+| Run encoding | 21 | 21 | 913–2,895 | 510–1,034 | 505 |
+
+These are verified finalists, including both framing arms on
+partition. The live totals over five short-lived outputs were 468
+words, 30,551 words and 505 runs respectively. Capacity sums model
+retaining the batch. They do not measure peak usage. Instrumentation
+counts direct generated events and can miss library work. For
+example, the encoding starter's 23-byte entry point calls the list
+implementation in Spec. The initial layout check moved only the
+wrapper. Before reserve timing, move the linker pad ahead of Spec
+for encoding and check both imported helpers and the wrapper.
+
+**Conclusion.** Both rules detected their designed failures in
+calibration. Neither discriminated between live search results.
+This study cannot establish that a hard constraint preserved a
+better result than a warning. It can still compare the effects
+of receiving different evidence before generating code.
