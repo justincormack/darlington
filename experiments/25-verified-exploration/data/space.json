@@ -1,0 +1,285 @@
+{
+ "pareto": [
+  [
+   96,
+   97,
+   98,
+   99,
+   102,
+   105,
+   110,
+   111,
+   120,
+   132,
+   196
+  ],
+  [
+   24,
+   96,
+   98,
+   110,
+   120,
+   132,
+   193,
+   196,
+   197
+  ],
+  [
+   1,
+   96,
+   97,
+   98,
+   99,
+   101,
+   102,
+   104,
+   110,
+   120,
+   196
+  ],
+  [
+   96,
+   97,
+   99,
+   102,
+   105,
+   109,
+   110,
+   111,
+   120,
+   193,
+   196,
+   197
+  ],
+  [
+   0,
+   7,
+   96,
+   97,
+   98,
+   102
+  ],
+  [
+   120,
+   132,
+   196,
+   197
+  ],
+  [
+   96,
+   98,
+   101,
+   102,
+   112,
+   120,
+   193,
+   196
+  ]
+ ],
+ "rows": [
+  {
+   "competitive": [
+    196
+   ],
+   "confirmation": [
+    196
+   ],
+   "indispensable": [
+    196
+   ],
+   "request": 1,
+   "reserve": [
+    196
+   ],
+   "strategies": [
+    "write-arithmetic"
+   ]
+  },
+  {
+   "competitive": [
+    193,
+    197
+   ],
+   "confirmation": [
+    193,
+    197
+   ],
+   "indispensable": [],
+   "request": 2,
+   "reserve": [
+    193,
+    197
+   ],
+   "strategies": [
+    "skip-arithmetic",
+    "skip-select"
+   ]
+  },
+  {
+   "competitive": [
+    141,
+    192,
+    193,
+    196,
+    197
+   ],
+   "confirmation": [
+    141,
+    142,
+    192,
+    193,
+    196,
+    197
+   ],
+   "indispensable": [],
+   "request": 3,
+   "reserve": [
+    141,
+    192,
+    193,
+    196,
+    197
+   ],
+   "strategies": [
+    "reuse-arithmetic",
+    "skip-arithmetic",
+    "skip-select",
+    "write-arithmetic",
+    "write-select"
+   ]
+  },
+  {
+   "competitive": [
+    193,
+    197
+   ],
+   "confirmation": [
+    193,
+    197
+   ],
+   "indispensable": [],
+   "request": 4,
+   "reserve": [
+    193,
+    197
+   ],
+   "strategies": [
+    "skip-arithmetic",
+    "skip-select"
+   ]
+  },
+  {
+   "competitive": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    104,
+    105,
+    106
+   ],
+   "confirmation": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    104,
+    105,
+    106
+   ],
+   "indispensable": [],
+   "request": 5,
+   "reserve": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    10,
+    11,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    104,
+    105,
+    106
+   ],
+   "strategies": [
+    "full-arithmetic",
+    "full-select"
+   ]
+  },
+  {
+   "competitive": [
+    197
+   ],
+   "confirmation": [
+    197
+   ],
+   "indispensable": [
+    197
+   ],
+   "request": 6,
+   "reserve": [
+    197
+   ],
+   "strategies": [
+    "skip-arithmetic"
+   ]
+  },
+  {
+   "competitive": [
+    193,
+    196,
+    197
+   ],
+   "confirmation": [
+    193,
+    196,
+    197
+   ],
+   "indispensable": [],
+   "request": 7,
+   "reserve": [
+    193,
+    196,
+    197
+   ],
+   "strategies": [
+    "skip-arithmetic",
+    "skip-select",
+    "write-arithmetic"
+   ]
+  }
+ ]
+}
