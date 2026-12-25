@@ -143,3 +143,14 @@ search variation. They do not determine which search workflow wins.
 The [proposed scoring protocol](protocol.md) carries the pilot's
 timing, placement and capacity findings into the independent trials.
 The four-way search and matched proof comparisons remain unrun.
+
+## 22.2a — Dry run and freeze
+
+**Aim.** Exercise the timed submission path before enrolling any
+search. **Results.** The dry run accepted a checked compaction
+family member, speculative FIFO and verified FIFO. It rejected an
+unproved family candidate, a FIFO with incorrect replies and a proof
+gap. All six cumulative proof gates accepted known correct solutions.
+**Decision.** Freeze the [study design](protocol.md) and use the same
+[submission tool](study/submit.py) throughout. No dry run contributes
+to the comparisons.

@@ -1,0 +1,6 @@
+{
+ "A":"Implement individual candidates. Prove each separately BEFORE using timings. Reuse ordinary supporting lemmas. No family generator or shared proof covering multiple implementations.",
+ "B":"Explore individual speculative implementations using tests and timings first. Omit answer to test. Prove only your selected winner(s) individually, resubmit with proof within budget. No verified family generator.",
+ "C":"Design a bounded verified family. Write family.txt BEFORE your first family timing listing the finite choices, legality and canonical order, and freeze it. Prove a shared theorem covering the family or compose checked steps. Instantiate and measure as many distinct legal members as affordable, selecting their order yourself. Only use the family submission route. A manually generated series of theorem instantiations is fine.",
+ "D":"Hybrid. Develop and measure your own verified family AND try unrestricted changes outside it. You may extend your family during search. Before measuring family members record choices, conditions and order in family.txt. Use the family route for proved instances. Use single for outside candidates, testing them speculatively if helpful and proving the ones you select. Record extensions and which route won."
+}

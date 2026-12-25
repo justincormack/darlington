@@ -1,0 +1,74 @@
+[
+ {
+  "elapsed": 1.46469,
+  "label": "one",
+  "ok": true,
+  "task": "compact"
+ },
+ {
+  "elapsed": 0.0007099999999999884,
+  "label": "unproved",
+  "ok": false,
+  "task": "compact"
+ },
+ {
+  "elapsed": 0.93383,
+  "label": "test",
+  "ok": true,
+  "task": "fifo"
+ },
+ {
+  "elapsed": 0.8283200000000001,
+  "label": "bad",
+  "ok": false,
+  "task": "fifo"
+ },
+ {
+  "elapsed": 1.76742,
+  "label": "proof",
+  "ok": true,
+  "task": "fifo"
+ },
+ {
+  "elapsed": 0.00020999999999999838,
+  "label": "1",
+  "ok": false,
+  "task": "match"
+ },
+ {
+  "elapsed": 0.6927899999999999,
+  "label": "1",
+  "ok": true,
+  "task": "match"
+ },
+ {
+  "elapsed": 0.7202600000000001,
+  "label": "2",
+  "ok": true,
+  "task": "match"
+ },
+ {
+  "elapsed": 0.7475499999999999,
+  "label": "3",
+  "ok": true,
+  "task": "match"
+ },
+ {
+  "elapsed": 0.7742899999999997,
+  "label": "4",
+  "ok": true,
+  "task": "match"
+ },
+ {
+  "elapsed": 0.7987100000000003,
+  "label": "5",
+  "ok": true,
+  "task": "match"
+ },
+ {
+  "elapsed": 0.8315099999999997,
+  "label": "6",
+  "ok": true,
+  "task": "match"
+ }
+]

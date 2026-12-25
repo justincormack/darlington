@@ -1,9 +1,8 @@
-# Experiment 22 — Proposed scoring protocol after calibration
+# Experiment 22 — Frozen scoring protocol
 
-The [pilots](report.md) are complete. This is a design for the independent
-sessions. Freeze the exact packets, assignment order, workload generators,
-seeds and resource settings after a dry run of the timed submission path
-and before any scored session. Keep the pilot source and results private
+The [pilots](report.md) are complete. The [manifest](data/study.json) freezes
+packets, assignment order, workload generators, seeds and resource
+settings after the [dry run](data/dry.json). Keep the pilot source and results private
 from participants. No pilot point counts as a search delivery.
 
 ## Common search conditions
@@ -95,3 +94,26 @@ apparent opportunity for reuse. Record costs to first verification
 and cumulative cost after each definition, including any unrecovered
 setup time. Run independent pairs with matched budgets. The pilot's
 authoring time is unavailable and cannot substitute for this measurement.
+
+## Execution details fixed before launch
+
+Use the default CLI and ephemeral workspaces as in Experiment 21,
+with procedural isolation. Run three waves containing one search
+per task and workflow each, then three matched pairs in one wave.
+Pin processes to CPUs 0–7, one per physical core, with siblings 8–15
+unused by the study. Do not retry solver failures or timeouts.
+Retain records of any service failure and replace only if no work
+was attempted. Poll nominated names and on-disk changes every 50 ms.
+Use the last completed submission with an explicitly requested name
+if eligible, otherwise the lowest training geometric mean of class
+medians. Train with one warm-up and five rotated measured inputs,
+using absolute nanoseconds within a session. No training comparisons
+between machines. Use the same build settings for all.
+
+The [six matched definitions](tickets.py) include separate reductions
+with full, half and estimated capacity, then fused folds with empty,
+full and rounded capacity. Give each session all six definitions
+at launch, 180 seconds and a cumulative checker. Compare arms I
+(individual) and S (shared) over three independent pairs. Each
+missed cumulative gate costs 180 s from launch. No time is charged
+twice within a turn.
