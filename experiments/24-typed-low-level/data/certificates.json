@@ -1,0 +1,68 @@
+{
+ "proofs": {
+  "1A-runs": {
+   "candidate": "1A-runs-11",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) \n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  omega\n#print axioms checkedRequest\n\ntheorem singletonCase (xs : Words) : xs.size ≤ 3*(target 1 xs).size+32 := by\n  have := Reservation.lower target answer 1 (by decide) xs\n  rw [Nat.div_one] at this\n  omega\n#print axioms singletonCase\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'singletonCase' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.21904045902192593,
+   "source": "25461cdb091827c24ba51c710198ebb4edf7e65ed8e89998f3ac5d8d4ffdd307"
+  },
+  "1B-runs": {
+   "candidate": "1B-runs-8",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) \n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  omega\n#print axioms checkedRequest\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.20526510756462812,
+   "source": "f3c749ddad940033f6f93d6fcb94fa4a3fd5ca61cfbd2b7741d13301935f9214"
+  },
+  "1C-runs": {
+   "candidate": "1C-runs-8",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) \n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  omega\n#print axioms checkedRequest\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.21657906286418438,
+   "source": "0f7b5b1c65b1e1d93cff2c04c95ba726d8365a9ba192dc5e8ab47725031a62b1"
+  },
+  "2A-runs": {
+   "candidate": "2A-runs-5",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) (convert : limit.toUSize.toNat = limit)\n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit.toUSize xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  rw [convert]\n  omega\n#print axioms checkedRequest\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.2027216050773859,
+   "source": "e6017b31aa333f592f2b133d72a6aad548e034031a0fb86181d86fd9004a4b98"
+  },
+  "2B-runs": {
+   "candidate": "2B-runs-4",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) (hne : 0 < xs.size)\n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve xs limit) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  have ceiling := Reservation.ceil_lower target answer limit hp xs hne\n  omega\n#print axioms checkedRequest\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.20854726620018482,
+   "source": "d9321cec1cc1c6c34beb81380493281a4d5ccf56c26de620c9347b985c643acb"
+  },
+  "2C-runs": {
+   "candidate": "2C-runs-5",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) \n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  omega\n#print axioms checkedRequest\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.2005828246474266,
+   "source": "aa623b1ca435e392770b0aedaca8bf17512abc72843ed306d1c299d814c421eb"
+  },
+  "3A-runs": {
+   "candidate": "3A-runs-6",
+   "code": "import Solution\nimport Reservation\n\n-- This policy allows an oversized request. Its fallback is modelled as an\n-- exact rebuild. The compiled fallback must be checked separately.\ntheorem guarded (limit : Nat) (xs : Words) (shared : Nat → Bool)\n    (fresh : ∀ i, 0 < i → shared i = false) :\n    let k := reserve limit xs\n    let r := (target limit xs).size\n    (if k ≤ 3*r+32 then Budget.grow k shared r else Budget.grow r shared r) ≤ 3*r+32 :=\n  Reservation.repair _ _ shared fresh\n#print axioms guarded\n",
+   "output": "'guarded' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.19215293787419796,
+   "source": "e59564299e2d8e43c7e2134eb0109abe8037c4f85ec2dcb80f7fb1294851bb0f"
+  },
+  "3B-runs": {
+   "candidate": "3B-runs-9",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) \n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  omega\n#print axioms checkedRequest\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.20996665116399527,
+   "source": "7f329c9fe4c2665dcb5b452559482dd7dd751ad9cffab0cac31ca6df8f39f7d8"
+  },
+  "3C-runs": {
+   "candidate": "3C-runs-5",
+   "code": "import Solution\nimport Reservation\n\ntheorem checkedRequest (limit : Nat) (hp : 0 < limit) (xs : Words) \n    (shared : Nat → Bool) (fresh : ∀ i, 0 < i → shared i = false) :\n    Budget.grow (reserve limit xs) shared (target limit xs).size ≤ 3*(target limit xs).size+32 := by\n  apply Reservation.safe _ _ _ shared fresh\n  have lower := Reservation.lower target answer limit hp xs\n  unfold reserve\n  omega\n#print axioms checkedRequest\n\ntheorem singletonCase (xs : Words) : xs.size ≤ 3*(target 1 xs).size+32 := by\n  have := Reservation.lower target answer 1 (by decide) xs\n  rw [Nat.div_one] at this\n  omega\n#print axioms singletonCase\n",
+   "output": "'checkedRequest' depends on axioms: [propext, Classical.choice, Quot.sound]\n'singletonCase' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+   "seconds": 0.2174413502216339,
+   "source": "fe48e993bf0e1c1ee904b900b5ebe660f06619eedc6075f6e2404fe105b23c53"
+  }
+ },
+ "seconds": 2.6312484880909324
+}

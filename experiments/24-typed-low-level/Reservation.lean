@@ -49,3 +49,11 @@ theorem repair (k r : Nat) (shared : Nat → Bool) (fresh : ∀ i, 0 < i → sha
 #print axioms safe
 #print axioms repair
 end Reservation
+
+theorem Reservation.ceil_lower (f : Kernel) (correct : Goal f) (limit : Nat)
+    (hp : 0 < limit) (xs : Words) (hne : 0 < xs.size) :
+    (xs.size - 1) / limit + 1 ≤ (f limit xs).size := by
+  have h := Reservation.chunk_length limit hp xs.toList
+  rw [← correct limit hp xs, Array.length_toList, Array.length_toList] at h
+  apply Nat.succ_le_of_lt
+  exact (Nat.div_lt_iff_lt_mul hp).mpr (by omega)

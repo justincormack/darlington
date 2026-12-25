@@ -99,3 +99,36 @@ The first six sessions made 64 attempts. All 44 measured submissions included ch
 **Results.** Six sessions made 46 attempts. All 39 measured submissions included proofs. They contributed 32 distinct workers when counted separately within each session, against 37 in block one. No measured submission exceeded either limit on reserve. All twelve sessions to date had a qualifying choice at 45 seconds. One second-block encoder used a ceiling division to reserve as much as three slots per guaranteed record plus the constant allowance. Another retained a fixed small buffer.
 
 **Decision.** Preserve the last scheduled block. Separate the benefit of a problem-specific arithmetic bound from the effect of a diagnostic. Even if a proposed proof works, the cost of a live gate is difficult to justify from these first two blocks.
+
+## 24.3f — All three maintenance blocks
+
+**Aim.** Measure verified delivery, changes in search behaviour and the cost of live checks. Give all agents the bound, a compliant prior implementation and its proof, and an example failure. A has no live resource checker, B receives diagnostics, C must also pass those diagnostics to deliver. The primary outcome is compliance on independent evaluation within the deadline.
+
+**Delivery.** The last six sessions made 49 attempts with 42 checked successes. Across the [18 sessions](data/sessions.csv) we observed 159 attempts, 34 elaboration failures and 125 measured submissions. All 125 included proofs. Independent rebuilding reproduced the generated Solution C, repeated the external Lean checks and matched exact native results on 960 calls per submission. There were 122 distinct measured source texts and 85 linked worker fingerprints after pooling. No packet files changed. Session isolation was procedural, with fresh CLI threads and working directories. The model service and caches were shared.
+
+Every session had an independently qualifying delivery at the first 45-second checkpoint and at the 150-second deadline. All 84 measured B and C submissions passed live diagnostics. All 125 passed the frozen independent checks. There were no blocked alternatives, enforced repairs or lost deliveries. No session tested without a proof, so the verified and tested checkpoint choices coincide. This leaves the effect of an actual warning or rejection unmeasured.
+
+| Arm, six sessions each | Attempts | Measured | Distinct workers within sessions | Attempts / workers by 45 s | Diagnostic seconds | Output tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A · stated contract | 53 | 41 | 35 | 12 / 10 | 0 | 21,374 |
+| B · diagnostic | 54 | 42 | 35 | 13 / 8 | 25.88 | 20,038 |
+| C · enforced | 52 | 42 | 35 | 15 / 10 | 25.76 | 20,109 |
+
+The [effort ledger](data/effort.csv) records 2,390 summed session seconds, 265,563 uncached and 8,144,338 cached input tokens. Concurrent turns overlap. The [attempt ledger](data/attempts.csv) accounts for 103.0 s of elaboration, 84.6 s of proof checks, 107.5 s of harness and native builds, 2.9 s of native training and 51.6 s of resource checks. Failed attempts took 19.1 s including work in those categories. Diagnostics cost about 0.61 s per checked submission. The replay logged a further 337 summed worker seconds for the search submissions. Authoring, reasoning and repairs outside timed commands were not individually metered. Initial modelling, instrumentation and inspection were investigator work. There is no all-in cost estimate or measured payback.
+
+**Runtime.** The [paired data](data/pairs.json.gz) contain 1,952 shuffled pairs over 25.3 s, including a warm-up round. Time only the call returning the required result. Input construction, final consumption and caller release are outside the clock. Each placement score takes the geometric mean of 16 class medians over seven measured pairs. Each session contributes the median over four placements. The references are the 32-slot encoder and compaction that branches on audit before starting work. Values below one are faster.
+
+| Task and arm | 45 s | 90 s | 120 s | 150 s |
+| --- | ---: | ---: | ---: | ---: |
+| Encoding A | 1.000 | 0.704 | 0.697 | 0.745 |
+| Encoding B | 1.003 | 0.693 | 0.693 | 0.693 |
+| Encoding C | 1.001 | 0.810 | 0.799 | 0.799 |
+| Compaction A | 0.639 | 0.402 | 0.395 | 0.395 |
+| Compaction B | 0.649 | 0.403 | 0.406 | 0.402 |
+| Compaction C | 0.642 | 0.402 | 0.401 | 0.401 |
+
+Choices are frozen from training. The [individual checkpoints](data/points.csv) include reversals. Eight of 18 [within-block contrasts](data/contrasts.csv) changed order across placements. Only seven cleared the 5% margin at every matched placement. B beat C twice on encoding. No comparison resolved in the same direction in all three blocks. All measured finalist pairs survived the sibling activity check. With three repetitions and zero live violations, differences in the medians cannot identify a benefit from enforcement.
+
+**Strategies.** All nine compaction finalists used fresh pushes, avoided detaches on the sample and handled a zero threshold specially. The zero-threshold class makes the aggregate particularly favourable. The bound permits redistribution of costs. One solution can reserve an input-sized output to avoid copies and still easily satisfy the copying objective. All final compaction workers were larger than the 798-byte reference. See [capacities, movement and linked sizes](data/candidates.csv). Size covers surviving Solution functions and omits imported code.
+
+The [encoding certificates](data/certificates.json) instantiate the arithmetic proofs after scoring, with the actual definitions and theorem of each finalist. Seven use the quotient or rounded-up count to size a regular push loop, one retains a small fixed request and one repairs a prefix estimate by copying on overshoot. Checking these additional lemmas and their shared dependencies took 2.63 s after authoring. Each certificate describes a policy or branch under explicit premises. None proves that every lowered path implements its model. In particular, a result-length theorem for a one-record-per-word case says nothing about the backing array inherited from the caller.

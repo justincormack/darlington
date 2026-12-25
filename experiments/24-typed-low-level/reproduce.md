@@ -40,3 +40,25 @@ Inspect the unscored sessions under data/pilot. Run `python3 calibration.py --ch
 New trials incur inference costs. In a disposable checkout, move data/trials outside the repository first. Run `python3 launch24.py run` with codex-cli 0.177.3 and the frozen CPU topology. The launcher checks the manifest and skips existing sessions. For new pilots, move data/pilot first and use `python3 launch24.py pilot`. Freeze only a new study with `python3 launch24.py freeze`. A replay cannot reproduce service state or model responses.
 
 The independent evaluator uses the CLI archives as data. Treat commands and submitted text as untrusted. Review sources before executing. To rebuild from scratch, move data/replay and data/placements aside in the disposable checkout before running `python3 replay24.py`. Otherwise the evaluator skips completed archives. Pass `controls`, `1`, `2` or `3` to rebuild selected groups. All timing runs require local linked files under W/replay.
+
+## Evaluate the recorded searches
+
+Set W as above before any rebuild. After `python3 replay24.py`, run these commands in order. The two additional encoding comparisons in follow.py use the same placements and scoring as the controls. Run measure24.py on an otherwise quiet machine.
+
+```sh
+python3 follow.py
+python3 certificates.py
+python3 measure24.py
+python3 results.py
+python3 audit24.py --local
+```
+
+Without binaries, `python3 audit24.py` checks the frozen environment and archives, recomputes the external expected bytes, resource outcomes, nominal worker addresses, pair schedule, choices and summary tables in memory. It cannot repeat native execution or re-prove archived theorems. Use `python3 certificates.py --check` to check identities and generated proof texts.
+
+Class indices 0–15 pair unique and retained input for encoding, unaudited and audited for compaction. Encoding pairs cover long runs, misleading prefix, singletons, irregular changes, short arrays, cap one, exact chunks and delayed changes. Compaction pairs cover sparse, half, dense, clustered, short, near-total, zero and quarter selectivity. See tasks24.py and Main.in for exact inputs. The external Python checks include wrapping sums, tags and snapshot values. Timing records include checksums through the caller check, with raw nanoseconds by class in data/pairs.json.gz. Ratios divide candidate by the task reference. Empty timing fields are untimed or reference rows. V requires a proof, T allows testing, free ignores only the extra block.
+
+To read an archived solution, replace the key and attempt number below. This prints the original source, including its proof when present.
+
+```sh
+python3 -c "from replay24 import trial; print(trial('3C-runs')['attempts'][4]['src'])"
+```
