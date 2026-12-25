@@ -73,3 +73,13 @@ A second change matters inside the allowed region. Constructing the result befor
 **Results.** Both [pilot sessions](data/pilot/) found verified deliveries within 54 seconds, producing five successful submissions. Five earlier functional successes lost eligibility when Lean eliminated the unused runtime parameter and the caller probe failed to find the reduced-arity entry point. Both agents found ways to keep the parameter live. Accepting the reduced-arity symbol in the probe fixed all five [replays](data/retry.json.gz) without source edits. The remaining two attempts failed elaboration. No resource warning fired. The two pilot turns cost 173 summed seconds and 3,842 output tokens.
 
 **Decision.** Use 150 seconds with a suggested finish by 135. Both changed tasks have working compliant and violating controls. The audit branch also distinguishes a free unique path from a needless but permitted copy. Run the [18 scheduled sessions](data/manifest.json) using the [frozen scoring rules](protocol.md). Rare violations may leave enforcement untested again.
+
+## 24.3c — Independent evaluation and first block
+
+**Aim.** Check the held-out evaluator against the deliberate faults before interpreting any search outcome. The [independent generator](exact.py) constructs every expected record and compacted word, the wrapping sum, snapshot tag and returned snapshot words. A diagnostic build [captures these fields](CheckOutput.c) for byte comparison after the resource sample. Ordinary binaries still use caller checksums outside the clock. Identical Solution and Spec objects feed the two links.
+
+**Results.** All eight control implementations passed the exact comparison on 960 calls each. The adaptive encoder exceeded capacity on 40, the fixed-64 variant on 224 and the rollback compactor exceeded copying on 762. Neither 32 slots nor exact pre-counting failed. Both placements of the audit decision and the compiler-sunk simple tentative store passed. See [observations and identities](data/replay/) and [linked placements](data/placements/).
+
+The first six sessions made 64 attempts. All 44 measured submissions included checked proofs. No live warning fired. Keep the second and third blocks unchanged. The evaluator records every successful attempt, including superseded ones. No search receives any output from it.
+
+**Protocol note.** Before the first dispatch, the manifest comparison detected a Python tuple versus JSON list discrepancy in the workload dimensions. Normalising both via JSON changed only the launcher's recorded digest. No task, seed, packet or assignment changed.
