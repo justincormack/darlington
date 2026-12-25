@@ -107,3 +107,28 @@ reservation, while giving the measurement file did not ensure it
 was explicitly opened on every task. Keep the next two blocks and
 the rules unchanged. Check all arms offline for violations and
 do not use training timings to rank methods.
+
+## 23.4b — Second transfer block
+
+**Aim.** Repeat with fresh sessions, including independent
+positive and negative descriptions on partition.
+
+| Task | Attempts | Measured | Proved |
+| --- | ---: | ---: | ---: |
+| Changed compaction | 62 | 50 | 47 |
+| Stable partition | 80 | 63 | 55 |
+| Run encoding | 54 | 42 | 40 |
+
+**Results.** All 23 delivered eligible proofs again. No training
+storage violation or live resource warning occurred among successful
+submissions. In partition both framing sessions combined a single
+traversal and separate pushed arrays. Both encountered proof work
+on index arithmetic. The first two prior-source partition sessions
+each described reusing the previous machine-index loop. Neither
+of the two measurement-table sessions on run encoding queried the
+file by name.
+
+**Decision.** Finish the third block unchanged. Distinguish the
+effects of assigning information, actually consulting it and
+reusing it. A low rate of observed violations limits the power
+to distinguish advice, feedback and enforcement.
