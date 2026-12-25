@@ -271,3 +271,32 @@ replay of the earlier searches on the two remaining physical cores.
 than the variation across blocks. These proofs were cheap to adapt
 either way. This comparison provides no reliable break-even count
 and cannot explain a several-fold difference in search throughput.
+
+## 22.4a — Why one family member stalled
+
+**Aim.** Test the copy hypothesis from the first block. In 1C's
+`p01` the code computes a tentative update before the retention
+test and passes the original array down the rejection branch. It
+skips a write when the read and write cursors coincide. In `p10`
+both outcomes take the updated array. The observable result is
+unchanged in both cases.
+
+**Results.** The generated loop for `p01` increments the array
+reference count just before calling `lean_array_uset`. That primitive
+checks exclusivity and copies shared storage in this runtime. A
+[diagnostic build](copy_probe.py) counted non-exclusive writes across
+800 calls at lengths around 509 and 381, including retained snapshots.
+All outputs passed the independent checksum.
+
+| Candidate | Writes | Non-exclusive | Sum of array lengths at non-exclusive writes |
+| --- | ---: | ---: | ---: |
+| 1C submission 41 · p10 | 312,848 | 400 | 156,424 |
+| 1C submission 44 · p01 | 311,942 | 311,942 | 122,474,460 |
+| 1D submission 9 · trim | 304,646 | 392 | 152,323 |
+
+**Conclusion.** Every observed write in `p01` reached the copy
+path. The [counts](data/copies.csv) explain the risk of quadratic
+work even on initially unique inputs. They measure neither total
+allocated bytes nor time. The shortened lengths also affect hybrid
+dispatch. Keep this example as a reason to inspect ownership in
+generated code and retain negative trials.

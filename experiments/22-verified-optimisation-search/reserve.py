@@ -38,6 +38,25 @@ def replay_inputs(task):
         run(d,['leanc','-O3','-c','Spec.c','-o','Spec.o'])
 
 
+def inlined(d):
+    # In 1A/8 the linker drops the standalone entry point. Include the
+    # caller containing the inlined body in this fingerprint only.
+    syms={}
+    for line in run(d,['nm','-S','--defined-only','bench'])[0].stdout.splitlines():
+        if line.split()[-1] not in ('l_pairLoop___redArg','l_Pilot_trial'):continue
+        addr,n,_,sym=line.split()
+        dump=run(d,['objdump','-d','--no-show-raw-insn','-Mintel','--disassemble='+sym,'bench'])[0].stdout
+        lines=[]
+        for asm in re.findall(r'^\s*[0-9a-f]+:\s+(.+)',dump,re.M):
+            asm=re.sub(r'\b[0-9a-f]+ (?=<)','',asm)
+            lines.append(' '.join(re.sub(r'\[rip[+-]0x[0-9a-f]+\]','[rip]',asm).split()))
+        assert lines
+        syms[sym]=dict(start=int(addr,16),size=int(n,16),instructions=len(lines),hash=digest('\n'.join(lines)))
+    assert len(syms)==2
+    return dict(symbols=syms,bytes=sum(v['size'] for v in syms.values()),
+                worker=digest(json.dumps({k:v['hash'] for k,v in syms.items()},sort_keys=True)))
+
+
 def link(d,task,pad):
     base=OUT/'inputs'/task
     name='bench' if not pad else f'bench{pad}'
@@ -46,13 +65,13 @@ def link(d,task,pad):
     path=d/name
     files={'bench':digest(path.read_bytes()),'Solution.c':digest((d/'Solution.c').read_bytes())}
     if pad==0:
-        w=identify(d,files)
+        w=inlined(d) if d.name=='1Acompact-8' else identify(d,files)
     else:
         with TemporaryDirectory(dir=d) as sub:
             tmp=Path(sub)
             os.link(path,tmp/'bench')
             os.link(d/'Solution.c',tmp/'Solution.c')
-            w=identify(tmp,files)
+            w=inlined(tmp) if d.name=='1Acompact-8' else identify(tmp,files)
     return dict(bench=files['bench'],text=int(run(d,['size',name])[0].stdout.splitlines()[1].split()[0]),**w)
 
 
