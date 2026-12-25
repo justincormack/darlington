@@ -268,3 +268,39 @@ calibration. Neither discriminated between live search results.
 This study cannot establish that a hard constraint preserved a
 better result than a warning. It can still compare the effects
 of receiving different evidence before generating code.
+
+## 23.6b — Did the knowledge transfer?
+
+**Aim.** Separate better verified results from fewer experiments needed to reach a modest objective. Use the training choices as frozen, including any change of mind as a search progressed.
+
+![Verified finalists and placement ranges by block](final.svg)
+
+Each point represents an independent session. The [individual results](data/sessions.csv) include the six extra partition sessions. The [paired timings](data/pairs.json.gz) cover 481 submissions, including 271 selected at one or more checkpoints for four placements. Each placement gets a warm-up and seven shuffled pairs with the starter. This took 131.7 s for 10,352 pairs on CPU 4. The independent rebuild records add 1,267 summed worker seconds. See the [reproduction guide](reproduce.md) for dependencies, identities and checks.
+
+**Results.** The first three columns below give median final verified time relative to the starter over three blocks. Lower is better. Each session contributes the median of its four placement scores. Each score gives equal weight to eight classes by taking the geometric mean of their paired median ratios. The last three columns sum work across **nine** searches up to the first verified choice at least 5% faster at every placement and within the storage limit. Checkpoints at 30, 60, 90 and 135 seconds make these coarse elapsed times. Attempts include failures and repeats. Workers count distinct measured implementations within a search.
+
+| Information | Compaction | Partition | Runs | Seconds to target | Attempts | Workers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| A · starter | 0.685 | 0.642 | 0.211 | 450 | 25 | 16 |
+| B · previous winner and proof | **0.476** | 0.639 | **0.183** | 390 | 24 | 16 |
+| C · measurements | 0.672 | 0.658 | 0.219 | 450 | 23 | 16 |
+| D · explanations | 0.748 | 0.645 | 0.210 | 480 | 31 | 19 |
+| E · property advice | 0.675 | 0.643 | 0.210 | 450 | 27 | 17 |
+| F1 · feedback | 0.683 | 0.646 | 0.211 | 510 | 30 | 19 |
+| F2 · enforcement | 0.742 | 0.638 | 0.214 | 570 | 36 | 20 |
+
+All 69 final choices met the objective. This leaves little room for any intervention to improve success rates. A fast aggregate can also hide a regression. At least one class at one placement exceeded 1.05 times starter time for 20 of 21 compaction finalists, two of 27 partition finalists and none of 21 encoders. The worst ratios were 1.345, 1.146 and 0.504 respectively. The large encoding gains include replacing the starter's list conversions.
+
+![Quality by elapsed time and distinct measured workers](curves.svg)
+
+The [curves](data/aggregate.csv) are conditional on delivery. At 30 s the numbers of available proofs in table order were 5, 5, 5, 4, 8, 6 and 5 out of nine, including starter proofs. Only one search reached ten distinct workers. Late points on the worker axis compare selected survivors. A tested nomination can have a different reserve score from a verified one because training decides both. These curves show what a user could have received at a checkpoint.
+
+**Comparisons.** Use the [within-block contrasts](data/contrasts.csv). Require at least a 5% lead at all four corresponding placements to call a difference. The ordering reversed at least once in 108 of 192 comparisons. Excluding eight of 1,932 measured finalist pairs for sibling activity shifted the median score by at most 0.0012 and changed no success classification.
+
+- **Reuse on compaction.** B beat A and E in all three blocks. All B agents adapted the prior winner to avoid reserving the entire input for sparse output. By 30 s all three had verified results with a median ratio of 0.494. One C search reached 0.620 by the end. Neither the table nor either form of prose led consistently to the previous winner's result.
+- **Transfer to partition.** B reused the machine-sized index loop and proof structure. Its median time to target was 30 s against A's 60 s. All three final A–B contrasts were unresolved. Two separate output arrays and a fused traversal were also readily discovered without a worked example.
+- **Transfer to encoding.** B beat A in every block and E in two. A and B both typically needed 60 s and two workers to hit the modest target. All three B finalists estimated output capacity from a prefix. This was also possible without the winner, as the first E finalist shows. The comparison bundles the example, its proof and any ideas suggested by reading them.
+- **Advice and enforcement.** Across nine comparisons per pair, E beat A once, C twice, D once and F1 once. All other comparisons in those four pairs were unresolved. So were all nine F1–F2 comparisons. No diagnostic caused a repair or blocked a measured submission. Ignoring the extra gate gives the same choices. The higher total seconds in F2 cannot be attributed to rejection. The trial has no evidence about how agents respond to an actual resource warning.
+- **Negative knowledge.** Partition medians were 0.636 with mistakes to avoid and 0.642 with positive guidance. Both typically needed 60 s and two workers. All three contrasts were unresolved. Both groups found single-pass loops with separate outputs and neither repeated the targeted failures. This comparison tests wording in a setting where those failures were already rare.
+
+**Conclusion.** Giving the example improved final quality on one of two new computations and on the original problem. The equal A and B worker totals give little support for finding a satisfactory answer with fewer experiments. The property statements alone did not consistently accelerate search or improve the result. Three repetitions on one host give descriptive comparisons. The tasks share a runtime, toolchain, starter style and synthetic generators. A fresh CLI thread and directory provide procedural separation. They cannot establish independence of model knowledge. The investigator knew the archive. Session grouping and duplicate removal only approximate independent implementation ancestry.
