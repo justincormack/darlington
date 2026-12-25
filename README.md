@@ -33,6 +33,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 24](experiments/24-typed-low-level/report.md) tested copying and retained capacity across 18 Lean maintenance sessions. Every session passed the frozen tests. Giving the caller one extra slot beyond the output budget then broke a finalist's storage guarantee without changing any input value. A caller-side capacity check preserved the fast path on ordinary inputs. Lean proved the arithmetic bounds under explicit assumptions about allocation and ownership. Connecting those assumptions to native code still required inspection and testing.
 
+[Experiment 25](experiments/25-verified-exploration/report.md) checked 200 segmented scan definitions that lowered to 100 distinct native computations. Four choices per campaign matched the eager portfolio. Unrestricted searches met the performance and resource targets on 20 of 21 decisions, compared with 12 for each dense workflow. Batching made repeated checks inexpensive. The choice of implementation still mattered more than the size of the verified collection.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -247,7 +249,7 @@ The programme is not tied to one implementation language. The critical question 
 3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) is [complete](experiments/22-verified-optimisation-search/report.md). It measured verified performance against total development cost for four workflows on compaction and FIFO queues.
 4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
 5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) is [complete](experiments/24-typed-low-level/report.md). It compared stated limits, diagnostics and enforcement, then tested the effect of spare input capacity on storage reuse.
-6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is planned. It will compare individual and reusable proofs applied eagerly or on demand, test unseen combinations of transformations and measure cumulative delivery costs as workload and resource objectives change.
+6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is [complete](experiments/25-verified-exploration/report.md). It compared proof scheduling, held-out transformation combinations and seven sequential delivery decisions.
 
 ## Experimental record
 
@@ -279,6 +281,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [22](experiments/22-verified-optimisation-search/report.md) | Verified optimisation search, family construction and matched proof costs |
 | [23](experiments/23-property-discovery/report.md) | Property discovery, search with retained evidence and limits of resource checks |
 | [24](experiments/24-typed-low-level/report.md) | Resource bounds in Lean, caller capacity, native probes and enforcement |
+| [25](experiments/25-verified-exploration/report.md) | Proof reuse, dense exploration and sequential delivery in Lean |
 
 ## What we are not assuming
 
