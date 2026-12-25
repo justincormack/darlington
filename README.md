@@ -209,7 +209,7 @@ The next experiments should address three connected streams:
 | --- | --- | --- |
 | Program representation | Is there an optimal abstraction level for agents, and can types survive to very low levels? | Compare common computations in abstract, idiomatic, optimised, typed low-level and assembly representations across development, understanding, optimisation and maintenance tasks. |
 | Explicit control and verified development | Can annotations, transformations and typed implementations provide efficient generation and stronger correctness guarantees? Does starting from an obvious specification help? | Compare explicit derivation and direct implementation/verification, including representation changes and checked lowerings. Explore different degrees of control rather than committing to one language or compiler. |
-| Optimisation search | Does a denser exploration of alternatives produce useful cumulative knowledge? | Establish bounded transformation spaces, measure interactions and compare search strategies and knowledge reuse under independent changes. |
+| Optimisation search | Can verified transformations improve the best performance achievable within a fixed development budget? | Compare individual, selective, family-based and hybrid verification during search. Charge preparation costs and retain the evidence for later studies of knowledge reuse. |
 
 Use a common collection of moderately complex computations where practical. Include meaningful representation changes, imperative state, resource properties and nontrivial correctness conditions. Kernels are useful for isolating mechanisms, but add multi-component tasks to test modularity and maintenance. Avoid benchmarks so easy that all agents succeed without engaging with the representation or evidence.
 
@@ -238,10 +238,10 @@ The programme is not tied to one implementation language. The critical question 
 
 1. [20 — Intermediate representations and verification](experiment-20-intermediate-representations.md) is [complete](experiments/20-intermediate-representations/report.md). It varied access to programs, property statements and checked proofs for three fixed Lean implementations.
 2. [21 — Direct verification versus verified derivation](experiment-21-verified-development.md) is [complete](experiments/21-verified-development/report.md). It measured proof construction, reuse, integration and cumulative costs across a family of verified queues.
-3. [22 — Dense, verified optimisation search](experiment-22-verified-optimisation-search.md): measure reusable transformations, bounded exploration and the value of a richer performance landscape.
+3. [22 — The economics of verified optimisation search](experiment-22-verified-optimisation-search.md) compares four workflows on stable compaction with reduction and on a circular queue. It measures verified performance against total cost, including construction of transformation families.
 4. [23 — Typed machine-oriented representations](experiment-23-typed-low-level.md): investigate low-level control, independently enforced properties and agent development across representations.
 
-Experiments 22 and 23 remain proposals pending review of the verification studies.
+Experiments 22 and 23 remain proposals.
 
 ## Experimental record
 

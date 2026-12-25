@@ -1,90 +1,111 @@
-# Experiment 22 — Dense, verified exploration of optimisation alternatives
-
-The previous experiments investigate whether intermediate representations and verified derivation help individual implementations. This experiment asks whether reusable transformations and richer performance knowledge are valuable when exploring many implementations.
+# Experiment 22 — The economics of verified optimisation search
 
 ## Question
 
-Can verified or otherwise explicitly checked transformations reduce the marginal cost of exploring a substantial optimisation space? Does a denser record of that space help agents make better decisions under new workloads, targets or source changes, compared with retaining a few successful alternatives?
+**Can reusable, verified transformations make a large enough search practical to produce faster verified implementations within a fixed total development budget?**
 
-We do not aim to exhaust the space of arbitrary programs or build a general superoptimiser. Use bounded spaces that can be analysed, sampled and compared with limited agent-directed exploration.
+In [Experiment 21](experiments/21-verified-development/report.md), having both checked queue branches cut mean integration time from 73.1 to 34.9 seconds. Building both branches solely for that endpoint cost more. Verified derivation did not recover its initial cost over six deliveries.
 
-## 22.1 — Define a useful bounded space
+Here the demand for alternatives arises during a single optimisation task. Charge the entire investment to that search. A family might make verification cheap enough to explore many more implementations. Selective verification might be cheaper still if only a few candidates merit proof. Compilation and measurement might dominate both.
 
-Choose a computation from 20–21 with reusable properties and meaningful runtime differences. A wrapping word reduction is a useful calibration case, but include a more substantial problem with interacting traversals or representations if feasible (e.g. filter/compact plus aggregate).
+Separate two questions.
 
-Define a small family of legal transformations and parameters. Example dimensions:
+1. **Verification efficiency.** For the same implementations, how much does a reusable proof reduce the cost of establishing correctness?
+2. **Search effectiveness.** With freedom to choose what to try, which workflow delivers the best verified performance as the budget increases?
 
-- Traversal/fusion versus separate passes.
-- Number of independent accumulators and unroll factor.
-- Scalar versus block/vector structure, and tail handling.
-- Data layout, alignment or representation choice where relevant.
-- Reuse of intermediate storage versus materialisation.
-- Compiler configuration, kept a separate factor from source transformation.
+## 22.1 — Choose computations and pilot the search spaces
 
-A concrete transformation need not have every option. Choose dimensions from inspection or measurements, and freeze a bounded candidate generator and validity rules before evaluating search. Deduplicate semantically or structurally identical outcomes where possible; retain build identities and distinguish distinct source from identical emitted code. Do not count invalid candidates, redundant encodings or compiler-dependent behaviour as unexplained speedups.
+### Primary case — Stable compaction and wrapping reduction
 
-Start with tens to a few hundred candidates, sized after a pilot. A complete factorial sweep of a small space is useful as an evaluator; a sampled design is acceptable where the space is more expensive. Reserve independent workloads and meaningful source/target changes.
+[Experiment 20](experiments/20-intermediate-representations/report.md) found explicit compaction 10.6% slower than fresh filtering on one workload. Extend the computation so several optimisation decisions can interact.
 
-The common contract should cover boundary cases, ordering, integer semantics and conditions needed for the transformations. Where possible keep proofs entirely within Lean for the actual executable source. If a separate Rust/native implementation is used, record the distinct correspondence and assurance obligations. Do not claim that a checked theorem about a generator's abstract output proves unrelated compiled code.
+Given an array of unsigned `w`-bit words and a runtime threshold, retain the words below the threshold in their original order, including duplicates. Return both the compacted sequence and the sum of the retained words modulo `2^w`. Require both outputs for all inputs, including empty arrays, short tails, all or no words retained and overflowing sums. Reassociation of the sum is valid. The compacted sequence must still preserve order.
 
-## 22.2 — Compare ways of establishing correctness
+Pilot a small set of interacting choices.
 
-Select a manageable common subspace and compare:
+- Fuse filtering and reduction or reduce the compacted output in a second pass.
+- Allocate fresh storage or reuse the input while preserving unread values.
+- Compare conditional writes with writing every candidate to an in-bounds slot and advancing the output cursor only on retention.
+- Vary block size, unrolling, independent accumulators and tail handling. Include vector operations if the executable and proof path support them.
+- Explore specialisation for different selectivities. Charge any sampling, dispatch and fallback required at runtime.
 
-1. Independently implement and verify individual variants.
-2. Instantiate a reusable checked transformation or parameterised implementation with a proof covering the permitted conditions.
-3. Compose a small set of checked steps to obtain variants, retaining the resulting proof or certificate where useful.
+Vary length, selectivity, clustering and predictability of retained positions. Include uniquely owned and shared inputs with identical caller obligations across workflows. Measure the cost of keeping any required snapshot. Freeze the external representation, word width and ownership regimes after the pilot.
 
-Record the actual setup cost of writing/verifying reusable transformations, their applicability conditions, proof/checking cost per candidate, effort to create candidates and false assumptions encountered. Use identical external contracts and equivalent verification requirements. The evaluator should not credit a generated candidate merely because it passed tests if the agreed gate requires a proof.
+### Secondary case — Circular queue
 
-A single theorem covering a parameterised family is an acceptable and interesting solution; it need not be represented as a general rewrite engine. Some useful optimisations may require manual proofs or a different representation. Record the gap. Separate the cost of designing the transformation family from the cost of instantiating it. Explore speculative candidates if useful, but distinguish them from certified ones.
+Use one fixed [Experiment 21 FIFO contract](experiments/21-verified-development/tickets/Old.lean), including replies, live contents and arbitrary capacities. Try flat and blocked storage, bounded wraparound and masking with a correct fallback, and alternative ways to accumulate replies. Vary occupancy, wrap frequency and capacity around powers of two. Use a competitive specialised baseline. Experiment 21's generic control left substantial room for improvement in every workflow.
 
-Measure the number of verified, genuinely distinct candidates reached per unit of effort. Compare performance of the best eligible candidates as the budget increases. A transformation library is valuable only if its fixed and recurrent costs can plausibly pay off; do not assume reuse before observing it. Use multiple agent attempts for any claims about agent productivity.
+This smaller space tests whether a family can cost more than the useful alternatives justify. Report it separately. Keep prior queue solutions and the evaluator's store abstraction out of scored sessions.
 
-## 22.3 — Measure the performance landscape
+### Calibration
 
-On the frozen space, generate and benchmark the candidates under common declared backend settings and representative inputs. Use the existing measurement conventions: independent data, repeated shuffled paired rounds, actual binary identity, host/sibling controls, and placement diagnostics when necessary. Separate structural observations (traversals, requests, allocations, instruction mix) from measured runtime.
+Use executable Lean and the pinned native toolchain. Pilot tens to a few hundred configurations per case. Check that the primary case produces distinct linked code, measurable performance differences and interactions above timing noise. Adjust dimensions before scoring if necessary. Record collapsed dimensions and a flat landscape as findings. Avoid building a general search framework.
 
-Record:
+Freeze the contracts, common starting source, backend settings, workloads, resource limits, budgets, repetitions, scoring and evaluator space before scored runs. Keep pilot solutions, rankings and reserved inputs private. A small exhaustive sweep or a declared sample gives a bounded comparison point. Record its cost separately.
 
-- Main effects and important interactions between transformation choices.
-- Conditions for which a change is beneficial or irrelevant.
-- Near-equivalent regions and rankings sensitive to workload or placement.
-- Relevant code size, memory use and other costs alongside speed.
-- Invalid, redundant, unsuccessful or inconclusive alternatives.
+## 22.2 — Compare four workflows
 
-The best observed variant in this bounded space is a comparison point, not a global optimum. Do not promote an unexplained tiny speedup or noise-sensitive winner to a general rule.
+Give each independent search the same specification, ordinary starting implementation, public tests, training inputs, measurement tools and external checker. Keep model settings, compute access and concurrency limits equal. Randomise the four workflows within repeated blocks. Use fresh sessions and record deviations from assignment. The independent unit is a complete search.
 
-Use this richer record as a controlled source of knowledge about the problem. Keep the full evaluator landscape hidden from the no-history and sparse-history search conditions. Measure on a separate reserve so agents cannot simply reproduce the benchmark labels used for selection.
+| Arm | Exploration strategy | When correctness is established |
+| --- | --- | --- |
+| A · Individual verification | An agent designs and implements individual candidates. It may reuse ordinary lemmas. | Prove each candidate before using its comparative timings to direct further search. |
+| B · Selective verification | An agent tests and benchmarks speculative implementations, then chooses which to prove. | Only selected candidates need proofs. Reserve time for proof, repair and remeasurement within the same budget. |
+| C · Verified family | An agent designs a bounded family, proves its validity conditions and explores legal instances densely. | Check the family before using it for search. Each measured instance must have checked evidence that the theorem applies. |
+| D · Hybrid | An agent combines verified families with unrestricted implementation changes. It may extend a family during search. | Check each extension and its applications. Outside candidates may be tested speculatively and require individual verification to qualify. |
 
-## 22.4 — Search and knowledge reuse
+A and B may choose implementations outside the evaluator space. C defines and freezes its own space before sweeping it. D can leave that space or expand it. Record which route produced each hybrid candidate, how effort was divided and which route supplied each winner. Report convergence between workflows. Allow debugging and ordinary tests in all arms.
 
-Run budgeted searches under a common objective. First compare simple baselines:
+**C and D construct their own machinery on the clock.** Supply neither the evaluator's generator nor its proofs. Charge design, implementation, preconditions, proof discovery, failed attempts, specialisation and extensions to the search that uses them. A single parameterised theorem, a composition of checked steps or a generator emitting checkable certificates can all qualify. Record the actual approach.
 
-- Fixed original/default and the best known previous implementation.
-- Random or systematically sampled legal candidates.
-- Agent-directed exploration with a limited number of benchmark evaluations.
+### Common correctness gate
 
-If useful, add a small model-guided search or a search using compiler-derived candidates. Do not construct a new optimisation platform just to run this comparison.
+Require the same external Lean theorem about the exact executable source in every arm. Follow [Experiment 21's checks](experiments/21-verified-development/protocol.md) for dependencies, axioms and clean replay. Test the evaluator with invalid variants such as reordered output, dropped tails, stale queue behaviour and ineligible masks.
 
-Test, in a matched independent agent comparison, the value of prior knowledge:
+Link each instantiation and its side conditions to the source compiled for measurement. Recheck and retime changed code after proof repairs. Test native outputs against an independent oracle. State the trust placed in compilation and execution. Keep tested candidates and verified candidates separate.
 
-| Condition | Evidence available |
+## 22.3 — Isolate the cost of verification
+
+Run a separate matched comparison on a small, frozen subset spanning single changes, combinations and boundary conditions. Provide the same executable definitions in the same order. Compare individual proofs with construction and instantiation of a shared proof covering those definitions. Include composition of checked steps where useful. Require both paths to discharge the same claims. Report any variants the family cannot cover.
+
+Measure cumulative cost from the first candidate, setup cost, marginal proof and checking effort, and the first observed count at which setup is recovered. Charge shared work once. Keep this diagnostic independent of the searches so it cannot supply free infrastructure or reveal promising candidates.
+
+## 22.4 — Measure quality against total expenditure
+
+Start the clock when the task is revealed. Use elapsed time under fixed resource limits as the primary budget. Set several common checkpoints after calibration, including early ones that can fall during preparation. Record summed compute time, cached and uncached input, output tokens and human intervention separately. Show sensitivity to inference and compute budgets where the counters permit. Avoid combining unlike units using assumed prices.
+
+| Activity | Costs to retain |
 | --- | --- |
-| No history | Specification, generator or equivalent transformation interface, current task and measurement tools |
-| Sparse history | A few previously useful implementations, conditions and measurements |
-| Dense history | A structured summary or queryable table of the prior landscape, including interactions, near-ties and negative results |
+| Preparation | Design, generator construction, reusable proofs and initial builds |
+| Exploration | Inference, candidate generation, inspection, selection and abandoned attempts |
+| Verification | Tests, proof development, instantiation, checking, repair and revalidation |
+| Code generation | Specialisation, elaboration, native compilation, linking, cache hits and failed builds |
+| Measurement | Training benchmarks, repetitions and diagnostics used to choose candidates |
 
-All arms have the same candidate access and correctness requirements. Provide the same search/measurement budget, separately record actual inference and wall-time costs. Agents can discover implementations outside the bounded family if explicitly allowed for all arms; evaluate them separately and do not redefine the known optimum retrospectively.
+Record timestamps and overlapping work so parallel jobs do not double-charge elapsed time. Mark inseparable activities as shared. Account separately for common infrastructure and independent evaluation that supplies no feedback to the search.
 
-Use an independent changed workload, target if feasible, or a meaningful revised computation with a common contract. The historical measurements must come from a distinct previous context; giving the dense arm the exact answers to the new task would test lookup rather than transfer. Also measure reuse where the decision should stay unchanged, as a control. Use several independent sessions and predeclared budgets (e.g. report best verified quality at 5, 20 and 50 evaluations if feasible).
+At each checkpoint freeze the search's nominations for **best tested** and **best verified** using training evidence only. Require the relevant tests, timings and verification to have completed by that checkpoint. Keep a previous eligible candidate available. Record no qualifying delivery if none exists. A later proof cannot improve an earlier score. Retain failed proofs, performance lost during repair and time spent on speculative winners that never qualify.
 
-Ask whether denser evidence helps find a good choice sooner, avoids repeated low-value experiments, or anchors the agent on an obsolete region. Charge collection, storage, retrieval, reading and revalidation costs, including setup. Compare presenting all measurements versus a concise summary/query interface only if data volume warrants it; no general retrieval infrastructure is needed.
+Use a predeclared weighted runtime ratio against the common baseline across workload classes, with class weights and any regression limits fixed before scoring. Evaluate frozen nominations on an independent reserve after search. Report class results, time to reach fixed performance objectives, uncertainty and misses. Also report the best observed eligible candidate retrospectively where measured, clearly separating the opportunity from the choice the search actually made.
 
-## 22.5 — Deliverables
+Keep checkpoints at 5, 20 and 50 distinct evaluations where feasible as secondary comparisons. Count each distinct executable worker once, regardless of repeat timings. Record which searches reached each checkpoint.
 
-Under `experiments/22-verified-optimisation-search/` retain the candidate generator, correctness conditions/proofs, frozen space and workloads, raw measurements, identities, summaries, search traces and agent outputs. Include plots or tables of quality versus budget, setup/marginal proof costs, and interactions/uncertainty. Report negative findings faithfully.
+Include the unchanged baseline and a strong known implementation as fixed performance references. To isolate the value of candidate selection, compare C's search order with random and systematic sampling of the same frozen family. Give each sampling control the same remaining resources after charging that family's measured preparation cost. Show marginal sampling costs separately.
 
-The architectural question is whether reusable correctness-preserving transformations and dense optimisation knowledge change the economics of exploring alternatives. A useful answer may be that the generator is valuable for search but the final artefact should remain ordinary source, or that sparse knowledge is sufficient for a particular problem. Do not assume that transformation recipes must become the primary development representation.
+## 22.5 — Measure how much useful exploration occurred
 
-The selected computations and transformation decisions can serve as material for [Experiment 23](experiment-23-typed-low-level.md), including tests of how much control is expressible in a lower-level representation.
+Trace each proposed configuration through generation, proof status, compilation and measurement. Count distinct source programs, normalised optimised IR or linked worker bodies, measured candidates, distinguishable performance groups and verified implementations meeting the objective. Record duplicates, invalid configurations and failed builds separately. A theorem covering thousands of legal instances earns credit for measured exploration only when instances are actually evaluated.
+
+Retain source and binary identities and the rules used for grouping. Inspect representative specialisations for residual dispatch, generic calls, allocation, copies, vectorisation and traversal count. Check whether abstraction changes generated code by comparing selected instances with equivalent direct implementations under identical target settings.
+
+Use warm-ups, repeated shuffled paired rounds, host and sibling controls and placement checks for surprising results. Freeze a practical equivalence margin after calibration. Remeasure close contenders independently and leave uncertain rankings unresolved. Track code size and memory alongside speed.
+
+Report important interactions and regions where additional search stopped helping. Compare with the best observed member of the bounded evaluator space. Identify winners outside it separately and keep the original comparison point fixed.
+
+## 22.6 — Conclusions and deliverables
+
+Under `experiments/22-verified-optimisation-search/` retain contracts, pilots, frozen assignments, generators, proofs, candidate ancestry, agent traces, costs, workloads, build identities, raw measurements and reproduction scripts.
+
+Plot tested and verified quality against total budget for each workflow and computation. Show individual searches, completion rates, distinct candidates per unit of effort and the matched verification curves. Report where rankings cross, whether the advantage persists and whether setup was recovered within the observed budget. Explain whether proof effort, search decisions, code generation, measurement or limited diversity constrained the result. More verified candidates alone do not establish better search.
+
+Defer the comparison of absent, sparse and dense historical evidence. Preserve enough information to test transfer later. Use any demonstrated code-generation bottlenecks or loss of control over lowering to inform [Experiment 23](experiment-23-typed-low-level.md).
