@@ -1,0 +1,15 @@
+
+-- Check the request against actual output size. An exclusive push chain
+-- may also grow, but growth alone is bounded by twice the final length.
+@[noinline] def rebuild (a : Result) : Result :=
+  Array.ofFn (fun i : Fin a.size => a[i.val])
+
+def target : Kernel := fun limit xs =>
+  let k := reserve xs
+  let out := original limit xs
+  if k ≤ 3*out.size+32 then out else rebuild out
+
+theorem answer : Goal target := by
+  intro limit hp xs
+  have same (a : Result) : rebuild a = a := Array.ofFn_getElem
+  simpa [target,same] using original_ok limit hp xs

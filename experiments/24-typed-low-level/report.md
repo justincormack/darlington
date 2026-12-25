@@ -83,3 +83,11 @@ A second change matters inside the allowed region. Constructing the result befor
 The first six sessions made 64 attempts. All 44 measured submissions included checked proofs. No live warning fired. Keep the second and third blocks unchanged. The evaluator records every successful attempt, including superseded ones. No search receives any output from it.
 
 **Protocol note.** Before the first dispatch, the manifest comparison detected a Python tuple versus JSON list discrepancy in the workload dimensions. Normalising both via JSON changed only the launcher's recorded digest. No task, seed, packet or assignment changed.
+
+## 24.3d — A new property from the revised semantics
+
+**Aim.** Explain a recurring first-block choice without inferring a design rule from speed. All three nominated encoders base their initial request on the input length divided by the record limit. The old unbounded-run contract gave no such lower bound beyond one record for a nonempty input.
+
+**Results.** [Reservation.lean](Reservation.lean) proves that every implementation satisfying the new functional theorem must return at least floor(n / limit) records. It follows by induction on the remaining input, accounting for the active run. The proof uses no distribution or ownership assumption. Consequently reserving 32 plus twice that quotient is within the budget. Given the exclusive push-chain hypothesis, later growth also stays inside it. All 44 measured first-block submissions passed the independent byte and resource checks.
+
+**Decision.** Before timing, add two separately labelled investigator comparisons to the same verified encoder. In [follow.py](follow.py), runs5 changes the initial reservation alone using the lower bound. Runs4 keeps the previous prefix policy and [rebuilds](Repair.in) only if its request exceeds the budget for the actual result. The model checks both alternatives under the same ownership hypothesis. All 960 calls pass for each. On a misleading 4,096-word prefix case, rebuilding changes 4,096 retained slots to 51 with 102 pushes, compared with 66 slots and 51 pushes for the lower-bound policy. The original oversized array still existed during reconstruction. Exclude these exploratory alternatives from agent scores.
