@@ -300,3 +300,68 @@ work even on initially unique inputs. They measure neither total
 allocated bytes nor time. The shortened lengths also affect hybrid
 dispatch. Keep this example as a reason to inspect ownership in
 generated code and retain negative trials.
+
+## 22.4b — What did each workflow buy?
+
+**Aim.** Charge the whole search from reveal, including preparation.
+Compare code coverage, proof work, native build cost and viable delivery.
+Three independent sessions per cell had 300 s each. A proves each
+candidate, B proves selectively after testing, C sweeps a declared
+family and D combines a family with outside choices. The [session
+guide](study.md) describes how to inspect the records.
+
+| Task | Method | Tested / verified submissions | Distinct tested / verified workers | Lean source s | External check s | Harness + native s | Tests + timing s | Output tokens |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Compact | A | 39 / 39 | 38 / 38 | 19 | 29 | 31 | 2 | 24,693 |
+| Compact | B | 73 / 12 | 45 / 11 | 34 | 8 | 67 | 5 | 21,783 |
+| Compact | C | 191 / 191 | 101 / 101 | 76 | 109 | 159 | 47 | 23,751 |
+| Compact | D | 62 / 55 | 50 / 44 | 38 | 33 | 51 | 4 | 23,269 |
+| FIFO | A | 41 / 41 | 41 / 41 | 22 | 30 | 33 | 2 | 23,677 |
+| FIFO | B | 85 / 13 | 67 / 13 | 28 | 9 | 77 | 4 | 22,824 |
+| FIFO | C | 167 / 167 | 109 / 109 | 109 | 97 | 147 | 7 | 21,554 |
+| FIFO | D | 46 / 46 | 46 / 46 | 31 | 32 | 43 | 2 | 14,915* |
+
+Totals sum within-session distinct linked fingerprints. The same
+worker can count again in another independent search. *The 2D FIFO
+timeout leaves whole-turn inference counters for only two sessions
+in that cell. [Effort](data/effort.csv) has cached and uncached
+inputs and [commands](data/commands.csv) has stage times. Across
+24 searches the recorded submission steps took 1,384 command seconds
+in 6,879 elapsed session seconds. These are summed wall intervals.
+They do not identify CPU time, inference latency, individual proof
+authoring cost or the exact split of overlapping activity. No human
+steered the searches. Common setup, pilot work and independent
+evaluation are outside arm budgets. Their authoring cost was unmetered.
+
+**Results.** Of 747 completed submission records, 43 failed in Lean
+source elaboration. The other 704 passed tests and training, 564 with
+proof. There were no additional native build or oracle failures in
+these records. The count excludes incomplete attempts such as 1C's
+aborted m01 batch. Their elapsed costs remain charged. All completed
+successful submissions were rebuilt, matching the original generated
+Solution C, with independent checks for every proof. Recorded clean
+rebuilds took 1,420 summed seconds. That excludes evaluator debugging
+and repeated builds, including a separate clock check needed for
+one inlined candidate.
+
+C delivered 210 distinct verified workers in six searches, compared
+with 79 for A, 24 for B and 90 for D. That is 7.0, 2.6, 0.8 and
+3.0 per budgeted minute respectively. C's first verified result
+took 25–28 s including declaration, typically a baseline. Its median
+subsequent successful submission took 1.75–2.08 s across sessions.
+More proof and generator work came later. All six C sessions reached
+20 distinct workers. B reached 20 in four, D in two and A in none.
+No session reached 50. Every session submitted a tested result by 30 s.
+B had verified results in only one of six by then, five by 60 s and
+all by 120 s. The other methods had all six by 30 s.
+
+**Interpretation.** The advantage in C is the throughput of a whole
+workflow. Agents generated proofs for individual instances, including
+specialised inductions, and composed checked lemmas. No check establishes
+the legality or exhaustive coverage of each entire declared product.
+For example, 3C FIFO counted conditional push/pop fusion as unrolling
+and reused coordinates while changing which loop received a noinline
+attribute. C spent more on compilation and verification even with
+similar whole-turn output budgets to A. Automating many submissions
+per decision was feasible. Attributing the gain solely to reusable
+theorems would go beyond the matched evidence.
