@@ -92,3 +92,11 @@ argument. Two passing query drafts failed on a later edit before
 recovering. Reviewing snapshots is already useful for separating
 initial proof discovery from subsequent changes. Retain the planned
 fourth block without escalating difficulty.
+
+**Block 4.** Every submission passed, with D queue time at 18.9 s.
+Compaction used copy_fresh to relate a separate destination to the
+fresh array. The D packed query session took 36.5 s without displaying
+or depending on the extra material. End the study here as planned.
+After scoring, release the feasibility proofs for
+[compaction](compact/Control.lean), [packed sets](bits/Control.lean)
+and [the ring](ring/Control.lean).
