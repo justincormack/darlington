@@ -91,3 +91,11 @@ The first six sessions made 64 attempts. All 44 measured submissions included ch
 **Results.** [Reservation.lean](Reservation.lean) proves that every implementation satisfying the new functional theorem must return at least floor(n / limit) records. It follows by induction on the remaining input, accounting for the active run. The proof uses no distribution or ownership assumption. Consequently reserving 32 plus twice that quotient is within the budget. Given the exclusive push-chain hypothesis, later growth also stays inside it. All 44 measured first-block submissions passed the independent byte and resource checks.
 
 **Decision.** Before timing, add two separately labelled investigator comparisons to the same verified encoder. In [follow.py](follow.py), runs5 changes the initial reservation alone using the lower bound. Runs4 keeps the previous prefix policy and [rebuilds](Repair.in) only if its request exceeds the budget for the actual result. The model checks both alternatives under the same ownership hypothesis. All 960 calls pass for each. On a misleading 4,096-word prefix case, rebuilding changes 4,096 retained slots to 51 with 102 pushes, compared with 66 slots and 51 pushes for the lower-bound policy. The original oversized array still existed during reconstruction. Exclude these exploratory alternatives from agent scores.
+
+## 24.3e — Second block
+
+**Aim.** Repeat the two maintenance tasks without carrying information from the first block into any agent packet.
+
+**Results.** Six sessions made 46 attempts. All 39 measured submissions included proofs. They contributed 32 distinct workers when counted separately within each session, against 37 in block one. No measured submission exceeded either limit on reserve. All twelve sessions to date had a qualifying choice at 45 seconds. One second-block encoder used a ceiling division to reserve as much as three slots per guaranteed record plus the constant allowance. Another retained a fixed small buffer.
+
+**Decision.** Preserve the last scheduled block. Separate the benefit of a problem-specific arithmetic bound from the effect of a diagnostic. Even if a proposed proof works, the cost of a live gate is difficult to justify from these first two blocks.
