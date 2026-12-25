@@ -206,3 +206,29 @@ the best training time of its 69. In 2B the selective search's best
 verified compaction submission came last. The 2D FIFO session ran
 out of time. Keep its nine completed submissions and leave inference
 counters missing. Do not infer a winning strategy from training.
+
+## 22.2d — Final block and training decisions
+
+**Aim.** Complete the third independent replication and fix the
+candidate pool before opening the reserve.
+
+| Workflow | Compaction tested | Verified | FIFO tested | Verified |
+| --- | ---: | ---: | ---: | ---: |
+| A | 14 | 14 | 14 | 14 |
+| B | 16 | 5 | 29 | 5 |
+| C | 79 | 79 | 63 | 63 |
+| D | 14 | 13 | 16 | 16 |
+
+**Results.** All eight finished. In 3C compaction, 79 successful
+submissions yielded only 38 different generated Solution C files.
+Several unroll, capacity and branch choices collapsed before linking.
+The selective and hybrid searches both found substantially better
+training times than this family. Both also had fewer verified entries
+than the family. Use linked code and reserve results to check whether
+either distinction matters.
+
+**Decision.** All six C sessions recorded a single plan in their
+accepted submissions. Two FIFO plan snapshots first appeared within
+13 ms after submission start, inside the 50 ms polling interval.
+The tool captured the plan with the submission. No search explicitly
+overrode training selection. Use the frozen default rule throughout.
