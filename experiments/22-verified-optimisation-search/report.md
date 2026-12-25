@@ -154,3 +154,36 @@ gap. All six cumulative proof gates accepted known correct solutions.
 **Decision.** Freeze the [study design](protocol.md) and use the same
 [submission tool](study/submit.py) throughout. No dry run contributes
 to the comparisons.
+
+## 22.2b — First block of agent-directed searches
+
+**Aim.** Run the four workflows on each task with 300 s from reveal.
+Separate tested candidates from verified ones by the completion of the
+submission tool's external checks. Keep the [session records](data/trials/)
+and the inspected proof histories. Counts here precede deduplication.
+
+| Workflow | Compaction tested | Verified | FIFO tested | Verified |
+| --- | ---: | ---: | ---: | ---: |
+| A · individual | 13 | 13 | 13 | 13 |
+| B · selective | 35 | 2 | 31 | 4 |
+| C · family | 43 | 43 | 62 | 62 |
+| D · hybrid | 20 | 19 | 21 | 21 |
+
+**Results.** All eight sessions finished within budget. Both C sessions
+recorded their plan before the first successful submission. The
+compaction search tried a family of unrolled loops with machine-sized
+indices and an in-place alternative. The queue search explored two
+lists, an occupancy or free space counter and different reply builders.
+Both fit the contracts. The queue ticket allowed changing representation.
+The compaction hybrid's best training result was an outside candidate
+combining a write cursor and a fresh store with runtime selection.
+
+**Decision.** Retain the two remaining blocks unchanged. A single
+compaction submission (1C, p01) spent 34.7 s inside workers in six
+training executions. Preserve it as a negative finding and inspect
+whether it copies the backing array. Measure every nominated candidate
+on the full reserve. For retrospective comparisons only, omit repeat
+timings of unselected candidates whose median training process spent
+over one second inside workers. Keep these candidates in the cost,
+proof and diversity counts. Record any such omissions. This supplemental
+cutoff was chosen after observing training, before reserve evaluation.
