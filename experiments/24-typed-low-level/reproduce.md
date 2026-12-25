@@ -62,3 +62,7 @@ To read an archived solution, replace the key and attempt number below. This pri
 ```sh
 python3 -c "from replay24 import trial; print(trial('3C-runs')['attempts'][4]['src'])"
 ```
+
+## Repeat inside the process
+
+After scoring and with the local replay objects present, use `python3 warm24.py` or inspect with `python3 warm24.py --check`. This generates the separate data/warm.json.gz and data/warm.csv. Ratios use the same pass of the paired reference. Absolute first-class times sum two invocations.

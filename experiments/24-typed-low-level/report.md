@@ -132,3 +132,24 @@ Choices are frozen from training. The [individual checkpoints](data/points.csv) 
 **Strategies.** All nine compaction finalists used fresh pushes, avoided detaches on the sample and handled a zero threshold specially. The zero-threshold class makes the aggregate particularly favourable. The bound permits redistribution of costs. One solution can reserve an input-sized output to avoid copies and still easily satisfy the copying objective. All final compaction workers were larger than the 798-byte reference. See [capacities, movement and linked sizes](data/candidates.csv). Size covers surviving Solution functions and omits imported code.
 
 The [encoding certificates](data/certificates.json) instantiate the arithmetic proofs after scoring, with the actual definitions and theorem of each finalist. Seven use the quotient or rounded-up count to size a regular push loop, one retains a small fixed request and one repairs a prefix estimate by copying on overshoot. Checking these additional lemmas and their shared dependencies took 2.63 s after authoring. Each certificate describes a policy or branch under explicit premises. None proves that every lowered path implements its model. In particular, a result-length theorem for a one-record-per-word case says nothing about the backing array inherited from the caller.
+
+## 24.3g — Does the measured advantage survive repeated calls?
+
+**Aim.** Investigate a first-class timing anomaly before interpreting the cost of a storage bound. Training and the primary reserve both warm up with a separate process. That leaves the first class of each timed process exposed to first-use effects.
+
+**Method.** After scoring, [run the same caller three times](warm24.py) per process for all finalists and controls except the quadratic rollback loop. Compare identical inputs and unchanged worker instruction fingerprints across four placements. Of 108 links, 80 kept the same worker addresses and 28 shifted by 64 bytes. All retained the same offsets modulo 64. One of 700 measured pairs showed sibling activity. Keep the primary scores intact.
+
+| Encoding control | Violations in 960 calls | Primary ratio | First pass in repeat | Third pass in repeat |
+| --- | ---: | ---: | ---: | ---: |
+| Start with 32 | 0 | 1.000 | 1.000 | 1.000 |
+| Prefix estimate | 40 | 0.968 | 0.972 | 1.027 |
+| Start with 64 | 224 | 0.874 | 0.879 | 0.995 |
+| Count with list specification, then reserve | 0 | 4.368 | 4.419 | 5.336 |
+| Prefix estimate with oversized result rebuilt | 0 | 0.989 | 0.992 | 1.045 |
+| Reserve from guaranteed record count | 0 | 0.885 | 0.893 | 1.002 |
+
+**Results.** In the [repeat comparison](data/warm.csv) with 64 slots, the 32-slot reference's first class fell from 91.7 to 11.5 µs between passes one and three. The 64-slot control went from 12.9 to 11.5 µs. Most of the apparent return on extra reservation disappeared. The design that pre-counts calls the list specification, so its cost does not rule out a cheaper counting pass.
+
+The third-pass encoding medians for A, B and C were 0.777, 0.773 and 0.784. Compaction gave 0.381, 0.370 and 0.373. Testing the audit flag after starting work still cost about 9% over the branch-first implementation. The rollback control took 43.6 times the reference in the primary study and was omitted from this diagnostic.
+
+**Conclusion.** The primary scores answer the fresh-process question. The repeated-call comparison weakens any case for choosing B on runtime grounds. It isolates sensitivity to process history without establishing an allocator or hardware cause. In subsequent experiments warm up inside the measured process and vary class order when investigating steady-state behaviour.
