@@ -7,7 +7,7 @@ def supply(d,arm,b,i):
     trial=(d/'trial.py').read_text().replace("'pad.c',","'pad.c','Engine.c',")
     (d/'trial.py').write_text(trial)
     if arm=='B':
-        shutil.copy(WORK/'all/Solution.lean',d/'Defs.lean')
+        (d/'Defs.lean').write_text(source(U))
         run(d,'lean','-j1','-o','Defs.olean','-c','Defs.c','Defs.lean')
         (d/'trial.py').write_text(trial.replace("'Engine.c',","'Engine.c','Defs.c',"))
         if i==200:return
@@ -39,3 +39,32 @@ def wave(seq):
 if __name__=='__main__':
     wave(list(it.product('CD',[1,2,3])))
     wave(list(it.product('AB',[1,2,3])))
+
+def training_ratio(a):
+    raw=[list(map(int,l.split())) for l in a['raw'].splitlines()][8:]
+    return st.geometric_mean(st.median(r[1] for j,r in enumerate(raw) if j%8//2==q and r[0]==1) /
+        st.median(r[1] for j,r in enumerate(raw) if j%8//2==q and r[0]==0) for q in range(4))
+def score_ext(arm,b):
+    key=f'extend{arm}{b}'
+    r=get(key)
+    i=r['incumbent']
+    eligible=[a for a in r['attempts'] if a.get('proved') and a['end']-r['start']/1e9<=75 and a['src']!=r['src']]
+    summary=dict(arm=arm,block=b,old=i,tested=len(r['attempts']),proved=len(eligible),
+                 train=cost(i,6,110+b),reserve=cost(i,6,310+b),ref=reference(b,6))
+    if eligible:
+        best=min(eligible,key=training_ratio)
+        summary.update(index=r['attempts'].index(best),newtrain=training_ratio(best))
+        if summary['newtrain']<summary['train']:
+            d=WORK/key
+            packet(d,[(110+b,*j) for j in jobs(6,110+b)])
+            supply(d,arm,b,i)
+            (d/'Candidate.lean').write_text(best['src'])
+            out=run(d,'python3','trial.py')
+            assert 'ACCEPT' in out,out
+            edge=edges(d,[1])
+            row=timed(d,[0,1],jobs(6,310+b),310+b,7,6)
+            summary.update(newreserve=quality(row,1,0),row=row,binary=sha((d/'bench').read_bytes()),edge=edge,check=out)
+    return summary
+def extensions():
+    rows=[score_ext(arm,b) for arm,b in it.product('ABCD',[1,2,3])]
+    write(DATA/'extensions.json.gz',rows)
