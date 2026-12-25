@@ -1,0 +1,36 @@
+{
+ "dispatch": {
+  "counts": {
+   "0": 0,
+   "1": 288,
+   "2": 289,
+   "3": 0,
+   "4": 291,
+   "7": 0,
+   "8": 295,
+   "9": 0,
+   "15": 0,
+   "16": 303,
+   "17": 0,
+   "31": 0,
+   "32": 319,
+   "33": 0
+  },
+  "ok": true
+ },
+ "files": {
+  "Main.c": "0f6b6eea0ef525d1cb8517a34b431c77f1e31ff431f8da2b31b64e5a86a74ac8",
+  "Main.lean": "d743927b4953ab49e853cfb3ee8017e75e853f3339dcd0dc5e1b572f794db6c1",
+  "Main.olean": "2bca7f640bcf6ed5ff35f3e583475242b5966483c92507bca3e8b0c3a085caa1",
+  "Solution.c": "dcd1c6adf988b33c4ca1987d3c9d0b058fa53f4bb5fa09cfd1fe37718ad0a997",
+  "Solution.lean": "bdd48f5e9d21368c5beb364e923cec206448891e9b0e8b1cfefd2a98a61bbac7",
+  "Solution.olean": "e90c1f5eea9514c4c4146f3791f450388766c8a55249d5a174c9308834794f56",
+  "Spec.c": "9232191507605fc6f416ea0fb26d96b0787d9e68ccc77216fa7500526c623ebd",
+  "Spec.lean": "df6f828bb578701b2023d2eb06ad0df1b5fc70b0b30caad1a3af0be0568081d0",
+  "Spec.olean": "958dd93787c6fc495db992aecc52a1b954f825ed7d487ac93cdb64c3a989e6de",
+  "bench": "70c026184b4f711689291aa2ce0011c7f56a6ab387c59506a7727a49225a497f",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ },
+ "seconds": 1.417273486033082,
+ "size": 8056376
+}

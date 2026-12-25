@@ -254,3 +254,36 @@ slot bound also handled advancement, eliminating `advance_bound`.
 The general queue strategy survived more often than individual
 proof terms. Propagation can now test whether the domain argument
 survives another policy change.
+
+## 21.5b — Propagate overwrite to masked storage
+
+**Aim.** Give each maintainer the blocked overwrite queue plus
+the earlier flat, policy, blocked and masked files. Find which
+parts of the revision transfer and recheck the retained family.
+
+**Results.** All 16 ports passed, in 40.6 s on average, close to
+39.1 s for changing the original flat queue. The means for A–D
+were 38.4, 40.1, 50.1 and 33.8 s. The first verified file was the
+final file in every port. All 16 passed dispatch checks, 11 with
+the same probe correction as above. Fresh replays of all 96 final
+family members and 32 controls reproduced the contracts and proof
+dependencies. The archive retains separate files per release. A
+change does not automatically propagate through a shared module.
+
+All 16 eligibility proofs matched the earlier masked version through
+their dependencies. All eight revised B/C reference proofs likewise
+matched the operation branch. The interface between them still
+mattered. In 1A the forecast expected the wrap lemmas to survive,
+but `slot_next` had to cover offset **equal** to capacity for the
+eviction proof. In 2A, `advance` supplied a similar property. In
+1C the eviction script transferred from the policy branch as
+forecast. The simulation needed adaptation.
+
+**Conclusion.** The independent arguments were genuinely reusable
+in specific places. The concrete overwrite simulation still took
+work for each representation. Across first accepted integrations,
+162 of 217 tracked blocked results matched through dependencies.
+Across ports, 143 of 205 masked results did. These counts overlap
+with the other supplied parents. The separately authored evaluator
+shows a store-parametric proof is possible. It enjoyed advance
+knowledge of all tickets and is outside the workflow comparison.
