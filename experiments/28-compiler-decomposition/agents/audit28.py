@@ -3,7 +3,7 @@
 from analyse28 import *
 from replay28 import candidates
 from reserve import _plan
-import csv
+from frames28 import stack_access
 
 
 def audit():
@@ -99,6 +99,20 @@ def audit():
                     == g[t + str(b)][tag]["binary"]
                 )
         assert result(t + "/storage")["obj"] == result(t + "/full")["obj"]
+    assert stack_access() <= 4096
+    for block in range(1, 4):
+        # For each four-bit mask the observed prefix must select both
+        # 32-bit halves of the chosen u64s in order. Tail is unconstrained.
+        g = artifact(f"compact-C{block}/80", "original", 0)
+        values = b"".join(
+            bytes.fromhex("".join(line.split()[1:5]))
+            for line in g["constants"].splitlines() if line.strip()
+            and line.strip()[0].isdigit()
+        )
+        assert len(values) == g["rodata"] == 128
+        for m in range(16):
+            expected = bytes(i for i in range(8) if m & (1 << (i // 2)))
+            assert values[8*m:8*m+8].startswith(expected)
     all_public = candidates()
     replay = read(DATA / "replay.json.gz")["records"]
     assert replay.keys() == all_public.keys()

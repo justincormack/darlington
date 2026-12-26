@@ -12,6 +12,8 @@ git diff -- data
 
 [Audit](audit28.py) checks the manifest sources, separate session identities, common controls, packet evidence, timing-based selection, exact object and executable hashes against the public replay, driver regimes, independent final inputs and stored replay. [Analysis](analyse28.py) regenerates the CSV files. Measurements sharing exactly the same binary, regime and placement use the same row. No merging by an approximate fingerprint. The linked graph starts at work and follows direct branches and calls within mapped kernel text, preserving read-only data and distinguishing external transfers. The walker and its limits are described in [Experiment 27](../../27-representation-optimisation/reproduce.md). Code counts are static. The stores column counts a subset of explicit memory moves, excluding stack references through rsp. It is not a traffic measurement.
 
+[Frame analysis](frames28.py) checks direct branch and call paths of the 36 nominations using the recorded linked disassembly. It tracks the observed push, pop, direct stack addressing and fixed frame operations. This is a check on this instruction subset only. The audit also checks the reachable object constants for all 16 permutation masks of each final C compact worker.
+
 | Artefact in data | Contents |
 | --- | --- |
 | pilot.json.gz | Calibration builds at seed 23 including the direct native control, optimised bitcode, full and lean routes, and targeted controls |
@@ -24,7 +26,7 @@ git diff -- data
 | reserve.json.gz | Keys, candidate identities, commands, resulting IR, disassembly, linked graphs, original and shifted layouts, raw timings and activity on siblings |
 | classes.csv | Timing by label, regime and class, with per-placement worst ratios and sibling sensitivity |
 | code.csv | Every independently tested binary and placement, linked size, selected instruction counts and entry offsets |
-| deliveries.csv | Clock, score, holding status and counterfactual full/lean controls for each choice |
+| deliveries.csv | Clock, score, qualification and counterfactual full/lean controls for each choice |
 | contrasts.csv | Ratios for B divided by A and C divided by B within each task, block, cutoff and regime |
 
 A timing row in a public or independent record has four fields in order. They are class, first-call ns, timed total ns and number of calls. Class time is the median total / calls across rounds. For paired measurements take the per-class median of the three seed-specific ratios within a placement. Take a geometric mean across the two placements per class. The largest of the four ratios is primary. The geometric mean across classes is secondary. Nanosecond fields are absolute request times, agent and build clocks use seconds. The clean column omits seed pairs with observed sibling activity. An empty sensitivity value indicates a missing placement.
