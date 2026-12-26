@@ -44,7 +44,7 @@ def check(src,mode,keys):
             inp.append([name,h])
             ids[key]=dict(binary=sha(b),hint=digest(h))
         (d/'inputs').write_text(json.dumps(inp))
-        p=subprocess.run([sys.executable,'-B','batch.py'],cwd=d,capture_output=True,timeout=120)
+        p=subprocess.run([sys.executable,'-B','batch.py'],env=dict(os.environ,PYTHONHASHSEED='30'),cwd=d,capture_output=True,timeout=120)
         assert p.returncode==0,p.stderr[-500:]
         rows=read(d/'out')
         version=sha(src)
