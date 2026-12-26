@@ -12,7 +12,7 @@ taskset -c 4-7 python3 results27.py
 git diff -- data
 ```
 
-The audit checks unique session identifiers, packet and implementation hashes, correspondence with recorded rebuilds, public scores, nominations, placement and workload coverage and retained permutation rows. Analysis regenerates five CSVs. The identity check binds the object to the exact source via [replay27.py](replay27.py). The stored hashes alone cannot verify a compiler.
+The audit checks unique session identifiers, packet and implementation hashes, correspondence with recorded rebuilds, public scores, nominations, placement and workload coverage and retained permutation rows. Analysis regenerates five CSVs. The additional leaf and sibling checks can be reproduced from the same archive with `python3 leaf27.py` and `python3 sensitivity27.py`. The identity check binds the object to the exact source via [replay27.py](replay27.py). The stored hashes alone cannot verify a compiler.
 
 Each optimisation record, e.g. `data/compact-HD1.json.gz`, contains its prompt, exact starter, baseline sample, command log, recorded attempts with source, compiler and test outcome, last watched file and available usage. `HD1` denotes Rust discovery, block 1. Activities D/L/R mean discovery, local and repair. Q indicates a separate question packet. Numeric attempt indices are zero-based. A nomination of −1 uses the assigned starter, null means no submission. The [review script](review27.py) can show implementation changes for a wave by number.
 
@@ -46,6 +46,7 @@ python3 replay27.py
 python3 leaf27.py
 python3 reserve27.py
 python3 tables27.py
+python3 sensitivity27.py
 python3 analyse27.py
 python3 results27.py
 python3 audit27.py
