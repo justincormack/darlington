@@ -100,3 +100,22 @@ single-core runs. Keep diagnostic extra placements separate from the score.
 Input setup, scalar oracle and destructive equality checks are outside the
 clock. Reclaiming the returned result is timed. Each measured repetition
 is followed by a separate, fully checked request on the same input.
+
+### Portfolio decisions at discovery close
+
+See portfolio.py for the fixed mapping of successful submissions. Offset
+lookup follows a second dependency to the original rows. A packed payload
+alone leaves chains+dense unchanged, so lookup 1 and 3 each lose one
+proposed representative. The history cache, probing and chaining use
+different collision algorithms. Run detection, block testing, hot-key
+accumulators, and a dispatcher between them are distinct. For the
+stratified two, take the first direct-index or unconditional-scatter
+submission and the first remaining strategy with a different traversal or
+index (the starter). For automated continuations charge one complete
+observed compile, link, edge and timing sequence per new configuration,
+reuse the existing O3 portfolio evidence, and debit the entire cheap
+screen including the two extra diagnostic classes. No timing from classes
+4 or 5 enters selection. Charge an identical starter build at the front of
+all full campaign accounts, including live nominations. Report the hard
+cutoff sensitivity if a final attempt crosses it. Automated selection uses
+Python arithmetic over existing records, report this overhead separately.
