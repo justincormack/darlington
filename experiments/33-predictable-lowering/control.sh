@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
 W=$(realpath ../../.lake/e33)
-for k in Bscalar Bvector Cscalar Casm Tscalar TMbaseR3; do
+for k in Bscalar Bvector Cscalar Casm Tscalar TMbaseR3 TMcarryR3; do
  d="$W/build/$k"
  mkdir -p "$d"
  case "$k" in
@@ -10,7 +10,7 @@ for k in Bscalar Bvector Cscalar Casm Tscalar TMbaseR3; do
  Cscalar) cp ../27-*/compact/start.rs "$d/kernel.rs";;
  Casm) gcc -c ../27-*/compact/matched.s -o "$d/leaf.o";;
  Tscalar) sed s/worker/work/g ../31-*/src/base.S >"$d/leaf.S"; gcc -c "$d/leaf.S" -o "$d/leaf.o";;
- TMbaseR3) [ -e "$d/leaf.o" ] || continue;;
+ TMbaseR3|TMcarryR3) [ -e "$d/leaf.o" ] || continue;;
  esac
  (cd "$d"
  if [ -e kernel.rs ];then rustc --crate-type=lib --edition=2021 -Cpanic=abort -Copt-level=3 -Ctarget-cpu=x86-64-v3 -Ccodegen-units=1 --emit=obj kernel.rs -o leaf.o;fi

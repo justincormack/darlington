@@ -1,0 +1,1 @@
+In a file even with the same suffix as base, independently update this source to retain EVEN words instead of odd. Change the vector and tail predicates and corresponding sum consistently. Retain all other choices including writable capacity, table and ABI. Check compilation and write brief notes.md. No other task.

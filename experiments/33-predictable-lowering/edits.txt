@@ -1,0 +1,8 @@
+Produce seven independent files derived separately from the unchanged base. Each named file uses the same suffix as base (e.g. helper.ll). You can use make.py to generate files. No benchmarking. Keep ABI, operations, memory and strategy including vector width and loop structure. Choose an illustrative minimal change in each file. Record intent and any limitation in notes.md. Check compilation via sh check <filename>. Finish once saved.
+helper: extract one more named hot expression into an inline helper (C macro, Rust function, IR internal alwaysinline function).
+name: give a local intermediate result a new explicit name (flat SSA may just rename).
+aggregate: group internal temporaries in a pair or struct, consume fields immediately (IR insertvalue/extractvalue).
+order: swap two independent computations or definitions with real dataflow. Retain evaluation dependencies.
+param: introduce compile-time choice for a relevant operation, specialized to original. Rust const generic, C macro, IR alwaysinline internal helper with constant argument.
+constant: move a constant across a named helper boundary (e.g. mask, shift, step or increment). In IR use alwaysinline.
+stress: separate strategy stress, process two successive groups per loop with TWO independent sum accumulators. Respect ordered stores, helper calls and boundaries, handle leftover single group, combine before final reduction.
