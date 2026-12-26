@@ -1,0 +1,1074 @@
+{
+  "b2-plain": {
+    "key": "b2",
+    "source": "19ffc006237fdb2f720117d8db1b3cc05854a3e5ae64bbfbfd18bd5f160f37e8",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.03431439399719238,
+        "cpu": 0.033755999999999994,
+        "start": 1798294869.5974221
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.020475149154663086,
+        "cpu": 0.018355000000000003,
+        "start": 1798294869.6318457
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.011626720428466797,
+        "cpu": 0.009613999999999998,
+        "start": 1798294869.6523302
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.0319211483001709,
+        "cpu": 0.02980899999999999,
+        "start": 1798294869.663967
+      }
+    ],
+    "A": "c6a9bb496c955b72a934da3b0f159c127544018bae9dddd017fc575fd99a13ee",
+    "obj": "3ecaa3660c2bb2912fc16e3e94cbf399d5a2503a50cb9c491cff08f548268741",
+    "B": "4178a434342f25b84b29e43b3b50735d55e59b0144b9d105584e0b38a01dd835",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.14091062545776367,
+        "cpu": 0.13876899999999998,
+        "start": 1798294869.6963181
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": -11,
+        "wall": 0.0031404495239257812,
+        "cpu": 0.0011610000000000231,
+        "start": 1798294869.837361
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": -11,
+        "wall": 0.0027539730072021484,
+        "cpu": 0.0011630000000000251,
+        "start": 1798294869.840512
+      }
+    ],
+    "guarded": "cea8e00f2c726c31916c62f74b9dfb4c50be3d5910484a45d4fef1b4e458b5a1",
+    "status": [
+      -11,
+      -11
+    ]
+  },
+  "b2-sroa": {
+    "key": "b2",
+    "source": "19ffc006237fdb2f720117d8db1b3cc05854a3e5ae64bbfbfd18bd5f160f37e8",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.035787343978881836,
+        "cpu": 0.03353800000000001,
+        "start": 1798294869.8446267
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.020229339599609375,
+        "cpu": 0.01813699999999996,
+        "start": 1798294869.8805544
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.008760213851928711,
+        "cpu": 0.006755999999999984,
+        "start": 1798294869.9007938
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.022368431091308594,
+        "cpu": 0.02026899999999998,
+        "start": 1798294869.9095633
+      }
+    ],
+    "A": "c6a9bb496c955b72a934da3b0f159c127544018bae9dddd017fc575fd99a13ee",
+    "obj": "d7bdc45b14c7cf7ef4438784227c51a9c9ffa0597e2d27dc0d698b0b2ae7315e",
+    "B": "4fa89b0439d9c93a7150f175538292f24274da69a8d006612ec8fda9e1bff67e",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.14832401275634766,
+        "cpu": 0.14688600000000007,
+        "start": 1798294869.932266
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": 0,
+        "wall": 0.034099578857421875,
+        "cpu": 0.03275299999999992,
+        "start": 1798294870.0806968
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": 0,
+        "wall": 0.0343930721282959,
+        "cpu": 0.033053,
+        "start": 1798294870.1148043
+      }
+    ],
+    "guarded": "3f06ff155509f9cb45746e875c6e3a08b122c97ab7022e3837aa48493ca84cba",
+    "status": [
+      0,
+      0
+    ]
+  },
+  "b2-rest": {
+    "key": "b2",
+    "source": "19ffc006237fdb2f720117d8db1b3cc05854a3e5ae64bbfbfd18bd5f160f37e8",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.037253618240356445,
+        "cpu": 0.03589500000000001,
+        "start": 1798294870.1514468
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.018713712692260742,
+        "cpu": 0.01739500000000005,
+        "start": 1798294870.1888175
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.007402896881103516,
+        "cpu": 0.006082000000000032,
+        "start": 1798294870.2075388
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.021169424057006836,
+        "cpu": 0.01983199999999996,
+        "start": 1798294870.2149496
+      }
+    ],
+    "A": "c6a9bb496c955b72a934da3b0f159c127544018bae9dddd017fc575fd99a13ee",
+    "obj": "f95300a2c58a610036f1b1ee707b52bc0c9f9e1168ece0ad2ede653081d35aa5",
+    "B": "06eef3a2a1f1c4384650e645034ed0afa347e9073d2cd6f52d3dca64fcdd3dbf",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.1428227424621582,
+        "cpu": 0.14139099999999993,
+        "start": 1798294870.2364151
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": 0,
+        "wall": 0.03610539436340332,
+        "cpu": 0.03416600000000003,
+        "start": 1798294870.3793738
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": 0,
+        "wall": 0.041352033615112305,
+        "cpu": 0.03637199999999996,
+        "start": 1798294870.4154882
+      }
+    ],
+    "guarded": "77b4b2c29326c4fda0cae845b2e9ca79818050bc121b879a8734c702b13650fa",
+    "status": [
+      0,
+      0
+    ]
+  },
+  "b2-cleanup": {
+    "key": "b2",
+    "source": "19ffc006237fdb2f720117d8db1b3cc05854a3e5ae64bbfbfd18bd5f160f37e8",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa,early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.0384676456451416,
+        "cpu": 0.036588000000000065,
+        "start": 1798294870.4577148
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa,early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.019919872283935547,
+        "cpu": 0.01805699999999999,
+        "start": 1798294870.4963257
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.007631063461303711,
+        "cpu": 0.005616999999999983,
+        "start": 1798294870.5162547
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.019551515579223633,
+        "cpu": 0.017520999999999898,
+        "start": 1798294870.5238955
+      }
+    ],
+    "A": "c6a9bb496c955b72a934da3b0f159c127544018bae9dddd017fc575fd99a13ee",
+    "obj": "c3acacfbd72dd969cf77684d78ddf2b3e343838a65f03df4a81b5114637196a5",
+    "B": "80139bcaaa5e459d115ff4de840633a9cac5f209a3c6bbabcd8888cc666952a8",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.13956022262573242,
+        "cpu": 0.13766800000000012,
+        "start": 1798294870.5437834
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": 0,
+        "wall": 0.033060312271118164,
+        "cpu": 0.031198999999999977,
+        "start": 1798294870.68349
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": 0,
+        "wall": 0.03572964668273926,
+        "cpu": 0.03360399999999997,
+        "start": 1798294870.716559
+      }
+    ],
+    "guarded": "da3f744cae4eb6c4c2480971ce8369a837de5f46447fa6574912c78ea616bde6",
+    "status": [
+      0,
+      0
+    ]
+  },
+  "b3-plain": {
+    "key": "b3",
+    "source": "108cb7ca86d015be5afe4e5b63362e7513a279a52c09a1d570433ed652f83967",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.041396141052246094,
+        "cpu": 0.03937900000000005,
+        "start": 1798294870.753215
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.02591419219970703,
+        "cpu": 0.023849999999999927,
+        "start": 1798294870.7947543
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.014630317687988281,
+        "cpu": 0.012444000000000122,
+        "start": 1798294870.8206775
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.042973995208740234,
+        "cpu": 0.041476999999999986,
+        "start": 1798294870.8353171
+      }
+    ],
+    "A": "ecab6f2d8fddb709e555af1db66c1fe873163077131903f1975c76cd826955d3",
+    "obj": "6f46155f7af075f2a7c76eade51ab7af8ccc8c446c907e3c227881ba486b22d7",
+    "B": "8d9a8731d83a8b473e77dac1c07d77c052d5d5a2cd79852cf08956cc684540b3",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.13901853561401367,
+        "cpu": 0.13690099999999994,
+        "start": 1798294870.8788044
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": -11,
+        "wall": 0.0030901432037353516,
+        "cpu": 0.001100000000000101,
+        "start": 1798294871.0179708
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": -11,
+        "wall": 0.003186941146850586,
+        "cpu": 0.0011679999999998358,
+        "start": 1798294871.0210698
+      }
+    ],
+    "guarded": "6a974beca8e876d9b56ac4642db9040f6b1ea9e5e24709722798088f8bd42772",
+    "status": [
+      -11,
+      -11
+    ]
+  },
+  "b3-sroa": {
+    "key": "b3",
+    "source": "108cb7ca86d015be5afe4e5b63362e7513a279a52c09a1d570433ed652f83967",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.03938865661621094,
+        "cpu": 0.037104999999999944,
+        "start": 1798294871.0251758
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.02525043487548828,
+        "cpu": 0.02347200000000016,
+        "start": 1798294871.0647104
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.009962320327758789,
+        "cpu": 0.00789799999999996,
+        "start": 1798294871.0899775
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.026735305786132812,
+        "cpu": 0.024396000000000084,
+        "start": 1798294871.0999558
+      }
+    ],
+    "A": "ecab6f2d8fddb709e555af1db66c1fe873163077131903f1975c76cd826955d3",
+    "obj": "70be31e79ef0287c39ee8ad762106a791922605cf5abb912adb638b7f768c204",
+    "B": "a982a4b44c111a6b824a7a98cbf979f719d673202100815e10165fafa7b03565",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.13927841186523438,
+        "cpu": 0.137146,
+        "start": 1798294871.1270363
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": 0,
+        "wall": 0.03332352638244629,
+        "cpu": 0.03123200000000015,
+        "start": 1798294871.2664566
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": 0,
+        "wall": 0.035003662109375,
+        "cpu": 0.03308999999999962,
+        "start": 1798294871.2997887
+      }
+    ],
+    "guarded": "a794a2bad913d84955631f74a6c542de3a3fb5c9b9d488e968ca94e260e020e3",
+    "status": [
+      0,
+      0
+    ]
+  },
+  "b3-rest": {
+    "key": "b3",
+    "source": "108cb7ca86d015be5afe4e5b63362e7513a279a52c09a1d570433ed652f83967",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.04126405715942383,
+        "cpu": 0.03986599999999996,
+        "start": 1798294871.3356845
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.023915529251098633,
+        "cpu": 0.021681000000000283,
+        "start": 1798294871.3770707
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.008529901504516602,
+        "cpu": 0.007187999999999972,
+        "start": 1798294871.4009953
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.02549147605895996,
+        "cpu": 0.024094999999999978,
+        "start": 1798294871.4095333
+      }
+    ],
+    "A": "ecab6f2d8fddb709e555af1db66c1fe873163077131903f1975c76cd826955d3",
+    "obj": "8263a62513b052694d4329304adc3bb00f00c8a18b63806db4a972a7760b02fe",
+    "B": "6d3834319a848393da7eb1360eb3d43698455aa136cbbb8f6f594ee3810317bc",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.14574909210205078,
+        "cpu": 0.14538099999999998,
+        "start": 1798294871.4353154
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": 0,
+        "wall": 0.03663921356201172,
+        "cpu": 0.0352800000000002,
+        "start": 1798294871.581169
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": 0,
+        "wall": 0.039606332778930664,
+        "cpu": 0.03825199999999995,
+        "start": 1798294871.6178167
+      }
+    ],
+    "guarded": "ea5d46fe8a4610cea6ba50b4d44ce38d3e0867bdb64470abcf7ec5405a1810c1",
+    "status": [
+      0,
+      0
+    ]
+  },
+  "b3-cleanup": {
+    "key": "b3",
+    "source": "108cb7ca86d015be5afe4e5b63362e7513a279a52c09a1d570433ed652f83967",
+    "policy": "always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa,early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+    "compile": [
+      {
+        "argv": [
+          "rustc",
+          "--edition=2021",
+          "-Ctarget-cpu=x86-64-v3",
+          "-Copt-level=3",
+          "-Ccodegen-units=1",
+          "-Cpanic=abort",
+          "-Cdebug-assertions=off",
+          "-Coverflow-checks=off",
+          "-Clto=off",
+          "-Awarnings",
+          "--crate-type=lib",
+          "kernel.rs",
+          "--emit=llvm-bc",
+          "-Cno-prepopulate-passes",
+          "-o",
+          "A.bc"
+        ],
+        "status": 0,
+        "wall": 0.03999447822570801,
+        "cpu": 0.03854399999999991,
+        "start": 1798294871.6586359
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),cgscc(inline),function(sroa,early-cse,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg),verify",
+          "A.bc",
+          "-o",
+          "B.bc"
+        ],
+        "status": 0,
+        "wall": 0.025043964385986328,
+        "cpu": 0.023697999999999997,
+        "start": 1798294871.6987514
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+          "-mtriple=x86_64-unknown-linux-gnu",
+          "-mcpu=x86-64-v3",
+          "-passes=verify",
+          "B.bc",
+          "-disable-output"
+        ],
+        "status": 0,
+        "wall": 0.006882905960083008,
+        "cpu": 0.005568999999999935,
+        "start": 1798294871.723803
+      },
+      {
+        "argv": [
+          "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+          "-O3",
+          "-filetype=obj",
+          "-relocation-model=pic",
+          "-function-sections",
+          "-data-sections",
+          "-mcpu=x86-64-v3",
+          "-verify-machineinstrs",
+          "B.bc",
+          "-o",
+          "kernel.o"
+        ],
+        "status": 0,
+        "wall": 0.020689964294433594,
+        "cpu": 0.01936900000000019,
+        "start": 1798294871.730693
+      }
+    ],
+    "A": "ecab6f2d8fddb709e555af1db66c1fe873163077131903f1975c76cd826955d3",
+    "obj": "7c16df3c62d91633e0162d4e6fc868ef7d95cd5031b4489d257962b661caf804",
+    "B": "5522aff40b84c0e0125a1a58190d6216b558aa6edd64798e82a419f18ff4237c",
+    "guardlog": [
+      {
+        "argv": [
+          "cc",
+          "-O3",
+          "-march=x86-64-v3",
+          "-DBITMAP",
+          "-no-pie",
+          "bound.s",
+          "bound.c",
+          "kernel.o",
+          "-Wl,-z,now",
+          "-o",
+          "bound"
+        ],
+        "status": 0,
+        "wall": 0.14145493507385254,
+        "cpu": 0.1393709999999997,
+        "start": 1798294871.7516603
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "602"
+        ],
+        "status": 0,
+        "wall": 0.03307652473449707,
+        "cpu": 0.0311180000000002,
+        "start": 1798294871.8932471
+      },
+      {
+        "argv": [
+          "env",
+          "BUDGET=4096",
+          "./bound",
+          "check",
+          "603"
+        ],
+        "status": 0,
+        "wall": 0.03721475601196289,
+        "cpu": 0.03378099999999984,
+        "start": 1798294871.9263349
+      }
+    ],
+    "guarded": "0e0f4f293948d1e62379cb21269bb622eba97763f59428b571a18df4a97765eb",
+    "status": [
+      0,
+      0
+    ]
+  }
+}
