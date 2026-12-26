@@ -42,7 +42,7 @@ def without(drop):
 assert without(set())==FULL
 GROUPS='ipa mem canon scalar loop vec'.split()
 def remove(*groups):return {i for i,v in enumerate(LEAVES)if family(v) in groups}
-BASE='always-inline,function(mem2reg,instcombine,simplifycfg)'
+BASE='always-inline,function(mem2reg,instcombine<max-iterations=1;no-verify-fixpoint>,simplifycfg)'
 ROT='function(loop(loop-rotate),loop-unroll)'
 VEC='function(loop-vectorize,slp-vectorizer)'
 ADD={'ipa':'cgscc(inline)','mem':'function(sroa,memcpyopt,dse)','scalar':'function(early-cse,gvn,adce)','loop':ROT,'vec':VEC,'both':ROT+','+VEC}
