@@ -124,4 +124,4 @@ Limit conclusions to the measured horizons, generators, workloads and toolchain.
 
 Retain under `experiments/26-diversity-density/` the pilot, frozen protocol, task source and specifications, strategy/ancestry manifest, compiler and generator commands, seeded streams, active and setup cost records, proofs where applicable, failed attempts, paired raw timing data, worker fingerprints, scripts and report. Plot fidelity-versus-regret and quality-versus-cost, with family saturation curves. Identify the cheapest useful estimator and whether it changes allocation decisions, not just its absolute optimisation gain.
 
-Run independently of [Experiment 27](experiment-27-representation-optimisation.md). Its results can inform the allocation mechanism in [Experiment 28](experiment-28-cross-representation.md).
+Run independently of [Experiment 27](experiment-27-representation-optimisation.md). Its findings on strategy selection inform the choice of contrasting implementations in [Experiment 29](experiment-29-portable-verification.md).

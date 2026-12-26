@@ -259,8 +259,7 @@ The programme is not tied to one implementation language. The critical question 
 7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is [complete](experiments/26-diversity-density/report.md). It compared compiler screening, portfolio refinement and open search on lookup and aggregation.
 8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is [complete](experiments/27-representation-optimisation/report.md). It compared Rust, LLVM IR and assembly for discovery and refinement, with separate advice and live checking trials.
 9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is [complete](experiments/28-compiler-decomposition/report.md). It measured how source decisions interact with LLVM optimisation, tested reduced pipeline transfer and compared agent inspection and control.
-
-The [cross-representation and portable correctness proposal](experiment-28-cross-representation.md) remains deferred.
+10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is planned. It compares proof reuse across independent implementations, tests resource guarantees after compilation and measures whether agents benefit from portable evidence with full optimisation available.
 
 ## Experimental record
 

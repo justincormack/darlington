@@ -119,4 +119,4 @@ Under `experiments/27-representation-optimisation/` retain the selected source/r
 
 A result favouring low-level types only when enforcement is enabled is different from one favouring low-level structure with advisory information. A checker that does not fire in live work has not demonstrated repair benefits. A high-level arm that cannot reliably realise a desired instruction choice is evidence about the representation/toolchain bundle, not about the agent's conceptual understanding alone.
 
-Run independently of [Experiment 26](experiment-26-diversity-density.md). The results will inform [Experiment 28](experiment-28-cross-representation.md), which compares single-level optimisation with switching representations and carrying evidence across them.
+Run independently of [Experiment 26](experiment-26-diversity-density.md). The compaction and bitmap contracts carry forward to [Experiment 29](experiment-29-portable-verification.md), which tests reuse of correctness evidence across implementations.
