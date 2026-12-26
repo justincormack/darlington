@@ -67,3 +67,9 @@ python3 external.py
 python3 assembly.py
 python3 audit.py build
 ```
+
+### Additional check on the open search
+
+After selection, [reserve_rows.py](reserve_rows.py) took every distinct packed binary in the [search probe](../search/data/transfer.json.gz). It used the archived disassembly and constants to find an unambiguous candidate address referenced by LEA, using width from the probe and checking the four singleton masks. [All 46 bindings](data/reserve_rows.csv) reduced to two distinct byte strings, one byte-indexed table in 28 links and one dword table in 18. Lean decided Valid over all masks once per distinct table and instantiated the unchanged E1 transfer theorem for each. Both passed. The clean Lean invocation took 0.49 s. The first log reader rejected wrapped lines in Lean's axiom report. Normalising whitespace fixed the reader.
+
+Run `python3 reserve_rows.py` to regenerate the bindings and check the two specialisations. The generated Lean source SHA-256 was `abd5c0b8d20c74b7c10773b70e0b402232b93e052595f447053955bfdbbd86b4`. The lookup trusts the archived objdump mapping. None of these checks establishes which row the loop actually selects. The 46 misses on the full local block stand.
