@@ -16,3 +16,18 @@ The [independent preparation](data/preparation.md) took 10.13 s to locate 22 rel
 **Interpretation.** Across 256 tiny repeated modules with zero, 16 and 256 matches, G took 87, 184 and 1638 µs against 0.07, 92 and 1523 for P. Absolute scanning time was small but comparable to the useful work in the sparse case. Differences in route totals understate its cost. The ordinary rustc -O control reduces wrapping addition of zero to a register move and return.
 
 **Checks.** All inferred proofs equal independently supplied proofs on common bindings. The control suite rejects wrong sites, paths, profiles, operation, permissions, extent, repeated schedule and opaque input. Regenerating expected commands detects omitted, altered and stale-link output. The checker trusts well-formed closed modules, registered primitive semantics and native correspondence as scoped in the pilots. Receipts bind commands to source and binaries. They do not prove the Python checker. Reproduce with `python3 replay.py` after rebuilding both links. Joint rule, checker and harness work ran approximately 18:59:30–19:01:48 UTC including setup and controls. An initial timing run preceded extending the negative tests.
+
+![Search and named application costs on replicated modules](scale.svg)
+
+## Follow-up after portfolio freeze
+
+What would it take for the narrow G route to recover the omissions observed in the factorial comparison? Independently vary two small changes in [diagnose.py](diagnose.py). Follow local identities of kernel references when matching. Permit analysis to inspect the actual producer behind a seal when it is present. Keep the source, checker and generated worker contract fixed. [Raw observations](data/ablation.json) include the resulting nominations and omissions.
+
+| Kernel aliases | Inspect sealed producers | Legal changes | Useful sites | Total µs |
+|---|---|---:|---:|---:|
+| Off | Off | 10 | 5 | 137 |
+| On | Off | 11 | 6 | 154 |
+| Off | On | 15 | 9 | 194 |
+| On | On | 16 | 10 | 209 |
+
+These warm totals start with prepared analysis environments. More successful applications cause more generation work. The comparison is diagnostic, developed after seeing misses. No reserve policy was changed. Inspecting the actual producer recovered four useful sites, including three large pack calls. Alias recognition recovered one sparse update. The independently authored automatic method also recovered all ten without seeing the reserve. This is evidence for following **available** caller facts in this language. No route recovered the opaque external policy.

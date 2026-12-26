@@ -2,6 +2,7 @@
 from rules import Module, Path, digest, links, load
 from copy import deepcopy
 import time
+import json
 from construction.A.solution import solve
 
 def history():
