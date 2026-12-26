@@ -1,4 +1,5 @@
 """Reproduce immutable compaction links and check every caller before tracing."""
+
 import resource
 import shutil
 import sys
@@ -42,8 +43,11 @@ def sources():
         yield key, dict(
             lineage="28-C2",
             source="E28 compact-C2/80" + (" + dword" if key == "dword" else ""),
-            kind="rs", src=old["sources"][key], width=1 if key == "packed" else 4,
-            seq="rustc", obj=cases["0"]["obj"],
+            kind="rs",
+            src=old["sources"][key],
+            width=1 if key == "packed" else 4,
+            seq="rustc",
+            obj=cases["0"]["obj"],
             prior={p: v["binary"] for p, v in cases.items()},
         )
 
@@ -52,9 +56,13 @@ def sources():
         a = earlier[key]
         assert a["index"] == attempt and sha(src) == a["src"]
         yield key, dict(
-            lineage="27-" + key, source=f"E27 compact-{key}/{attempt}",
-            kind=kind, src=src, width=a["tables"][0]["stores"][0]["width"],
-            seq="O3" if kind != "s" else "asm", obj=a["build"]["obj"],
+            lineage="27-" + key,
+            source=f"E27 compact-{key}/{attempt}",
+            kind=kind,
+            src=src,
+            width=a["tables"][0]["stores"][0]["width"],
+            seq="O3" if kind != "s" else "asm",
+            obj=a["build"]["obj"],
             prior={"0": a["build"]["bin"]},
         )
 
@@ -74,19 +82,33 @@ def sources():
         x = old["results"][k]
         assert x["ok"]
         labels = sorted(a for a, b in old["spec"]["names"].items() if b in recipes)
-        lineage = {"29-C1" if label.startswith("extend-") else
-                   "29-" + label.split("/")[0][8:] for label in labels}
+        lineage = {
+            "29-C1" if label.startswith("extend-") else "29-" + label.split("/")[0][8:]
+            for label in labels
+        }
         assert len(lineage) == 1
         nominations = [
-            dict(session=c["key"], seconds=int(c["limit"]), worst=float(c["worst"]),
-                 build=c["build"], attempt=int(c["pick"]))
+            dict(
+                session=c["key"],
+                seconds=int(c["limit"]),
+                worst=float(c["worst"]),
+                build=c["build"],
+                attempt=int(c["pick"]),
+            )
             for c in curves
             if c["tier"] == "ok" and c["cold"] == "0" and c["build"] in recipes
         ]
         yield key, dict(
-            lineage=lineage.pop(), source=labels, recipes=recipes, selected=k,
-            kind=z["kind"], src=z["src"], seq=z["seq"], obj=x["obj"],
-            width=transfer[hashes[0]]["width"], prior=dict(zip(PADS, hashes)),
+            lineage=lineage.pop(),
+            source=labels,
+            recipes=recipes,
+            selected=k,
+            kind=z["kind"],
+            src=z["src"],
+            seq=z["seq"],
+            obj=x["obj"],
+            width=transfer[hashes[0]]["width"],
+            prior=dict(zip(PADS, hashes)),
             nominations=nominations,
         )
 
@@ -122,15 +144,27 @@ def capture(key, spec, tmp, archive):
     if lineage.startswith("27-"):
         for f in ("driver.c", "abi.s"):
             shutil.copy(fixed.P / f, tmp)
-        bench27.run(tmp, "cc", "-O3", "-march=x86-64-v3", "-DCOMPACT", "-c",
-                    "driver.c", "-o", "driver.o")
+        bench27.run(
+            tmp,
+            "cc",
+            "-O3",
+            "-march=x86-64-v3",
+            "-DCOMPACT",
+            "-c",
+            "driver.c",
+            "-o",
+            "driver.o",
+        )
         bench27.run(tmp, "cc", "-c", "abi.s", "-o", "abi.o")
     t4 = time.monotonic()
     entries = {}
     binding = dict(
         compile=[[relatives(v) for v in c] for c in cmd],
-        probe=probe, guard=guard, witness=w,
-        **{k: v for k, v in spec.items() if k != "src"}, sha=sha(src),
+        probe=probe,
+        guard=guard,
+        witness=w,
+        **{k: v for k, v in spec.items() if k != "src"},
+        sha=sha(src),
     )
     if (tmp / "final.bc").exists():
         binding["ir"] = {k: digest(tmp / k) for k in ("input.bc", "final.bc")}
@@ -141,10 +175,13 @@ def capture(key, spec, tmp, archive):
         st = time.monotonic()
         if lineage.startswith("28-"):
             (tmp / "pad.s").write_text(
-                f'.text\n.fill {pad},1,0x90\n.section .note.GNU-stack,"",@progbits\n')
+                f'.text\n.fill {pad},1,0x90\n.section .note.GNU-stack,"",@progbits\n'
+            )
             link = archive[key + "-" + pad]["cmd"][1]["argv"]
-            link = [str(fixed.P / Path(v).name) if str(v).startswith("/") else v
-                    for v in link]
+            link = [
+                str(fixed.P / Path(v).name) if str(v).startswith("/") else v
+                for v in link
+            ]
             bench27.run(tmp, *link)
         else:
             bench27.link(tmp, int(pad))
@@ -160,16 +197,22 @@ def capture(key, spec, tmp, archive):
         else:
             shutil.copy(tmp / "program", dest)
         nm = bench27.run(tmp, "nm", "program")
-        entry = int(next(s.split()[0] for s in nm.splitlines() if s.endswith(" T work")), 16)
+        entry = int(
+            next(s.split()[0] for s in nm.splitlines() if s.endswith(" T work")), 16
+        )
         st2 = time.monotonic()
         bench27.validate(tmp, 3001)
-        links[pad] = dict(link=linked-st, oracle=time.monotonic()-st2)
+        links[pad] = dict(link=linked - st, oracle=time.monotonic() - st2)
         entries[pad] = dict(binary=h, entry=entry)
     assert entries["0"]["entry"] % 64 != entries["32"]["entry"] % 64
     binding["placements"] = entries
     return binding, dict(
-        gate=t1-start, build=t2-t1, guard=t3-t2, caller=t4-t3, pads=links,
-        wall=time.monotonic()-start,
+        gate=t1 - start,
+        build=t2 - t1,
+        guard=t3 - t2,
+        caller=t4 - t3,
+        pads=links,
+        wall=time.monotonic() - start,
     )
 
 
@@ -185,10 +228,16 @@ def build():
             bindings[key], costs[key] = b, c
             print(key, b["lineage"], b["width"], flush=True)
     assert len(bindings) == 34
-    assert len({v["binary"] for r in bindings.values() for v in r["placements"].values()}) == 68
+    assert (
+        len({v["binary"] for r in bindings.values() for v in r["placements"].values()})
+        == 68
+    )
     assert sum(len(v.get("nominations", [])) for v in bindings.values()) == 18
-    elapsed = dict(wall=time.monotonic()-start, cpu=search.cpu()+time.process_time()-cpu,
-                   items=costs)
+    elapsed = dict(
+        wall=time.monotonic() - start,
+        cpu=search.cpu() + time.process_time() - cpu,
+        items=costs,
+    )
     print(len(bindings), "workers rebuilt in", elapsed["wall"], "seconds")
     return bindings, elapsed
 
@@ -199,4 +248,11 @@ if __name__ == "__main__":
         write(HERE / "manifest.json", rows)
         write(HERE / "costs.json", elapsed)
     else:
-        assert read(HERE / "manifest.json") == rows
+        recorded = read(HERE / "manifest.json")
+        # Tool installation prefixes may differ. Retain all compiler names,
+        # flags, source, object, link, caller, bitcode and witness identities.
+        for report in (recorded, rows):
+            for entry in report.values():
+                for args in entry["compile"]:
+                    args[0] = Path(args[0]).name
+        assert recorded == rows
