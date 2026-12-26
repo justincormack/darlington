@@ -35,6 +35,10 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 25](experiments/25-verified-exploration/report.md) checked 200 segmented scan definitions that lowered to 100 distinct native computations. Four choices per campaign matched the eager portfolio. Unrestricted searches met the performance and resource targets on 20 of 21 decisions, compared with 12 for each dense workflow. Batching made repeated checks inexpensive. The choice of implementation still mattered more than the size of the verified collection.
 
+[Experiment 26](experiments/26-diversity-density/report.md) found that all four compiler levels would have discarded a hash table that became competitive after local refinement. Given the same starting portfolio, local agents beat fixed parameter tuning in all six blocks. Unrestricted search from scratch achieved lower median times than the fixed hybrid on both tasks. Reusing the same small index for 128 batches exposed work that two agents had moved into every query.
+
+[Experiment 27](experiments/27-representation-optimisation/report.md) compared Rust, LLVM IR and assembly on compaction and bitmap queries. All 48 final choices improved on their own starting implementations. The results gave little support to a general rule of discovering in Rust and refining in assembly. Live register checks changed what agents wrote. No spontaneous preservation failure occurred, so the prevention benefit remains open.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -250,11 +254,11 @@ The programme is not tied to one implementation language. The critical question 
 4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
 5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) is [complete](experiments/24-typed-low-level/report.md). It compared stated limits, diagnostics and enforcement, then tested the effect of spare input capacity on storage reuse.
 6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is [complete](experiments/25-verified-exploration/report.md). It compared proof scheduling, held-out transformation combinations and seven sequential delivery decisions.
-7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is planned. It tests whether compiler timings identify promising strategies cheaply and whether a small portfolio benefits more from local refinement or unrestricted exploration.
-8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is planned. It compares source and assembly for discovery and refinement, then tests the effects of low-level annotations and enforced checks separately.
+7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is [complete](experiments/26-diversity-density/report.md). It compared compiler screening, portfolio refinement and open search on lookup and aggregation.
+8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is [complete](experiments/27-representation-optimisation/report.md). It compared Rust, LLVM IR and assembly for discovery and refinement, with separate advice and live checking trials.
 9. [28 — Cross-representation optimisation and portable correctness arguments](experiment-28-cross-representation.md) is planned, following 26 and 27. It compares fixed and adaptive representation switching, and explicit transformations with reusable correctness evidence.
 
-Experiments 26 and 27 can run independently; use their results to choose the concrete scope of Experiment 28.
+Experiments 26 and 27 ran independently. Their results can now inform the next study.
 
 ## Experimental record
 
@@ -287,6 +291,8 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [23](experiments/23-property-discovery/report.md) | Property discovery, search with retained evidence and limits of resource checks |
 | [24](experiments/24-typed-low-level/report.md) | Resource bounds in Lean, caller capacity, native probes and enforcement |
 | [25](experiments/25-verified-exploration/report.md) | Proof reuse, dense exploration and sequential delivery in Lean |
+| [26](experiments/26-diversity-density/report.md) | Compiler screening, implementation diversity and search budgets in Rust |
+| [27](experiments/27-representation-optimisation/report.md) | Discovery, local refinement and register checks in Rust, LLVM IR and assembly |
 
 ## What we are not assuming
 
