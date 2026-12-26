@@ -61,7 +61,7 @@ def build(d,key,policy,src=None):
     r.update(obj=digest(d/'kernel.o'),B=digest(d/'B.bc'))
     return r
 
-def guarded(d,log):
+def guarded(d,log,extra=()):
     asm = (E27/'abi.s').read_text().replace('    call work','''    mov [rip + saved], rsp
     mov rsp, [rip + top]
     call work
@@ -77,7 +77,7 @@ int main(int argc,char **argv) {
     if (base==MAP_FAILED || sysconf(_SC_PAGESIZE)!=4096 ||
         mprotect(base+31*4096,4096,PROT_READ|PROT_WRITE)) exit(117);
     top=base+31*4096+atoi(getenv("BUDGET"))-(atoi(argv[2])%2)*16;'''))
-    run(d,log,CC+['bound.s','bound.c','kernel.o','-Wl,-z,now','-o','bound'])
+    run(d,log,CC+['bound.s','bound.c','kernel.o',*extra,'-Wl,-z,now','-o','bound'])
     return digest(d/'bound')
 
 def guards(d,log,budget):
