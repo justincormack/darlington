@@ -130,12 +130,23 @@ def audit(again):
     pilot = json.loads((ROOT / "pilot.json").read_text())
     assert len(pilot) == 8 and len(m["builds"]) == len(raw["checks"]) == 16
     assert len(again["checks"]) == 16 and len(local["checks"]) == 4
-    assert again["model"] == digest(MODEL)
+    modelcheck = json.loads((ROOT.parent / "proofs/data/audit/bitmap.json").read_text())
+    assert modelcheck["native"] == digest(DATA)
+    assert not modelcheck["prior"]["status"] and not modelcheck["batch"]["status"]
+    assert again["model"] == modelcheck["src"] == digest(MODEL)
+    inventory = {
+        row["key"]: row["sha"]
+        for row in csv.DictReader((OLD / "cases.csv").read_text().splitlines())
+    }
+    flags = next(
+        line for line in m["env"]["cpuinfo"].splitlines() if line.startswith("flags")
+    )
+    assert {"avx", "avx2", "bmi1", "bmi2", "popcnt"} <= set(flags.split())
     assert identities(again["equations"]) == identities(local["lemma"])
     for name, r in m["builds"].items():
         key = r["key"]
         tag = name.split("-")[1]
-        assert r["source"] == read(OLD / "corpus.json.gz")[key]["sha"]
+        assert r["source"] == inventory[key] == read(OLD / "corpus.json.gz")[key]["sha"]
         if name in pilot:
             assert (
                 r["obj"]
