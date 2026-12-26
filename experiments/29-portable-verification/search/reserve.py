@@ -38,7 +38,7 @@ def specifications():
             rec = dict(
                 t=t,
                 arm=arm if arm == "C" else "AB",
-                proof=z["proof"],
+                proof=z["proof"].removesuffix("\n"),
                 witness=z["witness"],
             )
             assert proofs.setdefault(z["proofProgram"], rec) == rec
