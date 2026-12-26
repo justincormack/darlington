@@ -1,0 +1,6 @@
+
+def witness (n mask : Nat) :=
+  let xs := (List.range n).map fun i => 2^64 - 2 - 2*i + ((mask + i / 4) >>> (i%4)) % 2
+  let ys := Models27.direct (fun x => x % 2 == 1) xs
+  ys.length :: Models27.total ys :: ys
+#eval [4,32].flatMap fun n => (List.range 16).map (witness n)

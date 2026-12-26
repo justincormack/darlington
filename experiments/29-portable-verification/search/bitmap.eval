@@ -1,0 +1,8 @@
+
+def ones (n : Nat) : Int :=
+  ((List.range n).filter fun i => ((0xabad1dea55aa79ab : Nat) >>> i) % 2 == 1).length
+def tail (n : Nat) : Int := ones (n % 64)
+def pref (n : Nat) : List Int := if n = 64 then [ones 64] else []
+def result29 (i j : Nat) :=
+  ((pref j).sum + tail j - ((pref i).sum + tail i)) % (2^32 : Int)
+#eval (List.range 65).flatMap fun i => (List.range' i (65-i)).map (result29 i)

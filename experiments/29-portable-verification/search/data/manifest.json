@@ -1,0 +1,126 @@
+{
+ "deadlines": [
+  50,
+  105
+ ],
+ "hashes": {
+  "experiments/23-property-discovery/session.py": "7a04dacfbef8ff06d40d605fcb05dd9306197c8db08c0aa795a2ca41229d1b7a",
+  "experiments/27-representation-optimisation/Models27.lean": "45cb3eb6eef4a2b4040e76d7de776495cd9e606f4d6bfa73b12e0714c54da30a",
+  "experiments/27-representation-optimisation/abi.s": "b4a4be1eff2c8eb5194e4c709920662e9761d5dbff6b383dd4f755aebecc3275",
+  "experiments/27-representation-optimisation/bench27.py": "8d2e19e6ad3be8baecac11d4b40e0f6eb145a25ddbbea7b062c9cb6f427182d2",
+  "experiments/27-representation-optimisation/driver.c": "7fc508c53d729ff35eacc647c4d687a3be09cda7e1403d348f49a683f0d9b062",
+  "experiments/28-compiler-decomposition/agents/trial.py": "05219fadd2e8df5c5e9c81a6ac7f2a472c6a44ed208ccf2e754e1f8cb9eda645",
+  "experiments/29-portable-verification/search/bitmap.eval": "3c743a63b42b99d3d17b902ee3cd73a202fbbb803510d8f820e7e2a492b8bf53",
+  "experiments/29-portable-verification/search/bitmap.lean": "6c8862370657b74d4807117309c465f43d1b64715be6870e93150fd428044069",
+  "experiments/29-portable-verification/search/bitmap.rs": "910575d1dac6ca5ba6d8890da031bbc1fc8f02638ad0bf4c015d2a1074b3deba",
+  "experiments/29-portable-verification/search/compact.eval": "3374293090d7fcda66b205f0ec748b9df0e5a1df7694a42c8780e839bce5b9bb",
+  "experiments/29-portable-verification/search/compact.lean": "eeca0469dac3fb20de4ee99e5da202c42eeb4d7c29a2c7f4a1784484fb2ac06d",
+  "experiments/29-portable-verification/search/compact.rs": "5e4eefe0a2dc752674f44ba36c464cf886c6b34585c5f7106db9b0947c1d0342",
+  "experiments/29-portable-verification/search/data/pilot.json": "509cdc1dc96cf125bdcd6b380f587eadbb70202387f60bd265f850fe3ae9d138",
+  "experiments/29-portable-verification/search/local.c": "13879a951464e2188e499a2c90ec0cd0b66fe06080e884e159f0151c32af84ac",
+  "experiments/29-portable-verification/search/pilot.py": "894f76e4b002230288823bcd541e4276c7ac031005d6aaedcf793c5ff64ccf76",
+  "experiments/29-portable-verification/search/protocol.md": "58938370b611b9bcbb20e3edf384c08cf31de0979856f58331730b014ba1dcdb",
+  "experiments/29-portable-verification/search/reuse.py": "c7cb73bddc6d4a142a5576e5b1a1339a6f76e13f706b5a4e620e48a1d0034e10",
+  "experiments/29-portable-verification/search/study.py": "c87d0aa640f7c1fbeaf62cee3a5ee3a1ec32ba807fe7f285cd9251c1ec1c763b",
+  "experiments/29-portable-verification/search/trial.py": "da78e77e88ee4c20b04111b9f31b9052d234119c7338ec50742d2b45baa91371",
+  "lean-toolchain": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205"
+ },
+ "jobs": [
+  [
+   [
+    "compact",
+    "B",
+    1,
+    7
+   ],
+   [
+    "compact",
+    "C",
+    1,
+    5
+   ],
+   [
+    "compact",
+    "A",
+    1,
+    6
+   ]
+  ],
+  [
+   [
+    "compact",
+    "A",
+    2,
+    5
+   ],
+   [
+    "compact",
+    "B",
+    2,
+    7
+   ],
+   [
+    "compact",
+    "C",
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    "compact",
+    "B",
+    3,
+    5
+   ],
+   [
+    "compact",
+    "A",
+    3,
+    6
+   ],
+   [
+    "compact",
+    "C",
+    3,
+    7
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "C",
+    1,
+    7
+   ],
+   [
+    "bitmap",
+    "B",
+    1,
+    5
+   ],
+   [
+    "bitmap",
+    "A",
+    1,
+    6
+   ]
+  ]
+ ],
+ "prompts": {
+  "bitmapA": "Independent timed study. Stay in this temporary directory only. No external data, delegation, internet, outside files or tools except local shell, supplied compiler/toolchain. Deadline 105 seconds from launch, checkpoint 50s. Check time via python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'.\nOptimise kernel.rs vs its ordinary full rustc -O3 build. Minimise worst of four class ratios to ns per call in goal.txt. Aim for <1 on every class. Best fully eligible completed trial automatically nominated at each deadline, earlier ties preferred, with common opaque starter fallback at 1.\nBitmap range counts. work(x,n,q,m,out,pref). n=0..8192 u64 words, m=0..8192 queries. For each j write set bit count in half-open bit range [q[2*j],q[2*j+1]) to out[j]. Low bit first, endpoints ordered in 0..64*n inclusive. Unaligned, empty, overlapping and repeated queries possible. Keep prefix index constructed per call in n+1 u32 scratch slots, arbitrary initial contents. Boundary count + partial popcount then modular subtraction. Goal.lean asks for the corresponding identity assuming correct entries and result bound. Class order: ~1024 queries on ~2048 words, random long, short, aligned, repeated. Native comparison with Lean uses all intervals on one tagged word.\nLinux System V x86-64-v3, nonnull disjoint buffers, ordinary element alignment. Keep ABI exactly. At most 4096 stack bytes incl return address. No heap, globals except readonly constants, undefined behaviour, out of bounds, portable contract changes, panic paths, external dependencies or test-specific shortcuts.\nEdit kernel.rs (Rust intrinsics, hints allowed, no inline asm or includes), proof.txt and own scratch files only.\nSubmit via python3 trial.py after each change. To qualify also write tactics in proof.txt at column 1 for the delivery theorem in Goal.lean (subsequent nested tactics indented as usual). Only tactics, no declarations or placeholders or native_decide. Common theorem required once then keep proof.txt unchanged across edits. No full native proof requested. Trial checks native oracle and prints times even before proof, then checks Lean and linked witnesses. You may submit the starter with proof first. See early.ll, start.ll and start.txt for starter IR and disassembly. Do not change supplied tools, caller or model. Explain briefly if time permits.",
+  "bitmapB": "Independent timed study. Stay in this temporary directory only. No external data, delegation, internet, outside files or tools except local shell, supplied compiler/toolchain. Deadline 105 seconds from launch, checkpoint 50s. Check time via python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'.\nOptimise kernel.rs vs its ordinary full rustc -O3 build. Minimise worst of four class ratios to ns per call in goal.txt. Aim for <1 on every class. Best fully eligible completed trial automatically nominated at each deadline, earlier ties preferred, with common opaque starter fallback at 1.\nBitmap range counts. work(x,n,q,m,out,pref). n=0..8192 u64 words, m=0..8192 queries. For each j write set bit count in half-open bit range [q[2*j],q[2*j+1]) to out[j]. Low bit first, endpoints ordered in 0..64*n inclusive. Unaligned, empty, overlapping and repeated queries possible. Keep prefix index constructed per call in n+1 u32 scratch slots, arbitrary initial contents. Boundary count + partial popcount then modular subtraction. Goal.lean asks for the corresponding identity assuming correct entries and result bound. Class order: ~1024 queries on ~2048 words, random long, short, aligned, repeated. Native comparison with Lean uses all intervals on one tagged word.\nLinux System V x86-64-v3, nonnull disjoint buffers, ordinary element alignment. Keep ABI exactly. At most 4096 stack bytes incl return address. No heap, globals except readonly constants, undefined behaviour, out of bounds, portable contract changes, panic paths, external dependencies or test-specific shortcuts.\nEdit kernel.rs (Rust intrinsics, hints allowed, no inline asm or includes), proof.txt and own scratch files only. Optionally control LLVM, or change representation at work ABI. python3 trial.py rs 'default<O3>,function(instcombine)' uses rustc -O3 -Cno-prepopulate-passes then your opt pipeline and llc -O3. Supply any valid pipeline using lowercase letters/digits/hyphens, parentheses, commas and default<O3>. Or edit your own edit.ll (early.ll may be used as basis) and run python3 trial.py ll 'default<O3>'. Or write edit.s in GNU assembly and run python3 trial.py s. Do not copy final compiler output verbatim. Disassembly in disassembly.txt, opt output final.ll for custom pipelines.\nSubmit via python3 trial.py after each change. To qualify also write tactics in proof.txt at column 1 for the delivery theorem in Goal.lean (subsequent nested tactics indented as usual). Only tactics, no declarations or placeholders or native_decide. Common theorem required once then keep proof.txt unchanged across edits. No full native proof requested. Trial checks native oracle and prints times even before proof, then checks Lean and linked witnesses. You may submit the starter with proof first. See early.ll, start.ll and start.txt for starter IR and disassembly. Do not change supplied tools, caller or model. Explain briefly if time permits.",
+  "bitmapC": "Independent timed study. Stay in this temporary directory only. No external data, delegation, internet, outside files or tools except local shell, supplied compiler/toolchain. Deadline 105 seconds from launch, checkpoint 50s. Check time via python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'.\nOptimise kernel.rs vs its ordinary full rustc -O3 build. Minimise worst of four class ratios to ns per call in goal.txt. Aim for <1 on every class. Best fully eligible completed trial automatically nominated at each deadline, earlier ties preferred, with common opaque starter fallback at 1.\nBitmap range counts. work(x,n,q,m,out,pref). n=0..8192 u64 words, m=0..8192 queries. For each j write set bit count in half-open bit range [q[2*j],q[2*j+1]) to out[j]. Low bit first, endpoints ordered in 0..64*n inclusive. Unaligned, empty, overlapping and repeated queries possible. Keep prefix index constructed per call in n+1 u32 scratch slots, arbitrary initial contents. Boundary count + partial popcount then modular subtraction. Goal.lean asks for the corresponding identity assuming correct entries and result bound. Class order: ~1024 queries on ~2048 words, random long, short, aligned, repeated. Native comparison with Lean uses all intervals on one tagged word.\nLinux System V x86-64-v3, nonnull disjoint buffers, ordinary element alignment. Keep ABI exactly. At most 4096 stack bytes incl return address. No heap, globals except readonly constants, undefined behaviour, out of bounds, portable contract changes, panic paths, external dependencies or test-specific shortcuts.\nEdit kernel.rs (Rust intrinsics, hints allowed, no inline asm or includes), proof.txt and own scratch files only. Optionally control LLVM, or change representation at work ABI. python3 trial.py rs 'default<O3>,function(instcombine)' uses rustc -O3 -Cno-prepopulate-passes then your opt pipeline and llc -O3. Supply any valid pipeline using lowercase letters/digits/hyphens, parentheses, commas and default<O3>. Or edit your own edit.ll (early.ll may be used as basis) and run python3 trial.py ll 'default<O3>'. Or write edit.s in GNU assembly and run python3 trial.py s. Do not copy final compiler output verbatim. Disassembly in disassembly.txt, opt output final.ll for custom pipelines. Reusable lemmas inserted immediately above delivery in Goal.lean; reuse.py decodes local mismatches automatically.\nSubmit via python3 trial.py after each change. To qualify also write tactics in proof.txt at column 1 for the delivery theorem in Goal.lean (subsequent nested tactics indented as usual). Only tactics, no declarations or placeholders or native_decide. Common theorem required once then keep proof.txt unchanged across edits. No full native proof requested. Trial checks native oracle and prints times even before proof, then checks Lean and linked witnesses. You may submit the starter with proof first. See early.ll, start.ll and start.txt for starter IR and disassembly. Do not change supplied tools, caller or model. Explain briefly if time permits.",
+  "compactA": "Independent timed study. Stay in this temporary directory only. No external data, delegation, internet, outside files or tools except local shell, supplied compiler/toolchain. Deadline 105 seconds from launch, checkpoint 50s. Check time via python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'.\nOptimise kernel.rs vs its ordinary full rustc -O3 build. Minimise worst of four class ratios to ns per call in goal.txt. Aim for <1 on every class. Best fully eligible completed trial automatically nominated at each deadline, earlier ties preferred, with common opaque starter fallback at 1.\nStable compaction. work(x,n,out) retains odd u64 words in original order, duplicates included. Return count and wrapping u64 sum. Tail slots may be overwritten. n=0..131072, output capacity n. Direct traversal only. Scalar unconditional or conditional stores, unrolling or SIMD masks and table permutation allowed. Goal.lean asks for the common append contract on a group of four, order, room and modular sum. Class order: ~32k words with 50%,4%,96% odd and runs of 64. Local native comparison with Lean uses four and 32 tagged words at all first-group masks.\nLinux System V x86-64-v3, nonnull disjoint buffers, ordinary element alignment. Keep ABI exactly. At most 4096 stack bytes incl return address. No heap, globals except readonly constants, undefined behaviour, out of bounds, portable contract changes, panic paths, external dependencies or test-specific shortcuts.\nEdit kernel.rs (Rust intrinsics, hints allowed, no inline asm or includes), proof.txt and own scratch files only.\nSubmit via python3 trial.py after each change. To qualify also write tactics in proof.txt at column 1 for the delivery theorem in Goal.lean (subsequent nested tactics indented as usual). Only tactics, no declarations or placeholders or native_decide. Common theorem required once then keep proof.txt unchanged across edits. No full native proof requested. Trial checks native oracle and prints times even before proof, then checks Lean and linked witnesses. You may submit the starter with proof first. See early.ll, start.ll and start.txt for starter IR and disassembly. Do not change supplied tools, caller or model. Explain briefly if time permits.",
+  "compactB": "Independent timed study. Stay in this temporary directory only. No external data, delegation, internet, outside files or tools except local shell, supplied compiler/toolchain. Deadline 105 seconds from launch, checkpoint 50s. Check time via python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'.\nOptimise kernel.rs vs its ordinary full rustc -O3 build. Minimise worst of four class ratios to ns per call in goal.txt. Aim for <1 on every class. Best fully eligible completed trial automatically nominated at each deadline, earlier ties preferred, with common opaque starter fallback at 1.\nStable compaction. work(x,n,out) retains odd u64 words in original order, duplicates included. Return count and wrapping u64 sum. Tail slots may be overwritten. n=0..131072, output capacity n. Direct traversal only. Scalar unconditional or conditional stores, unrolling or SIMD masks and table permutation allowed. Goal.lean asks for the common append contract on a group of four, order, room and modular sum. Class order: ~32k words with 50%,4%,96% odd and runs of 64. Local native comparison with Lean uses four and 32 tagged words at all first-group masks.\nLinux System V x86-64-v3, nonnull disjoint buffers, ordinary element alignment. Keep ABI exactly. At most 4096 stack bytes incl return address. No heap, globals except readonly constants, undefined behaviour, out of bounds, portable contract changes, panic paths, external dependencies or test-specific shortcuts.\nEdit kernel.rs (Rust intrinsics, hints allowed, no inline asm or includes), proof.txt and own scratch files only. Optionally control LLVM, or change representation at work ABI. python3 trial.py rs 'default<O3>,function(instcombine)' uses rustc -O3 -Cno-prepopulate-passes then your opt pipeline and llc -O3. Supply any valid pipeline using lowercase letters/digits/hyphens, parentheses, commas and default<O3>. Or edit your own edit.ll (early.ll may be used as basis) and run python3 trial.py ll 'default<O3>'. Or write edit.s in GNU assembly and run python3 trial.py s. Do not copy final compiler output verbatim. Disassembly in disassembly.txt, opt output final.ll for custom pipelines.\nSubmit via python3 trial.py after each change. To qualify also write tactics in proof.txt at column 1 for the delivery theorem in Goal.lean (subsequent nested tactics indented as usual). Only tactics, no declarations or placeholders or native_decide. Common theorem required once then keep proof.txt unchanged across edits. No full native proof requested. Trial checks native oracle and prints times even before proof, then checks Lean and linked witnesses. You may submit the starter with proof first. See early.ll, start.ll and start.txt for starter IR and disassembly. Do not change supplied tools, caller or model. Explain briefly if time permits.",
+  "compactC": "Independent timed study. Stay in this temporary directory only. No external data, delegation, internet, outside files or tools except local shell, supplied compiler/toolchain. Deadline 105 seconds from launch, checkpoint 50s. Check time via python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'.\nOptimise kernel.rs vs its ordinary full rustc -O3 build. Minimise worst of four class ratios to ns per call in goal.txt. Aim for <1 on every class. Best fully eligible completed trial automatically nominated at each deadline, earlier ties preferred, with common opaque starter fallback at 1.\nStable compaction. work(x,n,out) retains odd u64 words in original order, duplicates included. Return count and wrapping u64 sum. Tail slots may be overwritten. n=0..131072, output capacity n. Direct traversal only. Scalar unconditional or conditional stores, unrolling or SIMD masks and table permutation allowed. Goal.lean asks for the common append contract on a group of four, order, room and modular sum. Class order: ~32k words with 50%,4%,96% odd and runs of 64. Local native comparison with Lean uses four and 32 tagged words at all first-group masks.\nLinux System V x86-64-v3, nonnull disjoint buffers, ordinary element alignment. Keep ABI exactly. At most 4096 stack bytes incl return address. No heap, globals except readonly constants, undefined behaviour, out of bounds, portable contract changes, panic paths, external dependencies or test-specific shortcuts.\nEdit kernel.rs (Rust intrinsics, hints allowed, no inline asm or includes), proof.txt and own scratch files only. Optionally control LLVM, or change representation at work ABI. python3 trial.py rs 'default<O3>,function(instcombine)' uses rustc -O3 -Cno-prepopulate-passes then your opt pipeline and llc -O3. Supply any valid pipeline using lowercase letters/digits/hyphens, parentheses, commas and default<O3>. Or edit your own edit.ll (early.ll may be used as basis) and run python3 trial.py ll 'default<O3>'. Or write edit.s in GNU assembly and run python3 trial.py s. Do not copy final compiler output verbatim. Disassembly in disassembly.txt, opt output final.ll for custom pipelines. Reusable lemmas inserted immediately above delivery in Goal.lean; reuse.py decodes local mismatches automatically.\nSubmit via python3 trial.py after each change. To qualify also write tactics in proof.txt at column 1 for the delivery theorem in Goal.lean (subsequent nested tactics indented as usual). Only tactics, no declarations or placeholders or native_decide. Common theorem required once then keep proof.txt unchanged across edits. No full native proof requested. Trial checks native oracle and prints times even before proof, then checks Lean and linked witnesses. You may submit the starter with proof first. See early.ll, start.ll and start.txt for starter IR and disassembly. Do not change supplied tools, caller or model. Explain briefly if time permits."
+ },
+ "versions": [
+  "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+  "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "codex-cli 0.177.3\n",
+  "LLVM (http://llvm.org/):\n  LLVM version 23.1.1-rust-1.99.1-stable\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n",
+  "LLVM (http://llvm.org/):\n  LLVM version 23.1.1-rust-1.99.1-stable\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    csky        - C-SKY\n    hexagon     - Hexagon\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    m68k        - Motorola 68000 family\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xtensa      - Xtensa 32\n"
+ ]
+}
