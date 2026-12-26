@@ -1,0 +1,7 @@
+# Diagnostic after the initial construction freeze
+
+The six initial submissions define a hint parameter but never read it. It is still possible that a later version will. A comparison of available hints cannot by itself price use of a particular hint.
+
+Before evaluating the held-out checker submissions, do one separate diagnostic with the independent evaluator. Its author already saw the corpus. Use the existing GNU locator (largest backward span by packed instructions), take k from the number of VPERMDs in the nominated region and look for a unique RIP-relative table base referenced in the loop. No case ID for locating or selecting a map. Compare to the recorded designations. Price this separately.
+
+With that location, try unchanged incoming register maps from the seven development and repair workers. Require the evaluator's conditional check and compare the inferred premises against the designated live state. Count ambiguous alternatives and do not accept by picking the right answer after inspection. Then give just the actual roles in place of the catalogue and repeat. Count coverage at both pads and compare with the full sidecar result. No additional rule or register renaming after the first run. This asks whether address recovery is enough to reuse **these literal maps**. It cannot measure the value of hints to an author who infers fresh mappings, or generalisation of the exposed evaluator.
