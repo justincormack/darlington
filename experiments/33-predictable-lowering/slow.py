@@ -25,4 +25,4 @@ for seed in native.SEEDS:
 data=dict(caller=hashfile(native.EXE),seeds=native.SEEDS,manifest=[v for v in old['manifest'] if v['key'] in keys],
           tasks={'B':dict(ref=keys[0],tests={k:tests[k] for k in keys},timing=blocks)})
 cli.write(dest/'raw.json.gz',data)
-native.summarize(data,dest)
+native.summarize(cli.read(dest/'raw.json.gz'),dest)
