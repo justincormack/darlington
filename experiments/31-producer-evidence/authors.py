@@ -1,7 +1,7 @@
 """Separate implementation and pre-build record timestamps."""
 from build import *
 import os,time,concurrent.futures as cf,tempfile
-sys.path.insert(0,str(R.parent/'23-property-discovery'))
+sys.path.append(str(R.parent/'23-property-discovery'))
 import session as cli
 cli.WORK=W
 assign={'P1':('rs','simple forward scalar loop carrying last word'),

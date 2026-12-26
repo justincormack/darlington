@@ -1,0 +1,42 @@
+{
+ "authors": {
+  "seconds": 392.2500482061878,
+  "sessions": 11,
+  "usage": {
+   "cached_input_tokens": 665294,
+   "input_tokens": 728162,
+   "output_tokens": 9467,
+   "reasoning_output_tokens": 3340
+  }
+ },
+ "jobs": {
+  "seconds": 422.83065326698124,
+  "sessions": 20,
+  "usage": {
+   "cached_input_tokens": 1143467,
+   "input_tokens": 1349719,
+   "output_tokens": 5254,
+   "reasoning_output_tokens": 326
+  }
+ },
+ "login": {
+  "seconds": 255.88704502023757,
+  "sessions": 8,
+  "usage": {
+   "cached_input_tokens": 871837,
+   "input_tokens": 965169,
+   "output_tokens": 3568,
+   "reasoning_output_tokens": 365
+  }
+ },
+ "review": {
+  "seconds": 565.7890779338777,
+  "sessions": 17,
+  "usage": {
+   "cached_input_tokens": 670388,
+   "input_tokens": 762327,
+   "output_tokens": 11377,
+   "reasoning_output_tokens": 1652
+  }
+ }
+}
