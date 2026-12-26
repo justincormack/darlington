@@ -1,0 +1,5 @@
+Exact immutable lookup. Define these public items in candidate.rs, using safe standard Rust only.
+pub type Index<'a> = ...;  // or a public struct, may own or borrow
+pub fn build(rows: &[(u32,u32)]) -> Index<'_>
+pub fn query(index: &Index<'_>, keys: &[u32]) -> Vec<u64>
+Keys in rows and queries are in 0..262144. Values span u32. Rows are arbitrary, possibly unsorted with duplicates. Last row wins. For each query in order return value as u64 + 1 (including 4294967296), or 0 if absent. Empty inputs legal. One build per request, B successive independent batches, index read only and dropped at end. Each input length and total number of queries <= 1048576. Peak additional live heap including output <= 64 MiB. No unsafe, global state, I/O, threads or nonstandard crates.
