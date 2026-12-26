@@ -1,0 +1,3 @@
+# C′ sensitivity
+
+After primary scoring, repeat three independent C compaction starts in one shuffled CPU wave. Preserve study.py prompt and packet, substitute only the Spec Step and cold E1 Block, direct_filter_eq and block_step declarations for the old lemmas. Reuse ordinary caller and mismatch decoder. No hints, previous submissions or winners. Charge entire E1 authoring to acceptance (35.807 s) and 36 s extracting and testing this wrapper, 14:37:53–14:38:29 UTC including two failed Lean checks. Additional common launch and analysis costs separate. Automatic original selection at 50/105 s and cold deductions with fallback. Reserve uses fresh seeds 250211, 250229, 250241, 250253, 250271, same paired rule and placements. No matched or causal interpretation.
