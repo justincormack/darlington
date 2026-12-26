@@ -1,0 +1,1923 @@
+{
+ "06d72e": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "bf3199f1412218d2a3e0b18f2c2aa633173bf166dba9fdd614e111fad0ef02dd",
+  "kind": "rs",
+  "lineage": "29-A1",
+  "nominations": [
+   {
+    "attempt": 4,
+    "build": "compact-06d72ee3ea4ce739",
+    "seconds": 105,
+    "session": "compact-A1",
+    "worst": 0.417352
+   }
+  ],
+  "obj": "75029b55f11bf3c9bfe6dc4c2014c1d7e3723cd5d9f03cde8a353e4db646591d",
+  "placements": {
+   "0": {
+    "binary": "bf3199f1412218d2a3e0b18f2c2aa633173bf166dba9fdd614e111fad0ef02dd",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "2604d382b21c2675123439990684afb426ffa760ce91d6a1bb808f9b41bc9114",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "bf3199f1412218d2a3e0b18f2c2aa633173bf166dba9fdd614e111fad0ef02dd",
+   "32": "2604d382b21c2675123439990684afb426ffa760ce91d6a1bb808f9b41bc9114"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-06d72ee3ea4ce739"
+  ],
+  "selected": "compact-06d72ee3ea4ce739",
+  "seq": "rustc",
+  "sha": "6ac5d91c986d7f42126d1d64ac0db62a499c204df588a12e9bf2a1744035cae8",
+  "source": [
+   "compact-A1/4",
+   "compact-A1/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "08ebdd": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "a5133caa5bcd348c97b43fc1a39a7c41b6a549f3efeaeef59a1e43a5c17670c3",
+  "kind": "rs",
+  "lineage": "29-C1",
+  "nominations": [],
+  "obj": "70d686b40e6afd81144f14acfac4f8a1fef6b8108b4f10500dcd450b5e339a9f",
+  "placements": {
+   "0": {
+    "binary": "a5133caa5bcd348c97b43fc1a39a7c41b6a549f3efeaeef59a1e43a5c17670c3",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "a580927deb7c10ee01b47c9bcc6139090c60298a598678170878d1c417b99cf6",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "a5133caa5bcd348c97b43fc1a39a7c41b6a549f3efeaeef59a1e43a5c17670c3",
+   "32": "a580927deb7c10ee01b47c9bcc6139090c60298a598678170878d1c417b99cf6"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-08ebdde7e70933a2"
+  ],
+  "selected": "compact-08ebdde7e70933a2",
+  "seq": "rustc",
+  "sha": "a1567ad6484f4d91f1fa1c99d223fff6c04027c067d264585ff85ba626c49d63",
+  "source": [
+   "compact-C1/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "09f6b5": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "30533c15ba51426850e7a96972a40cd59c1db0cedec68ebcf542c37c12180ef5",
+  "kind": "rs",
+  "lineage": "29-B1",
+  "nominations": [
+   {
+    "attempt": 1,
+    "build": "compact-09f6b5756c51d402",
+    "seconds": 50,
+    "session": "compact-B1",
+    "worst": 0.435424
+   }
+  ],
+  "obj": "3541a898fbcbc5e8c1d93aa91e9c5289d3979860b825b4921328a6856980d83f",
+  "placements": {
+   "0": {
+    "binary": "30533c15ba51426850e7a96972a40cd59c1db0cedec68ebcf542c37c12180ef5",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "d17e812cee47a13dd5ff7251a58080e605d549bcc6ade6af1f338b89d4b1bed5",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "30533c15ba51426850e7a96972a40cd59c1db0cedec68ebcf542c37c12180ef5",
+   "32": "d17e812cee47a13dd5ff7251a58080e605d549bcc6ade6af1f338b89d4b1bed5"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-09f6b5756c51d402"
+  ],
+  "selected": "compact-09f6b5756c51d402",
+  "seq": "rustc",
+  "sha": "39ea4208505620da129e9d8e4b2db5df0ba6db781377288b698e53181b5dd8c1",
+  "source": [
+   "compact-B1/1"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "0aa52f": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "982e132b406500bbcb8ed8852b50bfdc914bcdcc26c41076afd787d466c8c857",
+  "kind": "rs",
+  "lineage": "29-A3",
+  "nominations": [
+   {
+    "attempt": 12,
+    "build": "compact-0aa52f6008a8c9ca",
+    "seconds": 105,
+    "session": "compact-A3",
+    "worst": 0.429867
+   }
+  ],
+  "obj": "ccf79750cd17b2eadecaaa4b6c5b6717a289d68b238fa128ea6834960b625222",
+  "placements": {
+   "0": {
+    "binary": "982e132b406500bbcb8ed8852b50bfdc914bcdcc26c41076afd787d466c8c857",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "763529bf9cf44e3c15bfd019df03ae73affd38a5e0d649460bf9ca97a09c21fe",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "982e132b406500bbcb8ed8852b50bfdc914bcdcc26c41076afd787d466c8c857",
+   "32": "763529bf9cf44e3c15bfd019df03ae73affd38a5e0d649460bf9ca97a09c21fe"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-0aa52f6008a8c9ca"
+  ],
+  "selected": "compact-0aa52f6008a8c9ca",
+  "seq": "rustc",
+  "sha": "7027fe6c336ad59a3affec6a143addd344635ce109b3942e414092046b7269ff",
+  "source": [
+   "compact-A3/12",
+   "compact-A3/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "0c4b48": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "88fb87e79538e6c4a2947e3377b8183b726f9f8dac32dbd43cddec7acc5e4a92",
+  "kind": "rs",
+  "lineage": "29-C1",
+  "nominations": [
+   {
+    "attempt": 7,
+    "build": "compact-0c4b48f9c36be1a7",
+    "seconds": 50,
+    "session": "compact-C1",
+    "worst": 0.429312
+   }
+  ],
+  "obj": "4d8e26ea132589fa9b046fb35cae9d4aaf7e635fc2dee0b22ed3201bc96a4b86",
+  "placements": {
+   "0": {
+    "binary": "88fb87e79538e6c4a2947e3377b8183b726f9f8dac32dbd43cddec7acc5e4a92",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "c49910c4141091c298ca07f15660bc3b2b629fb2f6c98ed4b8fd198d8b8cbdcf",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "88fb87e79538e6c4a2947e3377b8183b726f9f8dac32dbd43cddec7acc5e4a92",
+   "32": "c49910c4141091c298ca07f15660bc3b2b629fb2f6c98ed4b8fd198d8b8cbdcf"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-0c4b48f9c36be1a7"
+  ],
+  "selected": "compact-0c4b48f9c36be1a7",
+  "seq": "rustc",
+  "sha": "fbcfcfed942a971975d250a081aaa672429ca707a8efc116bb2631c86e17a81f",
+  "source": [
+   "compact-C1/7"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "47351a": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "410a6e04883a90f6a25be69db6335b218c2e19bd3b7a08c0a6f7b7d3a5c1b201",
+  "kind": "rs",
+  "lineage": "29-B1",
+  "nominations": [
+   {
+    "attempt": 5,
+    "build": "compact-47351a175da92d85",
+    "seconds": 105,
+    "session": "compact-B1",
+    "worst": 0.480238
+   }
+  ],
+  "obj": "e8b14d919e7aac3867f037d11989c143c4800419c0ca6236608c599d5df89b4a",
+  "placements": {
+   "0": {
+    "binary": "410a6e04883a90f6a25be69db6335b218c2e19bd3b7a08c0a6f7b7d3a5c1b201",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "c2e7b1a9dd7b7fccbfd716b8ce64abefd1e911afa56eb49217a8bd3596e34437",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "410a6e04883a90f6a25be69db6335b218c2e19bd3b7a08c0a6f7b7d3a5c1b201",
+   "32": "c2e7b1a9dd7b7fccbfd716b8ce64abefd1e911afa56eb49217a8bd3596e34437"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-47351a175da92d85"
+  ],
+  "selected": "compact-47351a175da92d85",
+  "seq": "rustc",
+  "sha": "51ac0cc345e9039b4da3bee98097dbf07bba79ba432e69b8f7cf1b94a926b1cf",
+  "source": [
+   "compact-B1/5",
+   "compact-B1/ordinary"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "4fe907": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "edit.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "6c6de7b075b5150a4e0b13b0b6168825d3356dc9f840ed468ffe307e3afa2dba",
+  "kind": "s",
+  "lineage": "29-C2",
+  "nominations": [
+   {
+    "attempt": 16,
+    "build": "compact-4fe90716e2de098e",
+    "seconds": 105,
+    "session": "compact-C2",
+    "worst": 0.388276
+   }
+  ],
+  "obj": "ebccc04ce2fe777c051b3c7ef8f329ac82c60cd71eeaa07b9977b8f6dbc58c57",
+  "placements": {
+   "0": {
+    "binary": "6c6de7b075b5150a4e0b13b0b6168825d3356dc9f840ed468ffe307e3afa2dba",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "5d20a59d6148cbbff48decdc5aec4970bcbb2844b014e743cfcba955ec7f6ccb",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "6c6de7b075b5150a4e0b13b0b6168825d3356dc9f840ed468ffe307e3afa2dba",
+   "32": "5d20a59d6148cbbff48decdc5aec4970bcbb2844b014e743cfcba955ec7f6ccb"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-4fe90716e2de098e"
+  ],
+  "selected": "compact-4fe90716e2de098e",
+  "seq": "rustc",
+  "sha": "b396ad13d19d7b03575b2be77378bb5ff0be3cc88696f1d1ad70e1806f2e0641",
+  "source": [
+   "compact-C2/16"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "5579a2": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=llvm-bc",
+    "-Cno-prepopulate-passes",
+    "-o",
+    "input.bc"
+   ],
+   [
+    "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/opt",
+    "-mcpu=x86-64-v3",
+    "-verify-each",
+    "-passes=default<O3>,function(instcombine)",
+    "input.bc",
+    "-o",
+    "final.bc"
+   ],
+   [
+    "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llvm-dis",
+    "final.bc",
+    "-o",
+    "final.ll"
+   ],
+   [
+    "/home/justin/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/rustlib/x86_64-unknown-linux-gnu/bin/llc",
+    "-O3",
+    "-mcpu=x86-64-v3",
+    "-relocation-model=pic",
+    "-filetype=obj",
+    "final.bc",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "bed65f132ef2f0bcc9c792956f5b4c2427c029bf8553d77a4881cdfc4e696be7",
+  "ir": {
+   "final.bc": "b0a47164f0b88f8bca08f685f091ade5807e175a8a77590b53ed4e3b6264eecf",
+   "input.bc": "d498d65d99ec5b7cb9cc53d6a61321f62ae8bdb97b2dfd72f77aba15aab882ee"
+  },
+  "kind": "rs",
+  "lineage": "29-C2",
+  "nominations": [],
+  "obj": "de7fd2dcc6c9c109fc95a03035e3bc0237793f2631d47ff75e2a12a06df7eb74",
+  "placements": {
+   "0": {
+    "binary": "bed65f132ef2f0bcc9c792956f5b4c2427c029bf8553d77a4881cdfc4e696be7",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "5fd9a0987d048edcead8c8d8924ee428ce86946771b1438a8cf8d6608c2629a5",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "bed65f132ef2f0bcc9c792956f5b4c2427c029bf8553d77a4881cdfc4e696be7",
+   "32": "5fd9a0987d048edcead8c8d8924ee428ce86946771b1438a8cf8d6608c2629a5"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-5579a2d4322e4be5",
+   "compact-d2073da90d245ebe"
+  ],
+  "selected": "compact-5579a2d4322e4be5",
+  "seq": "default<O3>,function(instcombine)",
+  "sha": "0acd061536b4fac82a61752bd47be1cc8ac477ed6647a6032f5e052c4668ad2b",
+  "source": [
+   "compact-C2/passes/18",
+   "compact-C2/passes/19",
+   "compact-C2/passes/19/shorter"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "6ebb06": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "148a0e1d099dcdc58d7db2266b3fd6c649bc732a0a7c1017fa7feea0273c6b89",
+  "kind": "rs",
+  "lineage": "29-C3",
+  "nominations": [
+   {
+    "attempt": 2,
+    "build": "compact-6ebb06c919b175ed",
+    "seconds": 50,
+    "session": "compact-C3",
+    "worst": 0.44095
+   }
+  ],
+  "obj": "68a758f59cfa5dd010129857c4452a4ebd362691024466168cc10fbdc20afb5c",
+  "placements": {
+   "0": {
+    "binary": "148a0e1d099dcdc58d7db2266b3fd6c649bc732a0a7c1017fa7feea0273c6b89",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "38d5f995aa2a124ab7ff5834db9de251103f9091947f8b66f3734b29e8f7034c",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "148a0e1d099dcdc58d7db2266b3fd6c649bc732a0a7c1017fa7feea0273c6b89",
+   "32": "38d5f995aa2a124ab7ff5834db9de251103f9091947f8b66f3734b29e8f7034c"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-6ebb06c919b175ed"
+  ],
+  "selected": "compact-6ebb06c919b175ed",
+  "seq": "rustc",
+  "sha": "2b83071d68473dd681649d2ae44ad330a9f589348d2291e8fc448e39014af7d2",
+  "source": [
+   "compact-C3/2"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "920188": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "485368533f7d531e46fbf8829ef29a498eb1a34fe77f45547cc21cd650b3b4b5",
+  "kind": "rs",
+  "lineage": "29-C1",
+  "nominations": [],
+  "obj": "4f10645cce2a8893688b6f3fb8ffe81ec1e909667d4c7809b506790e90765b54",
+  "placements": {
+   "0": {
+    "binary": "485368533f7d531e46fbf8829ef29a498eb1a34fe77f45547cc21cd650b3b4b5",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "02ab804061ab23f78e915fb856dd9db1ae10e315939fb7b529f71ed5d5ea70eb",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "485368533f7d531e46fbf8829ef29a498eb1a34fe77f45547cc21cd650b3b4b5",
+   "32": "02ab804061ab23f78e915fb856dd9db1ae10e315939fb7b529f71ed5d5ea70eb"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-9201889e28ab84b6"
+  ],
+  "selected": "compact-9201889e28ab84b6",
+  "seq": "rustc",
+  "sha": "bb8e51e4cd4a2844f64649765aa764bd8065f1c4af15471dd861130bf9d34a36",
+  "source": [
+   "extend-rs",
+   "extend-rs/own"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "9874dd": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "edit.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "80a68a1e62284c0489c5f9c5aee8b2dc4859d2fc6e6e4a7a21905597b9eaacad",
+  "kind": "s",
+  "lineage": "29-B3",
+  "nominations": [
+   {
+    "attempt": 18,
+    "build": "compact-9874dd6a120caad1",
+    "seconds": 105,
+    "session": "compact-B3",
+    "worst": 0.399033
+   }
+  ],
+  "obj": "9d272e3e2bc277b6d5489897b68d9fad02461ca64ce288d818e2f0935435714f",
+  "placements": {
+   "0": {
+    "binary": "80a68a1e62284c0489c5f9c5aee8b2dc4859d2fc6e6e4a7a21905597b9eaacad",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "c47a6dbccba3e334ad50aa80526f8d7ca14b64e04bbfcead738f54b9d7d352eb",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "80a68a1e62284c0489c5f9c5aee8b2dc4859d2fc6e6e4a7a21905597b9eaacad",
+   "32": "c47a6dbccba3e334ad50aa80526f8d7ca14b64e04bbfcead738f54b9d7d352eb"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-9874dd6a120caad1"
+  ],
+  "selected": "compact-9874dd6a120caad1",
+  "seq": "rustc",
+  "sha": "3be048788534a3cd66e6c2632717734294dda17b8f721c402d84c0a32bd4ddd8",
+  "source": [
+   "compact-B3/18"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "9b05d2": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "edit.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "9759b6a84b6a6d47f3299546c2ba672fe069b11cbc71bed439b834f0e8f4a6f4",
+  "kind": "s",
+  "lineage": "29-C1",
+  "nominations": [],
+  "obj": "cdf2a80f1a15913f611e76ffbe565dd18fa686df6bf039c39e0503b2804ab1e9",
+  "placements": {
+   "0": {
+    "binary": "9759b6a84b6a6d47f3299546c2ba672fe069b11cbc71bed439b834f0e8f4a6f4",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "c6ce3212b37b03c61940e1d54309f3dd44f6ee00d8278c81238abbafbf9fcd96",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "9759b6a84b6a6d47f3299546c2ba672fe069b11cbc71bed439b834f0e8f4a6f4",
+   "32": "c6ce3212b37b03c61940e1d54309f3dd44f6ee00d8278c81238abbafbf9fcd96"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-9b05d24c1bc01704"
+  ],
+  "selected": "compact-9b05d24c1bc01704",
+  "seq": "rustc",
+  "sha": "192571b9203ac845e71a7e3e9d33ae22cfffc8cb84c0be0ba9066cc50d1f3b8b",
+  "source": [
+   "extend-s",
+   "extend-s/own"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "9b9a40": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "42515d37303900fc84adb9c963a004177f222b190e930bc52c0fec54df2e1f00",
+  "kind": "rs",
+  "lineage": "29-B2",
+  "nominations": [
+   {
+    "attempt": 12,
+    "build": "compact-9b9a40c49d69cd62",
+    "seconds": 105,
+    "session": "compact-B2",
+    "worst": 0.409187
+   }
+  ],
+  "obj": "357b1b86e041995f67105a1ce25cee2bdc7453c138d731264b79dc15bc09de4c",
+  "placements": {
+   "0": {
+    "binary": "42515d37303900fc84adb9c963a004177f222b190e930bc52c0fec54df2e1f00",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "3fd4af809433d5080c78e01ad17c08240616f530a5852034f75bf5774dd7cffd",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "42515d37303900fc84adb9c963a004177f222b190e930bc52c0fec54df2e1f00",
+   "32": "3fd4af809433d5080c78e01ad17c08240616f530a5852034f75bf5774dd7cffd"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-9b9a40c49d69cd62"
+  ],
+  "selected": "compact-9b9a40c49d69cd62",
+  "seq": "rustc",
+  "sha": "c1fac81c3fb21902a34b4d8f07497999a607bd9bb43ec8c2d7e168c030e405d0",
+  "source": [
+   "compact-B2/12",
+   "compact-B2/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "AD1": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "32471331d52a1ebe4a87497e2ff486a2b49f74d71eecb650a9f6e3d05c52d482",
+  "kind": "s",
+  "lineage": "27-AD1",
+  "obj": "343384032297cf0036bf671c73195989ff2fa8da54c1e53c8486a7ed833aa9a5",
+  "placements": {
+   "0": {
+    "binary": "906e95b586b281953179292d0d447c35b6250251f1f1351d22b5184b70378064",
+    "entry": 4201568
+   },
+   "32": {
+    "binary": "4c445b342b5a729a37a28a685199cb0c03f9c36d9c462634df09cd6f55effe4c",
+    "entry": 4201600
+   }
+  },
+  "prior": {
+   "0": "906e95b586b281953179292d0d447c35b6250251f1f1351d22b5184b70378064"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "asm",
+  "sha": "f0d2863ba4d8111348b6d4d333e50b39b0b64d9a1b45ea52be6ea467611a5a2e",
+  "source": "E27 compact-AD1/0",
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "AD2": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "773f41af70c3c7b3f3aed787fde533397fead1b73ce81681f5b13ef159bcf75a",
+  "kind": "s",
+  "lineage": "27-AD2",
+  "obj": "ece6012fc5b1b91f56a643ce7faeed028f724e492a15885a835160213ae36f7e",
+  "placements": {
+   "0": {
+    "binary": "46792eed3082222852cbb768ea463fc374f478ea6195412cf95a3d0a8d4d377a",
+    "entry": 4201568
+   },
+   "32": {
+    "binary": "6812e293aede50a5c35b09d5d5d31e80549349c71c0633efb5e6833422c61714",
+    "entry": 4201600
+   }
+  },
+  "prior": {
+   "0": "46792eed3082222852cbb768ea463fc374f478ea6195412cf95a3d0a8d4d377a"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "asm",
+  "sha": "78606eab2864f7d62d533604b448370532875f7bfd7c78a29a22b936adb6c511",
+  "source": "E27 compact-AD2/0",
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "AD3": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "7c3e3a854114154e67d56e0d3245fe1ba4e76b62fd4a869a2eba3290268cea0c",
+  "kind": "s",
+  "lineage": "27-AD3",
+  "obj": "34086c69fdadbdbf13c253363824eb9dc2b26f6df57403466faa6b83fcf33146",
+  "placements": {
+   "0": {
+    "binary": "ac6abd3960026dd77628fd357645ba73f0dc7f5ec8d0cedff5b927847e214b71",
+    "entry": 4201568
+   },
+   "32": {
+    "binary": "31485012f11a4a84b325770f2d3913398835d251ffeeb1c6fdef6876e8b0ef5e",
+    "entry": 4201600
+   }
+  },
+  "prior": {
+   "0": "ac6abd3960026dd77628fd357645ba73f0dc7f5ec8d0cedff5b927847e214b71"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "asm",
+  "sha": "313d1b6f4a4cfb37e3388e18a9435ae0325574412be572d9156a2a3b1bae75af",
+  "source": "E27 compact-AD3/0",
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "HD1": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--emit=obj",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "01b731fbb62446d1ff4fc7868e77e854fab31674ab755fd88962744f02d31790",
+  "kind": "rs",
+  "lineage": "27-HD1",
+  "obj": "e72900dd27e42d4910afb147185a7f654d3b280ad0ab24d24de08611b0667d46",
+  "placements": {
+   "0": {
+    "binary": "8ea68b025cc74c1c2be595a7ea4d6d0d6a7ed644e168161107ca4f2b36accd81",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "a839e7fe85c0cdba89e2ec99180f07a279424dd9b623acbceb4c514c40758845",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "8ea68b025cc74c1c2be595a7ea4d6d0d6a7ed644e168161107ca4f2b36accd81"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "O3",
+  "sha": "506af604c357ef68b57646c9baa8b3739091dd1d4c30feb0afe31d15c27893c1",
+  "source": "E27 compact-HD1/0",
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "HD2": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--emit=obj",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "aa5284a84641dc9db4b3df616cae5ce710468a97531929488c8e087e286e8045",
+  "kind": "rs",
+  "lineage": "27-HD2",
+  "obj": "d3bcecac0cbf366b41b810d70af4cbc2e16676d997c0a65e5994596644460276",
+  "placements": {
+   "0": {
+    "binary": "460bc73d116c55eae24eb570e4fb650c904dd39a34732f875f64d778b558daa3",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "1e8871533ddf584e77f3f9b7ba029ba8090396eca091a413e68cc6d1153955a2",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "460bc73d116c55eae24eb570e4fb650c904dd39a34732f875f64d778b558daa3"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "O3",
+  "sha": "074873c9368e2384e91b16441f47311fc75e6aeff35e53e2bcf238922af85fd7",
+  "source": "E27 compact-HD2/0",
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "HD3": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--emit=obj",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "ce42e07382485e664803bd4963b87e33a9bedb1db782b1d1046ca8a5ee96000e",
+  "kind": "rs",
+  "lineage": "27-HD3",
+  "obj": "df7d1f42cde7c50dcc045f02f8db87a72263a56953b74c585cd184d5e8cc7d13",
+  "placements": {
+   "0": {
+    "binary": "36c9b0f16d5e86fa1056c2f76a98210fe78af5d3ab912877eed3a0041737ef90",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "197ffc6478d84d50a0b04676a46dd4515bc1a0b25a44043652ac702975e5d431",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "36c9b0f16d5e86fa1056c2f76a98210fe78af5d3ab912877eed3a0041737ef90"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "O3",
+  "sha": "aea4406d854db0ed741611f66487ae06e7d7342919125943dc372ec7bcf06ab0",
+  "source": "E27 compact-HD3/0",
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "MD1": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "/home/justin/.elan/toolchains/leanprover--lean4---v4.37.1/bin/clang",
+    "-march=x86-64-v3",
+    "-Wno-override-module",
+    "-O3",
+    "-c",
+    "kernel.ll",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "bd238f8cf9ac336133cfa210efaaf2c6d320520fe8bb8fcecc09d87f52ef747f",
+  "kind": "ll",
+  "lineage": "27-MD1",
+  "obj": "82bbf7bb821557f5041628e87c2c1c07ba80dd403e299365bbc3082152e616a5",
+  "placements": {
+   "0": {
+    "binary": "36386a2f05786b89f4637855bdd069594bfb6823c06a6a22c6f10aa6f9d07e2d",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "c9123d57fb5f6cab3bbc406919a36c924da1c9a2ef0b7e523d34168ff1886531",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "36386a2f05786b89f4637855bdd069594bfb6823c06a6a22c6f10aa6f9d07e2d"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "O3",
+  "sha": "118d3815078f7ae4fae1bbe92252bbca91d2c19cc0b74982fc21faf02709bdec",
+  "source": "E27 compact-MD1/0",
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "MD2": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "/home/justin/.elan/toolchains/leanprover--lean4---v4.37.1/bin/clang",
+    "-march=x86-64-v3",
+    "-Wno-override-module",
+    "-O3",
+    "-c",
+    "kernel.ll",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "202cd07bb0a96d59cf592866476951bf137644bca8e1375c4ba74d770c4f996d",
+  "kind": "ll",
+  "lineage": "27-MD2",
+  "obj": "9223c726f002216f24b7a2d577e2a96a971f4af2bf03723e4da2761b9c76d240",
+  "placements": {
+   "0": {
+    "binary": "136ef59bb48576d1a3bfd019658dd193519412ec0425edb04488e50dec7f4037",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "ddf7c11736fb3924122ad4e3e88a8d5b20105f64da48fc1e136a6756e1bf73b8",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "136ef59bb48576d1a3bfd019658dd193519412ec0425edb04488e50dec7f4037"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "O3",
+  "sha": "06e7fdd3c39b533f78b2ce0bb9a7457e4c919206871901fa0e8addf23ced8255",
+  "source": "E27 compact-MD2/0",
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "MD3": {
+  "caller": [
+   "1030036c615ecf3a3c0acc0cd6c693f6998f66ec6ed8c9acdd0b56aac8be5216",
+   "15c11b1d55d77a54ee810e4c7a6b53d6908683a05c8824ba7bc1b8d3c3ed86ee"
+  ],
+  "compile": [
+   [
+    "/home/justin/.elan/toolchains/leanprover--lean4---v4.37.1/bin/clang",
+    "-march=x86-64-v3",
+    "-Wno-override-module",
+    "-O3",
+    "-c",
+    "kernel.ll",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "fb4d9b5e8345cb1d339fb9aa8d73e2e247bcde7202b8d3477e40ea22f34957fd",
+  "kind": "ll",
+  "lineage": "27-MD3",
+  "obj": "e938c5c6d0de8af1b397dd5de6454366d35cf57b75524dc3335c8074d3c82909",
+  "placements": {
+   "0": {
+    "binary": "a32cad567401b2d8fa6521a845585eab25a4cc466cc3c74472a05cdf23cf91ed",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "290f6c6a42b5b91e241312da99ba466df19410ab746afa519b55ddb766a8032c",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "a32cad567401b2d8fa6521a845585eab25a4cc466cc3c74472a05cdf23cf91ed"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "O3",
+  "sha": "8012cc926c6b15e2422a4ffb8adec2ccf5b4d2a2cee7a6694c6703cc3844e896",
+  "source": "E27 compact-MD3/0",
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "a39d89": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "5386581e568af525ea26135fd96c5a15ef045f8ee9cab699bf7606bf2f79567b",
+  "kind": "rs",
+  "lineage": "29-B2",
+  "nominations": [
+   {
+    "attempt": 2,
+    "build": "compact-a39d8916dee7d240",
+    "seconds": 50,
+    "session": "compact-B2",
+    "worst": 0.465776
+   }
+  ],
+  "obj": "bc3b6ce0692f285a79b4d01da1366380f55e74cf3bc67244b4c0940be4d13b20",
+  "placements": {
+   "0": {
+    "binary": "5386581e568af525ea26135fd96c5a15ef045f8ee9cab699bf7606bf2f79567b",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "b7d86e425c674b9847810e47e550674611d969ac7bf7e561f85d6fcec71c2cce",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "5386581e568af525ea26135fd96c5a15ef045f8ee9cab699bf7606bf2f79567b",
+   "32": "b7d86e425c674b9847810e47e550674611d969ac7bf7e561f85d6fcec71c2cce"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-a39d8916dee7d240"
+  ],
+  "selected": "compact-a39d8916dee7d240",
+  "seq": "rustc",
+  "sha": "beceb01b5dca0e265d39b837806766d8b435a8b220ed3c82105f007fe4aa5d96",
+  "source": [
+   "compact-B2/2"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "a52017": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "2053806bdea2c2a2fa5d399f5d3d387f7cd63a5ab75eeda648b3828f8ff0d2a8",
+  "kind": "rs",
+  "lineage": "29-B3",
+  "nominations": [
+   {
+    "attempt": 3,
+    "build": "compact-a520175231736030",
+    "seconds": 50,
+    "session": "compact-B3",
+    "worst": 0.442425
+   }
+  ],
+  "obj": "e05fe531a6de9fd5af85d6286efab9e40122ad1db8b6a629147df5530a9d8e74",
+  "placements": {
+   "0": {
+    "binary": "2053806bdea2c2a2fa5d399f5d3d387f7cd63a5ab75eeda648b3828f8ff0d2a8",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "330c4c06153878441ef168abf50e46851b25d5d3e47cafd90c525b9ad27224a2",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "2053806bdea2c2a2fa5d399f5d3d387f7cd63a5ab75eeda648b3828f8ff0d2a8",
+   "32": "330c4c06153878441ef168abf50e46851b25d5d3e47cafd90c525b9ad27224a2"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-a520175231736030"
+  ],
+  "selected": "compact-a520175231736030",
+  "seq": "rustc",
+  "sha": "6eb3538b11c1314c1dd8b27d57158798fe770993460733bd987655234b357d4e",
+  "source": [
+   "compact-B3/3"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "b14b0b": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "edit.s",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "f9ba2f82dd0b8d8f57d53d6f472c4bf4505f68138c28ce544bfc95eafbe9b812",
+  "kind": "s",
+  "lineage": "29-C1",
+  "nominations": [
+   {
+    "attempt": 13,
+    "build": "compact-b14b0bc0d49254fa",
+    "seconds": 105,
+    "session": "compact-C1",
+    "worst": 0.39113
+   }
+  ],
+  "obj": "309db1fa28379d73d9f30654c560638a9d2848e15e5bcbe0b812bcd6b63adb1a",
+  "placements": {
+   "0": {
+    "binary": "f9ba2f82dd0b8d8f57d53d6f472c4bf4505f68138c28ce544bfc95eafbe9b812",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "861d9767e5152221ebe1081632f25a129b00ae70f4417e0abd143d942b7fa597",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "f9ba2f82dd0b8d8f57d53d6f472c4bf4505f68138c28ce544bfc95eafbe9b812",
+   "32": "861d9767e5152221ebe1081632f25a129b00ae70f4417e0abd143d942b7fa597"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-b14b0bc0d49254fa"
+  ],
+  "selected": "compact-b14b0bc0d49254fa",
+  "seq": "rustc",
+  "sha": "ade15d879d4f69e8fd5efe918ffa40ade5a5f34346775eea729a37850fa62abc",
+  "source": [
+   "compact-C1/13"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "cc9a50": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "0ed2724dc5df38e7202ec5a988b1fabb8fe95b01435462a33d9180da8116123e",
+  "kind": "rs",
+  "lineage": "29-A2",
+  "nominations": [
+   {
+    "attempt": 7,
+    "build": "compact-cc9a5054cf05989d",
+    "seconds": 105,
+    "session": "compact-A2",
+    "worst": 0.47768
+   }
+  ],
+  "obj": "ddf0ff2070aed7c9b100a25b3bc72375ad64de53c24e0e11330ee2afaada1d8f",
+  "placements": {
+   "0": {
+    "binary": "0ed2724dc5df38e7202ec5a988b1fabb8fe95b01435462a33d9180da8116123e",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "6e8ee6090326f4783184525faf49bbd92991054b4228f269850b78be79d3827e",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "0ed2724dc5df38e7202ec5a988b1fabb8fe95b01435462a33d9180da8116123e",
+   "32": "6e8ee6090326f4783184525faf49bbd92991054b4228f269850b78be79d3827e"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-cc9a5054cf05989d"
+  ],
+  "selected": "compact-cc9a5054cf05989d",
+  "seq": "rustc",
+  "sha": "ae1c686c7e875840285323662614f386bba19d4814c8dafbef40436d54860557",
+  "source": [
+   "compact-A2/7",
+   "compact-A2/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "d47fed": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "304b34427ef056d75a7f6cf06d97e7cbf76a8a2aa6b0d725c4fa270e56a6a2de",
+  "kind": "rs",
+  "lineage": "29-B3",
+  "nominations": [],
+  "obj": "1ef87b3ef770cbcbb8716326f8a30540038769f31c37c56ef048c1090a03b004",
+  "placements": {
+   "0": {
+    "binary": "304b34427ef056d75a7f6cf06d97e7cbf76a8a2aa6b0d725c4fa270e56a6a2de",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "c13df833b569b63b7303181b8cb53297c0841c6d0a68d44b7880140d3852bfdd",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "304b34427ef056d75a7f6cf06d97e7cbf76a8a2aa6b0d725c4fa270e56a6a2de",
+   "32": "c13df833b569b63b7303181b8cb53297c0841c6d0a68d44b7880140d3852bfdd"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-d47fed5ac32ec104"
+  ],
+  "selected": "compact-d47fed5ac32ec104",
+  "seq": "rustc",
+  "sha": "ba5976e929a3d0cc0f5a321c08351ac57eb9991834df9f4f88c6e8d0549ffdaa",
+  "source": [
+   "compact-B3/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "dword": {
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "fa3a5579757bf0c7c42ccd0bb09694e00f344199f62448b81b5ad7199e134d6b",
+  "kind": "rs",
+  "lineage": "28-C2",
+  "obj": "0ff7d86f9e2c61c71632c4aa56c1a930b707ef0596d5589dd19977a972a0f727",
+  "placements": {
+   "0": {
+    "binary": "1cc851f50ed9af5327bc66bc0b6205f1f3141e2ee8648b0062314c8d61761c30",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "5fc5a6f85d62756f3f8b73a29839983671bcebdbe3a6657cb3199ac31db07ff7",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "1cc851f50ed9af5327bc66bc0b6205f1f3141e2ee8648b0062314c8d61761c30",
+   "32": "5fc5a6f85d62756f3f8b73a29839983671bcebdbe3a6657cb3199ac31db07ff7"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "rustc",
+  "sha": "cac7825be03142ada6be0797df9e7ec5d84b78f961efdf5490f2465924e4383a",
+  "source": "E28 compact-C2/80 + dword",
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "e5a6a2": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "139b93cf099d61d327ebc8ca596c2f5cdf54b4da6bb600c5a556b39ba8da4a0a",
+  "kind": "rs",
+  "lineage": "29-A3",
+  "nominations": [
+   {
+    "attempt": 4,
+    "build": "compact-e5a6a2d350013045",
+    "seconds": 50,
+    "session": "compact-A3",
+    "worst": 0.440909
+   }
+  ],
+  "obj": "8c6e01b5e03831543f5bfd0aa81d69ebbbe3e7b75940f0f3bd2668994a244910",
+  "placements": {
+   "0": {
+    "binary": "139b93cf099d61d327ebc8ca596c2f5cdf54b4da6bb600c5a556b39ba8da4a0a",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "860f271e66a709a2cb0f4c2be44f2376ddc52567041004c9cdccd2436625e63b",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "139b93cf099d61d327ebc8ca596c2f5cdf54b4da6bb600c5a556b39ba8da4a0a",
+   "32": "860f271e66a709a2cb0f4c2be44f2376ddc52567041004c9cdccd2436625e63b"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-e5a6a2d350013045"
+  ],
+  "selected": "compact-e5a6a2d350013045",
+  "seq": "rustc",
+  "sha": "f6b6311ccfa16a5a6a5a3b19356bed7cca8ccba83be49f14abbdfd575eda18b7",
+  "source": [
+   "compact-A3/4"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "f261bc": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "fb410945613101a2a8adea7c437b836f634e2beeb17a7686992656c2274a1709",
+  "kind": "rs",
+  "lineage": "29-A2",
+  "nominations": [
+   {
+    "attempt": 2,
+    "build": "compact-f261bce183026284",
+    "seconds": 50,
+    "session": "compact-A2",
+    "worst": 0.448735
+   }
+  ],
+  "obj": "95aead5469ed0e8f7335cb9be5e46b15475e6e3d734a4d79b4768752c4833f34",
+  "placements": {
+   "0": {
+    "binary": "fb410945613101a2a8adea7c437b836f634e2beeb17a7686992656c2274a1709",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "9685249ce88dac3e5ee724960f7547c331ae77bd5126e34376b4dd25f33c278f",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "fb410945613101a2a8adea7c437b836f634e2beeb17a7686992656c2274a1709",
+   "32": "9685249ce88dac3e5ee724960f7547c331ae77bd5126e34376b4dd25f33c278f"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-f261bce183026284"
+  ],
+  "selected": "compact-f261bce183026284",
+  "seq": "rustc",
+  "sha": "89cf6c572272d9302e0e2dd44534f0abbcf71e57cf64962d625347a13c82d998",
+  "source": [
+   "compact-A2/2"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "f7bb13": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "01c0fe6e30126796e8393fd53070340f0f6e9750f666b8168c840aa1ab7a21d7",
+  "kind": "rs",
+  "lineage": "29-A1",
+  "nominations": [
+   {
+    "attempt": 2,
+    "build": "compact-f7bb1356c2cdab3e",
+    "seconds": 50,
+    "session": "compact-A1",
+    "worst": 0.446278
+   }
+  ],
+  "obj": "9af17aac738d31493322f3926164a512e7dcb7e2e29f0793199eb18f50ca1e7e",
+  "placements": {
+   "0": {
+    "binary": "01c0fe6e30126796e8393fd53070340f0f6e9750f666b8168c840aa1ab7a21d7",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "0f8050f75897a091d08b9564498b464b7a2b139f888b4ae4b09bd528a3b8c62a",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "01c0fe6e30126796e8393fd53070340f0f6e9750f666b8168c840aa1ab7a21d7",
+   "32": "0f8050f75897a091d08b9564498b464b7a2b139f888b4ae4b09bd528a3b8c62a"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-f7bb1356c2cdab3e"
+  ],
+  "selected": "compact-f7bb1356c2cdab3e",
+  "seq": "rustc",
+  "sha": "7341b7ad2ab9de6112cf5f0608fc02a925c2895dfb5b6caa71b398913eba8f39",
+  "source": [
+   "compact-A1/2"
+  ],
+  "width": 4,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "f9c282": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "220e92b3af68c36c152ee0758d8d5630ca2d954781d428bde83ef64bae3e2516",
+  "kind": "rs",
+  "lineage": "29-C3",
+  "nominations": [
+   {
+    "attempt": 16,
+    "build": "compact-f9c2822275b49ba6",
+    "seconds": 105,
+    "session": "compact-C3",
+    "worst": 0.411818
+   }
+  ],
+  "obj": "6579d9bc6b3e2d2abd9416c14bd745b3b4aeba69b0276b92a82c37f373ad8ef6",
+  "placements": {
+   "0": {
+    "binary": "220e92b3af68c36c152ee0758d8d5630ca2d954781d428bde83ef64bae3e2516",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "d3abb9c11b2f2c23a1d0796d01dc00424bc2675f97f0ec38b26ca63019dc0f6d",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "220e92b3af68c36c152ee0758d8d5630ca2d954781d428bde83ef64bae3e2516",
+   "32": "d3abb9c11b2f2c23a1d0796d01dc00424bc2675f97f0ec38b26ca63019dc0f6d"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-f9c2822275b49ba6"
+  ],
+  "selected": "compact-f9c2822275b49ba6",
+  "seq": "rustc",
+  "sha": "1e17d109b52a86bcf0f793f32fb010701e7d4034ac54d639073b705a22a1333a",
+  "source": [
+   "compact-C3/16",
+   "compact-C3/ordinary"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "fc4c52": {
+  "caller": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "1ed4391366ae5c5b9e82a32ceaacb120d83ed5b889a2f9b7490fed17f389ba6b",
+  "kind": "rs",
+  "lineage": "29-C2",
+  "nominations": [
+   {
+    "attempt": 3,
+    "build": "compact-fdd5d70a256713bd",
+    "seconds": 50,
+    "session": "compact-C2",
+    "worst": 0.407249
+   }
+  ],
+  "obj": "cdfc999f7dc549e6bfbe1a23eddf4e4f7da4df953aa337c160d4e3990d7bdde2",
+  "placements": {
+   "0": {
+    "binary": "1ed4391366ae5c5b9e82a32ceaacb120d83ed5b889a2f9b7490fed17f389ba6b",
+    "entry": 4201824
+   },
+   "32": {
+    "binary": "caa12206f910470fb7d1668bab4e9c9fab0a140ecf467da148f8ef5ec21b108b",
+    "entry": 4201856
+   }
+  },
+  "prior": {
+   "0": "1ed4391366ae5c5b9e82a32ceaacb120d83ed5b889a2f9b7490fed17f389ba6b",
+   "32": "caa12206f910470fb7d1668bab4e9c9fab0a140ecf467da148f8ef5ec21b108b"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "recipes": [
+   "compact-fc4c521d5966014a",
+   "compact-fdd5d70a256713bd"
+  ],
+  "selected": "compact-fc4c521d5966014a",
+  "seq": "rustc",
+  "sha": "0acd061536b4fac82a61752bd47be1cc8ac477ed6647a6032f5e052c4668ad2b",
+  "source": [
+   "compact-C2/3",
+   "compact-C2/ordinary",
+   "compact-C2/rustc/18",
+   "compact-C2/rustc/19"
+  ],
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ },
+ "packed": {
+  "compile": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "-Cpanic=abort",
+    "-Ccodegen-units=1",
+    "kernel.rs",
+    "--emit=obj",
+    "-o",
+    "kernel.o"
+   ]
+  ],
+  "guard": "dbc216717aec46629a94868b6ec93bebc9aae91cf75b396997ac3f1532efbbeb",
+  "kind": "rs",
+  "lineage": "28-C2",
+  "obj": "b615792cabf17087be2ca9b34b4f96dc87936181dc12ef4e7075ba417f569b3a",
+  "placements": {
+   "0": {
+    "binary": "90c9171ac459e72a7eb581394ab5e029866cfae9d512f056b2e5dc66d01c9247",
+    "entry": 4201552
+   },
+   "32": {
+    "binary": "9efe3cd5e7e01a1739cbf2be14ab009e6310677e4d80788d91c626b5c4ca6b16",
+    "entry": 4201584
+   }
+  },
+  "prior": {
+   "0": "90c9171ac459e72a7eb581394ab5e029866cfae9d512f056b2e5dc66d01c9247",
+   "32": "9efe3cd5e7e01a1739cbf2be14ab009e6310677e4d80788d91c626b5c4ca6b16"
+  },
+  "probe": [
+   "232a7c016b84460a788ab2639f745686c4401234073878fa2f0b337a76f7e668",
+   "4200c5f12e57cf9d9ebad85d8641f2661f2140374913d6100d01baf46c2a61e9"
+  ],
+  "seq": "rustc",
+  "sha": "ebc53e473454054de1638c200cbcbc03bc06c75146f745a2b95a01b752986783",
+  "source": "E28 compact-C2/80",
+  "width": 1,
+  "witness": "87f8cedb4063e030d3dd5ba3cfd9a42db9027c820cac3879dea281a3c731c49c"
+ }
+}
