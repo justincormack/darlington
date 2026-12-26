@@ -1,0 +1,869 @@
+{
+ "abi": "b4a4be1eff2c8eb5194e4c709920662e9761d5dbff6b383dd4f755aebecc3275",
+ "cases": {
+  "asm-0": {
+   "binary": "969e5dd220b5bf9804fba50267a55b0e77f6495383e3297311c1d7d6717d9dbb",
+   "cmd": [
+    {
+     "argv": [
+      "cc",
+      "-c",
+      "kernel.s",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.0023208530619740486
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11175276059657335
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0032076938077807426
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c46 <work>:\n  401c46:\tmov    rcx,rdx\n  401c49:\txor    eax,eax\n  401c4b:\txor    edx,edx\n  401c4d:\ttest   rsi,rsi\n  401c50:\tje     401ce3 <work+0x9d>\n  401c56:\txor    r8d,r8d\n  401c59:\tcmp    rsi,0x4\n  401c5d:\tjb     401cc7 <work+0x81>\n  401c5f:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401c63:\ttest   r9b,0x1\n  401c67:\tje     401c73 <work+0x2d>\n  401c69:\tmov    QWORD PTR [rcx+rax*8],r9\n  401c6d:\tadd    rdx,r9\n  401c70:\tinc    rax\n  401c73:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401c78:\ttest   r9b,0x1\n  401c7c:\tje     401c88 <work+0x42>\n  401c7e:\tmov    QWORD PTR [rcx+rax*8],r9\n  401c82:\tadd    rdx,r9\n  401c85:\tinc    rax\n  401c88:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401c8d:\ttest   r9b,0x1\n  401c91:\tje     401c9d <work+0x57>\n  401c93:\tmov    QWORD PTR [rcx+rax*8],r9\n  401c97:\tadd    rdx,r9\n  401c9a:\tinc    rax\n  401c9d:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401ca2:\ttest   r9b,0x1\n  401ca6:\tje     401cb2 <work+0x6c>\n  401ca8:\tmov    QWORD PTR [rcx+rax*8],r9\n  401cac:\tadd    rdx,r9\n  401caf:\tinc    rax\n  401cb2:\tadd    r8,0x4\n  401cb6:\tmov    r10,rsi\n  401cb9:\tsub    r10,r8\n  401cbc:\tcmp    r10,0x4\n  401cc0:\tjae    401c5f <work+0x19>\n  401cc2:\ttest   r10,r10\n  401cc5:\tje     401ce3 <work+0x9d>\n  401cc7:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401ccb:\ttest   r9b,0x1\n  401ccf:\tje     401cdb <work+0x95>\n  401cd1:\tmov    QWORD PTR [rcx+rax*8],r9\n  401cd5:\tadd    rdx,r9\n  401cd8:\tinc    rax\n  401cdb:\tinc    r8\n  401cde:\tcmp    r8,rsi\n  401ce1:\tjb     401cc7 <work+0x81>\n  401ce3:\tret\n\nDisassembly of section .fini:\n",
+   "k": "asm",
+   "obj": "1ce1c0ed0c5632b71c785dda9c856c2a19680f3a9ac3ff6ac934cdc33567d9b7",
+   "pad": 0,
+   "src": "914894750e750e99433969ae5d99a4f5334c598aa694a538bd3285436eb7fe9b"
+  },
+  "asm-32": {
+   "binary": "dac70a66a207a850213032e8aa42d273880616dcb9c00dab838dffe08fb44aff",
+   "cmd": [
+    {
+     "argv": [
+      "cc",
+      "-c",
+      "kernel.s",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.0022124331444501877
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11071446910500526
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0032426491379737854
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c66 <work>:\n  401c66:\tmov    rcx,rdx\n  401c69:\txor    eax,eax\n  401c6b:\txor    edx,edx\n  401c6d:\ttest   rsi,rsi\n  401c70:\tje     401d03 <work+0x9d>\n  401c76:\txor    r8d,r8d\n  401c79:\tcmp    rsi,0x4\n  401c7d:\tjb     401ce7 <work+0x81>\n  401c7f:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401c83:\ttest   r9b,0x1\n  401c87:\tje     401c93 <work+0x2d>\n  401c89:\tmov    QWORD PTR [rcx+rax*8],r9\n  401c8d:\tadd    rdx,r9\n  401c90:\tinc    rax\n  401c93:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401c98:\ttest   r9b,0x1\n  401c9c:\tje     401ca8 <work+0x42>\n  401c9e:\tmov    QWORD PTR [rcx+rax*8],r9\n  401ca2:\tadd    rdx,r9\n  401ca5:\tinc    rax\n  401ca8:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401cad:\ttest   r9b,0x1\n  401cb1:\tje     401cbd <work+0x57>\n  401cb3:\tmov    QWORD PTR [rcx+rax*8],r9\n  401cb7:\tadd    rdx,r9\n  401cba:\tinc    rax\n  401cbd:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401cc2:\ttest   r9b,0x1\n  401cc6:\tje     401cd2 <work+0x6c>\n  401cc8:\tmov    QWORD PTR [rcx+rax*8],r9\n  401ccc:\tadd    rdx,r9\n  401ccf:\tinc    rax\n  401cd2:\tadd    r8,0x4\n  401cd6:\tmov    r10,rsi\n  401cd9:\tsub    r10,r8\n  401cdc:\tcmp    r10,0x4\n  401ce0:\tjae    401c7f <work+0x19>\n  401ce2:\ttest   r10,r10\n  401ce5:\tje     401d03 <work+0x9d>\n  401ce7:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401ceb:\ttest   r9b,0x1\n  401cef:\tje     401cfb <work+0x95>\n  401cf1:\tmov    QWORD PTR [rcx+rax*8],r9\n  401cf5:\tadd    rdx,r9\n  401cf8:\tinc    rax\n  401cfb:\tinc    r8\n  401cfe:\tcmp    r8,rsi\n  401d01:\tjb     401ce7 <work+0x81>\n  401d03:\tret\n\nDisassembly of section .fini:\n",
+   "k": "asm",
+   "obj": "1ce1c0ed0c5632b71c785dda9c856c2a19680f3a9ac3ff6ac934cdc33567d9b7",
+   "pad": 32,
+   "src": "914894750e750e99433969ae5d99a4f5334c598aa694a538bd3285436eb7fe9b"
+  },
+  "c0-0": {
+   "binary": "ed9b0ead6f88b748d340fbfcfc17af22bb0ba8458ef1cd19ccd90246d918810d",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.026246885769069195
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11126084998250008
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0033366624265909195
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\ttest   rsi,rsi\n  401c53:\tje     401c6e <work+0x1e>\n  401c55:\tmov    r8d,esi\n  401c58:\tand    r8d,0x3\n  401c5c:\tcmp    rsi,0x4\n  401c60:\tjae    401c76 <work+0x26>\n  401c62:\txor    r9d,r9d\n  401c65:\txor    ecx,ecx\n  401c67:\txor    eax,eax\n  401c69:\tjmp    401d23 <work+0xd3>\n  401c6e:\txor    eax,eax\n  401c70:\txor    ecx,ecx\n  401c72:\tmov    rdx,rcx\n  401c75:\tret\n  401c76:\tand    rsi,0xfffffffffffffffc\n  401c7a:\txor    r9d,r9d\n  401c7d:\txor    ecx,ecx\n  401c7f:\txor    eax,eax\n  401c81:\tjmp    401c9d <work+0x4d>\n  401c83:\tdata16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401c90:\tadd    r9,0x4\n  401c94:\tcmp    rsi,r9\n  401c97:\tje     401d1e <work+0xce>\n  401c9d:\tmov    r10,QWORD PTR [rdi+r9*8]\n  401ca1:\ttest   r10b,0x1\n  401ca5:\tjne    401cd0 <work+0x80>\n  401ca7:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401cac:\ttest   r10b,0x1\n  401cb0:\tjne    401ce5 <work+0x95>\n  401cb2:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401cb7:\ttest   r10b,0x1\n  401cbb:\tjne    401cfa <work+0xaa>\n  401cbd:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401cc2:\ttest   r10b,0x1\n  401cc6:\tje     401c90 <work+0x40>\n  401cc8:\tjmp    401d0f <work+0xbf>\n  401cca:\tnop    WORD PTR [rax+rax*1+0x0]\n  401cd0:\tmov    QWORD PTR [rdx+rax*8],r10\n  401cd4:\tadd    rcx,r10\n  401cd7:\tinc    rax\n  401cda:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401cdf:\ttest   r10b,0x1\n  401ce3:\tje     401cb2 <work+0x62>\n  401ce5:\tmov    QWORD PTR [rdx+rax*8],r10\n  401ce9:\tadd    rcx,r10\n  401cec:\tinc    rax\n  401cef:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401cf4:\ttest   r10b,0x1\n  401cf8:\tje     401cbd <work+0x6d>\n  401cfa:\tmov    QWORD PTR [rdx+rax*8],r10\n  401cfe:\tadd    rcx,r10\n  401d01:\tinc    rax\n  401d04:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401d09:\ttest   r10b,0x1\n  401d0d:\tje     401c90 <work+0x40>\n  401d0f:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d13:\tadd    rcx,r10\n  401d16:\tinc    rax\n  401d19:\tjmp    401c90 <work+0x40>\n  401d1e:\ttest   r8,r8\n  401d21:\tje     401d4e <work+0xfe>\n  401d23:\tlea    rsi,[rdi+r9*8]\n  401d27:\txor    edi,edi\n  401d29:\tjmp    401d38 <work+0xe8>\n  401d2b:\tnop    DWORD PTR [rax+rax*1+0x0]\n  401d30:\tinc    rdi\n  401d33:\tcmp    r8,rdi\n  401d36:\tje     401d4e <work+0xfe>\n  401d38:\tmov    r9,QWORD PTR [rsi+rdi*8]\n  401d3c:\ttest   r9b,0x1\n  401d40:\tje     401d30 <work+0xe0>\n  401d42:\tmov    QWORD PTR [rdx+rax*8],r9\n  401d46:\tadd    rcx,r9\n  401d49:\tinc    rax\n  401d4c:\tjmp    401d30 <work+0xe0>\n  401d4e:\tmov    rdx,rcx\n  401d51:\tret\n\nDisassembly of section .fini:\n",
+   "k": "c0",
+   "obj": "6e0a67b992b3b666ffa2a0499bcd5a3c1877597d9e7c564d3b6a2506032514c9",
+   "pad": 0,
+   "src": "0d6a1e9c3279f5284a47b476e822af5613617c3e23be6f7a6eb8d7e0aa36a685"
+  },
+  "c0-32": {
+   "binary": "3c16c7d0bc48d1bd640a5f63f6f5e5e85a0d628d08ced3a790918cf7b1f8a81e",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.025814134627580643
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11115134693682194
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003406521864235401
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\ttest   rsi,rsi\n  401c73:\tje     401c8e <work+0x1e>\n  401c75:\tmov    r8d,esi\n  401c78:\tand    r8d,0x3\n  401c7c:\tcmp    rsi,0x4\n  401c80:\tjae    401c96 <work+0x26>\n  401c82:\txor    r9d,r9d\n  401c85:\txor    ecx,ecx\n  401c87:\txor    eax,eax\n  401c89:\tjmp    401d43 <work+0xd3>\n  401c8e:\txor    eax,eax\n  401c90:\txor    ecx,ecx\n  401c92:\tmov    rdx,rcx\n  401c95:\tret\n  401c96:\tand    rsi,0xfffffffffffffffc\n  401c9a:\txor    r9d,r9d\n  401c9d:\txor    ecx,ecx\n  401c9f:\txor    eax,eax\n  401ca1:\tjmp    401cbd <work+0x4d>\n  401ca3:\tdata16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401cb0:\tadd    r9,0x4\n  401cb4:\tcmp    rsi,r9\n  401cb7:\tje     401d3e <work+0xce>\n  401cbd:\tmov    r10,QWORD PTR [rdi+r9*8]\n  401cc1:\ttest   r10b,0x1\n  401cc5:\tjne    401cf0 <work+0x80>\n  401cc7:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401ccc:\ttest   r10b,0x1\n  401cd0:\tjne    401d05 <work+0x95>\n  401cd2:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401cd7:\ttest   r10b,0x1\n  401cdb:\tjne    401d1a <work+0xaa>\n  401cdd:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401ce2:\ttest   r10b,0x1\n  401ce6:\tje     401cb0 <work+0x40>\n  401ce8:\tjmp    401d2f <work+0xbf>\n  401cea:\tnop    WORD PTR [rax+rax*1+0x0]\n  401cf0:\tmov    QWORD PTR [rdx+rax*8],r10\n  401cf4:\tadd    rcx,r10\n  401cf7:\tinc    rax\n  401cfa:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401cff:\ttest   r10b,0x1\n  401d03:\tje     401cd2 <work+0x62>\n  401d05:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d09:\tadd    rcx,r10\n  401d0c:\tinc    rax\n  401d0f:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401d14:\ttest   r10b,0x1\n  401d18:\tje     401cdd <work+0x6d>\n  401d1a:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d1e:\tadd    rcx,r10\n  401d21:\tinc    rax\n  401d24:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401d29:\ttest   r10b,0x1\n  401d2d:\tje     401cb0 <work+0x40>\n  401d2f:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d33:\tadd    rcx,r10\n  401d36:\tinc    rax\n  401d39:\tjmp    401cb0 <work+0x40>\n  401d3e:\ttest   r8,r8\n  401d41:\tje     401d6e <work+0xfe>\n  401d43:\tlea    rsi,[rdi+r9*8]\n  401d47:\txor    edi,edi\n  401d49:\tjmp    401d58 <work+0xe8>\n  401d4b:\tnop    DWORD PTR [rax+rax*1+0x0]\n  401d50:\tinc    rdi\n  401d53:\tcmp    r8,rdi\n  401d56:\tje     401d6e <work+0xfe>\n  401d58:\tmov    r9,QWORD PTR [rsi+rdi*8]\n  401d5c:\ttest   r9b,0x1\n  401d60:\tje     401d50 <work+0xe0>\n  401d62:\tmov    QWORD PTR [rdx+rax*8],r9\n  401d66:\tadd    rcx,r9\n  401d69:\tinc    rax\n  401d6c:\tjmp    401d50 <work+0xe0>\n  401d6e:\tmov    rdx,rcx\n  401d71:\tret\n\nDisassembly of section .fini:\n",
+   "k": "c0",
+   "obj": "6e0a67b992b3b666ffa2a0499bcd5a3c1877597d9e7c564d3b6a2506032514c9",
+   "pad": 32,
+   "src": "0d6a1e9c3279f5284a47b476e822af5613617c3e23be6f7a6eb8d7e0aa36a685"
+  },
+  "c1-0": {
+   "binary": "046fd4c6497c42aba9e43c545d944227d0ed930660782d8928524d6f4893a156",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.025836477056145668
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11127035692334175
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0032687075436115265
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\ttest   rsi,rsi\n  401c53:\tje     401c6e <work+0x1e>\n  401c55:\tmov    r8d,esi\n  401c58:\tand    r8d,0x3\n  401c5c:\tcmp    rsi,0x4\n  401c60:\tjae    401c76 <work+0x26>\n  401c62:\txor    r9d,r9d\n  401c65:\txor    ecx,ecx\n  401c67:\txor    eax,eax\n  401c69:\tjmp    401d11 <work+0xc1>\n  401c6e:\txor    eax,eax\n  401c70:\txor    ecx,ecx\n  401c72:\tmov    rdx,rcx\n  401c75:\tret\n  401c76:\tpush   rbx\n  401c77:\tand    rsi,0xfffffffffffffffc\n  401c7b:\txor    r9d,r9d\n  401c7e:\txor    ecx,ecx\n  401c80:\txor    eax,eax\n  401c82:\tdata16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401c90:\tmov    r11,QWORD PTR [rdi+r9*8]\n  401c94:\tmov    QWORD PTR [rdx+rax*8],r11\n  401c98:\tmov    r10d,r11d\n  401c9b:\tand    r10d,0x1\n  401c9f:\tmov    rbx,r10\n  401ca2:\tneg    rbx\n  401ca5:\tand    rbx,r11\n  401ca8:\tadd    rcx,rbx\n  401cab:\tadd    r10,rax\n  401cae:\tmov    rax,QWORD PTR [rdi+r9*8+0x8]\n  401cb3:\tmov    QWORD PTR [rdx+r10*8],rax\n  401cb7:\tmov    r11d,eax\n  401cba:\tand    r11d,0x1\n  401cbe:\tadd    r10,r11\n  401cc1:\tneg    r11\n  401cc4:\tand    r11,rax\n  401cc7:\tmov    rax,QWORD PTR [rdi+r9*8+0x10]\n  401ccc:\tmov    QWORD PTR [rdx+r10*8],rax\n  401cd0:\tmov    ebx,eax\n  401cd2:\tand    ebx,0x1\n  401cd5:\tadd    r10,rbx\n  401cd8:\tneg    rbx\n  401cdb:\tand    rbx,rax\n  401cde:\tadd    rbx,r11\n  401ce1:\tadd    rbx,rcx\n  401ce4:\tmov    r11,QWORD PTR [rdi+r9*8+0x18]\n  401ce9:\tadd    r9,0x4\n  401ced:\tmov    QWORD PTR [rdx+r10*8],r11\n  401cf1:\tmov    ecx,r11d\n  401cf4:\tand    ecx,0x1\n  401cf7:\tmov    rax,r10\n  401cfa:\tadd    rax,rcx\n  401cfd:\tneg    rcx\n  401d00:\tand    rcx,r11\n  401d03:\tadd    rcx,rbx\n  401d06:\tcmp    rsi,r9\n  401d09:\tjne    401c90 <work+0x40>\n  401d0b:\ttest   r8,r8\n  401d0e:\tpop    rbx\n  401d0f:\tje     401d48 <work+0xf8>\n  401d11:\tlea    rsi,[rdi+r9*8]\n  401d15:\txor    edi,edi\n  401d17:\tnop    WORD PTR [rax+rax*1+0x0]\n  401d20:\tmov    r9,rax\n  401d23:\tmov    r10,QWORD PTR [rsi+rdi*8]\n  401d27:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d2b:\tmov    eax,r10d\n  401d2e:\tand    eax,0x1\n  401d31:\tmov    r11,rax\n  401d34:\tneg    r11\n  401d37:\tand    r11,r10\n  401d3a:\tadd    rcx,r11\n  401d3d:\tadd    rax,r9\n  401d40:\tinc    rdi\n  401d43:\tcmp    r8,rdi\n  401d46:\tjne    401d20 <work+0xd0>\n  401d48:\tmov    rdx,rcx\n  401d4b:\tret\n\nDisassembly of section .fini:\n",
+   "k": "c1",
+   "obj": "fbcec494571257816c1b35b7c47eb68ebd1b3256d33648bcc0a4f4d3ca709668",
+   "pad": 0,
+   "src": "637bf812ce154f2b40b003d826a732b183479c34590766b55c339951b24eb3e9"
+  },
+  "c1-32": {
+   "binary": "4ede021b049e1ff43bcb1e784236d5da01e1963e2dcbf00826f10048f4190ca7",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.025957941077649593
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11096891947090626
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003300907090306282
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\ttest   rsi,rsi\n  401c73:\tje     401c8e <work+0x1e>\n  401c75:\tmov    r8d,esi\n  401c78:\tand    r8d,0x3\n  401c7c:\tcmp    rsi,0x4\n  401c80:\tjae    401c96 <work+0x26>\n  401c82:\txor    r9d,r9d\n  401c85:\txor    ecx,ecx\n  401c87:\txor    eax,eax\n  401c89:\tjmp    401d31 <work+0xc1>\n  401c8e:\txor    eax,eax\n  401c90:\txor    ecx,ecx\n  401c92:\tmov    rdx,rcx\n  401c95:\tret\n  401c96:\tpush   rbx\n  401c97:\tand    rsi,0xfffffffffffffffc\n  401c9b:\txor    r9d,r9d\n  401c9e:\txor    ecx,ecx\n  401ca0:\txor    eax,eax\n  401ca2:\tdata16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401cb0:\tmov    r11,QWORD PTR [rdi+r9*8]\n  401cb4:\tmov    QWORD PTR [rdx+rax*8],r11\n  401cb8:\tmov    r10d,r11d\n  401cbb:\tand    r10d,0x1\n  401cbf:\tmov    rbx,r10\n  401cc2:\tneg    rbx\n  401cc5:\tand    rbx,r11\n  401cc8:\tadd    rcx,rbx\n  401ccb:\tadd    r10,rax\n  401cce:\tmov    rax,QWORD PTR [rdi+r9*8+0x8]\n  401cd3:\tmov    QWORD PTR [rdx+r10*8],rax\n  401cd7:\tmov    r11d,eax\n  401cda:\tand    r11d,0x1\n  401cde:\tadd    r10,r11\n  401ce1:\tneg    r11\n  401ce4:\tand    r11,rax\n  401ce7:\tmov    rax,QWORD PTR [rdi+r9*8+0x10]\n  401cec:\tmov    QWORD PTR [rdx+r10*8],rax\n  401cf0:\tmov    ebx,eax\n  401cf2:\tand    ebx,0x1\n  401cf5:\tadd    r10,rbx\n  401cf8:\tneg    rbx\n  401cfb:\tand    rbx,rax\n  401cfe:\tadd    rbx,r11\n  401d01:\tadd    rbx,rcx\n  401d04:\tmov    r11,QWORD PTR [rdi+r9*8+0x18]\n  401d09:\tadd    r9,0x4\n  401d0d:\tmov    QWORD PTR [rdx+r10*8],r11\n  401d11:\tmov    ecx,r11d\n  401d14:\tand    ecx,0x1\n  401d17:\tmov    rax,r10\n  401d1a:\tadd    rax,rcx\n  401d1d:\tneg    rcx\n  401d20:\tand    rcx,r11\n  401d23:\tadd    rcx,rbx\n  401d26:\tcmp    rsi,r9\n  401d29:\tjne    401cb0 <work+0x40>\n  401d2b:\ttest   r8,r8\n  401d2e:\tpop    rbx\n  401d2f:\tje     401d68 <work+0xf8>\n  401d31:\tlea    rsi,[rdi+r9*8]\n  401d35:\txor    edi,edi\n  401d37:\tnop    WORD PTR [rax+rax*1+0x0]\n  401d40:\tmov    r9,rax\n  401d43:\tmov    r10,QWORD PTR [rsi+rdi*8]\n  401d47:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d4b:\tmov    eax,r10d\n  401d4e:\tand    eax,0x1\n  401d51:\tmov    r11,rax\n  401d54:\tneg    r11\n  401d57:\tand    r11,r10\n  401d5a:\tadd    rcx,r11\n  401d5d:\tadd    rax,r9\n  401d60:\tinc    rdi\n  401d63:\tcmp    r8,rdi\n  401d66:\tjne    401d40 <work+0xd0>\n  401d68:\tmov    rdx,rcx\n  401d6b:\tret\n\nDisassembly of section .fini:\n",
+   "k": "c1",
+   "obj": "fbcec494571257816c1b35b7c47eb68ebd1b3256d33648bcc0a4f4d3ca709668",
+   "pad": 32,
+   "src": "637bf812ce154f2b40b003d826a732b183479c34590766b55c339951b24eb3e9"
+  },
+  "dword-0": {
+   "binary": "1cc851f50ed9af5327bc66bc0b6205f1f3141e2ee8648b0062314c8d61761c30",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.03779671248048544
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11113064922392368
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003330822102725506
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\tmov    rcx,rsi\n  401c53:\tand    rcx,0xfffffffffffffff0\n  401c57:\tje     401d9e <work+0x14e>\n  401c5d:\tvpxor  xmm0,xmm0,xmm0\n  401c61:\txor    r8d,r8d\n  401c64:\tlea    r9,[rip+0x1399]        # 403004 <_IO_stdin_used+0x4>\n  401c6b:\txor    eax,eax\n  401c6d:\tvpxor  xmm1,xmm1,xmm1\n  401c71:\tdata16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401c80:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8]\n  401c86:\tvpsllq ymm3,ymm2,0x3f\n  401c8b:\tvpcmpgtq ymm4,ymm0,ymm3\n  401c90:\tvmovmskpd r10d,ymm3\n  401c94:\txor    r11d,r11d\n  401c97:\tpopcnt r11d,r10d\n  401c9c:\tshl    r10d,0x5\n  401ca0:\tvmovdqu ymm3,YMMWORD PTR [r10+r9*1]\n  401ca6:\tvpermd ymm3,ymm3,ymm2\n  401cab:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm3\n  401cb0:\tvpand  ymm2,ymm4,ymm2\n  401cb4:\tvpaddq ymm1,ymm2,ymm1\n  401cb8:\tadd    r11,rax\n  401cbb:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x20]\n  401cc2:\tvpsllq ymm3,ymm2,0x3f\n  401cc7:\tvmovmskpd eax,ymm3\n  401ccb:\txor    r10d,r10d\n  401cce:\tpopcnt r10d,eax\n  401cd3:\tshl    eax,0x5\n  401cd6:\tvmovdqu ymm4,YMMWORD PTR [rax+r9*1]\n  401cdc:\tvpermd ymm4,ymm4,ymm2\n  401ce1:\tvmovdqu YMMWORD PTR [rdx+r11*8],ymm4\n  401ce7:\tvpcmpgtq ymm3,ymm0,ymm3\n  401cec:\tvpand  ymm2,ymm3,ymm2\n  401cf0:\tadd    r10,r11\n  401cf3:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x40]\n  401cfa:\tvpsllq ymm4,ymm3,0x3f\n  401cff:\tvmovmskpd eax,ymm4\n  401d03:\txor    r11d,r11d\n  401d06:\tpopcnt r11d,eax\n  401d0b:\tshl    eax,0x5\n  401d0e:\tvmovdqu ymm5,YMMWORD PTR [rax+r9*1]\n  401d14:\tvpermd ymm5,ymm5,ymm3\n  401d19:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm5\n  401d1f:\tvpcmpgtq ymm4,ymm0,ymm4\n  401d24:\tvpand  ymm3,ymm4,ymm3\n  401d28:\tvpaddq ymm2,ymm2,ymm3\n  401d2c:\tvpaddq ymm1,ymm1,ymm2\n  401d30:\tadd    r11,r10\n  401d33:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x60]\n  401d3a:\tvpsllq ymm3,ymm2,0x3f\n  401d3f:\tvpcmpgtq ymm4,ymm0,ymm3\n  401d44:\tvmovmskpd r10d,ymm3\n  401d48:\txor    eax,eax\n  401d4a:\tpopcnt eax,r10d\n  401d4f:\tshl    r10d,0x5\n  401d53:\tvmovdqu ymm3,YMMWORD PTR [r10+r9*1]\n  401d59:\tvpermd ymm3,ymm3,ymm2\n  401d5e:\tvmovdqu YMMWORD PTR [rdx+r11*8],ymm3\n  401d64:\tvpand  ymm2,ymm4,ymm2\n  401d68:\tvpaddq ymm1,ymm1,ymm2\n  401d6c:\tadd    rax,r11\n  401d6f:\tadd    r8,0x10\n  401d73:\tcmp    r8,rcx\n  401d76:\tjb     401c80 <work+0x30>\n  401d7c:\tvextracti128 xmm0,ymm1,0x1\n  401d82:\tvpaddq xmm0,xmm1,xmm0\n  401d86:\tvpshufd xmm1,xmm0,0xee\n  401d8b:\tvpaddq xmm0,xmm0,xmm1\n  401d8f:\tvmovq  rcx,xmm0\n  401d94:\tmov    r9,r8\n  401d97:\tsub    r9,rsi\n  401d9a:\tjb     401dad <work+0x15d>\n  401d9c:\tjmp    401dbf <work+0x16f>\n  401d9e:\txor    ecx,ecx\n  401da0:\txor    eax,eax\n  401da2:\txor    r8d,r8d\n  401da5:\tmov    r9,r8\n  401da8:\tsub    r9,rsi\n  401dab:\tjae    401dbf <work+0x16f>\n  401dad:\tmov    r10d,esi\n  401db0:\tsub    r10d,r8d\n  401db3:\tand    r10d,0x3\n  401db7:\tjne    401dd8 <work+0x188>\n  401db9:\tcmp    r9,0xfffffffffffffffc\n  401dbd:\tjbe    401df9 <work+0x1a9>\n  401dbf:\tmov    rdx,rcx\n  401dc2:\tvzeroupper\n  401dc5:\tret\n  401dc6:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401dd0:\tinc    r8\n  401dd3:\tdec    r10\n  401dd6:\tje     401db9 <work+0x169>\n  401dd8:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401ddc:\ttest   r11b,0x1\n  401de0:\tje     401dd0 <work+0x180>\n  401de2:\tmov    QWORD PTR [rdx+rax*8],r11\n  401de6:\tadd    rcx,r11\n  401de9:\tinc    rax\n  401dec:\tjmp    401dd0 <work+0x180>\n  401dee:\txchg   ax,ax\n  401df0:\tadd    r8,0x4\n  401df4:\tcmp    rsi,r8\n  401df7:\tje     401dbf <work+0x16f>\n  401df9:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401dfd:\ttest   r9b,0x1\n  401e01:\tjne    401e30 <work+0x1e0>\n  401e03:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e08:\ttest   r9b,0x1\n  401e0c:\tjne    401e45 <work+0x1f5>\n  401e0e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e13:\ttest   r9b,0x1\n  401e17:\tjne    401e5a <work+0x20a>\n  401e19:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e1e:\ttest   r9b,0x1\n  401e22:\tje     401df0 <work+0x1a0>\n  401e24:\tjmp    401e6f <work+0x21f>\n  401e26:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e30:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e34:\tadd    rcx,r9\n  401e37:\tinc    rax\n  401e3a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e3f:\ttest   r9b,0x1\n  401e43:\tje     401e0e <work+0x1be>\n  401e45:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e49:\tadd    rcx,r9\n  401e4c:\tinc    rax\n  401e4f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e54:\ttest   r9b,0x1\n  401e58:\tje     401e19 <work+0x1c9>\n  401e5a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e5e:\tadd    rcx,r9\n  401e61:\tinc    rax\n  401e64:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e69:\ttest   r9b,0x1\n  401e6d:\tje     401df0 <work+0x1a0>\n  401e6f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e73:\tadd    rcx,r9\n  401e76:\tinc    rax\n  401e79:\tjmp    401df0 <work+0x1a0>\n\nDisassembly of section .fini:\n",
+   "k": "dword",
+   "obj": "0ff7d86f9e2c61c71632c4aa56c1a930b707ef0596d5589dd19977a972a0f727",
+   "pad": 0,
+   "src": "cac7825be03142ada6be0797df9e7ec5d84b78f961efdf5490f2465924e4383a"
+  },
+  "dword-32": {
+   "binary": "5fc5a6f85d62756f3f8b73a29839983671bcebdbe3a6657cb3199ac31db07ff7",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.03763786982744932
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11107876058667898
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003319169394671917
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\tmov    rcx,rsi\n  401c73:\tand    rcx,0xfffffffffffffff0\n  401c77:\tje     401dbe <work+0x14e>\n  401c7d:\tvpxor  xmm0,xmm0,xmm0\n  401c81:\txor    r8d,r8d\n  401c84:\tlea    r9,[rip+0x1379]        # 403004 <_IO_stdin_used+0x4>\n  401c8b:\txor    eax,eax\n  401c8d:\tvpxor  xmm1,xmm1,xmm1\n  401c91:\tdata16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401ca0:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8]\n  401ca6:\tvpsllq ymm3,ymm2,0x3f\n  401cab:\tvpcmpgtq ymm4,ymm0,ymm3\n  401cb0:\tvmovmskpd r10d,ymm3\n  401cb4:\txor    r11d,r11d\n  401cb7:\tpopcnt r11d,r10d\n  401cbc:\tshl    r10d,0x5\n  401cc0:\tvmovdqu ymm3,YMMWORD PTR [r10+r9*1]\n  401cc6:\tvpermd ymm3,ymm3,ymm2\n  401ccb:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm3\n  401cd0:\tvpand  ymm2,ymm4,ymm2\n  401cd4:\tvpaddq ymm1,ymm2,ymm1\n  401cd8:\tadd    r11,rax\n  401cdb:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x20]\n  401ce2:\tvpsllq ymm3,ymm2,0x3f\n  401ce7:\tvmovmskpd eax,ymm3\n  401ceb:\txor    r10d,r10d\n  401cee:\tpopcnt r10d,eax\n  401cf3:\tshl    eax,0x5\n  401cf6:\tvmovdqu ymm4,YMMWORD PTR [rax+r9*1]\n  401cfc:\tvpermd ymm4,ymm4,ymm2\n  401d01:\tvmovdqu YMMWORD PTR [rdx+r11*8],ymm4\n  401d07:\tvpcmpgtq ymm3,ymm0,ymm3\n  401d0c:\tvpand  ymm2,ymm3,ymm2\n  401d10:\tadd    r10,r11\n  401d13:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x40]\n  401d1a:\tvpsllq ymm4,ymm3,0x3f\n  401d1f:\tvmovmskpd eax,ymm4\n  401d23:\txor    r11d,r11d\n  401d26:\tpopcnt r11d,eax\n  401d2b:\tshl    eax,0x5\n  401d2e:\tvmovdqu ymm5,YMMWORD PTR [rax+r9*1]\n  401d34:\tvpermd ymm5,ymm5,ymm3\n  401d39:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm5\n  401d3f:\tvpcmpgtq ymm4,ymm0,ymm4\n  401d44:\tvpand  ymm3,ymm4,ymm3\n  401d48:\tvpaddq ymm2,ymm2,ymm3\n  401d4c:\tvpaddq ymm1,ymm1,ymm2\n  401d50:\tadd    r11,r10\n  401d53:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x60]\n  401d5a:\tvpsllq ymm3,ymm2,0x3f\n  401d5f:\tvpcmpgtq ymm4,ymm0,ymm3\n  401d64:\tvmovmskpd r10d,ymm3\n  401d68:\txor    eax,eax\n  401d6a:\tpopcnt eax,r10d\n  401d6f:\tshl    r10d,0x5\n  401d73:\tvmovdqu ymm3,YMMWORD PTR [r10+r9*1]\n  401d79:\tvpermd ymm3,ymm3,ymm2\n  401d7e:\tvmovdqu YMMWORD PTR [rdx+r11*8],ymm3\n  401d84:\tvpand  ymm2,ymm4,ymm2\n  401d88:\tvpaddq ymm1,ymm1,ymm2\n  401d8c:\tadd    rax,r11\n  401d8f:\tadd    r8,0x10\n  401d93:\tcmp    r8,rcx\n  401d96:\tjb     401ca0 <work+0x30>\n  401d9c:\tvextracti128 xmm0,ymm1,0x1\n  401da2:\tvpaddq xmm0,xmm1,xmm0\n  401da6:\tvpshufd xmm1,xmm0,0xee\n  401dab:\tvpaddq xmm0,xmm0,xmm1\n  401daf:\tvmovq  rcx,xmm0\n  401db4:\tmov    r9,r8\n  401db7:\tsub    r9,rsi\n  401dba:\tjb     401dcd <work+0x15d>\n  401dbc:\tjmp    401ddf <work+0x16f>\n  401dbe:\txor    ecx,ecx\n  401dc0:\txor    eax,eax\n  401dc2:\txor    r8d,r8d\n  401dc5:\tmov    r9,r8\n  401dc8:\tsub    r9,rsi\n  401dcb:\tjae    401ddf <work+0x16f>\n  401dcd:\tmov    r10d,esi\n  401dd0:\tsub    r10d,r8d\n  401dd3:\tand    r10d,0x3\n  401dd7:\tjne    401df8 <work+0x188>\n  401dd9:\tcmp    r9,0xfffffffffffffffc\n  401ddd:\tjbe    401e19 <work+0x1a9>\n  401ddf:\tmov    rdx,rcx\n  401de2:\tvzeroupper\n  401de5:\tret\n  401de6:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401df0:\tinc    r8\n  401df3:\tdec    r10\n  401df6:\tje     401dd9 <work+0x169>\n  401df8:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401dfc:\ttest   r11b,0x1\n  401e00:\tje     401df0 <work+0x180>\n  401e02:\tmov    QWORD PTR [rdx+rax*8],r11\n  401e06:\tadd    rcx,r11\n  401e09:\tinc    rax\n  401e0c:\tjmp    401df0 <work+0x180>\n  401e0e:\txchg   ax,ax\n  401e10:\tadd    r8,0x4\n  401e14:\tcmp    rsi,r8\n  401e17:\tje     401ddf <work+0x16f>\n  401e19:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401e1d:\ttest   r9b,0x1\n  401e21:\tjne    401e50 <work+0x1e0>\n  401e23:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e28:\ttest   r9b,0x1\n  401e2c:\tjne    401e65 <work+0x1f5>\n  401e2e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e33:\ttest   r9b,0x1\n  401e37:\tjne    401e7a <work+0x20a>\n  401e39:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e3e:\ttest   r9b,0x1\n  401e42:\tje     401e10 <work+0x1a0>\n  401e44:\tjmp    401e8f <work+0x21f>\n  401e46:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e50:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e54:\tadd    rcx,r9\n  401e57:\tinc    rax\n  401e5a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e5f:\ttest   r9b,0x1\n  401e63:\tje     401e2e <work+0x1be>\n  401e65:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e69:\tadd    rcx,r9\n  401e6c:\tinc    rax\n  401e6f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e74:\ttest   r9b,0x1\n  401e78:\tje     401e39 <work+0x1c9>\n  401e7a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e7e:\tadd    rcx,r9\n  401e81:\tinc    rax\n  401e84:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e89:\ttest   r9b,0x1\n  401e8d:\tje     401e10 <work+0x1a0>\n  401e8f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e93:\tadd    rcx,r9\n  401e96:\tinc    rax\n  401e99:\tjmp    401e10 <work+0x1a0>\n\nDisassembly of section .fini:\n",
+   "k": "dword",
+   "obj": "0ff7d86f9e2c61c71632c4aa56c1a930b707ef0596d5589dd19977a972a0f727",
+   "pad": 32,
+   "src": "cac7825be03142ada6be0797df9e7ec5d84b78f961efdf5490f2465924e4383a"
+  },
+  "even-0": {
+   "binary": "14dc20cee21f5f260dcfad2514fc677d79924679d8c978e7cba8c0a452b05d70",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.03796751983463764
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=0",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11080735083669424
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0034454939886927605
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\tmov    rcx,rsi\n  401c53:\tand    rcx,0xfffffffffffffff0\n  401c57:\tje     401da0 <work+0x150>\n  401c5d:\tvpxor  xmm0,xmm0,xmm0\n  401c61:\txor    r8d,r8d\n  401c64:\tvpbroadcastq ymm1,QWORD PTR [rip+0x139b]        # 403008 <_IO_stdin_used+0x8>\n  401c6d:\tlea    r9,[rip+0x139c]        # 403010 <_IO_stdin_used+0x10>\n  401c74:\txor    eax,eax\n  401c76:\tvpxor  xmm2,xmm2,xmm2\n  401c7a:\tnop    WORD PTR [rax+rax*1+0x0]\n  401c80:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8]\n  401c86:\tvpsllq ymm4,ymm3,0x3f\n  401c8b:\tvmovmskpd r10d,ymm4\n  401c8f:\txor    r10d,0xf\n  401c93:\tvpmovzxbd ymm4,QWORD PTR [r9+r10*8]\n  401c99:\tvpand  ymm5,ymm3,ymm1\n  401c9d:\tvpermd ymm4,ymm4,ymm3\n  401ca2:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm4\n  401ca7:\tvpcmpeqq ymm4,ymm5,ymm0\n  401cac:\tvpand  ymm3,ymm4,ymm3\n  401cb0:\tvpaddq ymm2,ymm3,ymm2\n  401cb4:\tpopcnt r10d,r10d\n  401cb9:\tadd    r10,rax\n  401cbc:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x20]\n  401cc3:\tvpand  ymm4,ymm3,ymm1\n  401cc7:\tvpsllq ymm5,ymm3,0x3f\n  401ccc:\tvmovmskpd eax,ymm5\n  401cd0:\txor    eax,0xf\n  401cd3:\tvpmovzxbd ymm5,QWORD PTR [r9+rax*8]\n  401cd9:\tvpcmpeqq ymm4,ymm4,ymm0\n  401cde:\tvpermd ymm5,ymm5,ymm3\n  401ce3:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm5\n  401ce9:\tvpand  ymm3,ymm4,ymm3\n  401ced:\tpopcnt eax,eax\n  401cf1:\tadd    rax,r10\n  401cf4:\tvmovdqu ymm4,YMMWORD PTR [rdi+r8*8+0x40]\n  401cfb:\tvpand  ymm5,ymm4,ymm1\n  401cff:\tvpcmpeqq ymm5,ymm5,ymm0\n  401d04:\tvpsllq ymm6,ymm4,0x3f\n  401d09:\tvmovmskpd r10d,ymm6\n  401d0d:\txor    r10d,0xf\n  401d11:\tvpmovzxbd ymm6,QWORD PTR [r9+r10*8]\n  401d17:\tvpermd ymm6,ymm6,ymm4\n  401d1c:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm6\n  401d21:\tvpand  ymm4,ymm5,ymm4\n  401d25:\tvpaddq ymm3,ymm3,ymm4\n  401d29:\tvpaddq ymm2,ymm2,ymm3\n  401d2d:\tpopcnt r10d,r10d\n  401d32:\tadd    r10,rax\n  401d35:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x60]\n  401d3c:\tvpand  ymm4,ymm3,ymm1\n  401d40:\tvpcmpeqq ymm4,ymm4,ymm0\n  401d45:\tvpsllq ymm5,ymm3,0x3f\n  401d4a:\tvmovmskpd eax,ymm5\n  401d4e:\txor    eax,0xf\n  401d51:\tvpmovzxbd ymm5,QWORD PTR [r9+rax*8]\n  401d57:\tvpermd ymm5,ymm5,ymm3\n  401d5c:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm5\n  401d62:\tvpand  ymm3,ymm4,ymm3\n  401d66:\tvpaddq ymm2,ymm2,ymm3\n  401d6a:\tpopcnt eax,eax\n  401d6e:\tadd    rax,r10\n  401d71:\tadd    r8,0x10\n  401d75:\tcmp    r8,rcx\n  401d78:\tjb     401c80 <work+0x30>\n  401d7e:\tvextracti128 xmm0,ymm2,0x1\n  401d84:\tvpaddq xmm0,xmm2,xmm0\n  401d88:\tvpshufd xmm1,xmm0,0xee\n  401d8d:\tvpaddq xmm0,xmm0,xmm1\n  401d91:\tvmovq  rcx,xmm0\n  401d96:\tmov    r9,r8\n  401d99:\tsub    r9,rsi\n  401d9c:\tjb     401daf <work+0x15f>\n  401d9e:\tjmp    401dc1 <work+0x171>\n  401da0:\txor    ecx,ecx\n  401da2:\txor    eax,eax\n  401da4:\txor    r8d,r8d\n  401da7:\tmov    r9,r8\n  401daa:\tsub    r9,rsi\n  401dad:\tjae    401dc1 <work+0x171>\n  401daf:\tmov    r10d,esi\n  401db2:\tsub    r10d,r8d\n  401db5:\tand    r10d,0x3\n  401db9:\tjne    401dd8 <work+0x188>\n  401dbb:\tcmp    r9,0xfffffffffffffffc\n  401dbf:\tjbe    401df9 <work+0x1a9>\n  401dc1:\tmov    rdx,rcx\n  401dc4:\tvzeroupper\n  401dc7:\tret\n  401dc8:\tnop    DWORD PTR [rax+rax*1+0x0]\n  401dd0:\tinc    r8\n  401dd3:\tdec    r10\n  401dd6:\tje     401dbb <work+0x16b>\n  401dd8:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401ddc:\ttest   r11b,0x1\n  401de0:\tjne    401dd0 <work+0x180>\n  401de2:\tmov    QWORD PTR [rdx+rax*8],r11\n  401de6:\tadd    rcx,r11\n  401de9:\tinc    rax\n  401dec:\tjmp    401dd0 <work+0x180>\n  401dee:\txchg   ax,ax\n  401df0:\tadd    r8,0x4\n  401df4:\tcmp    rsi,r8\n  401df7:\tje     401dc1 <work+0x171>\n  401df9:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401dfd:\ttest   r9b,0x1\n  401e01:\tje     401e30 <work+0x1e0>\n  401e03:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e08:\ttest   r9b,0x1\n  401e0c:\tje     401e45 <work+0x1f5>\n  401e0e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e13:\ttest   r9b,0x1\n  401e17:\tje     401e5a <work+0x20a>\n  401e19:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e1e:\ttest   r9b,0x1\n  401e22:\tjne    401df0 <work+0x1a0>\n  401e24:\tjmp    401e6f <work+0x21f>\n  401e26:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e30:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e34:\tadd    rcx,r9\n  401e37:\tinc    rax\n  401e3a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e3f:\ttest   r9b,0x1\n  401e43:\tjne    401e0e <work+0x1be>\n  401e45:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e49:\tadd    rcx,r9\n  401e4c:\tinc    rax\n  401e4f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e54:\ttest   r9b,0x1\n  401e58:\tjne    401e19 <work+0x1c9>\n  401e5a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e5e:\tadd    rcx,r9\n  401e61:\tinc    rax\n  401e64:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e69:\ttest   r9b,0x1\n  401e6d:\tjne    401df0 <work+0x1a0>\n  401e6f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e73:\tadd    rcx,r9\n  401e76:\tinc    rax\n  401e79:\tjmp    401df0 <work+0x1a0>\n\nDisassembly of section .fini:\n",
+   "k": "even",
+   "obj": "060a75a78175e3abbe1c240681e90a0144377bee68dbb24c3e4bbb5bb42cbf25",
+   "pad": 0,
+   "src": "504bcb0955e9ff32ccd08dc993b08c2c31532418d0939df038e8b12a1f057c6c"
+  },
+  "even-32": {
+   "binary": "6c447a592ea5895876b88c7643514b7dc08f55c982671903cb774163a42b243b",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.038060049526393414
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=0",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11087068635970354
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0032397443428635597
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\tmov    rcx,rsi\n  401c73:\tand    rcx,0xfffffffffffffff0\n  401c77:\tje     401dc0 <work+0x150>\n  401c7d:\tvpxor  xmm0,xmm0,xmm0\n  401c81:\txor    r8d,r8d\n  401c84:\tvpbroadcastq ymm1,QWORD PTR [rip+0x137b]        # 403008 <_IO_stdin_used+0x8>\n  401c8d:\tlea    r9,[rip+0x137c]        # 403010 <_IO_stdin_used+0x10>\n  401c94:\txor    eax,eax\n  401c96:\tvpxor  xmm2,xmm2,xmm2\n  401c9a:\tnop    WORD PTR [rax+rax*1+0x0]\n  401ca0:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8]\n  401ca6:\tvpsllq ymm4,ymm3,0x3f\n  401cab:\tvmovmskpd r10d,ymm4\n  401caf:\txor    r10d,0xf\n  401cb3:\tvpmovzxbd ymm4,QWORD PTR [r9+r10*8]\n  401cb9:\tvpand  ymm5,ymm3,ymm1\n  401cbd:\tvpermd ymm4,ymm4,ymm3\n  401cc2:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm4\n  401cc7:\tvpcmpeqq ymm4,ymm5,ymm0\n  401ccc:\tvpand  ymm3,ymm4,ymm3\n  401cd0:\tvpaddq ymm2,ymm3,ymm2\n  401cd4:\tpopcnt r10d,r10d\n  401cd9:\tadd    r10,rax\n  401cdc:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x20]\n  401ce3:\tvpand  ymm4,ymm3,ymm1\n  401ce7:\tvpsllq ymm5,ymm3,0x3f\n  401cec:\tvmovmskpd eax,ymm5\n  401cf0:\txor    eax,0xf\n  401cf3:\tvpmovzxbd ymm5,QWORD PTR [r9+rax*8]\n  401cf9:\tvpcmpeqq ymm4,ymm4,ymm0\n  401cfe:\tvpermd ymm5,ymm5,ymm3\n  401d03:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm5\n  401d09:\tvpand  ymm3,ymm4,ymm3\n  401d0d:\tpopcnt eax,eax\n  401d11:\tadd    rax,r10\n  401d14:\tvmovdqu ymm4,YMMWORD PTR [rdi+r8*8+0x40]\n  401d1b:\tvpand  ymm5,ymm4,ymm1\n  401d1f:\tvpcmpeqq ymm5,ymm5,ymm0\n  401d24:\tvpsllq ymm6,ymm4,0x3f\n  401d29:\tvmovmskpd r10d,ymm6\n  401d2d:\txor    r10d,0xf\n  401d31:\tvpmovzxbd ymm6,QWORD PTR [r9+r10*8]\n  401d37:\tvpermd ymm6,ymm6,ymm4\n  401d3c:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm6\n  401d41:\tvpand  ymm4,ymm5,ymm4\n  401d45:\tvpaddq ymm3,ymm3,ymm4\n  401d49:\tvpaddq ymm2,ymm2,ymm3\n  401d4d:\tpopcnt r10d,r10d\n  401d52:\tadd    r10,rax\n  401d55:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x60]\n  401d5c:\tvpand  ymm4,ymm3,ymm1\n  401d60:\tvpcmpeqq ymm4,ymm4,ymm0\n  401d65:\tvpsllq ymm5,ymm3,0x3f\n  401d6a:\tvmovmskpd eax,ymm5\n  401d6e:\txor    eax,0xf\n  401d71:\tvpmovzxbd ymm5,QWORD PTR [r9+rax*8]\n  401d77:\tvpermd ymm5,ymm5,ymm3\n  401d7c:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm5\n  401d82:\tvpand  ymm3,ymm4,ymm3\n  401d86:\tvpaddq ymm2,ymm2,ymm3\n  401d8a:\tpopcnt eax,eax\n  401d8e:\tadd    rax,r10\n  401d91:\tadd    r8,0x10\n  401d95:\tcmp    r8,rcx\n  401d98:\tjb     401ca0 <work+0x30>\n  401d9e:\tvextracti128 xmm0,ymm2,0x1\n  401da4:\tvpaddq xmm0,xmm2,xmm0\n  401da8:\tvpshufd xmm1,xmm0,0xee\n  401dad:\tvpaddq xmm0,xmm0,xmm1\n  401db1:\tvmovq  rcx,xmm0\n  401db6:\tmov    r9,r8\n  401db9:\tsub    r9,rsi\n  401dbc:\tjb     401dcf <work+0x15f>\n  401dbe:\tjmp    401de1 <work+0x171>\n  401dc0:\txor    ecx,ecx\n  401dc2:\txor    eax,eax\n  401dc4:\txor    r8d,r8d\n  401dc7:\tmov    r9,r8\n  401dca:\tsub    r9,rsi\n  401dcd:\tjae    401de1 <work+0x171>\n  401dcf:\tmov    r10d,esi\n  401dd2:\tsub    r10d,r8d\n  401dd5:\tand    r10d,0x3\n  401dd9:\tjne    401df8 <work+0x188>\n  401ddb:\tcmp    r9,0xfffffffffffffffc\n  401ddf:\tjbe    401e19 <work+0x1a9>\n  401de1:\tmov    rdx,rcx\n  401de4:\tvzeroupper\n  401de7:\tret\n  401de8:\tnop    DWORD PTR [rax+rax*1+0x0]\n  401df0:\tinc    r8\n  401df3:\tdec    r10\n  401df6:\tje     401ddb <work+0x16b>\n  401df8:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401dfc:\ttest   r11b,0x1\n  401e00:\tjne    401df0 <work+0x180>\n  401e02:\tmov    QWORD PTR [rdx+rax*8],r11\n  401e06:\tadd    rcx,r11\n  401e09:\tinc    rax\n  401e0c:\tjmp    401df0 <work+0x180>\n  401e0e:\txchg   ax,ax\n  401e10:\tadd    r8,0x4\n  401e14:\tcmp    rsi,r8\n  401e17:\tje     401de1 <work+0x171>\n  401e19:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401e1d:\ttest   r9b,0x1\n  401e21:\tje     401e50 <work+0x1e0>\n  401e23:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e28:\ttest   r9b,0x1\n  401e2c:\tje     401e65 <work+0x1f5>\n  401e2e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e33:\ttest   r9b,0x1\n  401e37:\tje     401e7a <work+0x20a>\n  401e39:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e3e:\ttest   r9b,0x1\n  401e42:\tjne    401e10 <work+0x1a0>\n  401e44:\tjmp    401e8f <work+0x21f>\n  401e46:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e50:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e54:\tadd    rcx,r9\n  401e57:\tinc    rax\n  401e5a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e5f:\ttest   r9b,0x1\n  401e63:\tjne    401e2e <work+0x1be>\n  401e65:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e69:\tadd    rcx,r9\n  401e6c:\tinc    rax\n  401e6f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e74:\ttest   r9b,0x1\n  401e78:\tjne    401e39 <work+0x1c9>\n  401e7a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e7e:\tadd    rcx,r9\n  401e81:\tinc    rax\n  401e84:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e89:\ttest   r9b,0x1\n  401e8d:\tjne    401e10 <work+0x1a0>\n  401e8f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e93:\tadd    rcx,r9\n  401e96:\tinc    rax\n  401e99:\tjmp    401e10 <work+0x1a0>\n\nDisassembly of section .fini:\n",
+   "k": "even",
+   "obj": "060a75a78175e3abbe1c240681e90a0144377bee68dbb24c3e4bbb5bb42cbf25",
+   "pad": 32,
+   "src": "504bcb0955e9ff32ccd08dc993b08c2c31532418d0939df038e8b12a1f057c6c"
+  },
+  "evenRef-0": {
+   "binary": "85f039e8859269043fa8cfcbb9470cf08129a38765014928272420b4f9d86e54",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.02575654909014702
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=0",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11092599015682936
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0034363558515906334
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\ttest   rsi,rsi\n  401c53:\tje     401c6e <work+0x1e>\n  401c55:\tmov    r8d,esi\n  401c58:\tand    r8d,0x3\n  401c5c:\tcmp    rsi,0x4\n  401c60:\tjae    401c76 <work+0x26>\n  401c62:\txor    r9d,r9d\n  401c65:\txor    ecx,ecx\n  401c67:\txor    eax,eax\n  401c69:\tjmp    401d23 <work+0xd3>\n  401c6e:\txor    eax,eax\n  401c70:\txor    ecx,ecx\n  401c72:\tmov    rdx,rcx\n  401c75:\tret\n  401c76:\tand    rsi,0xfffffffffffffffc\n  401c7a:\txor    r9d,r9d\n  401c7d:\txor    ecx,ecx\n  401c7f:\txor    eax,eax\n  401c81:\tjmp    401c9d <work+0x4d>\n  401c83:\tdata16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401c90:\tadd    r9,0x4\n  401c94:\tcmp    rsi,r9\n  401c97:\tje     401d1e <work+0xce>\n  401c9d:\tmov    r10,QWORD PTR [rdi+r9*8]\n  401ca1:\ttest   r10b,0x1\n  401ca5:\tje     401cd0 <work+0x80>\n  401ca7:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401cac:\ttest   r10b,0x1\n  401cb0:\tje     401ce5 <work+0x95>\n  401cb2:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401cb7:\ttest   r10b,0x1\n  401cbb:\tje     401cfa <work+0xaa>\n  401cbd:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401cc2:\ttest   r10b,0x1\n  401cc6:\tjne    401c90 <work+0x40>\n  401cc8:\tjmp    401d0f <work+0xbf>\n  401cca:\tnop    WORD PTR [rax+rax*1+0x0]\n  401cd0:\tmov    QWORD PTR [rdx+rax*8],r10\n  401cd4:\tadd    rcx,r10\n  401cd7:\tinc    rax\n  401cda:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401cdf:\ttest   r10b,0x1\n  401ce3:\tjne    401cb2 <work+0x62>\n  401ce5:\tmov    QWORD PTR [rdx+rax*8],r10\n  401ce9:\tadd    rcx,r10\n  401cec:\tinc    rax\n  401cef:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401cf4:\ttest   r10b,0x1\n  401cf8:\tjne    401cbd <work+0x6d>\n  401cfa:\tmov    QWORD PTR [rdx+rax*8],r10\n  401cfe:\tadd    rcx,r10\n  401d01:\tinc    rax\n  401d04:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401d09:\ttest   r10b,0x1\n  401d0d:\tjne    401c90 <work+0x40>\n  401d0f:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d13:\tadd    rcx,r10\n  401d16:\tinc    rax\n  401d19:\tjmp    401c90 <work+0x40>\n  401d1e:\ttest   r8,r8\n  401d21:\tje     401d4e <work+0xfe>\n  401d23:\tlea    rsi,[rdi+r9*8]\n  401d27:\txor    edi,edi\n  401d29:\tjmp    401d38 <work+0xe8>\n  401d2b:\tnop    DWORD PTR [rax+rax*1+0x0]\n  401d30:\tinc    rdi\n  401d33:\tcmp    r8,rdi\n  401d36:\tje     401d4e <work+0xfe>\n  401d38:\tmov    r9,QWORD PTR [rsi+rdi*8]\n  401d3c:\ttest   r9b,0x1\n  401d40:\tjne    401d30 <work+0xe0>\n  401d42:\tmov    QWORD PTR [rdx+rax*8],r9\n  401d46:\tadd    rcx,r9\n  401d49:\tinc    rax\n  401d4c:\tjmp    401d30 <work+0xe0>\n  401d4e:\tmov    rdx,rcx\n  401d51:\tret\n\nDisassembly of section .fini:\n",
+   "k": "evenRef",
+   "obj": "10a0476b78100ea52fcf6f2399dabca97c650e2790306524e4847b302159726b",
+   "pad": 0,
+   "src": "9ba19d9f01836fd9ec5f72096f7eaae0555c3ac0d4b4f288c98894236ca14b72"
+  },
+  "evenRef-32": {
+   "binary": "5148847984d6b8066d15ffd3926630d8ea234e15c5fd5f5f47169074b6c7b546",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.025635946542024612
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=0",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.1107405349612236
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003355857916176319
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\ttest   rsi,rsi\n  401c73:\tje     401c8e <work+0x1e>\n  401c75:\tmov    r8d,esi\n  401c78:\tand    r8d,0x3\n  401c7c:\tcmp    rsi,0x4\n  401c80:\tjae    401c96 <work+0x26>\n  401c82:\txor    r9d,r9d\n  401c85:\txor    ecx,ecx\n  401c87:\txor    eax,eax\n  401c89:\tjmp    401d43 <work+0xd3>\n  401c8e:\txor    eax,eax\n  401c90:\txor    ecx,ecx\n  401c92:\tmov    rdx,rcx\n  401c95:\tret\n  401c96:\tand    rsi,0xfffffffffffffffc\n  401c9a:\txor    r9d,r9d\n  401c9d:\txor    ecx,ecx\n  401c9f:\txor    eax,eax\n  401ca1:\tjmp    401cbd <work+0x4d>\n  401ca3:\tdata16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401cb0:\tadd    r9,0x4\n  401cb4:\tcmp    rsi,r9\n  401cb7:\tje     401d3e <work+0xce>\n  401cbd:\tmov    r10,QWORD PTR [rdi+r9*8]\n  401cc1:\ttest   r10b,0x1\n  401cc5:\tje     401cf0 <work+0x80>\n  401cc7:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401ccc:\ttest   r10b,0x1\n  401cd0:\tje     401d05 <work+0x95>\n  401cd2:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401cd7:\ttest   r10b,0x1\n  401cdb:\tje     401d1a <work+0xaa>\n  401cdd:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401ce2:\ttest   r10b,0x1\n  401ce6:\tjne    401cb0 <work+0x40>\n  401ce8:\tjmp    401d2f <work+0xbf>\n  401cea:\tnop    WORD PTR [rax+rax*1+0x0]\n  401cf0:\tmov    QWORD PTR [rdx+rax*8],r10\n  401cf4:\tadd    rcx,r10\n  401cf7:\tinc    rax\n  401cfa:\tmov    r10,QWORD PTR [rdi+r9*8+0x8]\n  401cff:\ttest   r10b,0x1\n  401d03:\tjne    401cd2 <work+0x62>\n  401d05:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d09:\tadd    rcx,r10\n  401d0c:\tinc    rax\n  401d0f:\tmov    r10,QWORD PTR [rdi+r9*8+0x10]\n  401d14:\ttest   r10b,0x1\n  401d18:\tjne    401cdd <work+0x6d>\n  401d1a:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d1e:\tadd    rcx,r10\n  401d21:\tinc    rax\n  401d24:\tmov    r10,QWORD PTR [rdi+r9*8+0x18]\n  401d29:\ttest   r10b,0x1\n  401d2d:\tjne    401cb0 <work+0x40>\n  401d2f:\tmov    QWORD PTR [rdx+rax*8],r10\n  401d33:\tadd    rcx,r10\n  401d36:\tinc    rax\n  401d39:\tjmp    401cb0 <work+0x40>\n  401d3e:\ttest   r8,r8\n  401d41:\tje     401d6e <work+0xfe>\n  401d43:\tlea    rsi,[rdi+r9*8]\n  401d47:\txor    edi,edi\n  401d49:\tjmp    401d58 <work+0xe8>\n  401d4b:\tnop    DWORD PTR [rax+rax*1+0x0]\n  401d50:\tinc    rdi\n  401d53:\tcmp    r8,rdi\n  401d56:\tje     401d6e <work+0xfe>\n  401d58:\tmov    r9,QWORD PTR [rsi+rdi*8]\n  401d5c:\ttest   r9b,0x1\n  401d60:\tjne    401d50 <work+0xe0>\n  401d62:\tmov    QWORD PTR [rdx+rax*8],r9\n  401d66:\tadd    rcx,r9\n  401d69:\tinc    rax\n  401d6c:\tjmp    401d50 <work+0xe0>\n  401d6e:\tmov    rdx,rcx\n  401d71:\tret\n\nDisassembly of section .fini:\n",
+   "k": "evenRef",
+   "obj": "10a0476b78100ea52fcf6f2399dabca97c650e2790306524e4847b302159726b",
+   "pad": 32,
+   "src": "9ba19d9f01836fd9ec5f72096f7eaae0555c3ac0d4b4f288c98894236ca14b72"
+  },
+  "packed-0": {
+   "binary": "90c9171ac459e72a7eb581394ab5e029866cfae9d512f056b2e5dc66d01c9247",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.03842749912291765
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11116904020309448
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003310353495180607
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\tmov    rcx,rsi\n  401c53:\tand    rcx,0xfffffffffffffff0\n  401c57:\tje     401d82 <work+0x132>\n  401c5d:\tvpxor  xmm0,xmm0,xmm0\n  401c61:\txor    r8d,r8d\n  401c64:\tlea    r9,[rip+0x1399]        # 403004 <_IO_stdin_used+0x4>\n  401c6b:\txor    eax,eax\n  401c6d:\tvpxor  xmm1,xmm1,xmm1\n  401c71:\tdata16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401c80:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8]\n  401c86:\tvpsllq ymm3,ymm2,0x3f\n  401c8b:\tvpcmpgtq ymm4,ymm0,ymm3\n  401c90:\tvmovmskpd r10d,ymm3\n  401c94:\tvpmovzxbd ymm3,QWORD PTR [r9+r10*8]\n  401c9a:\tvpermd ymm3,ymm3,ymm2\n  401c9f:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm3\n  401ca4:\tvpand  ymm2,ymm4,ymm2\n  401ca8:\tvpaddq ymm1,ymm2,ymm1\n  401cac:\tpopcnt r10d,r10d\n  401cb1:\tadd    r10,rax\n  401cb4:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x20]\n  401cbb:\tvpsllq ymm3,ymm2,0x3f\n  401cc0:\tvmovmskpd eax,ymm3\n  401cc4:\tvpmovzxbd ymm4,QWORD PTR [r9+rax*8]\n  401cca:\tvpcmpgtq ymm3,ymm0,ymm3\n  401ccf:\tvpermd ymm4,ymm4,ymm2\n  401cd4:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm4\n  401cda:\tvpand  ymm2,ymm3,ymm2\n  401cde:\tpopcnt eax,eax\n  401ce2:\tadd    rax,r10\n  401ce5:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x40]\n  401cec:\tvpsllq ymm4,ymm3,0x3f\n  401cf1:\tvmovmskpd r10d,ymm4\n  401cf5:\tvpmovzxbd ymm5,QWORD PTR [r9+r10*8]\n  401cfb:\tvpcmpgtq ymm4,ymm0,ymm4\n  401d00:\tvpermd ymm5,ymm5,ymm3\n  401d05:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm5\n  401d0a:\tvpand  ymm3,ymm4,ymm3\n  401d0e:\tvpaddq ymm2,ymm2,ymm3\n  401d12:\tvpaddq ymm1,ymm1,ymm2\n  401d16:\tpopcnt r10d,r10d\n  401d1b:\tadd    r10,rax\n  401d1e:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x60]\n  401d25:\tvpsllq ymm3,ymm2,0x3f\n  401d2a:\tvpcmpgtq ymm4,ymm0,ymm3\n  401d2f:\tvmovmskpd eax,ymm3\n  401d33:\tvpmovzxbd ymm3,QWORD PTR [r9+rax*8]\n  401d39:\tvpermd ymm3,ymm3,ymm2\n  401d3e:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm3\n  401d44:\tvpand  ymm2,ymm4,ymm2\n  401d48:\tvpaddq ymm1,ymm1,ymm2\n  401d4c:\tpopcnt eax,eax\n  401d50:\tadd    rax,r10\n  401d53:\tadd    r8,0x10\n  401d57:\tcmp    r8,rcx\n  401d5a:\tjb     401c80 <work+0x30>\n  401d60:\tvextracti128 xmm0,ymm1,0x1\n  401d66:\tvpaddq xmm0,xmm1,xmm0\n  401d6a:\tvpshufd xmm1,xmm0,0xee\n  401d6f:\tvpaddq xmm0,xmm0,xmm1\n  401d73:\tvmovq  rcx,xmm0\n  401d78:\tmov    r9,r8\n  401d7b:\tsub    r9,rsi\n  401d7e:\tjb     401d91 <work+0x141>\n  401d80:\tjmp    401da3 <work+0x153>\n  401d82:\txor    ecx,ecx\n  401d84:\txor    eax,eax\n  401d86:\txor    r8d,r8d\n  401d89:\tmov    r9,r8\n  401d8c:\tsub    r9,rsi\n  401d8f:\tjae    401da3 <work+0x153>\n  401d91:\tmov    r10d,esi\n  401d94:\tsub    r10d,r8d\n  401d97:\tand    r10d,0x3\n  401d9b:\tjne    401db8 <work+0x168>\n  401d9d:\tcmp    r9,0xfffffffffffffffc\n  401da1:\tjbe    401dd9 <work+0x189>\n  401da3:\tmov    rdx,rcx\n  401da6:\tvzeroupper\n  401da9:\tret\n  401daa:\tnop    WORD PTR [rax+rax*1+0x0]\n  401db0:\tinc    r8\n  401db3:\tdec    r10\n  401db6:\tje     401d9d <work+0x14d>\n  401db8:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401dbc:\ttest   r11b,0x1\n  401dc0:\tje     401db0 <work+0x160>\n  401dc2:\tmov    QWORD PTR [rdx+rax*8],r11\n  401dc6:\tadd    rcx,r11\n  401dc9:\tinc    rax\n  401dcc:\tjmp    401db0 <work+0x160>\n  401dce:\txchg   ax,ax\n  401dd0:\tadd    r8,0x4\n  401dd4:\tcmp    rsi,r8\n  401dd7:\tje     401da3 <work+0x153>\n  401dd9:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401ddd:\ttest   r9b,0x1\n  401de1:\tjne    401e10 <work+0x1c0>\n  401de3:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401de8:\ttest   r9b,0x1\n  401dec:\tjne    401e25 <work+0x1d5>\n  401dee:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401df3:\ttest   r9b,0x1\n  401df7:\tjne    401e3a <work+0x1ea>\n  401df9:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401dfe:\ttest   r9b,0x1\n  401e02:\tje     401dd0 <work+0x180>\n  401e04:\tjmp    401e4f <work+0x1ff>\n  401e06:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e10:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e14:\tadd    rcx,r9\n  401e17:\tinc    rax\n  401e1a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e1f:\ttest   r9b,0x1\n  401e23:\tje     401dee <work+0x19e>\n  401e25:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e29:\tadd    rcx,r9\n  401e2c:\tinc    rax\n  401e2f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e34:\ttest   r9b,0x1\n  401e38:\tje     401df9 <work+0x1a9>\n  401e3a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e3e:\tadd    rcx,r9\n  401e41:\tinc    rax\n  401e44:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e49:\ttest   r9b,0x1\n  401e4d:\tje     401dd0 <work+0x180>\n  401e4f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e53:\tadd    rcx,r9\n  401e56:\tinc    rax\n  401e59:\tjmp    401dd0 <work+0x180>\n\nDisassembly of section .fini:\n",
+   "k": "packed",
+   "obj": "b615792cabf17087be2ca9b34b4f96dc87936181dc12ef4e7075ba417f569b3a",
+   "pad": 0,
+   "src": "ebc53e473454054de1638c200cbcbc03bc06c75146f745a2b95a01b752986783"
+  },
+  "packed-32": {
+   "binary": "9efe3cd5e7e01a1739cbf2be14ab009e6310677e4d80788d91c626b5c4ca6b16",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.03859218489378691
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11129142623394728
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.0033645648509263992
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\tmov    rcx,rsi\n  401c73:\tand    rcx,0xfffffffffffffff0\n  401c77:\tje     401da2 <work+0x132>\n  401c7d:\tvpxor  xmm0,xmm0,xmm0\n  401c81:\txor    r8d,r8d\n  401c84:\tlea    r9,[rip+0x1379]        # 403004 <_IO_stdin_used+0x4>\n  401c8b:\txor    eax,eax\n  401c8d:\tvpxor  xmm1,xmm1,xmm1\n  401c91:\tdata16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401ca0:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8]\n  401ca6:\tvpsllq ymm3,ymm2,0x3f\n  401cab:\tvpcmpgtq ymm4,ymm0,ymm3\n  401cb0:\tvmovmskpd r10d,ymm3\n  401cb4:\tvpmovzxbd ymm3,QWORD PTR [r9+r10*8]\n  401cba:\tvpermd ymm3,ymm3,ymm2\n  401cbf:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm3\n  401cc4:\tvpand  ymm2,ymm4,ymm2\n  401cc8:\tvpaddq ymm1,ymm2,ymm1\n  401ccc:\tpopcnt r10d,r10d\n  401cd1:\tadd    r10,rax\n  401cd4:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x20]\n  401cdb:\tvpsllq ymm3,ymm2,0x3f\n  401ce0:\tvmovmskpd eax,ymm3\n  401ce4:\tvpmovzxbd ymm4,QWORD PTR [r9+rax*8]\n  401cea:\tvpcmpgtq ymm3,ymm0,ymm3\n  401cef:\tvpermd ymm4,ymm4,ymm2\n  401cf4:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm4\n  401cfa:\tvpand  ymm2,ymm3,ymm2\n  401cfe:\tpopcnt eax,eax\n  401d02:\tadd    rax,r10\n  401d05:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8+0x40]\n  401d0c:\tvpsllq ymm4,ymm3,0x3f\n  401d11:\tvmovmskpd r10d,ymm4\n  401d15:\tvpmovzxbd ymm5,QWORD PTR [r9+r10*8]\n  401d1b:\tvpcmpgtq ymm4,ymm0,ymm4\n  401d20:\tvpermd ymm5,ymm5,ymm3\n  401d25:\tvmovdqu YMMWORD PTR [rdx+rax*8],ymm5\n  401d2a:\tvpand  ymm3,ymm4,ymm3\n  401d2e:\tvpaddq ymm2,ymm2,ymm3\n  401d32:\tvpaddq ymm1,ymm1,ymm2\n  401d36:\tpopcnt r10d,r10d\n  401d3b:\tadd    r10,rax\n  401d3e:\tvmovdqu ymm2,YMMWORD PTR [rdi+r8*8+0x60]\n  401d45:\tvpsllq ymm3,ymm2,0x3f\n  401d4a:\tvpcmpgtq ymm4,ymm0,ymm3\n  401d4f:\tvmovmskpd eax,ymm3\n  401d53:\tvpmovzxbd ymm3,QWORD PTR [r9+rax*8]\n  401d59:\tvpermd ymm3,ymm3,ymm2\n  401d5e:\tvmovdqu YMMWORD PTR [rdx+r10*8],ymm3\n  401d64:\tvpand  ymm2,ymm4,ymm2\n  401d68:\tvpaddq ymm1,ymm1,ymm2\n  401d6c:\tpopcnt eax,eax\n  401d70:\tadd    rax,r10\n  401d73:\tadd    r8,0x10\n  401d77:\tcmp    r8,rcx\n  401d7a:\tjb     401ca0 <work+0x30>\n  401d80:\tvextracti128 xmm0,ymm1,0x1\n  401d86:\tvpaddq xmm0,xmm1,xmm0\n  401d8a:\tvpshufd xmm1,xmm0,0xee\n  401d8f:\tvpaddq xmm0,xmm0,xmm1\n  401d93:\tvmovq  rcx,xmm0\n  401d98:\tmov    r9,r8\n  401d9b:\tsub    r9,rsi\n  401d9e:\tjb     401db1 <work+0x141>\n  401da0:\tjmp    401dc3 <work+0x153>\n  401da2:\txor    ecx,ecx\n  401da4:\txor    eax,eax\n  401da6:\txor    r8d,r8d\n  401da9:\tmov    r9,r8\n  401dac:\tsub    r9,rsi\n  401daf:\tjae    401dc3 <work+0x153>\n  401db1:\tmov    r10d,esi\n  401db4:\tsub    r10d,r8d\n  401db7:\tand    r10d,0x3\n  401dbb:\tjne    401dd8 <work+0x168>\n  401dbd:\tcmp    r9,0xfffffffffffffffc\n  401dc1:\tjbe    401df9 <work+0x189>\n  401dc3:\tmov    rdx,rcx\n  401dc6:\tvzeroupper\n  401dc9:\tret\n  401dca:\tnop    WORD PTR [rax+rax*1+0x0]\n  401dd0:\tinc    r8\n  401dd3:\tdec    r10\n  401dd6:\tje     401dbd <work+0x14d>\n  401dd8:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401ddc:\ttest   r11b,0x1\n  401de0:\tje     401dd0 <work+0x160>\n  401de2:\tmov    QWORD PTR [rdx+rax*8],r11\n  401de6:\tadd    rcx,r11\n  401de9:\tinc    rax\n  401dec:\tjmp    401dd0 <work+0x160>\n  401dee:\txchg   ax,ax\n  401df0:\tadd    r8,0x4\n  401df4:\tcmp    rsi,r8\n  401df7:\tje     401dc3 <work+0x153>\n  401df9:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401dfd:\ttest   r9b,0x1\n  401e01:\tjne    401e30 <work+0x1c0>\n  401e03:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e08:\ttest   r9b,0x1\n  401e0c:\tjne    401e45 <work+0x1d5>\n  401e0e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e13:\ttest   r9b,0x1\n  401e17:\tjne    401e5a <work+0x1ea>\n  401e19:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e1e:\ttest   r9b,0x1\n  401e22:\tje     401df0 <work+0x180>\n  401e24:\tjmp    401e6f <work+0x1ff>\n  401e26:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e30:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e34:\tadd    rcx,r9\n  401e37:\tinc    rax\n  401e3a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e3f:\ttest   r9b,0x1\n  401e43:\tje     401e0e <work+0x19e>\n  401e45:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e49:\tadd    rcx,r9\n  401e4c:\tinc    rax\n  401e4f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e54:\ttest   r9b,0x1\n  401e58:\tje     401e19 <work+0x1a9>\n  401e5a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e5e:\tadd    rcx,r9\n  401e61:\tinc    rax\n  401e64:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e69:\ttest   r9b,0x1\n  401e6d:\tje     401df0 <work+0x180>\n  401e6f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e73:\tadd    rcx,r9\n  401e76:\tinc    rax\n  401e79:\tjmp    401df0 <work+0x180>\n\nDisassembly of section .fini:\n",
+   "k": "packed",
+   "obj": "b615792cabf17087be2ca9b34b4f96dc87936181dc12ef4e7075ba417f569b3a",
+   "pad": 32,
+   "src": "ebc53e473454054de1638c200cbcbc03bc06c75146f745a2b95a01b752986783"
+  },
+  "strict-0": {
+   "binary": "9736b6bccdfbd554863eda6bc2e05fcece17376dd9109813daafc1f2efd36814",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.03887231461703777
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11113996617496014
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003330671228468418
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c50 <work>:\n  401c50:\tmov    rcx,rsi\n  401c53:\tand    rcx,0xfffffffffffffff0\n  401c57:\tje     401dc9 <work+0x179>\n  401c5d:\tvpxor  xmm0,xmm0,xmm0\n  401c61:\txor    r8d,r8d\n  401c64:\tlea    r9,[rip+0x1435]        # 4030a0 <_IO_stdin_used+0xa0>\n  401c6b:\tvmovdqa ymm1,YMMWORD PTR [rip+0x13ad]        # 403020 <_IO_stdin_used+0x20>\n  401c73:\txor    eax,eax\n  401c75:\tvpxor  xmm2,xmm2,xmm2\n  401c79:\tnop    DWORD PTR [rax+0x0]\n  401c80:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8]\n  401c86:\tvpsllq ymm4,ymm3,0x3f\n  401c8b:\tvmovmskpd r10d,ymm4\n  401c8f:\tvpmovzxbd ymm5,QWORD PTR [r9+r10*8]\n  401c95:\tpopcnt r10d,r10d\n  401c9a:\tvmovq  xmm6,r10\n  401c9f:\tvpbroadcastq ymm6,xmm6\n  401ca4:\tvpcmpgtq ymm6,ymm6,ymm1\n  401ca9:\tvpermd ymm5,ymm5,ymm3\n  401cae:\tvpmaskmovq YMMWORD PTR [rdx+rax*8],ymm6,ymm5\n  401cb4:\tadd    r10,rax\n  401cb7:\tvmovdqu ymm5,YMMWORD PTR [rdi+r8*8+0x20]\n  401cbe:\tvpsllq ymm6,ymm5,0x3f\n  401cc3:\tvmovmskpd eax,ymm6\n  401cc7:\tvpmovzxbd ymm7,QWORD PTR [r9+rax*8]\n  401ccd:\tpopcnt eax,eax\n  401cd1:\tvmovq  xmm8,rax\n  401cd6:\tvpbroadcastq ymm8,xmm8\n  401cdb:\tvpcmpgtq ymm8,ymm8,ymm1\n  401ce0:\tvpermd ymm7,ymm7,ymm5\n  401ce5:\tvpmaskmovq YMMWORD PTR [rdx+r10*8],ymm8,ymm7\n  401ceb:\tadd    r10,rax\n  401cee:\tvmovdqu ymm7,YMMWORD PTR [rdi+r8*8+0x40]\n  401cf5:\tvpsllq ymm8,ymm7,0x3f\n  401cfa:\tvmovmskpd eax,ymm8\n  401cff:\tvpmovzxbd ymm9,QWORD PTR [r9+rax*8]\n  401d05:\tpopcnt eax,eax\n  401d09:\tvmovq  xmm10,rax\n  401d0e:\tvpbroadcastq ymm10,xmm10\n  401d13:\tvpcmpgtq ymm10,ymm10,ymm1\n  401d18:\tvpermd ymm9,ymm9,ymm7\n  401d1d:\tvpmaskmovq YMMWORD PTR [rdx+r10*8],ymm10,ymm9\n  401d23:\tadd    r10,rax\n  401d26:\tvmovdqu ymm9,YMMWORD PTR [rdi+r8*8+0x60]\n  401d2d:\tvpsllq ymm10,ymm9,0x3f\n  401d33:\tvmovmskpd eax,ymm10\n  401d38:\tvpmovzxbd ymm11,QWORD PTR [r9+rax*8]\n  401d3e:\txor    r11d,r11d\n  401d41:\tpopcnt r11d,eax\n  401d46:\tvmovq  xmm12,r11\n  401d4b:\tvpbroadcastq ymm12,xmm12\n  401d50:\tvpcmpgtq ymm12,ymm12,ymm1\n  401d55:\tvpermd ymm11,ymm11,ymm9\n  401d5a:\tvpmaskmovq YMMWORD PTR [rdx+r10*8],ymm12,ymm11\n  401d60:\tvpcmpgtq ymm4,ymm0,ymm4\n  401d65:\tvpand  ymm3,ymm4,ymm3\n  401d69:\tvpaddq ymm2,ymm3,ymm2\n  401d6d:\tvpcmpgtq ymm3,ymm0,ymm6\n  401d72:\tvpand  ymm3,ymm3,ymm5\n  401d76:\tvpcmpgtq ymm4,ymm0,ymm8\n  401d7b:\tvpand  ymm4,ymm4,ymm7\n  401d7f:\tvpaddq ymm3,ymm3,ymm4\n  401d83:\tvpaddq ymm2,ymm2,ymm3\n  401d87:\tvpcmpgtq ymm3,ymm0,ymm10\n  401d8c:\tvpand  ymm3,ymm9,ymm3\n  401d90:\tvpaddq ymm2,ymm2,ymm3\n  401d94:\tmov    rax,r10\n  401d97:\tadd    rax,r11\n  401d9a:\tadd    r8,0x10\n  401d9e:\tcmp    r8,rcx\n  401da1:\tjb     401c80 <work+0x30>\n  401da7:\tvextracti128 xmm0,ymm2,0x1\n  401dad:\tvpaddq xmm0,xmm2,xmm0\n  401db1:\tvpshufd xmm1,xmm0,0xee\n  401db6:\tvpaddq xmm0,xmm0,xmm1\n  401dba:\tvmovq  rcx,xmm0\n  401dbf:\tmov    r9,r8\n  401dc2:\tsub    r9,rsi\n  401dc5:\tjb     401dd8 <work+0x188>\n  401dc7:\tjmp    401dea <work+0x19a>\n  401dc9:\txor    ecx,ecx\n  401dcb:\txor    eax,eax\n  401dcd:\txor    r8d,r8d\n  401dd0:\tmov    r9,r8\n  401dd3:\tsub    r9,rsi\n  401dd6:\tjae    401dea <work+0x19a>\n  401dd8:\tmov    r10d,esi\n  401ddb:\tsub    r10d,r8d\n  401dde:\tand    r10d,0x3\n  401de2:\tjne    401e08 <work+0x1b8>\n  401de4:\tcmp    r9,0xfffffffffffffffc\n  401de8:\tjbe    401e29 <work+0x1d9>\n  401dea:\tmov    rdx,rcx\n  401ded:\tvzeroupper\n  401df0:\tret\n  401df1:\tdata16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401e00:\tinc    r8\n  401e03:\tdec    r10\n  401e06:\tje     401de4 <work+0x194>\n  401e08:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401e0c:\ttest   r11b,0x1\n  401e10:\tje     401e00 <work+0x1b0>\n  401e12:\tmov    QWORD PTR [rdx+rax*8],r11\n  401e16:\tadd    rcx,r11\n  401e19:\tinc    rax\n  401e1c:\tjmp    401e00 <work+0x1b0>\n  401e1e:\txchg   ax,ax\n  401e20:\tadd    r8,0x4\n  401e24:\tcmp    rsi,r8\n  401e27:\tje     401dea <work+0x19a>\n  401e29:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401e2d:\ttest   r9b,0x1\n  401e31:\tjne    401e60 <work+0x210>\n  401e33:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e38:\ttest   r9b,0x1\n  401e3c:\tjne    401e75 <work+0x225>\n  401e3e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e43:\ttest   r9b,0x1\n  401e47:\tjne    401e8a <work+0x23a>\n  401e49:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e4e:\ttest   r9b,0x1\n  401e52:\tje     401e20 <work+0x1d0>\n  401e54:\tjmp    401e9f <work+0x24f>\n  401e56:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e60:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e64:\tadd    rcx,r9\n  401e67:\tinc    rax\n  401e6a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e6f:\ttest   r9b,0x1\n  401e73:\tje     401e3e <work+0x1ee>\n  401e75:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e79:\tadd    rcx,r9\n  401e7c:\tinc    rax\n  401e7f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e84:\ttest   r9b,0x1\n  401e88:\tje     401e49 <work+0x1f9>\n  401e8a:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e8e:\tadd    rcx,r9\n  401e91:\tinc    rax\n  401e94:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e99:\ttest   r9b,0x1\n  401e9d:\tje     401e20 <work+0x1d0>\n  401e9f:\tmov    QWORD PTR [rdx+rax*8],r9\n  401ea3:\tadd    rcx,r9\n  401ea6:\tinc    rax\n  401ea9:\tjmp    401e20 <work+0x1d0>\n\nDisassembly of section .fini:\n",
+   "k": "strict",
+   "obj": "5d5ce8f317199c270225dec42fbf0fd7023e62d2579a0e93a08ed09ecc004fef",
+   "pad": 0,
+   "src": "db89765ffddeb3d4854c11951cca53056ab72139b856265527ec0c7bcedb3be3"
+  },
+  "strict-32": {
+   "binary": "4a7f685eae38fc5ced3aae4aa2d58e9ef59e108ae475d8152f302bdc634ad77d",
+   "cmd": [
+    {
+     "argv": [
+      "rustc",
+      "--edition=2021",
+      "--crate-type=lib",
+      "-Ctarget-cpu=x86-64-v3",
+      "-Copt-level=3",
+      "-Cpanic=abort",
+      "-Ccodegen-units=1",
+      "kernel.rs",
+      "--emit=obj",
+      "-o",
+      "kernel.o"
+     ],
+     "wall": 0.0387427918612957
+    },
+    {
+     "argv": [
+      "cc",
+      "-O3",
+      "-march=x86-64-v3",
+      "-DCOMPACT",
+      "-DODD=1",
+      "-no-pie",
+      "pad.s",
+      "kernel.o",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/driver.c",
+      "/home/justin/src/github.com/justincormack/darlington/experiments/27-representation-optimisation/abi.s",
+      "-o",
+      "program"
+     ],
+     "wall": 0.11143072322010994
+    },
+    {
+     "argv": [
+      "objdump",
+      "-d",
+      "-Mintel",
+      "--no-show-raw-insn",
+      "--disassemble=work",
+      "program"
+     ],
+     "wall": 0.003433912992477417
+    }
+   ],
+   "dis": "\nprogram:     file format elf64-x86-64\n\n\nDisassembly of section .init:\n\nDisassembly of section .plt:\n\nDisassembly of section .text:\n\n0000000000401c70 <work>:\n  401c70:\tmov    rcx,rsi\n  401c73:\tand    rcx,0xfffffffffffffff0\n  401c77:\tje     401de9 <work+0x179>\n  401c7d:\tvpxor  xmm0,xmm0,xmm0\n  401c81:\txor    r8d,r8d\n  401c84:\tlea    r9,[rip+0x1415]        # 4030a0 <_IO_stdin_used+0xa0>\n  401c8b:\tvmovdqa ymm1,YMMWORD PTR [rip+0x138d]        # 403020 <_IO_stdin_used+0x20>\n  401c93:\txor    eax,eax\n  401c95:\tvpxor  xmm2,xmm2,xmm2\n  401c99:\tnop    DWORD PTR [rax+0x0]\n  401ca0:\tvmovdqu ymm3,YMMWORD PTR [rdi+r8*8]\n  401ca6:\tvpsllq ymm4,ymm3,0x3f\n  401cab:\tvmovmskpd r10d,ymm4\n  401caf:\tvpmovzxbd ymm5,QWORD PTR [r9+r10*8]\n  401cb5:\tpopcnt r10d,r10d\n  401cba:\tvmovq  xmm6,r10\n  401cbf:\tvpbroadcastq ymm6,xmm6\n  401cc4:\tvpcmpgtq ymm6,ymm6,ymm1\n  401cc9:\tvpermd ymm5,ymm5,ymm3\n  401cce:\tvpmaskmovq YMMWORD PTR [rdx+rax*8],ymm6,ymm5\n  401cd4:\tadd    r10,rax\n  401cd7:\tvmovdqu ymm5,YMMWORD PTR [rdi+r8*8+0x20]\n  401cde:\tvpsllq ymm6,ymm5,0x3f\n  401ce3:\tvmovmskpd eax,ymm6\n  401ce7:\tvpmovzxbd ymm7,QWORD PTR [r9+rax*8]\n  401ced:\tpopcnt eax,eax\n  401cf1:\tvmovq  xmm8,rax\n  401cf6:\tvpbroadcastq ymm8,xmm8\n  401cfb:\tvpcmpgtq ymm8,ymm8,ymm1\n  401d00:\tvpermd ymm7,ymm7,ymm5\n  401d05:\tvpmaskmovq YMMWORD PTR [rdx+r10*8],ymm8,ymm7\n  401d0b:\tadd    r10,rax\n  401d0e:\tvmovdqu ymm7,YMMWORD PTR [rdi+r8*8+0x40]\n  401d15:\tvpsllq ymm8,ymm7,0x3f\n  401d1a:\tvmovmskpd eax,ymm8\n  401d1f:\tvpmovzxbd ymm9,QWORD PTR [r9+rax*8]\n  401d25:\tpopcnt eax,eax\n  401d29:\tvmovq  xmm10,rax\n  401d2e:\tvpbroadcastq ymm10,xmm10\n  401d33:\tvpcmpgtq ymm10,ymm10,ymm1\n  401d38:\tvpermd ymm9,ymm9,ymm7\n  401d3d:\tvpmaskmovq YMMWORD PTR [rdx+r10*8],ymm10,ymm9\n  401d43:\tadd    r10,rax\n  401d46:\tvmovdqu ymm9,YMMWORD PTR [rdi+r8*8+0x60]\n  401d4d:\tvpsllq ymm10,ymm9,0x3f\n  401d53:\tvmovmskpd eax,ymm10\n  401d58:\tvpmovzxbd ymm11,QWORD PTR [r9+rax*8]\n  401d5e:\txor    r11d,r11d\n  401d61:\tpopcnt r11d,eax\n  401d66:\tvmovq  xmm12,r11\n  401d6b:\tvpbroadcastq ymm12,xmm12\n  401d70:\tvpcmpgtq ymm12,ymm12,ymm1\n  401d75:\tvpermd ymm11,ymm11,ymm9\n  401d7a:\tvpmaskmovq YMMWORD PTR [rdx+r10*8],ymm12,ymm11\n  401d80:\tvpcmpgtq ymm4,ymm0,ymm4\n  401d85:\tvpand  ymm3,ymm4,ymm3\n  401d89:\tvpaddq ymm2,ymm3,ymm2\n  401d8d:\tvpcmpgtq ymm3,ymm0,ymm6\n  401d92:\tvpand  ymm3,ymm3,ymm5\n  401d96:\tvpcmpgtq ymm4,ymm0,ymm8\n  401d9b:\tvpand  ymm4,ymm4,ymm7\n  401d9f:\tvpaddq ymm3,ymm3,ymm4\n  401da3:\tvpaddq ymm2,ymm2,ymm3\n  401da7:\tvpcmpgtq ymm3,ymm0,ymm10\n  401dac:\tvpand  ymm3,ymm9,ymm3\n  401db0:\tvpaddq ymm2,ymm2,ymm3\n  401db4:\tmov    rax,r10\n  401db7:\tadd    rax,r11\n  401dba:\tadd    r8,0x10\n  401dbe:\tcmp    r8,rcx\n  401dc1:\tjb     401ca0 <work+0x30>\n  401dc7:\tvextracti128 xmm0,ymm2,0x1\n  401dcd:\tvpaddq xmm0,xmm2,xmm0\n  401dd1:\tvpshufd xmm1,xmm0,0xee\n  401dd6:\tvpaddq xmm0,xmm0,xmm1\n  401dda:\tvmovq  rcx,xmm0\n  401ddf:\tmov    r9,r8\n  401de2:\tsub    r9,rsi\n  401de5:\tjb     401df8 <work+0x188>\n  401de7:\tjmp    401e0a <work+0x19a>\n  401de9:\txor    ecx,ecx\n  401deb:\txor    eax,eax\n  401ded:\txor    r8d,r8d\n  401df0:\tmov    r9,r8\n  401df3:\tsub    r9,rsi\n  401df6:\tjae    401e0a <work+0x19a>\n  401df8:\tmov    r10d,esi\n  401dfb:\tsub    r10d,r8d\n  401dfe:\tand    r10d,0x3\n  401e02:\tjne    401e28 <work+0x1b8>\n  401e04:\tcmp    r9,0xfffffffffffffffc\n  401e08:\tjbe    401e49 <work+0x1d9>\n  401e0a:\tmov    rdx,rcx\n  401e0d:\tvzeroupper\n  401e10:\tret\n  401e11:\tdata16 data16 data16 data16 data16 cs nop WORD PTR [rax+rax*1+0x0]\n  401e20:\tinc    r8\n  401e23:\tdec    r10\n  401e26:\tje     401e04 <work+0x194>\n  401e28:\tmov    r11,QWORD PTR [rdi+r8*8]\n  401e2c:\ttest   r11b,0x1\n  401e30:\tje     401e20 <work+0x1b0>\n  401e32:\tmov    QWORD PTR [rdx+rax*8],r11\n  401e36:\tadd    rcx,r11\n  401e39:\tinc    rax\n  401e3c:\tjmp    401e20 <work+0x1b0>\n  401e3e:\txchg   ax,ax\n  401e40:\tadd    r8,0x4\n  401e44:\tcmp    rsi,r8\n  401e47:\tje     401e0a <work+0x19a>\n  401e49:\tmov    r9,QWORD PTR [rdi+r8*8]\n  401e4d:\ttest   r9b,0x1\n  401e51:\tjne    401e80 <work+0x210>\n  401e53:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e58:\ttest   r9b,0x1\n  401e5c:\tjne    401e95 <work+0x225>\n  401e5e:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401e63:\ttest   r9b,0x1\n  401e67:\tjne    401eaa <work+0x23a>\n  401e69:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401e6e:\ttest   r9b,0x1\n  401e72:\tje     401e40 <work+0x1d0>\n  401e74:\tjmp    401ebf <work+0x24f>\n  401e76:\tcs nop WORD PTR [rax+rax*1+0x0]\n  401e80:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e84:\tadd    rcx,r9\n  401e87:\tinc    rax\n  401e8a:\tmov    r9,QWORD PTR [rdi+r8*8+0x8]\n  401e8f:\ttest   r9b,0x1\n  401e93:\tje     401e5e <work+0x1ee>\n  401e95:\tmov    QWORD PTR [rdx+rax*8],r9\n  401e99:\tadd    rcx,r9\n  401e9c:\tinc    rax\n  401e9f:\tmov    r9,QWORD PTR [rdi+r8*8+0x10]\n  401ea4:\ttest   r9b,0x1\n  401ea8:\tje     401e69 <work+0x1f9>\n  401eaa:\tmov    QWORD PTR [rdx+rax*8],r9\n  401eae:\tadd    rcx,r9\n  401eb1:\tinc    rax\n  401eb4:\tmov    r9,QWORD PTR [rdi+r8*8+0x18]\n  401eb9:\ttest   r9b,0x1\n  401ebd:\tje     401e40 <work+0x1d0>\n  401ebf:\tmov    QWORD PTR [rdx+rax*8],r9\n  401ec3:\tadd    rcx,r9\n  401ec6:\tinc    rax\n  401ec9:\tjmp    401e40 <work+0x1d0>\n\nDisassembly of section .fini:\n",
+   "k": "strict",
+   "obj": "5d5ce8f317199c270225dec42fbf0fd7023e62d2579a0e93a08ed09ecc004fef",
+   "pad": 32,
+   "src": "db89765ffddeb3d4854c11951cca53056ab72139b856265527ec0c7bcedb3be3"
+  }
+ },
+ "driver": "7fc508c53d729ff35eacc647c4d687a3be09cda7e1403d348f49a683f0d9b062",
+ "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+ "sources": {
+  "asm": ".intel_syntax noprefix\n.text\n.globl work\n.type work,@function\nwork:\n    mov rcx, rdx\n    xor eax, eax\n    xor edx, edx\n    test rsi, rsi\n    je .Ldone\n    xor r8d, r8d\n    cmp rsi,4\n    jb .Lword\n.Lgroup:\n    mov r9,[rdi+r8*8+0]\n    test r9b,1\n    jz .Lskip0\n    mov [rcx+rax*8],r9\n    add rdx,r9\n    inc rax\n.Lskip0:\n    mov r9,[rdi+r8*8+8]\n    test r9b,1\n    jz .Lskip1\n    mov [rcx+rax*8],r9\n    add rdx,r9\n    inc rax\n.Lskip1:\n    mov r9,[rdi+r8*8+16]\n    test r9b,1\n    jz .Lskip2\n    mov [rcx+rax*8],r9\n    add rdx,r9\n    inc rax\n.Lskip2:\n    mov r9,[rdi+r8*8+24]\n    test r9b,1\n    jz .Lskip3\n    mov [rcx+rax*8],r9\n    add rdx,r9\n    inc rax\n.Lskip3:\n    add r8,4\n    mov r10,rsi\n    sub r10,r8\n    cmp r10,4\n    jae .Lgroup\n    test r10,r10\n    je .Ldone\n.Lword:\n    mov r9, [rdi+r8*8]\n    test r9b, 1\n    je .Lnext\n    mov [rcx+rax*8], r9\n    add rdx, r9\n    inc rax\n.Lnext:\n    inc r8\n    cmp r8, rsi\n    jb .Lword\n.Ldone:\n    ret\n.size work,.-work\n.section .note.GNU-stack,\"\",@progbits\n",
+  "c0": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    for i in 0..n {\n        let word = *x.add(i);\n        if word & 1 != 0 {\n            *out.add(count) = word;\n            sum = sum.wrapping_add(word);\n            count += 1;\n        }\n    }\n    Result { count, sum }\n}\n",
+  "c1": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    for i in 0..n {\n        let word = *x.add(i);\n        *out.add(count) = word;\n        let bit = word & 1;\n        sum = sum.wrapping_add(word & bit.wrapping_neg());\n        count += bit as usize;\n    }\n    Result { count, sum }\n}\n",
+  "dword": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    let mut i=0;\n\nuse core::arch::x86_64::*; const T:[[u32;8];16]=[\n[0, 0, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 0, 0, 0, 0, 0, 0] ,\n[2, 3, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 0, 0, 0, 0] ,\n[4, 5, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 0, 0, 0, 0] ,\n[2, 3, 4, 5, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 0, 0] ,\n[6, 7, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 6, 7, 0, 0, 0, 0] ,\n[2, 3, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 6, 7, 0, 0] ,\n[4, 5, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 6, 7, 0, 0] ,\n[2, 3, 4, 5, 6, 7, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 6, 7] ,\n]; let mut acc=_mm256_setzero_si256(); while i<n & !15usize {\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_loadu_si256(T.as_ptr().add(bits).cast());\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_loadu_si256(T.as_ptr().add(bits).cast());\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_loadu_si256(T.as_ptr().add(bits).cast());\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_loadu_si256(T.as_ptr().add(bits).cast());\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\n} let a:[u64;4]=core::mem::transmute(acc); sum=a[0].wrapping_add(a[1]).wrapping_add(a[2]).wrapping_add(a[3]);\n    while i<n {\n        let word = *x.add(i);\n        if word & 1 != 0 {\n            *out.add(count) = word;\n            sum = sum.wrapping_add(word);\n            count += 1;\n        }\n        i+=1;\n    }\n    Result {count,sum}\n}\n\n",
+  "even": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    let mut i=0;\n\nuse core::arch::x86_64::*; const T:[[u8;8];16]=[\n[0, 0, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 0, 0, 0, 0, 0, 0] ,\n[2, 3, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 0, 0, 0, 0] ,\n[4, 5, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 0, 0, 0, 0] ,\n[2, 3, 4, 5, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 0, 0] ,\n[6, 7, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 6, 7, 0, 0, 0, 0] ,\n[2, 3, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 6, 7, 0, 0] ,\n[4, 5, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 6, 7, 0, 0] ,\n[2, 3, 4, 5, 6, 7, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 6, 7] ,\n]; let mut acc=_mm256_setzero_si256(); while i<n & !15usize {\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_andnot_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_andnot_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_andnot_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_andnot_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\n} let a:[u64;4]=core::mem::transmute(acc); sum=a[0].wrapping_add(a[1]).wrapping_add(a[2]).wrapping_add(a[3]);\n    while i<n {\n        let word = *x.add(i);\n        if word & 1 == 0 {\n            *out.add(count) = word;\n            sum = sum.wrapping_add(word);\n            count += 1;\n        }\n        i+=1;\n    }\n    Result {count,sum}\n}\n\n",
+  "evenRef": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    for i in 0..n {\n        let word = *x.add(i);\n        if word & 1 == 0 {\n            *out.add(count) = word;\n            sum = sum.wrapping_add(word);\n            count += 1;\n        }\n    }\n    Result { count, sum }\n}\n",
+  "packed": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    let mut i=0;\n\nuse core::arch::x86_64::*; const T:[[u8;8];16]=[\n[0, 0, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 0, 0, 0, 0, 0, 0] ,\n[2, 3, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 0, 0, 0, 0] ,\n[4, 5, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 0, 0, 0, 0] ,\n[2, 3, 4, 5, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 0, 0] ,\n[6, 7, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 6, 7, 0, 0, 0, 0] ,\n[2, 3, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 6, 7, 0, 0] ,\n[4, 5, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 6, 7, 0, 0] ,\n[2, 3, 4, 5, 6, 7, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 6, 7] ,\n]; let mut acc=_mm256_setzero_si256(); while i<n & !15usize {\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_storeu_si256(out.add(count).cast(),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\n} let a:[u64;4]=core::mem::transmute(acc); sum=a[0].wrapping_add(a[1]).wrapping_add(a[2]).wrapping_add(a[3]);\n    while i<n {\n        let word = *x.add(i);\n        if word & 1 != 0 {\n            *out.add(count) = word;\n            sum = sum.wrapping_add(word);\n            count += 1;\n        }\n        i+=1;\n    }\n    Result {count,sum}\n}\n\n",
+  "strict": "#![no_std]\n\n#[repr(C)]\npub struct Result { pub count: usize, pub sum: u64 }\n\n#[no_mangle]\npub unsafe extern \"C\" fn work(x: *const u64, n: usize, out: *mut u64) -> Result {\n    let mut count = 0;\n    let mut sum = 0u64;\n    let mut i=0;\n\nuse core::arch::x86_64::*; const T:[[u8;8];16]=[\n[0, 0, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 0, 0, 0, 0, 0, 0] ,\n[2, 3, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 0, 0, 0, 0] ,\n[4, 5, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 0, 0, 0, 0] ,\n[2, 3, 4, 5, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 0, 0] ,\n[6, 7, 0, 0, 0, 0, 0, 0] ,\n[0, 1, 6, 7, 0, 0, 0, 0] ,\n[2, 3, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 2, 3, 6, 7, 0, 0] ,\n[4, 5, 6, 7, 0, 0, 0, 0] ,\n[0, 1, 4, 5, 6, 7, 0, 0] ,\n[2, 3, 4, 5, 6, 7, 0, 0] ,\n[0, 1, 2, 3, 4, 5, 6, 7] ,\n]; let mut acc=_mm256_setzero_si256(); while i<n & !15usize {\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_maskstore_epi64(out.add(count).cast(),_mm256_cmpgt_epi64(_mm256_set1_epi64x(bits.count_ones() as i64),_mm256_setr_epi64x(0,1,2,3)),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_maskstore_epi64(out.add(count).cast(),_mm256_cmpgt_epi64(_mm256_set1_epi64x(bits.count_ones() as i64),_mm256_setr_epi64x(0,1,2,3)),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_maskstore_epi64(out.add(count).cast(),_mm256_cmpgt_epi64(_mm256_set1_epi64x(bits.count_ones() as i64),_mm256_setr_epi64x(0,1,2,3)),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\nlet v=_mm256_loadu_si256(x.add(i).cast());\nlet mask=_mm256_sub_epi64(_mm256_setzero_si256(),_mm256_and_si256(v,_mm256_set1_epi64x(1)));\nlet bits=_mm256_movemask_pd(_mm256_castsi256_pd(mask)) as usize;\nlet idx=_mm256_cvtepu8_epi32(_mm_loadl_epi64(T.as_ptr().add(bits).cast()));\n_mm256_maskstore_epi64(out.add(count).cast(),_mm256_cmpgt_epi64(_mm256_set1_epi64x(bits.count_ones() as i64),_mm256_setr_epi64x(0,1,2,3)),_mm256_permutevar8x32_epi32(v,idx));\nacc=_mm256_add_epi64(acc,_mm256_castpd_si256(_mm256_blendv_pd(_mm256_setzero_pd(),_mm256_castsi256_pd(v),_mm256_castsi256_pd(mask))));\ncount+=bits.count_ones() as usize;\ni+=4;\n\n} let a:[u64;4]=core::mem::transmute(acc); sum=a[0].wrapping_add(a[1]).wrapping_add(a[2]).wrapping_add(a[3]);\n    while i<n {\n        let word = *x.add(i);\n        if word & 1 != 0 {\n            *out.add(count) = word;\n            sum = sum.wrapping_add(word);\n            count += 1;\n        }\n        i+=1;\n    }\n    Result {count,sum}\n}\n\n"
+ }
+}
