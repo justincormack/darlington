@@ -1,0 +1,16 @@
+{
+ "batch": {
+  "cpu": 0.4586059999999961,
+  "log": "'Bitmap29.batch' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bitmap29.fits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bitmap29.rank_fits' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bitmap29.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bitmap29.scratch_size' depends on axioms: [propext, Quot.sound]\n'Bitmap29.aligned_query' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bitmap29.repeat_four' depends on axioms: [propext, Classical.choice]\n",
+  "status": 0,
+  "wall": 0.46039940882474184
+ },
+ "native": "5e6a1dba6486311cbdddd2cf792b6baf99727486b8accbf16fee41a76e50fe3c",
+ "prior": {
+  "cpu": 0.6670489999999987,
+  "log": "",
+  "status": 0,
+  "wall": 0.6689374959096313
+ },
+ "src": "a000a3e7a54f2073fe2502df97bd5d2e0b075673fae2738a073fc81987f781e4"
+}

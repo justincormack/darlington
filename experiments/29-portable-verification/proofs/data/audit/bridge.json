@@ -1,0 +1,23 @@
+{
+ "bridge": {
+  "cpu": 0.38288900000000003,
+  "log": "'Bridge29.row_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bridge29.parity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bridge29.accumulate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Bridge29.walk_ok' depends on axioms: [propext]\n'Bridge29.strict_suffix' depends on axioms: [propext]\n'Bridge29.retired' does not depend on any axioms\n",
+  "status": 0,
+  "wall": 0.3849256569519639
+ },
+ "definitions": "626a924ab3aa2ecb66e5d640240b1c6fe80d079232c14c652b2025db0b11b179",
+ "native": "60d626ec52bd426b00c85c1143aab15fb517a8c2fa0e5e16da8f11561beb02b7",
+ "prior": {
+  "cpu": 0.776462,
+  "log": "",
+  "status": 0,
+  "wall": 0.7787060216069221
+ },
+ "spec": {
+  "cpu": 0.254305,
+  "log": "",
+  "status": 0,
+  "wall": 0.25640697963535786
+ },
+ "src": "ceeffd9a27aabe79e3d3288a7834944c4b49d2ab04cdc6da32a2b6d896589b7b"
+}
