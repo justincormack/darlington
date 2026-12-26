@@ -1,0 +1,107 @@
+[
+ {
+  "key": "BHbaseRust",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "CHbaseRust",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "THbaseRust",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "BHbase2R3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbase3R3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbase2R3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbase3R3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbase2R3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbase3R3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "CHbase2R3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbase3R3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbase2R3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbase3R3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbase2R3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbase3R3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "THbase2R3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbase3R3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbase2R3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbase3R3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbase2R3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbase3R3",
+  "ref": "THbaseRust",
+  "task": "T"
+ }
+]
