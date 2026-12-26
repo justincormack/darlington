@@ -1,0 +1,29 @@
+key,task,family,archive,lang,split,sha
+b0,bitmap,scan,27/bitmap/start.rs,rs,dev,452640ebced9017e7e88b74a5d7a6cedf0e2629eb148c45b1dd599d440651b6b
+bir,bitmap,scan,27/bitmap/start.ll,ll,dev,d8ed36d68234b318ba91646344c5cdf151a85db365a62c62d950e76c2206bd25
+basm,bitmap,scan,27/bitmap/matched.s,s,anchor,c0f5e3a85ba66179f18afefa09c0e51a6211c00143f75d9f9596b9c772646eb0
+b1,bitmap,scan,27/bitmap-HL1:0,rs,dev,bd4edc399cabfaa7304d20f2f653169bcb5e4a8ce5032e61932986d6fa71b32d
+b2,bitmap,scan,27/bitmap-HL1:4,rs,dev,19ffc006237fdb2f720117d8db1b3cc05854a3e5ae64bbfbfd18bd5f160f37e8
+b3,bitmap,scan,27/bitmap-HL1:7,rs,dev,108cb7ca86d015be5afe4e5b63362e7513a279a52c09a1d570433ed652f83967
+p0,bitmap,prefix,27/bitmap-HD1:0,rs,new,e8c1f018990bfe8befe216c74718037cafe5b0ceef57573ff38b3e26cf742c3d
+p9,bitmap,prefix,27/bitmap-HD1:9,rs,new,5af33b1ab7f84f011c8951f5aac6c22d5d01ad66a0e99a42c58d3ade4a7ecf4c
+c0,compact,filter,27/compact/start.rs,rs,dev,0d6a1e9c3279f5284a47b476e822af5613617c3e23be6f7a6eb8d7e0aa36a685
+cir,compact,filter,27/compact/start.ll,ll,dev,04677159777bd0ccca6fbb31c4d6879064b26d96c282478b5ad9ee65fcc2afbe
+casm,compact,filter,27/compact/matched.s,s,anchor,914894750e750e99433969ae5d99a4f5334c598aa694a538bd3285436eb7fe9b
+c1,compact,filter,27/compact-HL1:0,rs,dev,637bf812ce154f2b40b003d826a732b183479c34590766b55c339951b24eb3e9
+c2,compact,filter,27/compact-HL1:19,rs,dev,4a329f5370b6276d457b9bc28d435a244ff187f86f17245396fc87504fc395b3
+c3,compact,filter,27/compact-HL1:37,rs,dev,1d56e6c6140be1d8821c93a992d2500a7c6960bcd13487f88d2ddfd4a3641e8c
+h0,lookup,hash,26/lookup/hash.rs,rs,dev,3da09f3a1d6a3dfe3625f24c0c9bc1886ba6d4639b11eb370357c68979f60202
+h1,lookup,hash,26/lookup-hash-1:0,rs,dev,b6b79d0df8fdc96c155b448666ceae83f78bff02b79370a25cf2d04f959034a9
+h2,lookup,hash,26/lookup-hash-1:9,rs,dev,8958868a7489c1f5c7b7fbf6be486eeed3ff4671ac02fabde1918fe46ae8f67b
+hx,lookup,hash,26/seeds-lookup:hash,rs,family,fe7d8a1108be97e0b4ab7f1d2f3ee681c0ea184140e02d8e7e560472385a0758
+g0,pipeline,banks,26/pipeline/banks.rs,rs,dev,7e58d12c744ee94475ab8ff87b299bc18090593d5c806271a672ff2f3b65721f
+g1,pipeline,banks,26/pipeline-banks-1:0,rs,dev,43a9d51fa8af9ecd62db23387fca94f0ca67c6cbec2dca015afd1d96af39b0a4
+g2,pipeline,banks,26/pipeline-banks-1:32,rs,dev,f849765cc5b68780516eaf3c88d3ca8f757f28b5c04de65ea0c6b786dd147fbb
+gx,pipeline,banks,26/seeds-pipeline:banks,rs,family,1a05ca9edaead3c673a9439668e3c510f370f3cb7c149fed99ff2ca00603df1a
+d0,lookup,direct,26/lookup/direct.rs,rs,new,2682b650afbe380fa036553369e954fd2788b13a73b11d7ce898c70796b4e46b
+d2,lookup,direct,26/lookup-direct-1:2,rs,new,14673677bcdee8be31142b8a6fb86f0a231091f7d44f4476ab42f9f86380eb18
+be,bitmap,scan,b0 equivalent edit,rs,edit,b7cec358801fc4846f897966c66b3e76dfef7c3da60ebc63524cc1a6685d7439
+ce,compact,filter,c0 equivalent edit,rs,edit,3668ef74d0cce78d6e05cf8c72d12b169445ccdd142b2a5ba137b401bbdf0912
+he,lookup,hash,h0 equivalent edit,rs,edit,7ef6e929199384777f71373a608049e5fee9186ee5f7c0ec2d6363863e2be9f4
+ge,pipeline,banks,g0 equivalent edit,rs,edit,af988f12f0f71101c2393e69900f79070021e35b1631d72cb8fe4404b03fcd90
