@@ -5,7 +5,7 @@ from trial import compile_worker
 from bench27 import link, sample, validate, times
 from session import records
 import re, statistics, resource, subprocess
-from collections import defaultdict
+from continuation import extension
 
 SEEDS = (91283, 75229, 56117, 94781, 67121)
 PADS = (0, 32)
@@ -53,6 +53,24 @@ def specifications():
             need(t, a, z)
             if z["kind"] == "rs" and z["seq"] != FULL:
                 add(t, r["key"] + "/rustc/" + str(i), dict(z, seq=FULL))
+        # Contrast the public full-Rust favourite and every accepted custom pass
+        # recipe with the corresponding starter and ordinary build.
+        own = [
+            (z["score"], z["end"], i)
+            for i, z in enumerate(r["attempts"])
+            if z["ok"] and z["end"] <= long and z["seq"] == FULL and z["kind"] == "rs"
+        ]
+        if own:
+            _, _, i = min(own)
+            add(t, r["key"] + "/ordinary", code(r, i), True)
+        for i, z in enumerate(r["attempts"]):
+            if z["ok"] and z["kind"] == "rs" and z["seq"] != FULL:
+                label = r["key"] + "/passes/" + str(i)
+                add(t, label, z, True)
+                add(t, label + "/starter", dict(starter(t), seq=z["seq"]))
+                smaller = drop(z["seq"])
+                if smaller:
+                    add(t, label + "/shorter", dict(z, seq=smaller))
         for v in choices(r):
             if v["pick"] < 0:
                 continue
@@ -64,6 +82,20 @@ def specifications():
                 smaller = drop(z["seq"])
                 if smaller:
                     add(t, label + "/shorter", dict(z, seq=smaller))
+    assert records(DATA / "extensions.csv") == [
+        {k: str(v) for k, v in x.items()} for r, x, z in extension()
+    ]
+    for r, x, z in extension():
+        add("compact", r["key"], z, True)
+        need("compact", "C", z)
+        own = [
+            (z["score"], z["end"], i)
+            for i, z in enumerate(r["attempts"])
+            if z["ok"] and z["end"] <= r["limit"]
+        ]
+        if own:
+            _, _, i = min(own)
+            add("compact", r["key"] + "/own", r["attempts"][i], True)
     return dict(builds=builds, proofs=proofs, names=names)
 
 
@@ -101,7 +133,7 @@ def prove(item):
         result = dict(**z, axes=ax, wall=time.monotonic() - st, cpu=cpu() - c)
         if extra:
             st, c = time.monotonic(), cpu()
-            (d / "Direct.lean").write_text(source(False))
+            (d / "Direct.lean").write_text(source(False).split("#eval")[0])
             try:
                 run(d, "lean", "Direct.lean")
                 result["without"] = "pass"
