@@ -43,6 +43,7 @@ python3 pilot27.py
 python3 classify27.py
 python3 repair27.py
 python3 replay27.py
+python3 leaf27.py
 python3 reserve27.py
 python3 tables27.py
 python3 analyse27.py
