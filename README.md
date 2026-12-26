@@ -45,6 +45,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 30](experiments/30-machine-code-correspondence/report.md) found that all six checkers established the local claim on six of seven held-out compaction loops. Template and data-flow authors converged on similar symbolic checks. The shared miss came from one unfamiliar loop counter. A separate repair recovered all three related implementations. Checking entry, cleanup and return added three to five minutes of author work per fixed example.
 
+[Experiment 31](experiments/31-producer-evidence/report.md) found that one producer-supplied counter equation survived register renaming and improved automatic coverage. With manual repair, both approaches established the same 11 of 16 intended builds at similar cost. A small inference rule recovered the counter after exposure. Independent review took most of the time on successful deliveries.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -265,7 +267,7 @@ The programme is not tied to one implementation language. The critical question 
 9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is [complete](experiments/28-compiler-decomposition/report.md). It measured how source decisions interact with LLVM optimisation, tested reduced pipeline transfer and compared agent inspection and control.
 10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is [complete](experiments/29-portable-verification/report.md). It measured proof reuse, checked resource limits after compilation and tested whether portable evidence improved optimisation search.
 11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is [complete](experiments/30-machine-code-correspondence/report.md). It compared instruction templates and data-flow checks, measured transfer to independent compaction loops and extended two cases through return.
-12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is planned. It compares the cost of recovering loop invariants from machine code with supplying and checking them across changes in compilation.
+12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is [complete](experiments/31-producer-evidence/report.md). It compared recovering loop invariants from machine code with supplying and checking them across changes in compilation.
 
 ## Experimental record
 
@@ -303,6 +305,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [28](experiments/28-compiler-decomposition/report.md) | LLVM pass ablations, backend decomposition, pipeline transfer and agent control |
 | [29](experiments/29-portable-verification/report.md) | Proof reuse, linked code checks and optimisation search across implementations |
 | [30](experiments/30-machine-code-correspondence/report.md) | Machine-code correspondence, register roles and the cost of checking complete functions |
+| [31](experiments/31-producer-evidence/report.md) | Producer equations, automatic register mapping and the cost of checking changed lowerings |
 
 ## What we are not assuming
 
