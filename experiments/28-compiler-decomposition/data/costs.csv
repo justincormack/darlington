@@ -1,0 +1,16 @@
+category,commands,wall_s,cpu_s,sibling_active
+bench,484,0.672,0.482,0
+confirm,117,1.907,1.752,0
+failed-build,35,0.687,,0
+link/assemble,2081,37.71,34.816,0
+llc,791,21.886,20.906,0
+opt,767,50.159,32.758,0
+probe,484,5.305,4.835,0
+program,901,50.661,49.266,0
+reserve,1990,82.498,79.453,60
+search,534,30.194,29.529,21
+setup-object,28,1.465,1.423,0
+setup-other,118,11.318,11.149,0
+shift,970,5.673,4.477,1
+trace,131,16.752,10.855,0
+verify,791,5.483,4.533,0

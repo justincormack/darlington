@@ -1,0 +1,124 @@
+[
+ {
+  "graph": "6cb4c192bd69aad5ff40372c3508a80e593c74f53786778f6d5a5ae2419306ea",
+  "id": "0c789c1e91eadcf8",
+  "inline": {
+   "calls": 37,
+   "ctpop": 0,
+   "ir": "7a9dca0bd0ec3f75689b11c73801718b3a2f97f60b5147fc3c778b2620e6c334",
+   "lines": 339,
+   "loads": 24,
+   "nonllvm": 13,
+   "stores": 14,
+   "vector": 9
+  },
+  "inliner": [],
+  "ir": "32efedc388b8786fa6e5b03be9a02b11239d5112f65e7ac4acc66bf915724081",
+  "remarks": [
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-35, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs_NtCsgFX3jaOk65H_5alloc3vecINtB4_3VecIBv_yEE7reserveCsiiWexSmNgdm_6engine' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-14960, threshold=225)",
+   "remark: <unknown>:0:0: '_RINvYINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvMsk_B1k_IB1i_IB1i_yEE14extend_trustedB3_E0EB1V_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-14615, threshold=325)",
+   "remark: <unknown>:0:0: '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' with (cost=-14510, threshold=225)",
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-15035, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs5_NtCsgFX3jaOk65H_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsiiWexSmNgdm_6engine' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-14885, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-14525, threshold=225)",
+   "remark: <unknown>:0:0: '_RNvNtCsiiWexSmNgdm_6engine9candidate5build' inlined into 'worker' with (cost=-14525, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' inlined into 'worker' with (cost=-14480, threshold=225)",
+   "remark: <unknown>:0:0: '_RINvNtCskADBYZwJmSU_4core3ptr9drop_glueINtNtNtNtCs8ZKwes1zzDd_3std11collections4hash3map7HashMapmmINtNtB4_4hash18BuildHasherDefaultNtNtCsiiWexSmNgdm_6engine9candidate1HEEEB29_' inlined into 'worker' with (cost=-14945, threshold=225)"
+  ],
+  "size": 3027
+ },
+ {
+  "graph": "2dd272af5595f6005d8b2b67362f9e004be1f89077c2f99203a7dfecb884e0da",
+  "id": "b06d81eb94832b6d",
+  "inline": {
+   "calls": 61,
+   "ctpop": 0,
+   "ir": "a3abd94806cdcbe97349bad875abaa61ade9c56cb42e3f1622eeae3989fd22b1",
+   "lines": 752,
+   "loads": 55,
+   "nonllvm": 13,
+   "stores": 33,
+   "vector": 51
+  },
+  "inliner": [
+   "ModuleInlinerWrapperPass on [module]"
+  ],
+  "ir": "05592a1a7e72cb3bac09fdb6d9e1b1afe7fcccfc7190bca5276b58b8626b9faa",
+  "remarks": [
+   "remark: <unknown>:0:0: '_RNvMs_NtCsgFX3jaOk65H_5alloc3vecINtB4_3VecIBv_yEE7reserveCsiiWexSmNgdm_6engine' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-14960, threshold=250)",
+   "remark: <unknown>:0:0: '_RINvYINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvMsk_B1k_IB1i_IB1i_yEE14extend_trustedB3_E0EB1V_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-14615, threshold=325)",
+   "remark: <unknown>:0:0: '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' with (cost=-14510, threshold=250)",
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-15035, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs5_NtCsgFX3jaOk65H_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsiiWexSmNgdm_6engine' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-14885, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-14525, threshold=250)",
+   "remark: <unknown>:0:0: '_RNvNtCsiiWexSmNgdm_6engine9candidate5build' inlined into 'worker' with (cost=-13885, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' inlined into 'worker' with (cost=-14480, threshold=250)",
+   "remark: <unknown>:0:0: '_RINvNtCskADBYZwJmSU_4core3ptr9drop_glueINtNtNtNtCs8ZKwes1zzDd_3std11collections4hash3map7HashMapmmINtNtB4_4hash18BuildHasherDefaultNtNtCsiiWexSmNgdm_6engine9candidate1HEEEB29_' inlined into 'worker' with (cost=-14945, threshold=250)",
+   "remark: <unknown>:0:0: '_RNvMs1_NtCs3BTM885nGDo_9hashbrown3mapINtB5_7HashMapmmINtNtCskADBYZwJmSU_4core4hash18BuildHasherDefaultNtNtCsiiWexSmNgdm_6engine9candidate1HEE6insertB1G_' inlined into 'worker' with (cost=-14660, threshold=250)"
+  ],
+  "size": 3793
+ },
+ {
+  "graph": "cdedbbdadaa3301f0e88b5ca48d24321382d660e3c00ba51324880cde33c56c0",
+  "id": "85170806a21a71e2",
+  "inline": {
+   "calls": 7,
+   "ctpop": 0,
+   "ir": "c0a1781bdb9f4db0e52f6fc9d7b8d8bf1b7114bebee483dd38fb9e83006320f2",
+   "lines": 27,
+   "loads": 4,
+   "nonllvm": 3,
+   "stores": 3,
+   "vector": 0
+  },
+  "inliner": [
+   "ModuleInlinerWrapperPass on [module]"
+  ],
+  "ir": "bbd15324a7cfcd6b08cb86543ec509671c269f3840cc7dbcdb6414ceffc72e97",
+  "remarks": [
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-20, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs_NtCsgFX3jaOk65H_5alloc3vecINtB4_3VecIBv_yEE7reserveCsiiWexSmNgdm_6engine' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-14960, threshold=225)",
+   "remark: <unknown>:0:0: '_RINvYINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvMsk_B1k_IB1i_IB1i_yEE14extend_trustedB3_E0EB1V_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-13375, threshold=325)",
+   "remark: <unknown>:0:0: '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' with (cost=-13140, threshold=225)",
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-15020, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs5_NtCsgFX3jaOk65H_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsiiWexSmNgdm_6engine' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-14780, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-13150, threshold=225)",
+   "remark: <unknown>:0:0: '_RNvNtCsiiWexSmNgdm_6engine9candidate5build' inlined into 'worker' with (cost=-14580, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' inlined into 'worker' with (cost=-12750, threshold=225)",
+   "remark: <unknown>:0:0: '_RINvNtCskADBYZwJmSU_4core3ptr9drop_glueINtNtNtNtCs8ZKwes1zzDd_3std11collections4hash3map7HashMapmmINtNtB4_4hash18BuildHasherDefaultNtNtCsiiWexSmNgdm_6engine9candidate1HEEEB29_' inlined into 'worker' with (cost=-14850, threshold=225)"
+  ],
+  "size": 3594
+ },
+ {
+  "graph": "cdedbbdadaa3301f0e88b5ca48d24321382d660e3c00ba51324880cde33c56c0",
+  "id": "2d296ddfd2be3c2c",
+  "inline": {
+   "calls": 323,
+   "ctpop": 0,
+   "ir": "c4835216b64bf60d35ef6a7c78fbdd11e1e37343b19ddb0121a425d4d4946c3e",
+   "lines": 1122,
+   "loads": 127,
+   "nonllvm": 16,
+   "stores": 116,
+   "vector": 70
+  },
+  "inliner": [
+   "ModuleInlinerWrapperPass on [module]"
+  ],
+  "ir": "bbd15324a7cfcd6b08cb86543ec509671c269f3840cc7dbcdb6414ceffc72e97",
+  "remarks": [
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-20, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs_NtCsgFX3jaOk65H_5alloc3vecINtB4_3VecIBv_yEE7reserveCsiiWexSmNgdm_6engine' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-14960, threshold=225)",
+   "remark: <unknown>:0:0: '_RINvYINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtBc_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtBa_6traits8iterator8Iterator8for_eachNCINvMsk_B1k_IB1i_IB1i_yEE14extend_trustedB3_E0EB1V_' inlined into '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' with (cost=-13375, threshold=325)",
+   "remark: <unknown>:0:0: '_RINvMsk_NtCsgFX3jaOk65H_5alloc3vecINtB6_3VecIBx_yEE14extend_trustedINtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1c_5slice4iter4IterIBx_mEENCNvCsiiWexSmNgdm_6engine6worker0EEB2t_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' with (cost=-13140, threshold=225)",
+   "remark: <unknown>:0:0: '_RNvXs0_NtNtNtCskADBYZwJmSU_4core4iter8adapters3mapINtB5_3MapINtNtNtBb_5slice4iter4IterINtNtCsgFX3jaOk65H_5alloc3vec3VecmEENCNvCsiiWexSmNgdm_6engine6worker0ENtNtNtB9_6traits8iterator8Iterator9size_hintB20_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-15020, threshold=487)",
+   "remark: <unknown>:0:0: '_RNvMs5_NtCsgFX3jaOk65H_5alloc7raw_vecNtB5_11RawVecInner16with_capacity_inCsiiWexSmNgdm_6engine' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-14780, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec11spec_extendINtB6_3VecIBK_yEEINtB4_10SpecExtendBT_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1u_5slice4iter4IterIBK_mEENCNvCsiiWexSmNgdm_6engine6worker0EE11spec_extendB2L_' inlined into '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' with (cost=-13150, threshold=225)",
+   "remark: <unknown>:0:0: '_RNvNtCsiiWexSmNgdm_6engine9candidate5build' inlined into 'worker' with (cost=-14580, threshold=325)",
+   "remark: <unknown>:0:0: '_RNvXs_NtNtCsgFX3jaOk65H_5alloc3vec21spec_from_iter_nestedINtB6_3VecIBU_yEEINtB4_18SpecFromIterNestedB13_INtNtNtNtCskADBYZwJmSU_4core4iter8adapters3map3MapINtNtNtB1N_5slice4iter4IterIBU_mEENCNvCsiiWexSmNgdm_6engine6worker0EE9from_iterB34_' inlined into 'worker' with (cost=-12750, threshold=225)",
+   "remark: <unknown>:0:0: '_RINvNtCskADBYZwJmSU_4core3ptr9drop_glueINtNtNtNtCs8ZKwes1zzDd_3std11collections4hash3map7HashMapmmINtNtB4_4hash18BuildHasherDefaultNtNtCsiiWexSmNgdm_6engine9candidate1HEEEB29_' inlined into 'worker' with (cost=-14850, threshold=225)"
+  ],
+  "size": 3594
+ }
+]
