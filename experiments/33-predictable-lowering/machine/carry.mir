@@ -1,0 +1,62 @@
+--- |
+  target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
+  target triple = "x86_64-unknown-linux-gnu"
+  define internal i64 @diff(i64 %a, i64 %b) noinline nounwind { unreachable }
+  define i64 @work(ptr %x, i64 %n) nounwind { unreachable }
+...
+---
+name: diff
+tracksRegLiveness: true
+body: |
+  bb.0:
+    liveins: $rdi, $rsi
+    %0:gr64 = COPY $rdi
+    %1:gr64 = COPY $rsi
+    %0:gr64 = XOR64rr %0, %1, implicit-def dead $eflags
+    %2:gr64 = POPCNT64rr %0, implicit-def dead $eflags
+    $rax = COPY %2
+    RET 0, $rax
+...
+---
+name: work
+tracksRegLiveness: true
+frameInfo:
+  hasCalls: true
+  adjustsStack: true
+body: |
+  bb.0:
+    successors: %bb.3, %bb.1
+    liveins: $rdi, $rsi
+    %0:gr64 = COPY $rdi
+    %1:gr64 = COPY $rsi
+    %2:gr64 = MOV64ri32 0
+    CMP64ri8 %1, 2, implicit-def $eflags
+    JCC_1 %bb.3, 2, implicit $eflags
+    JMP_1 %bb.1
+
+  bb.1:
+    successors: %bb.2
+    %3:gr64 = MOV64rm %0, 1, $noreg, 0, $noreg :: (load (s64), align 8)
+    JMP_1 %bb.2
+
+  bb.2:
+    successors: %bb.2, %bb.3
+    %4:gr64 = MOV64rm %0, 1, $noreg, 8, $noreg :: (load (s64), align 8)
+    ADJCALLSTACKDOWN64 0, 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def dead $ssp, implicit $rsp, implicit $ssp
+    $rdi = COPY %3
+    $rsi = COPY %4
+    CALL64pcrel32 @diff, csr_64, implicit $rsp, implicit $ssp, implicit $rdi, implicit $rsi, implicit-def $rsp, implicit-def $ssp, implicit-def $rax
+    ADJCALLSTACKUP64 0, 0, implicit-def dead $rsp, implicit-def dead $eflags, implicit-def dead $ssp, implicit $rsp, implicit $ssp
+    %3:gr64 = COPY %4
+    %5:gr64 = COPY $rax
+    %2:gr64 = ADD64rr %2, %5, implicit-def dead $eflags
+    %0:gr64 = ADD64ri8 %0, 8, implicit-def dead $eflags
+    %1:gr64 = SUB64ri8 %1, 1, implicit-def dead $eflags
+    CMP64ri8 %1, 1, implicit-def $eflags
+    JCC_1 %bb.2, 5, implicit $eflags
+    JMP_1 %bb.3
+
+  bb.3:
+    $rax = COPY %2
+    RET 0, $rax
+...
