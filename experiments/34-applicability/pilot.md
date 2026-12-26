@@ -1,0 +1,3 @@
+# Pilot registration
+
+Run one matched pair per candidate with a 15 minute elapsed development cap each including debugging, with no alternative tuning. Predeclare a 5% material margin. Require ratio medians on the same side of the margin in two separately seeded batches for evidence of a benefit or loss. For a change of benefit require two legal classes with a gap of at least ten percentage points in the same direction in both batches. Hold construction inputs apart from later evaluation seeds. Preserve nulls. Use the selection order in the plan. Host time is UTC. The local working tree and machine are shared.
