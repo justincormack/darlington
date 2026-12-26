@@ -1,0 +1,461 @@
+{
+ "compilers": [
+  "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "clang version 23.1.3 (https://github.com/llvm/llvm-project 0d261d1ca552c95a8f007e061c787ac7132fbcbc)\nTarget: x86_64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /home/justin/.elan/toolchains/leanprover--lean4---v4.37.1/bin\n",
+  "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "codex-cli 0.177.3\n"
+ ],
+ "early": 42,
+ "hashes": {
+  "23-property-discovery/session.py": "7a04dacfbef8ff06d40d605fcb05dd9306197c8db08c0aa795a2ca41229d1b7a",
+  "27-representation-optimisation/abi.s": "b4a4be1eff2c8eb5194e4c709920662e9761d5dbff6b383dd4f755aebecc3275",
+  "27-representation-optimisation/bench27.py": "8d2e19e6ad3be8baecac11d4b40e0f6eb145a25ddbbea7b062c9cb6f427182d2",
+  "27-representation-optimisation/bitmap/matched.s": "c0f5e3a85ba66179f18afefa09c0e51a6211c00143f75d9f9596b9c772646eb0",
+  "27-representation-optimisation/bitmap/start.ll": "d8ed36d68234b318ba91646344c5cdf151a85db365a62c62d950e76c2206bd25",
+  "27-representation-optimisation/bitmap/start.rs": "452640ebced9017e7e88b74a5d7a6cedf0e2629eb148c45b1dd599d440651b6b",
+  "27-representation-optimisation/bitmap/start.s": "245c01da10f3f8961f0e89e25b506ac7a47543e4da9ab2b9799179e52731d676",
+  "27-representation-optimisation/check27.py": "80e73609668078db89a49296c90ed66c21693ef9a27933f72bf034884ab42c15",
+  "27-representation-optimisation/compact/interface.json": "397e5f2d7f4e25f492e1d5b9d3c1264c99c896ed1de54a422b0be794b19257f2",
+  "27-representation-optimisation/compact/matched.s": "914894750e750e99433969ae5d99a4f5334c598aa694a538bd3285436eb7fe9b",
+  "27-representation-optimisation/compact/roles.md": "4fbd3683439a33564a17f7a34a3af0018e58379ca007c0a1c1d8476f8f8eae72",
+  "27-representation-optimisation/compact/start.ll": "04677159777bd0ccca6fbb31c4d6879064b26d96c282478b5ad9ee65fcc2afbe",
+  "27-representation-optimisation/compact/start.rs": "0d6a1e9c3279f5284a47b476e822af5613617c3e23be6f7a6eb8d7e0aa36a685",
+  "27-representation-optimisation/compact/start.s": "dc69d19d5df69a7f05c10174ae8b1be8c9e414a677f27b2af381aad1350639a1",
+  "27-representation-optimisation/context27.py": "b0d606a67e6b6fcbc50181f3a70d7a7aa77abdc38769b4fe0ed5a3a695ff10e5",
+  "27-representation-optimisation/driver.c": "7fc508c53d729ff35eacc647c4d687a3be09cda7e1403d348f49a683f0d9b062",
+  "27-representation-optimisation/launch27.py": "eb867b59c05eb04f4f0799edfc7303e61de8730a9b722ba3323e2eee8df3255b",
+  "27-representation-optimisation/protocol.md": "2c779ded5c6168b0e494fbad161e007774a11186ec01ac5d6fcba389a10999e1"
+ },
+ "host": "Linux 6.12.113+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.113-1 (2026-10-15) x86_64 GNU/Linux\n",
+ "jobs": [
+  [
+   [
+    "bitmap",
+    "M",
+    "L",
+    1,
+    6
+   ],
+   [
+    "compact",
+    "M",
+    "L",
+    1,
+    7
+   ],
+   [
+    "compact",
+    "S",
+    "L",
+    1,
+    4
+   ],
+   [
+    "compact",
+    "M",
+    "D",
+    1,
+    5
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "H",
+    "D",
+    1,
+    6
+   ],
+   [
+    "compact",
+    "H",
+    "D",
+    1,
+    7
+   ],
+   [
+    "bitmap",
+    "H",
+    "L",
+    1,
+    4
+   ],
+   [
+    "compact",
+    "A",
+    "L",
+    1,
+    5
+   ]
+  ],
+  [
+   [
+    "compact",
+    "T",
+    "L",
+    1,
+    7
+   ],
+   [
+    "compact",
+    "T",
+    "D",
+    1,
+    5
+   ],
+   [
+    "compact",
+    "H",
+    "L",
+    1,
+    4
+   ],
+   [
+    "compact",
+    "A",
+    "D",
+    1,
+    6
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "A",
+    "D",
+    1,
+    6
+   ],
+   [
+    "compact",
+    "S",
+    "D",
+    1,
+    5
+   ],
+   [
+    "bitmap",
+    "M",
+    "D",
+    1,
+    7
+   ],
+   [
+    "bitmap",
+    "A",
+    "L",
+    1,
+    4
+   ]
+  ],
+  [
+   [
+    "compact",
+    "S",
+    "D",
+    2,
+    4
+   ],
+   [
+    "compact",
+    "T",
+    "L",
+    2,
+    5
+   ],
+   [
+    "bitmap",
+    "M",
+    "L",
+    2,
+    7
+   ],
+   [
+    "compact",
+    "T",
+    "D",
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    "compact",
+    "H",
+    "D",
+    2,
+    4
+   ],
+   [
+    "bitmap",
+    "A",
+    "D",
+    2,
+    6
+   ],
+   [
+    "compact",
+    "A",
+    "D",
+    2,
+    5
+   ],
+   [
+    "bitmap",
+    "A",
+    "L",
+    2,
+    7
+   ]
+  ],
+  [
+   [
+    "compact",
+    "A",
+    "L",
+    2,
+    6
+   ],
+   [
+    "compact",
+    "S",
+    "L",
+    2,
+    4
+   ],
+   [
+    "bitmap",
+    "H",
+    "D",
+    2,
+    5
+   ],
+   [
+    "bitmap",
+    "M",
+    "D",
+    2,
+    7
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "H",
+    "L",
+    2,
+    7
+   ],
+   [
+    "compact",
+    "H",
+    "L",
+    2,
+    5
+   ],
+   [
+    "compact",
+    "M",
+    "L",
+    2,
+    4
+   ],
+   [
+    "compact",
+    "M",
+    "D",
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    "compact",
+    "A",
+    "D",
+    3,
+    4
+   ],
+   [
+    "compact",
+    "H",
+    "L",
+    3,
+    5
+   ],
+   [
+    "compact",
+    "S",
+    "D",
+    3,
+    7
+   ],
+   [
+    "compact",
+    "S",
+    "L",
+    3,
+    6
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "M",
+    "L",
+    3,
+    4
+   ],
+   [
+    "bitmap",
+    "H",
+    "L",
+    3,
+    7
+   ],
+   [
+    "compact",
+    "T",
+    "D",
+    3,
+    6
+   ],
+   [
+    "compact",
+    "A",
+    "L",
+    3,
+    5
+   ]
+  ],
+  [
+   [
+    "compact",
+    "M",
+    "D",
+    3,
+    6
+   ],
+   [
+    "bitmap",
+    "M",
+    "D",
+    3,
+    4
+   ],
+   [
+    "bitmap",
+    "A",
+    "D",
+    3,
+    5
+   ],
+   [
+    "compact",
+    "M",
+    "L",
+    3,
+    7
+   ]
+  ],
+  [
+   [
+    "compact",
+    "T",
+    "L",
+    3,
+    4
+   ],
+   [
+    "bitmap",
+    "H",
+    "D",
+    3,
+    5
+   ],
+   [
+    "compact",
+    "H",
+    "D",
+    3,
+    6
+   ],
+   [
+    "bitmap",
+    "A",
+    "L",
+    3,
+    7
+   ]
+  ],
+  [
+   [
+    "compact",
+    "S",
+    "R",
+    1,
+    5
+   ],
+   [
+    "compact",
+    "T",
+    "R",
+    1,
+    7
+   ]
+  ]
+ ],
+ "limit": 84,
+ "prompts": {
+  "bitmap-AD1": "480f343f3920146ad1d73bdb4c82ce447da7097335f695db97a9494894ff07e4",
+  "bitmap-AD2": "480f343f3920146ad1d73bdb4c82ce447da7097335f695db97a9494894ff07e4",
+  "bitmap-AD3": "480f343f3920146ad1d73bdb4c82ce447da7097335f695db97a9494894ff07e4",
+  "bitmap-AL1": "486d5791028df7def9df02ddb57d184cb397a4d8b12216fb062240f06306f9d7",
+  "bitmap-AL2": "486d5791028df7def9df02ddb57d184cb397a4d8b12216fb062240f06306f9d7",
+  "bitmap-AL3": "486d5791028df7def9df02ddb57d184cb397a4d8b12216fb062240f06306f9d7",
+  "bitmap-HD1": "268d1e9327ffbfab3eda4370bc4e65f572db1575f44e45e612587daa43731c52",
+  "bitmap-HD2": "268d1e9327ffbfab3eda4370bc4e65f572db1575f44e45e612587daa43731c52",
+  "bitmap-HD3": "268d1e9327ffbfab3eda4370bc4e65f572db1575f44e45e612587daa43731c52",
+  "bitmap-HL1": "9503cab53baa4939fd6b27bb2c5865f803c555acdef6464c784dd69a29501751",
+  "bitmap-HL2": "9503cab53baa4939fd6b27bb2c5865f803c555acdef6464c784dd69a29501751",
+  "bitmap-HL3": "9503cab53baa4939fd6b27bb2c5865f803c555acdef6464c784dd69a29501751",
+  "bitmap-MD1": "c4b9044a61aab354fe10ee36196bed296d73429cf18849ea7af6792223ce0384",
+  "bitmap-MD2": "c4b9044a61aab354fe10ee36196bed296d73429cf18849ea7af6792223ce0384",
+  "bitmap-MD3": "c4b9044a61aab354fe10ee36196bed296d73429cf18849ea7af6792223ce0384",
+  "bitmap-ML1": "187374aca16b37f28f8cb5227b01c73e104376d91b86d98eee91ad827c4ab3ee",
+  "bitmap-ML2": "187374aca16b37f28f8cb5227b01c73e104376d91b86d98eee91ad827c4ab3ee",
+  "bitmap-ML3": "187374aca16b37f28f8cb5227b01c73e104376d91b86d98eee91ad827c4ab3ee",
+  "compact-AD1": "55b178fab67c94ca80468863a1697488257c570ef89f06be2f7301b3fc4b0bde",
+  "compact-AD2": "55b178fab67c94ca80468863a1697488257c570ef89f06be2f7301b3fc4b0bde",
+  "compact-AD3": "55b178fab67c94ca80468863a1697488257c570ef89f06be2f7301b3fc4b0bde",
+  "compact-AL1": "f88286204d6e395624eae07fd9a29912b918d7d7603d43ba1214cd0913e7594b",
+  "compact-AL2": "f88286204d6e395624eae07fd9a29912b918d7d7603d43ba1214cd0913e7594b",
+  "compact-AL3": "f88286204d6e395624eae07fd9a29912b918d7d7603d43ba1214cd0913e7594b",
+  "compact-HD1": "db96b39e98b199a8eac7ded3f593d4f9013f34f2b71e6a21d668effc08605940",
+  "compact-HD2": "db96b39e98b199a8eac7ded3f593d4f9013f34f2b71e6a21d668effc08605940",
+  "compact-HD3": "db96b39e98b199a8eac7ded3f593d4f9013f34f2b71e6a21d668effc08605940",
+  "compact-HL1": "5d0a816de47d3febb429b8733a96349ef73c0cc67ef6122d301e3bdce2f37e0e",
+  "compact-HL2": "5d0a816de47d3febb429b8733a96349ef73c0cc67ef6122d301e3bdce2f37e0e",
+  "compact-HL3": "5d0a816de47d3febb429b8733a96349ef73c0cc67ef6122d301e3bdce2f37e0e",
+  "compact-MD1": "602dd801edb35bcfb4f2d259453d45052754a38bc1567e206f36c4c538b6fe85",
+  "compact-MD2": "602dd801edb35bcfb4f2d259453d45052754a38bc1567e206f36c4c538b6fe85",
+  "compact-MD3": "602dd801edb35bcfb4f2d259453d45052754a38bc1567e206f36c4c538b6fe85",
+  "compact-ML1": "69f5ca1802a5fc987929804a5c870b949a1d183a38bad39457b667fcea963f40",
+  "compact-ML2": "69f5ca1802a5fc987929804a5c870b949a1d183a38bad39457b667fcea963f40",
+  "compact-ML3": "69f5ca1802a5fc987929804a5c870b949a1d183a38bad39457b667fcea963f40",
+  "compact-SD1": "4bb8eab4c43d8069d4b4ec4df423f7d88d610581dd33fefd82e8ee1f39d3703f",
+  "compact-SD2": "4bb8eab4c43d8069d4b4ec4df423f7d88d610581dd33fefd82e8ee1f39d3703f",
+  "compact-SD3": "4bb8eab4c43d8069d4b4ec4df423f7d88d610581dd33fefd82e8ee1f39d3703f",
+  "compact-SL1": "dbd3160ec70b4c0f8815bc570f1d65cb65df997574618f991357a0d153b699f6",
+  "compact-SL2": "dbd3160ec70b4c0f8815bc570f1d65cb65df997574618f991357a0d153b699f6",
+  "compact-SL3": "dbd3160ec70b4c0f8815bc570f1d65cb65df997574618f991357a0d153b699f6",
+  "compact-SR1": "39e13ebeb7a27bdf9dad9e9bad212cc4574b208595ec44d9687c8c0cd4a36e95",
+  "compact-TD1": "8e45d739a0f4aaa0f8b1dcf1792a468af1d77b00b2e085f59a0387a97445bf36",
+  "compact-TD2": "8e45d739a0f4aaa0f8b1dcf1792a468af1d77b00b2e085f59a0387a97445bf36",
+  "compact-TD3": "8e45d739a0f4aaa0f8b1dcf1792a468af1d77b00b2e085f59a0387a97445bf36",
+  "compact-TL1": "a106e5a59bd9b1a8bb99fcc22bfdd70d7f74dee0fd024646a70ed941281c0ad1",
+  "compact-TL2": "a106e5a59bd9b1a8bb99fcc22bfdd70d7f74dee0fd024646a70ed941281c0ad1",
+  "compact-TL3": "a106e5a59bd9b1a8bb99fcc22bfdd70d7f74dee0fd024646a70ed941281c0ad1",
+  "compact-TR1": "8996262e228ac29b233fb7fd9e4754d89219ee940e750514d3e18580d4aaf7cf"
+ }
+}
