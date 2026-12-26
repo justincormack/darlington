@@ -1,0 +1,25 @@
+Sat Dec 26 12:11:05 UTC 2026
+Linux 6.12.113+deb13-amd64 x86_64 GNU/Linux
+rustc 1.99.1 (58cf8f9c3 2026-10-13)
+binary: rustc
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+commit-date: 2026-10-13
+host: x86_64-unknown-linux-gnu
+release: 1.99.1
+LLVM version: 23.1.1
+codex-cli 0.177.3
+Python 3.13.5
+GNU objdump (GNU Binutils for Debian) 2.44
+Architecture:                            x86_64
+Model name:                              AMD Ryzen 7 255 w/ Radeon 780M Graphics
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                8 MiB (8 instances)
+L3 cache:                                16 MiB (1 instance)
+0,8
+1,9
+2,10
+3,11
+powersave
