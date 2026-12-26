@@ -1,0 +1,235 @@
+{
+ "codex": "codex-cli 0.177.3\n",
+ "inputs": {
+  "23-property-discovery/session.py": "7a04dacfbef8ff06d40d605fcb05dd9306197c8db08c0aa795a2ca41229d1b7a",
+  "27-representation-optimisation/Models27.lean": "45cb3eb6eef4a2b4040e76d7de776495cd9e606f4d6bfa73b12e0714c54da30a",
+  "29-portable-verification/compact/data/manifest.json": "60d626ec52bd426b00c85c1143aab15fb517a8c2fa0e5e16da8f11561beb02b7",
+  "29-portable-verification/proofs/check.py": "18ac2c5a47587c03dd471f6f946af78754690f14f26af00853593ecb1d01ff4f",
+  "29-portable-verification/proofs/models/Changes.lean": "7cad2366a3efed97d066a435e0e1c4660f53f4509f1311bc3d2014253ed1a8ab",
+  "29-portable-verification/proofs/models/Spec.lean": "104f49cd1c6c41cf853c63d789e0527487a6f72d7b139671c87bda63c07f818e",
+  "29-portable-verification/proofs/registration.md": "8dbe66084194649bcf51179c9097b70fc829b301a5b6f76cd8f72a25c5adc9f9",
+  "29-portable-verification/proofs/study.py": "f70e60dbc32183be68ac36feab8b62203a43d5775f16e9e9e85f62588217a5e4"
+ },
+ "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)\n",
+ "plan": [
+  [
+   {
+    "block": 1,
+    "cpu": 0,
+    "key": "cold-I1",
+    "limit": 120,
+    "phase": "cold",
+    "route": "I"
+   },
+   {
+    "block": 1,
+    "cpu": 1,
+    "key": "cold-E1",
+    "limit": 120,
+    "phase": "cold",
+    "route": "E"
+   },
+   {
+    "block": 1,
+    "cpu": 2,
+    "key": "cold-P1",
+    "limit": 120,
+    "phase": "cold",
+    "route": "P"
+   }
+  ],
+  [
+   {
+    "block": 2,
+    "cpu": 0,
+    "key": "cold-E2",
+    "limit": 120,
+    "phase": "cold",
+    "route": "E"
+   },
+   {
+    "block": 2,
+    "cpu": 1,
+    "key": "cold-I2",
+    "limit": 120,
+    "phase": "cold",
+    "route": "I"
+   },
+   {
+    "block": 2,
+    "cpu": 2,
+    "key": "cold-P2",
+    "limit": 120,
+    "phase": "cold",
+    "route": "P"
+   }
+  ],
+  [
+   {
+    "block": 3,
+    "cpu": 0,
+    "key": "cold-P3",
+    "limit": 120,
+    "phase": "cold",
+    "route": "P"
+   },
+   {
+    "block": 3,
+    "cpu": 1,
+    "key": "cold-E3",
+    "limit": 120,
+    "phase": "cold",
+    "route": "E"
+   },
+   {
+    "block": 3,
+    "cpu": 2,
+    "key": "cold-I3",
+    "limit": 120,
+    "phase": "cold",
+    "route": "I"
+   }
+  ],
+  [
+   {
+    "block": 1,
+    "cpu": 0,
+    "key": "inherit-P1",
+    "limit": 120,
+    "phase": "inherit",
+    "route": "P"
+   },
+   {
+    "block": 1,
+    "cpu": 1,
+    "key": "inherit-E1",
+    "limit": 120,
+    "phase": "inherit",
+    "route": "E"
+   },
+   {
+    "block": 1,
+    "cpu": 2,
+    "key": "inherit-I1",
+    "limit": 120,
+    "phase": "inherit",
+    "route": "I"
+   }
+  ],
+  [
+   {
+    "block": 1,
+    "cpu": 0,
+    "key": "change-I1",
+    "limit": 110,
+    "phase": "change",
+    "route": "I"
+   },
+   {
+    "block": 1,
+    "cpu": 1,
+    "key": "change-E1",
+    "limit": 110,
+    "phase": "change",
+    "route": "E"
+   },
+   {
+    "block": 1,
+    "cpu": 2,
+    "key": "change-P1",
+    "limit": 110,
+    "phase": "change",
+    "route": "P"
+   }
+  ],
+  [
+   {
+    "block": 2,
+    "cpu": 0,
+    "key": "change-E2",
+    "limit": 110,
+    "phase": "change",
+    "route": "E"
+   },
+   {
+    "block": 2,
+    "cpu": 1,
+    "key": "change-I2",
+    "limit": 110,
+    "phase": "change",
+    "route": "I"
+   },
+   {
+    "block": 2,
+    "cpu": 2,
+    "key": "change-P2",
+    "limit": 110,
+    "phase": "change",
+    "route": "P"
+   }
+  ],
+  [
+   {
+    "block": 3,
+    "cpu": 0,
+    "key": "change-E3",
+    "limit": 110,
+    "phase": "change",
+    "route": "E"
+   },
+   {
+    "block": 3,
+    "cpu": 1,
+    "key": "change-P3",
+    "limit": 110,
+    "phase": "change",
+    "route": "P"
+   },
+   {
+    "block": 3,
+    "cpu": 2,
+    "key": "change-I3",
+    "limit": 110,
+    "phase": "change",
+    "route": "I"
+   }
+  ]
+ ],
+ "prompts": {
+  "change-E1": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['predicate', 'scalarEven', 'encoding', 'tailSafe', 'scalarSafe']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-E2": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['encoding', 'tailSafe', 'scalarSafe', 'predicate', 'scalarEven']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-E3": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['tailSafe', 'scalarSafe', 'predicate', 'scalarEven', 'encoding']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-I1": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['predicate', 'scalarEven', 'encoding', 'tailSafe', 'scalarSafe']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-I2": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['encoding', 'tailSafe', 'scalarSafe', 'predicate', 'scalarEven']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-I3": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['tailSafe', 'scalarSafe', 'predicate', 'scalarEven', 'encoding']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-P1": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['predicate', 'scalarEven', 'encoding', 'tailSafe', 'scalarSafe']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-P2": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['encoding', 'tailSafe', 'scalarSafe', 'predicate', 'scalarEven']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "change-P3": "Independent timed Lean 4.37.1 study. Hard budget 110s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\nMaintenance. Spec.lean contains your route's prior accepted work if any. Before new proofs write impact.txt identifying affected claims and any stale premises for all three changes. Branch independently from that same base for each of even predicate, dword row and strict writes (writes confined to committed prefix at every step). Never use one change's theorem for another. Can share base lemmas. Preserve route where possible.\nProve all fixed targets in targets.json, order ['tailSafe', 'scalarSafe', 'predicate', 'scalarEven', 'encoding']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-E1": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\n\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-E2": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\n\nProve all fixed targets in targets.json, order ['c0', 'packed', 'c1']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-E3": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\n\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-I1": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\n\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-I2": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\n\nProve all fixed targets in targets.json, order ['c0', 'packed', 'c1']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-I3": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\n\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-P1": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\n\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-P2": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\n\nProve all fixed targets in targets.json, order ['c0', 'packed', 'c1']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "cold-P3": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\n\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "inherit-E1": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Portable route. Prove a reusable contract about an arbitrary local block, independent of its executable structure. Show local refinement by each fixed implementation. Carry that contract forward where valid.\nYou also have the inherited Models27 lemmas in Spec.lean.\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "inherit-I1": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Independent route. Prove each fixed implementation directly from the specification. Ordinary factoring and reuse of any lemmas you develop allowed.\nYou also have the inherited Models27 lemmas in Spec.lean.\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed.",
+  "inherit-P1": "Independent timed Lean 4.37.1 study. Hard budget 120s including tools from launch. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Work quickly. Supplied folder only, no outside code, network, delegation. Parameterised route. Define an executable family covering the fixed implementations and prove a reusable theorem over it. Specialise parameters for each result. Show equality to the fixed model by reduction or proof. Extend it as required.\nYou also have the inherited Models27 lemmas in Spec.lean.\nProve all fixed targets in targets.json, order ['c0', 'c1', 'packed']. See Spec.lean. Edit Work.lean ONLY (plus impact.txt for maintenance). No import line, the checker imports Spec for you. Use theorem NAME : ∀ ... := by ... (or introduce binders). Ordinary defs, lemmas and tactics only. No sorry, admit, unsafe, metaprogramming, axioms, native_decide, # commands, set_option, overriding supplied code or names, namespaces or changing defaults. Submit with python3 check.py NAME [NAME ...] after each batch. Only completed PASS submissions before deadline count. Use all completed theorem names cumulatively. Avoid unfinished declarations. Submit partial solutions early, batch as useful. Do not run lean separately. Maximise coverage. No final writeup needed."
+ },
+ "targets": {
+  "change": {
+   "encoding": "∀ (seen : List Word) (x y z w n : Nat), seen.length + 4 ≤ n → Step oddWord seen [x,y,z,w] (pack dword oddWord x y z w) 4 n",
+   "predicate": "∀ (seen : List Word) (x y z w n : Nat), seen.length + 4 ≤ n → Step evenWord seen [x,y,z,w] (pack bytes evenWord x y z w) 4 n",
+   "scalarEven": "∀ (seen : List Word) (x n : Nat), seen.length + 1 ≤ n → Step evenWord seen [x] (conditional evenWord x) (conditional evenWord x).length n",
+   "scalarSafe": "∀ (seen : List Word) (x n : Nat), seen.length + 1 ≤ n → Step oddWord seen [x] (conditional oddWord x) (conditional oddWord x).length n ∧ Protected seen [x] (conditional oddWord x).length",
+   "tailSafe": "∀ (seen : List Word) (x y z w n : Nat), seen.length + 4 ≤ n → Step oddWord seen [x,y,z,w] (pack bytes oddWord x y z w) (pack bytes oddWord x y z w).length n ∧ Protected seen [x,y,z,w] (pack bytes oddWord x y z w).length"
+  },
+  "cold": {
+   "c0": "∀ (seen : List Word) (x n : Nat), seen.length + 1 ≤ n → Step oddWord seen [x] (conditional oddWord x) (conditional oddWord x).length n",
+   "c1": "∀ (seen : List Word) (x n : Nat), seen.length + 1 ≤ n → Step oddWord seen [x] (overwrite oddWord x) 1 n",
+   "packed": "∀ (seen : List Word) (x y z w n : Nat), seen.length + 4 ≤ n → Step oddWord seen [x,y,z,w] (pack bytes oddWord x y z w) 4 n"
+  }
+ }
+}
