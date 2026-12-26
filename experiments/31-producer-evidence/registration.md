@@ -17,3 +17,7 @@ Replayed Experiment 30 rescue.py (MD1–3 recovered, incorrect scale rejected). 
 ### Corpus correction before building additional cases
 
 At 15:46 UTC inspecting source language revealed that all three Rust authors used inline assembly with register allocation by rustc. Keep every original and report these separately. Commission three additional authors R1, R3, RT on the same packet requiring ordinary Rust. Use R1/H1, P2/H2, R3/H3 and RT/HT for the intended comparison and include P1/P3/PT in the full account. Add the source-only control for R3. H1 chose a four-step unroll inside the scalar assignment. Preserve it. Initial untimed dry run revealed the generator refused a segment-prefixed NOP in P1 and the locator also cut a backward exit to RET in P2. Keep the frozen methods and count those misses. Any follow-up tool changes go into a separate diagnostic after the primary scores.
+
+### Submission environment repair
+
+The first H3, P1 and RT manual packets failed to import z3 under login shells. Some agents found the correct Python via a non-login shell. Retain those jobs in data/login and charge the failed exercise separately. Rerun all sessions in those matched comparisons fresh with the exact module path in submit.py, independent of shell choice. Neither solver nor checker changes. Apply the same rule to further import failures. Retain early refusals of unsupported instructions. No reusing earlier attempts for the retest.

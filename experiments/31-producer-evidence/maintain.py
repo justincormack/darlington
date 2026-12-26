@@ -24,7 +24,9 @@ def session(job):
         d=Path(t)
         shutil.copy(W/k/'0.so',d/'leaf.so')
         shutil.copy(R/'check.py',d/'check.py')
-        (d/'submit.py').write_text(submit.replace('OP,a',repr(op(k))+',a'))
+        import z3
+        site=str(Path(z3.__file__).parents[1])
+        (d/'submit.py').write_text(f"import sys\nsys.path.insert(0,{site!r})\n"+submit.replace('OP,a',repr(op(k))+',a'))
         cli.write(d/'map.json',a['headers'])
         cli.write(d/'automatic.json',[{f:v for f,v in b['batch'][0].items() if f not in ('inputs','binding')} for b in a['attempts']])
         sym=decode(d/'leaf.so')
