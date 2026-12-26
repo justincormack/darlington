@@ -1,0 +1,322 @@
+[
+ {
+  "key": "Bscalar",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "Bvector",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "Cscalar",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "Casm",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "Tscalar",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TMbaseR3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TMcarryR3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "BHbaseF0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbaseF3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbaseM0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbaseM3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbaseR0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbaseR3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BHbaseRust",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbaseF0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbaseF3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbaseM0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbaseM3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbaseR0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BEbaseR3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbaseF0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbaseF3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbaseM0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbaseM3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbaseR0",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "BIbaseR3",
+  "ref": "BHbaseRust",
+  "task": "B"
+ },
+ {
+  "key": "CHbaseF0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbaseF3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbaseM0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbaseM3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbaseR0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbaseR3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CHbaseRust",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbaseF0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbaseF3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbaseM0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbaseM3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbaseR0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CEbaseR3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbaseF0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbaseF3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbaseM0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbaseM3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbaseR0",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "CIbaseR3",
+  "ref": "CHbaseRust",
+  "task": "C"
+ },
+ {
+  "key": "THbaseF0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbaseF3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbaseM0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbaseM3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbaseR0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbaseR3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "THbaseRust",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbaseF0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbaseF3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbaseM0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbaseM3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbaseR0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TEbaseR3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbaseF0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbaseF3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbaseM0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbaseM3",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbaseR0",
+  "ref": "THbaseRust",
+  "task": "T"
+ },
+ {
+  "key": "TIbaseR3",
+  "ref": "THbaseRust",
+  "task": "T"
+ }
+]
