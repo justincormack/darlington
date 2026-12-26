@@ -1,0 +1,335 @@
+{
+ "P1": {
+  "source": "P1.rs",
+  "hash": "5a3c054044754fe8a64322a97b052e0a86ec14e3ac9f83c20653752b57a140f9",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "089e43d1b9e47f594bb55b844f7bc6c7b0709a81aee0def065cc97cd4d24cc94",
+   "32": "b781c4f1cd2fc9d77b05e0bf304657bdb4fbe4244bdf1d32172b37e60cdb9c6e"
+  }
+ },
+ "H1": {
+  "source": "H1.S",
+  "hash": "b27a504ab876575cf71b19f307d3fbfc85b3876d797fd3aac9ba366bd7ae8268",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "c487069f36d8ad441c31e33b73d7e11208a734760e7f307a4d8c0fc8ae63f9ad",
+   "32": "1236e2ddbdb92e247b6c7282f5b52d33ff63594afcadb97c72791b3604cbc063"
+  }
+ },
+ "P2": {
+  "source": "P2.ll",
+  "hash": "98f4f4afc2cfb2ebbc35f2fab4bf4cfb9636058cc40c620ae77470928ccb4d7e",
+  "commands": [
+   [
+    "clang-19",
+    "-march=x86-64-v3",
+    "-O3",
+    "-c",
+    "-fPIC",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "954bbc0ca365f0beadc010ba0e4cfe3953cc388e7dc6787a68b90eb046c7ea8e",
+   "32": "65e7b9c040e709c65f8e50c126dfa492289b1d665d002d7b9ec52555cf057148"
+  }
+ },
+ "H2": {
+  "source": "H2.S",
+  "hash": "ce1eb73f05cebd5d31437c67be82464df2d4ccd01739fb1fb2f3894ca8abaab0",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "4da3ce31f081b666ded65627398856ad73f767278cd7e7af47d263e22fa5affa",
+   "32": "ba9b0d49d91cb58dc7236ddfdd0fd069b3ca8147431f9566d065caf29df4812a"
+  }
+ },
+ "P3": {
+  "source": "P3.rs",
+  "hash": "db86c155f6d01a4cd3036d0a59607f3c1b9e97304789a6cc0092c4c7b49207ee",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "fb9438a61045c576328bb145b6ec953b3f0fb79a2a359517c7ea44793b4ba993",
+   "32": "80a078d2c2df47d87e2d2a732408add139985014e02a50b5bd04ed757cc5b7ce"
+  }
+ },
+ "H3": {
+  "source": "H3.S",
+  "hash": "78219a3cac54c0233884879009918c57919e88c56d656e58e228f9fb4a52a874",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "0e54dacc9fa7ebf0dccb137096caec99f2d31a8c5a9460b8daef2a62a1dc7740",
+   "32": "fdc2b7dc885a4d39a7729cab18a63be3f541be79f9d9ecd76d93259a4cf2f03d"
+  }
+ },
+ "PT": {
+  "source": "PT.rs",
+  "hash": "be3b1e2c8bc41bdd40b3c9ba4560aa6c1d54ba0dad57e3a8b5fe7e0bd9f1f9be",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=3",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "241cc97181070bdf556b5b3df51a3ecf6c9232689f2233a867e1dbdf5210ab07",
+   "32": "207d6c69b4319166b6351cddc6dc301a46a0e2ed50fa8d152b79b30eb15f6b53"
+  }
+ },
+ "HT": {
+  "source": "HT.S",
+  "hash": "8a2e094933f76c169490a89bc706b4c0b5ae28b46864d9a6f40de6b881f6c86c",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "795cb5a755927bb053fb8a7aa29629765c47b482c896ff27a15f63dfebfadd49",
+   "32": "f0336a727dc65e888b59e813a70ab954bf6dae37babb3646891b03283bb69fa4"
+  }
+ }
+}
