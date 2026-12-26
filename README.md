@@ -49,6 +49,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 32](experiments/32-vector-semantics/report.md) checked the vector lane equations in both Rust loops left open by Experiment 31. All seven new implementations accumulated part of the count in bit planes. The frozen checker covered none of their complete groups. An independently reviewed counter argument recovered two assembly loops after inspection. How a loop represents the running total and where it starts mattered as much as the individual instructions.
 
+[Experiment 33](experiments/33-predictable-lowering/report.md) found that independently written flat LLVM IR met the reduced-pipeline target on all three tasks and all 18 ordinary edits. It took more work to write and change, with no clear saving in correspondence effort. Changing only the order of a worker and its helper reversed all six timing verdicts in a separate layout test.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -271,9 +273,9 @@ The programme is not tied to one implementation language. The critical question 
 11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is [complete](experiments/30-machine-code-correspondence/report.md). It compared instruction templates and data-flow checks, measured transfer to independent compaction loops and extended two cases through return.
 12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is [complete](experiments/31-producer-evidence/report.md). It compared recovering loop invariants from machine code with supplying and checking them across changes in compilation.
 13. [32 — Reusable semantics for checking vector implementations](experiment-32-vector-semantics.md) is [complete](experiments/32-vector-semantics/report.md). It compared direct arguments, symbolic interpreters and checked vector equations across adjacent differences and bitmap scans.
-14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is planned. It compares ordinary Rust, explicit flat IR and machine-level representations at the same implementation strategy, including backend work and the cost of establishing corresponding correctness claims.
+14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is [complete](experiments/33-predictable-lowering/report.md). It compared ordinary Rust, explicit C macros and flat typed IR under matched compiler pipelines, with a separate Machine IR pilot.
 
-Experiment 33 has a [separate reserve](experiments/32-vector-semantics/reserve.md). The checked rules from 32 are available for a separately costed comparison.
+Experiments 32 and 33 used [separate reserved implementations](experiments/32-vector-semantics/reserve.md). The [correspondence comparison](experiments/33-predictable-lowering/proof/report.md) records which checked rules transferred and what required additional work.
 
 ## Experimental record
 
@@ -313,6 +315,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [30](experiments/30-machine-code-correspondence/report.md) | Machine-code correspondence, register roles and the cost of checking complete functions |
 | [31](experiments/31-producer-evidence/report.md) | Producer equations, automatic register mapping and the cost of checking changed lowerings |
 | [32](experiments/32-vector-semantics/report.md) | Checked vector equations, delayed counting and the cost of independent review |
+| [33](experiments/33-predictable-lowering/report.md) | Predictable lowering, compiler effort, linked layout and correspondence across matched implementations |
 
 ## What we are not assuming
 
