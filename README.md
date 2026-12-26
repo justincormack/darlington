@@ -43,6 +43,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 29](experiments/29-portable-verification/report.md) found that all 45 compaction maintenance proofs reused earlier theorems. Direct authors created reusable lemmas and finished first in all three matched blocks. A single proof covered the table contents in 46 packed binaries. The original instruction checker could not establish how any of those loops used its table.
 
+[Experiment 30](experiments/30-machine-code-correspondence/report.md) found that all six checkers established the local claim on six of seven held-out compaction loops. Template and data-flow authors converged on similar symbolic checks. The shared miss came from one unfamiliar loop counter. A separate repair recovered all three related implementations. Checking entry, cleanup and return added three to five minutes of author work per fixed example.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -262,7 +264,7 @@ The programme is not tied to one implementation language. The critical question 
 8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is [complete](experiments/27-representation-optimisation/report.md). It compared Rust, LLVM IR and assembly for discovery and refinement, with separate advice and live checking trials.
 9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is [complete](experiments/28-compiler-decomposition/report.md). It measured how source decisions interact with LLVM optimisation, tested reduced pipeline transfer and compared agent inspection and control.
 10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is [complete](experiments/29-portable-verification/report.md). It measured proof reuse, checked resource limits after compilation and tested whether portable evidence improved optimisation search.
-11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is planned. It compares instruction templates and data-flow checks on independently written compaction loops and measures how much a small set of location and register hints helps.
+11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is [complete](experiments/30-machine-code-correspondence/report.md). It compared instruction templates and data-flow checks, measured transfer to independent compaction loops and extended two cases through return.
 
 ## Experimental record
 
@@ -299,6 +301,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [27](experiments/27-representation-optimisation/report.md) | Discovery, local refinement and register checks in Rust, LLVM IR and assembly |
 | [28](experiments/28-compiler-decomposition/report.md) | LLVM pass ablations, backend decomposition, pipeline transfer and agent control |
 | [29](experiments/29-portable-verification/report.md) | Proof reuse, linked code checks and optimisation search across implementations |
+| [30](experiments/30-machine-code-correspondence/report.md) | Machine-code correspondence, register roles and the cost of checking complete functions |
 
 ## What we are not assuming
 
