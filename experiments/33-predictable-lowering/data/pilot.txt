@@ -1,0 +1,7 @@
+key defs calls_excluding_intrinsics alloca
+E-M.ll 1 0 0
+E-R.ll 1 0 0
+E.ll 1 0 4
+H-M.ll 7 10 22
+H-R.ll 1 0 0
+H.ll 7 20 22
