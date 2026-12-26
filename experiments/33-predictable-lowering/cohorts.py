@@ -21,6 +21,11 @@ def variants():
             src=SRC/(n+edit+'.'+ext[n[1]])
             if src.exists():ready+=keys(build(src,['R3']+(['Rust'] if n[1]=='H' else [])))
     manifest('derivatives',ready)
+def retry():
+    PIPES['X']=PIPES['R'].replace('instcombine','instcombine<max-iterations=3>')
+    src=W/'CHretry.rs'
+    shutil.copyfile(SRC/'CHstress.rs',src)
+    return keys(build(src,['X3']))
 def supplement():
     more=anchors()
     for n in names:
@@ -43,7 +48,7 @@ def supplement():
     for r in 'HEI':
         src=SRC/('C'+r+'even.'+ext[r])
         if src.exists():more+=keys(build(src,['R3','F3']+(['Rust'] if r=='H' else [])))
-    manifest('maintenance',more)
+    manifest('maintenance',more+retry())
 if __name__=='__main__':
     if sys.argv[1]=='base':manifest('manifest',primary_keys())
     elif sys.argv[1]=='edits':variants()
