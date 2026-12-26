@@ -1,0 +1,76 @@
+# 29.5 | Search with full optimisation available
+
+Prepared lemmas cut time to first acceptance on compaction. After charging their preparation, the first faster edits took almost the same cumulative time as in the control arm. Three compaction finalists used hand assembly. All passed local checks, but the fixed-case instruction checker could establish none of their packed loops.
+
+## What the agents could deliver
+
+[Nine compaction sessions and three bitmap sessions](data/manifest.json) began from the same ordinary rustc -O3 worker within each task. Each matched wave ran three fresh CLI sessions in shuffled CPU assignments. A edited Rust. B and C could also specify an LLVM pipeline, edit early IR or supply hand assembly for the entire System V work function. C had the relevant [Models27](../../27-representation-optimisation/Models27.lean) lemmas and a witness mismatch decoder. The common prompt mentioned scalar and masked SIMD alternatives or the bitmap prefix index. It supplied no previous solution. All could inspect the same initial IR and assembly. All could keep their own proof across submissions.
+
+The [registration](protocol.md) and [continuation](continuation.md) separate local model delivery from broader verification. This is an inherited-evidence treatment. The fresh proof sessions elsewhere in 29 ran concurrently, so their solutions were unavailable to C. Independently wrapping the pre-existing lemmas made it possible to freeze the prompts before those sessions produced results. This trial measures the cost of rediscovering those facts at the start of a session. It cannot tell us what a stronger per-implementation proof would cost.
+
+* [Compaction](compact.lean) proves direct filtering over the processed prefix and a next four-word row equals the independent list filter in order, hence including count, that four output slots are available, and that the sums combine modulo 2⁶⁴. The capacity argument uses the room hypothesis and the filter length bound. The four-slot bound does not depend on the row length. The theorem does not guarantee a machine loop satisfies its premises.
+* [Bitmap](bitmap.lean) proves prefix subtraction and endpoint corrections modulo 2³² yield the exact bounded count, assuming correct entries and corrections. Index construction, prefix lookups and query handling remain outside this theorem. All implementations must reconstruct the index on each call.
+* Each trial ran the independent [27 caller](../../27-representation-optimisation/driver.c) with protected buffers, callee-save checks and 4 KiB of writable guarded stack below caller rsp including the return, adapted from 28. Full submissions also ran the [linked witness comparison](local.c). Lean computed retained positions, lengths and modular sums for 16 masks on four tagged words and again on 32 words varying each subsequent mask, or all 2,145 intervals on a particular 64-bit word. The native oracle additionally covers maximum sizes, tails and nontrivial multiword ranges. Guarding and correspondence are sampled. In particular, a wide unroll can miss its fast path on some witness lengths. The ABI and stack checks run through the wrapper. Timed calls use the regular stack.
+* Candidate qualification uses the same model obligation per task across scalar, vector and assembly. Each successful candidate binds submitted tactic text to a fixed theorem, rechecks it and its evaluated examples, then compares the actual executable. The separate reserve replay regenerates the theorem and rejects axiom dependencies beyond propext, Classical.choice and Quot.sound. Standard Lean elaboration and evaluation, GCC, rustc/LLVM or the assembler and linker, and execution on this host are trusted. The local checks do not establish universal native correctness.
+
+## Frozen choices on reserve
+
+**All nine compaction authors had delivered competitive changed Rust by 50 seconds.** C reached a first accepted submission sooner than B in all three blocks. B beat A at the long deadline in two blocks. C beat B in two. At those deadlines every participant had a valid result including any fallback, and every marginal long choice improved over its starter. These are three descriptive comparisons. The two deadlines share history.
+
+A cell gives the worst of four median paired class ratios across both placements relative to the common full-O3 starter. Lower is better. Each arrow goes from 50 to 105 seconds. Plain numbers are ordinary Rust. **s** denotes assembly. **F** is the common fallback, ratio 1. A failure would be marked ×, with no replacement. C cold charges 22 seconds from the outset of a fresh sequence, leaving 28 and 83 seconds of search. A and B have no extra packet-specific preparation charge.
+
+| Block | A | B | C inherited | C cold |
+|---|---|---|---|---|
+| Compact 1 | .446 → .417 | .435 → .480 | .429 → .391 s | F → .391 s |
+| Compact 2 | .449 → .478 | .466 → .409 | .407 → .388 s | F → .388 s |
+| Compact 3 | .441 → .430 | .442 → .399 s | .441 → .412 | F → .412 |
+| Bitmap | .978 → .919 | F → .914 s | F → .956 | F → F |
+
+The [public selections](data/nominations.csv), [checked and tested-only curves](data/curves.csv), [class times and seed ranges](data/classes.csv) and [all contrasts](data/contrasts.csv) retain full precision or six decimal places. Both tiers picked the same submissions. All 269 primary trials passed native testing. Three initial attempts missed the proof in A2, B2 and B3. All three used unchanged compaction source and scored above 1. None displaced a faster delivery. All repaired within 34 seconds. C authors used the supplied lemmas in every block and all three independently submitted identical compaction tactics. Removing the lemmas broke both C targets in clean replay. Each session kept just one accepted tactic body across its changes. No local mismatch invoked C's decoder.
+
+The changed choices in compaction A2 and B1 regressed on reserve as the deadline increased. In A2 the 105-second choice beat the 50-second one at pad 32 and lost at pad 0. The short comparisons within block 3 also changed order with placement. No primary choice crossed either qualification threshold between placements. Small gaps remain uncertain. The three matched blocks do not identify the effect of the helpers on later assembly decisions.
+
+The bitmap transfer constrained everyone to rebuilding a prefix index. A's long choice checked batches of 128 queries for alignment and unrolled the mixed path. B used assembly to unroll construction and select between aligned, mixed and scalar query paths. C's Rust tested the maximum and low bits in groups of 32 before allowing unconditional word reads. This is a single transfer observation. Construction and all dispatch costs are in the times.
+
+## When the evidence helped
+
+Times below include investigation, builds, checking and failed edits. A verified fallback was already available at time zero under this local standard. First own acceptance can therefore include re-proving the starter. The second measure requires a changed submission beating the starter on all public classes.
+
+| Matched sequence | A seconds | B seconds | C seconds |
+|---|---:|---:|---:|
+| First acceptance, compaction 1 / 2 / 3 | 16.4 / 30.1 / 13.9 | 19.0 / 33.7 / 26.3 | 13.4 / 15.1 / 14.7 |
+| First changed win, compaction 1 / 2 / 3 | 36.8 / 43.9 / 34.1 | 42.8 / 45.2 / 38.9 | 32.2 / 34.3 / 38.3 |
+| First acceptance, bitmap | 13.8 | 21.9 | 20.6 |
+| First changed win, bitmap | 46.6 | 72.8 | 96.5 |
+
+Across the three independent compaction starts, B spent a summed 79.1 seconds to first acceptance, C 43.1 seconds or 65.1 after charging the preparation once. That leaves 14.0 seconds observed savings. Time to first changed win instead totals 126.9 and 104.8 seconds. Adding 22 seconds brings C to 126.8. Including bitmap, totals to first changed win were 161.4 for A, 199.7 for B and 201.2 for C before preparation, 223.2 for C after it. Time to first acceptance across all four starts was 74.2, 101.0 and 63.8 seconds respectively before preparation. These milestones are observed elapsed times including author decisions about when to submit. For example, bitmap C attempted a source change before submitting its proof. They do not isolate human or model proof-writing speed. The cumulative totals charge C once. The cold table above asks separately what happens if each start must first pay the full preparation cost.
+
+## Compiler and representation control
+
+Every compaction finalist used a four-word AVX2 mask, a permutation table, wide stores and a scalar remainder. The agents varied table widths, loop unrolling, accumulation and output updates. B and C made 44 assembly submissions across both tasks. Four custom LLVM trials came from C2 and C3. Nobody submitted edited IR. All 219 distinct Rust submissions including continuations passed separate ordinary rustc replay with a reserve seed and Lean-derived witnesses. No custom pipeline was nominated.
+
+C2's final extra instcombine produced exactly the same linked binary as standalone default O3 on both changed source and starter at both pads. On the changed source both recipes had the same linked work disassembly and constants as ordinary rustc despite different object hashes. Worst ratios .409 and .418 for those identical recipe binaries illustrate measurement noise. There is no identified gain from a particular LLVM pass here.
+
+| Assembly choice | Best public full-Rust choice by same author on reserve | Assembly on reserve | Gap from previous trial to first checked assembly |
+|---|---:|---:|---:|
+| Compact C1 | .416 | .391 | 14.6 s |
+| Compact C2 | .416 | .388 | 16.5 s |
+| Compact B3 | .441 | .399 | 15.4 s |
+| Bitmap B1 | 1.011 | .914 | 20.6 s |
+
+These within-session contrasts include unequal search time. The gaps include conversion, compilation and revalidation and may also include inspection. Every switch implemented the whole work function, so the only call boundary remained the original C ABI.
+
+The [matched continuation](data/extensions.csv) gave two more sessions 55 seconds apiece from C1's 50-second choice (.429). Both kept the same accepted proof and could fall back to the starting Rust. The Rust session moved to full-width rows, submitted 14 trials, first accepted at 20.7 s and chose .399 publicly. It reached .440 / .471 by placement on reserve, worse than its inheritance. Assembly kept byte rows and interleaved loads and permutation of two groups, submitted 12 trials, first accepted at 25.4 s and chose .372 publicly. Its reserve ratios were .376 / .351. This supports keeping a second representation available at this boundary. The comparison includes different implementation decisions and gives no general estimate of the value of assembly.
+
+## Limits of stronger checks
+
+The [post-selection probe](data/transfer.json.gz) applied both fixed-case checkers without adapting them to search discoveries. The 34 recipes including controls yielded 31 distinct objects and 62 distinct placed binaries. The linked constant check adapted from Experiment 27 found valid low three bits in the used lane pairs at all 50 packed recipe placements, 32 byte and 18 full-width. Those represent 46 distinct binaries. **Zero of the 46** established the stronger fixed-case [block relation](../compact/blocks.py). The checker could not find the expected pattern in 40 and an assertion failed in six. The [static stack checker](../native/stack.py) bounded eight of 62 binaries at 24 or 56 bytes, all bitmap. It returned unknown on 48 unsupported opcodes and six missing code paths, including assembly symbols without sizes. There were no certified excesses. The combined probe took 0.26 s. It did not alter any nominations.
+
+The inherited mathematical facts were easy to carry across major changes. The main limit was recognising what the newly generated code does. Requiring the fixed packed proof unchanged would have excluded every fast compaction nominee. The evidence here supports retaining the common arguments and investigating wider concrete check coverage. The speed results apply only to the sampled native standard.
+
+## Accounting and measurement
+
+* Public reference measurements used nine warmed rounds per seed. [Reserve](data/reserve.json.gz) used five new seeds, 17 warmed rounds each at two different work address residues modulo 64. For each task, candidate and reference used equal link padding, which need not produce equal residues across different objects. Pairs ran in shuffled order on CPU 5, with three busy ticks measured on sibling 13 over 19.8 seconds of measurement. The host was an AMD Ryzen 7 255, Linux 6.12, 100 ticks/s. Pair ratios use medians per class within each seed then the median over seeds. Same starter identities score one. Qualification requires every class at each pad ≤1.05. The [class table](data/classes.csv) gives absolute ns/call for candidate and paired starter plus min and max per-seed ratios. Class order is 50%, 4%, 96% odd and runs for compaction, random long, short, aligned and repeated queries for bitmap.
+* Preparation began around 14:19 UTC, frozen at 14:24:28 on 26 December 2026, about five minutes including 22 seconds for C. This interval includes discovery, adaptation of prior infrastructure, writing the new workers and Lean targets and calibrating the starter proofs. Shared pilot execution took 2.64 s within it. The 22 seconds cover wrapping and smoke-testing inherited material, partly shared with the opaque fallback. Historical preparation of Models27 and the prior callers and toolchains is unknown. Common setup is outside the matched search budgets. The per-session [cost table](data/costs.csv) includes packet setup, child CPU, checking, timings and inference where available. Nine primary sessions and one continuation reported usage, totalling 2,707,589 input tokens including 2,557,362 cached, and 20,840 output. Four killed sessions lack token counts.
+* The 12 primary sessions used 1,246.2 summed active seconds plus 3.0 s packet creation. The two paired continuations added 108.9 active seconds and 0.8 s setup. All 14 totalled 215.2 child CPU seconds including packet creation. Trial Lean checks consumed 81.2 elapsed seconds, 76.7 CPU, including failed proofs and clean rechecks after every edit. Other stages within the session budgets took 23.4 s compiling, 4.4 s linking, 5.4 s in the native oracle, 4.9 s measuring and 0.6 s on local witnesses. CLI and harness costs may overlap. Authoring the evaluator and reviewing candidates overlapped live trials from 14:24:29 to 14:32:41. Reserve replay and analysis then ran through 14:37 UTC. These shared study operations are separate from agent budgets. Concurrent author CPU and inference are unavailable.
+* Independent reserve reconstruction and measurement took 27.2 elapsed seconds, 37.7 child CPU, peak child RSS 532,880 KiB. Eleven distinct proof programs including pilots used 2.77 CPU seconds for clean replay, plus 0.61 for helper removal. Ordinary Rust replay added 9.8 elapsed and 26.7 child CPU seconds. The per-call memory contract permits no heap or persistent state, n writable output slots for compaction and m output plus n+1 scratch u32 slots for bitmap. Guarded stack tests cannot exclude unobserved accesses. [Replay instructions](reproduce.md) give commands and the data layout.

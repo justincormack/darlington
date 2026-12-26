@@ -89,7 +89,14 @@ def measurements(data):
     scores = {}
     for i, b in data["results"].items():
         if not b["ok"]:
-            scores[i] = dict(worst="", competitive=False, improved=False, sensitive="")
+            scores[i] = dict(
+                worst="",
+                pad0="",
+                pad32="",
+                competitive=False,
+                improved=False,
+                sensitive="",
+            )
             continue
         z = spec["builds"][i]
         t = z["t"]
@@ -151,6 +158,14 @@ def derive(data):
     assert set(spec["proofs"]) == set(data["proofs"])
     for key, p in data["proofs"].items():
         assert p["witness"] == starter(p["t"])["witness"]
+        assert set(p["axes"].split(", ")) <= {
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+        }
+        assert all(p[k] == v for k, v in spec["proofs"][key].items())
+        if p["arm"] == "C":
+            assert "error" in p["without"]
     for key, b in data["results"].items():
         z = spec["builds"][key]
         if b["ok"]:
