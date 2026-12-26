@@ -131,3 +131,11 @@ descriptive saturation only. The supplementary stress probe includes
 million-row cases, late outliers and collision-heavy histories. These tests
 sample the heap obligation. They cannot certify the maximum over all valid
 combinations of batch counts, totals and skew.
+
+### Additional reuse diagnostic after inspecting unrestricted source
+
+Two unrestricted agents moved the small chain construction into each
+query. Before opening reserve data add a separate diagnostic, outside
+the score. Re-run final lookup nominees on class 0 with 128 batches
+instead of one. Keep 512 rows and 64 queries per batch. Compare
+fingerprints with the scored binaries. Never feed these results back.
