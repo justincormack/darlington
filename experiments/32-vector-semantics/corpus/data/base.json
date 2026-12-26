@@ -1,0 +1,49 @@
+{
+ "build_sha": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+ "commands": [
+  [
+   "gcc",
+   "-c",
+   "SRC",
+   "-o",
+   "OUT/leaf.o"
+  ],
+  [
+   "ld",
+   "-shared",
+   "-z",
+   "noexecstack",
+   "--build-id=none",
+   "-Ttext=0x2000",
+   "OUT/leaf.o",
+   "-o",
+   "OUT/0.so"
+  ],
+  [
+   "ld",
+   "-shared",
+   "-z",
+   "noexecstack",
+   "--build-id=none",
+   "-Ttext=0x2020",
+   "OUT/leaf.o",
+   "-o",
+   "OUT/32.so"
+  ]
+ ],
+ "cpu_s": 0.018437,
+ "elapsed": 0.042764398,
+ "hash": "823adf9df347b3c4720bc47406c924fc599bdb333be63288ea6bfc5d9ef9a507",
+ "pads": {
+  "0": "d8625c4be4bbbf71f23bb3daf950def10bf238d97f34d12020429da7120817b3",
+  "32": "cda3c856e0e05098e956d533d633fa0f7d54ae4415a54e6720f249b5f234f5f1"
+ },
+ "source": "base.S",
+ "start_ns": 1798303904805410107,
+ "tools": {
+  "clang-19": "Debian clang version 19.1.7 (3+b1)",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+ }
+}
