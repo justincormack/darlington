@@ -1,0 +1,5 @@
+# Post-study diagnostic | How much of the O0 change follows the allocation path?
+
+The primary ratios showed a material O0 cost even with the vector implementation. On 26 December at 13:40 UTC, after inspecting these results, we found that this llc exposes a bundled allocation pipeline control at both levels. This additional diagnostic cannot change any primary score or pipeline selection.
+
+Hold each F fixed. Cross O0 and O3 with fast and optimising allocation paths, plus O0 disabling fast selection. Compare each to fresh measurements of the two original controls. Record pass traces, especially allocation, live intervals, scheduling, rewriting and other pass changes, as well as frame and spill information and final disassembly. Use the same per-class procedure, both placements and fresh seeds 671, 673, 677, 683 and 691, shuffled with 2851. Test every new executable before timing. Interpret as allocation-path sensitivity. This is a bundle of passes and does not isolate the allocator itself.
