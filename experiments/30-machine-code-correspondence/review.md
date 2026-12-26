@@ -1,0 +1,5 @@
+# Review protocol
+
+After local submissions freeze, give each sequence of four versions to a fresh evaluator. Review each rule and its applications on intact nominations, then inspect successive differences. The common secondary check in roles/ independently interprets actual loops. It cannot supply missing obligations on behalf of a route. Keep timing of the shared check separate. An author-supplied conditional premise is admissible only when equivalent to an evaluator premise. Require the in-loop effects and branch. Checking that the prelude actually establishes those premises belongs to the extension.
+
+Allow 420 elapsed seconds per sequence. Capture time through each completed stage. Price assessment as a continuing review with earlier work available. Count common inspection once. Withhold unaudited claims. Require explicit reasons to exclude claims. Resolve disputed classifications against code and bindings, preserving both judgments. The audit covers applications on this corpus. Document limitations on other binaries. A demonstrated false acceptance on the fault suite invalidates the entire version.
