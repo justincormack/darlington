@@ -1,0 +1,421 @@
+{
+  "utc": "2026-12-26T19:09:14.372238+00:00",
+  "hashes": {
+    "driver.c": "fb81cf822a8161e9bc7133047ae33f81ce7822268c8cf001c625df310d197a74",
+    "../data/truth.json": "f9d549553c2f5e644f5011c272ffab77ad54f09796072531a5b64f8e9ad1bbf3",
+    "evaluate.py": "6b19af19664809be238cc1cbbb4bde3415555fa9cb74ed6576f433be5b036665",
+    "driver1": "c4fb8846c2c8d08af2bb8fd1b8b90106591ae864b3a5000288ce223a191a0385",
+    "../compact/liba.so": "24a86d8edba60e5cb2ecdca01045c25cb230c12939216d00547e416869c2b5a6",
+    "../sparse/libb.so": "a531fad3f4a02fc33d340c420937d43d24e15516c7352e6307296209cb6a9a26",
+    "driver2": "fa9d6d93b7b289b3d6e850bed29918c6e08e79325455a81c71c7848c35e3e05a",
+    "../compact/liba2.so": "202e5d39e9366877e5147f9e913b2cfae09bd4b40b8e9ceb7df7d6983d359ee4",
+    "../sparse/libb2.so": "2466d38bacf0d195e3cb4b800d3b10e634665f74d3c77e7942a6eeb0ded51cbc"
+  },
+  "plans": {
+    "east.alder.c": [
+      [
+        "east.alder.c"
+      ],
+      [
+        "east.alder.c"
+      ]
+    ],
+    "east.alder.e": [
+      [
+        "east.alder.e"
+      ],
+      [
+        "east.alder.e"
+      ]
+    ],
+    "east.larch.d": [
+      [
+        "east.larch.d"
+      ],
+      [
+        "east.larch.d"
+      ]
+    ],
+    "east.larch.f": [
+      [
+        "east.larch.f"
+      ],
+      [
+        "east.larch.f"
+      ]
+    ],
+    "east.fir.d": [
+      [
+        "east.fir.d"
+      ],
+      [
+        "east.fir.d"
+      ]
+    ],
+    "east.ash.c": [
+      [
+        "east.ash.c"
+      ],
+      [
+        "east.ash.c"
+      ]
+    ],
+    "east.ash.e": [
+      [
+        "east.ash.e"
+      ],
+      [
+        "east.ash.e"
+      ]
+    ],
+    "west.blue.d": [
+      [
+        "west.blue.d"
+      ],
+      [
+        "west.blue.d"
+      ]
+    ],
+    "west.green.t": [
+      [
+        "west.green.t"
+      ],
+      [
+        "west.green.t"
+      ]
+    ],
+    "west.gold.t": [
+      [
+        "west.gold.t"
+      ],
+      [
+        "west.gold.t"
+      ]
+    ],
+    "west.violet.d": [
+      [
+        "west.violet.d"
+      ],
+      [
+        "west.violet.d"
+      ]
+    ],
+    "north.batch.first": [
+      [
+        "north.batch.first"
+      ],
+      [
+        "north.batch.first"
+      ]
+    ],
+    "north.batch.second": [
+      [
+        "north.batch.second"
+      ],
+      [
+        "north.batch.second"
+      ]
+    ],
+    "north.rollup.current": [
+      [
+        "north.rollup.current"
+      ],
+      [
+        "north.rollup.current"
+      ]
+    ],
+    "north.rollup.previous": [
+      [
+        "north.rollup.previous"
+      ],
+      [
+        "north.rollup.previous"
+      ]
+    ],
+    "north.summary.total": [
+      [
+        "north.summary.total"
+      ],
+      [
+        "north.summary.total"
+      ]
+    ],
+    "same.east.alder.c": [
+      [
+        "east.alder.c"
+      ],
+      []
+    ],
+    "same.east.alder.e": [
+      [
+        "east.alder.e"
+      ],
+      []
+    ],
+    "same.east.larch.d": [
+      [
+        "east.larch.d"
+      ],
+      []
+    ],
+    "same.east.larch.f": [
+      [
+        "east.larch.f"
+      ],
+      []
+    ],
+    "same.east.fir.d": [
+      [
+        "east.fir.d"
+      ],
+      []
+    ],
+    "same.east.ash.c": [
+      [
+        "east.ash.c"
+      ],
+      []
+    ],
+    "same.east.ash.e": [
+      [
+        "east.ash.e"
+      ],
+      []
+    ],
+    "same.west.blue.d": [
+      [
+        "west.blue.d"
+      ],
+      []
+    ],
+    "same.west.green.t": [
+      [
+        "west.green.t"
+      ],
+      []
+    ],
+    "same.west.gold.t": [
+      [
+        "west.gold.t"
+      ],
+      []
+    ],
+    "same.west.violet.d": [
+      [
+        "west.violet.d"
+      ],
+      []
+    ],
+    "same.north.batch.first": [
+      [
+        "north.batch.first"
+      ],
+      []
+    ],
+    "same.north.batch.second": [
+      [
+        "north.batch.second"
+      ],
+      []
+    ],
+    "same.north.rollup.current": [
+      [
+        "north.rollup.current"
+      ],
+      []
+    ],
+    "same.north.rollup.previous": [
+      [
+        "north.rollup.previous"
+      ],
+      []
+    ],
+    "same.north.summary.total": [
+      [
+        "north.summary.total"
+      ],
+      []
+    ]
+  },
+  "reps": {
+    "pack": [
+      180,
+      480000,
+      210
+    ],
+    "update": [
+      5,
+      5,
+      3
+    ]
+  },
+  "cpu": 6,
+  "batches": [
+    192307,
+    937121
+  ],
+  "wall_s": 4.730042206123471,
+  "cpu_s": 4.723732,
+  "summary": {
+    "east.alder.c": [
+      0.297999617797562,
+      0.31196130358224355,
+      "win"
+    ],
+    "east.alder.e": [
+      0.9423368278091688,
+      0.9342557464262686,
+      "win"
+    ],
+    "east.larch.d": [
+      0.3158419454843219,
+      0.32971761348532175,
+      "win"
+    ],
+    "east.larch.f": [
+      0.9965867702127441,
+      1.012609158879578,
+      "tie"
+    ],
+    "east.fir.d": [
+      0.9343049701859457,
+      0.9376799371203693,
+      "win"
+    ],
+    "east.ash.c": [
+      1.0117496228116718,
+      0.9979704132718085,
+      "tie"
+    ],
+    "east.ash.e": [
+      0.9481031517329678,
+      0.8969144262490453,
+      "win"
+    ],
+    "west.blue.d": [
+      0.3008260964665079,
+      0.3101650039597067,
+      "win"
+    ],
+    "west.green.t": [
+      0.929010614162586,
+      0.9390655849517177,
+      "win"
+    ],
+    "west.gold.t": [
+      0.31856304471598124,
+      0.3522619730357925,
+      "win"
+    ],
+    "west.violet.d": [
+      0.9981588875110525,
+      0.9999602007492098,
+      "tie"
+    ],
+    "north.batch.first": [
+      0.29567668741159203,
+      0.3133386770550832,
+      "win"
+    ],
+    "north.batch.second": [
+      0.3398386872389506,
+      0.34399376162033485,
+      "win"
+    ],
+    "north.rollup.current": [
+      0.930346947263313,
+      0.936468250852877,
+      "win"
+    ],
+    "north.rollup.previous": [
+      0.9990293512589459,
+      1.0054296529152091,
+      "tie"
+    ],
+    "north.summary.total": [
+      0.9841422536304162,
+      1.0139368124675683,
+      "tie"
+    ],
+    "same.east.alder.c": [
+      1.000357975547239,
+      1.001315555452099,
+      "tie"
+    ],
+    "same.east.alder.e": [
+      1.0150946799246496,
+      0.9952057353983481,
+      "tie"
+    ],
+    "same.east.larch.d": [
+      1.0005959250080403,
+      0.9992946172529648,
+      "tie"
+    ],
+    "same.east.larch.f": [
+      0.9922344695841888,
+      1.016325111981441,
+      "tie"
+    ],
+    "same.east.fir.d": [
+      0.9960930203740604,
+      1.0014530306511404,
+      "tie"
+    ],
+    "same.east.ash.c": [
+      1.003941762400719,
+      1.002113879239991,
+      "tie"
+    ],
+    "same.east.ash.e": [
+      0.9544348405721805,
+      1.0102521181390713,
+      "tie"
+    ],
+    "same.west.blue.d": [
+      1.0003294233957154,
+      1.001865786331875,
+      "tie"
+    ],
+    "same.west.green.t": [
+      0.9989737222842439,
+      0.9982299286392942,
+      "tie"
+    ],
+    "same.west.gold.t": [
+      1.000244893066805,
+      1.006269778385539,
+      "tie"
+    ],
+    "same.west.violet.d": [
+      0.9961770865759697,
+      0.9998469154358174,
+      "tie"
+    ],
+    "same.north.batch.first": [
+      1.0015916071294801,
+      1.000430306000549,
+      "tie"
+    ],
+    "same.north.batch.second": [
+      1.0001513062266547,
+      0.9962069207561807,
+      "tie"
+    ],
+    "same.north.rollup.current": [
+      1.0072256603689105,
+      1.0034526353932651,
+      "tie"
+    ],
+    "same.north.rollup.previous": [
+      1.0046342879655394,
+      0.9966683591557102,
+      "tie"
+    ],
+    "same.north.summary.total": [
+      1.0015975722699555,
+      0.9945720981052077,
+      "tie"
+    ]
+  }
+}

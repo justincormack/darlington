@@ -1,0 +1,149 @@
+{
+  "aliases": {
+    "unchanged": "unchanged",
+    "all": "all",
+    "screen": "screen",
+    "heuristic": "screen",
+    "K": "screen",
+    "M": "M",
+    "P": "P",
+    "G": "G",
+    "named30": "screen",
+    "named60": "screen",
+    "named120": "screen",
+    "function30": "unchanged",
+    "function60": "screen",
+    "function120": "screen",
+    "library30": "screen",
+    "library60": "screen",
+    "library120": "screen",
+    "shortlist30": "screen",
+    "shortlist60": "screen",
+    "shortlist120": "screen",
+    "direct30": "screen",
+    "direct60": "screen",
+    "direct120": "screen",
+    "D30": "D30",
+    "D60": "D60",
+    "D120": "D60",
+    "E30": "screen",
+    "E60": "screen",
+    "E120": "screen",
+    "A30": "screen",
+    "A60": "screen",
+    "A120": "screen"
+  },
+  "plans": {
+    "unchanged": [],
+    "all": [
+      "east.alder.c",
+      "east.alder.e",
+      "east.ash.c",
+      "east.ash.e",
+      "east.fir.d",
+      "east.larch.d",
+      "east.larch.f",
+      "north.batch.first",
+      "north.batch.second",
+      "north.rollup.current",
+      "north.rollup.previous",
+      "north.summary.total",
+      "west.blue.d",
+      "west.gold.t",
+      "west.green.t",
+      "west.violet.d"
+    ],
+    "screen": [
+      "east.alder.c",
+      "east.alder.e",
+      "east.fir.d",
+      "east.larch.d",
+      "north.batch.first",
+      "north.batch.second",
+      "north.rollup.current",
+      "west.blue.d",
+      "west.gold.t",
+      "west.green.t"
+    ],
+    "M": [
+      "east.alder.c",
+      "east.alder.e",
+      "east.fir.d",
+      "east.larch.d",
+      "north.batch.first",
+      "north.batch.second",
+      "north.rollup.current",
+      "west.blue.d",
+      "west.gold.t"
+    ],
+    "P": [
+      "east.alder.c",
+      "east.alder.e",
+      "north.batch.second",
+      "north.rollup.current",
+      "west.blue.d",
+      "west.green.t"
+    ],
+    "G": [
+      "east.alder.c",
+      "east.alder.e",
+      "north.batch.second",
+      "north.rollup.current",
+      "west.blue.d"
+    ],
+    "D30": [
+      "east.alder.c",
+      "east.alder.e",
+      "east.fir.d",
+      "north.batch.first",
+      "north.rollup.current",
+      "west.blue.d",
+      "west.green.t"
+    ],
+    "D60": [
+      "east.alder.c",
+      "east.alder.e",
+      "east.fir.d",
+      "east.larch.d",
+      "east.larch.f",
+      "north.batch.first",
+      "north.batch.second",
+      "north.rollup.current",
+      "north.summary.total",
+      "west.blue.d",
+      "west.gold.t",
+      "west.green.t"
+    ]
+  },
+  "sites": [
+    "east.alder.c",
+    "east.alder.e",
+    "east.larch.d",
+    "east.larch.f",
+    "east.fir.d",
+    "east.ash.c",
+    "east.ash.e",
+    "west.blue.d",
+    "west.green.t",
+    "west.gold.t",
+    "west.violet.d",
+    "north.batch.first",
+    "north.batch.second",
+    "north.rollup.current",
+    "north.rollup.previous",
+    "north.summary.total"
+  ],
+  "batches": [
+    393241,
+    1578211
+  ],
+  "individual": [
+    192307,
+    937121
+  ],
+  "sha256": {
+    "../data/plans.json": "9583047f20d55d8e1adee6b22e2e61b7aaf72ac7ba88988d08bbe139d86fe904",
+    "targets.json": "e9b04419cc20e7e2eff584bcf0650d1f123d0cecacafb431ba2b6a5e924bffaf",
+    "confirm.py": "429adecbfe47208a9b314043683cd4b93e707f78eb10e3912b1bdfcbb51abaa1"
+  }
+}
