@@ -1,0 +1,59 @@
+{
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "cc": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n",
+  "caller": "8862588e5abe0fe3e5201c500bd86a8c9612c818cb824fd55c516c94346dd5ed",
+  "workers": {
+    "packed": {
+      "src": "ebc53e473454054de1638c200cbcbc03bc06c75146f745a2b95a01b752986783",
+      "obj": "b615792cabf17087be2ca9b34b4f96dc87936181dc12ef4e7075ba417f569b3a"
+    },
+    "strict": {
+      "src": "db89765ffddeb3d4854c11951cca53056ab72139b856265527ec0c7bcedb3be3",
+      "obj": "5d5ce8f317199c270225dec42fbf0fd7023e62d2579a0e93a08ed09ecc004fef"
+    }
+  },
+  "links": {
+    "liba.so": {
+      "sha256": "24a86d8edba60e5cb2ecdca01045c25cb230c12939216d00547e416869c2b5a6",
+      "entries": {
+        "packed": {
+          "entry": 4960,
+          "size": 526,
+          "table": 8352,
+          "first": 5008,
+          "last": 5223
+        },
+        "strict": {
+          "entry": 4352,
+          "size": 606,
+          "table": 8224,
+          "first": 4400,
+          "last": 4686
+        }
+      }
+    },
+    "liba2.so": {
+      "sha256": "202e5d39e9366877e5147f9e913b2cfae09bd4b40b8e9ceb7df7d6983d359ee4",
+      "entries": {
+        "packed": {
+          "entry": 4992,
+          "size": 526,
+          "table": 8352,
+          "first": 5040,
+          "last": 5255
+        },
+        "strict": {
+          "entry": 4384,
+          "size": 606,
+          "table": 8224,
+          "first": 4432,
+          "last": 4718
+        }
+      }
+    }
+  },
+  "build_s": 0.15956623945385218,
+  "proof_src": "3447508041709ce757c30e9d184e8ef8cc55c395cb7880ba3be79215cad1f6f0",
+  "proof_s": 0.6343885147944093,
+  "audit": "'transfer' depends on axioms: [propext, Classical.choice]\n'linked_packed_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_packed_32_valid' depends on axioms: [propext, Classical.choice]\n'linked_strict_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_strict_32_valid' depends on axioms: [propext, Classical.choice]\n'storeRewrite' depends on axioms: [propext, Classical.choice, Quot.sound]\nstoreRewrite linked_strict_0 linked_packed_0 linked_strict_0_valid\n  linked_packed_0_valid : \u2200 (p : Word \u2192 Bool) (seen : List Word) (x y z w n : Word) (out src capacity : Nat),\n  seen.length + 4 \u2264 n \u2192\n    out + n \u2264 capacity \u2192\n      out \u2264 src \u2228 src + n \u2264 out \u2192\n        have strict := pack (rowWords linked_strict_0) p x y z w;\n        have wide := pack (rowWords linked_packed_0) p x y z w;\n        have cursor := out + (direct p seen).length;\n        strict = wide \u2227\n          Step p seen [x, y, z, w] strict strict.length n \u2227\n            Step p seen [x, y, z, w] wide 4 n \u2227\n              out \u2264 cursor \u2227\n                cursor + 4 \u2264 out + n \u2227\n                  cursor + 4 \u2264 capacity \u2227\n                    \u2200 (addr : Nat), cursor \u2264 addr \u2192 addr < cursor + 4 \u2192 \u00ac(src + seen.length + 4 \u2264 addr \u2227 addr < src + n)\nstoreRewrite linked_strict_32 linked_packed_32 linked_strict_32_valid\n  linked_packed_32_valid : \u2200 (p : Word \u2192 Bool) (seen : List Word) (x y z w n : Word) (out src capacity : Nat),\n  seen.length + 4 \u2264 n \u2192\n    out + n \u2264 capacity \u2192\n      out \u2264 src \u2228 src + n \u2264 out \u2192\n        have strict := pack (rowWords linked_strict_32) p x y z w;\n        have wide := pack (rowWords linked_packed_32) p x y z w;\n        have cursor := out + (direct p seen).length;\n        strict = wide \u2227\n          Step p seen [x, y, z, w] strict strict.length n \u2227\n            Step p seen [x, y, z, w] wide 4 n \u2227\n              out \u2264 cursor \u2227\n                cursor + 4 \u2264 out + n \u2227\n                  cursor + 4 \u2264 capacity \u2227\n                    \u2200 (addr : Nat), cursor \u2264 addr \u2192 addr < cursor + 4 \u2192 \u00ac(src + seen.length + 4 \u2264 addr \u2227 addr < src + n)\n"
+}

@@ -1,0 +1,29 @@
+'Sparse.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sparse.current_size' depends on axioms: [propext]
+'Sparse.snapshot_size' depends on axioms: [propext]
+'checked_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+snapshot #[1], current #[2]
+330 schedules plus wraparound and duplicate regression passed
+LEAN_EXPORT lean_object* batch34(uint8_t, uint8_t, uint64_t, uint32_t);
+LEAN_EXPORT lean_object* batch34(uint8_t v_mode_53_, uint8_t v_profile_54_, uint64_t v_seed_55_, uint32_t v_reps_56_){
+0000000000005260 T sparse_current
+00000000000051c0 T sparse_snapshot
+0000000000005280 T sparse_current
+00000000000051e0 T sparse_snapshot
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+gcc (Debian 14.2.0-19) 14.2.0
+9b1bfbf594bc0299e7204c1a499054dba437c70d79f1fe1eefff4751c62872ea  .build/Sparse/Caller.lean
+9c7086c1a3216d719b0d715eca019994958dfe72caf7532085e414ff17e55a80  .build/Sparse/Core.lean
+06c331d6812567a3f24e2df4feffd63dbba9344964794144049b46f7971dea53  .build/Sparse/Proof.lean
+476afa9ba6823fb24977ddcba93f5752f72c94ba79a110562260077333419e3e  .build/Sparse/Caller.c
+7b90afe04cd09fc63b4da24b2202d1e57838eea12029783e0577646f2c2347eb  .build/Sparse/Core.c
+c104b1e779226e8e768c5ddba94c226959ef50e1f1c15211644386c0f4ffe890  .build/Sparse/Proof.c
+b806be1f6c8a66091dabf42de72989caf0c413d7bfaaa2e2ec394ab34565d3db  .build/Batch.c
+daad8d4cb04dd11ef364d7abff0ca3b3ad21c6fa6cec2f58a8dc84ca46bdc6d5  .build/Check.lean
+a81af0e11fefbb170ae37a8d3fb4ad08f759e8c026396d4b97c3a062d469151f  Batch.lean
+faad374805d5195593c67b6e8dc66f82596460879e002d157c766ebaeef28962  api.c
+56ded81cf7e8314eaa45126b793749b574a7dfe82f780b5412704a53faebce5e  /home/justin/.elan/toolchains/leanprover--lean4---v4.37.1/lib/lean/libleanshared.so
+a531fad3f4a02fc33d340c420937d43d24e15516c7352e6307296209cb6a9a26  libb.so
+2466d38bacf0d195e3cb4b800d3b10e634665f74d3c77e7942a6eeb0ded51cbc  libb2.so
+'batch_update' depends on axioms: [propext, Classical.choice, Quot.sound]
+f2eca4343f3c07d0c5809a07852bc9ede0b4b86c5ee4cfcacbb14080a277ba89  Length.lean

@@ -1,0 +1,12 @@
+liba.so strict -2 16 256 True
+liba.so strict 0 16 256 True
+liba.so strict 16 16 256 True
+liba.so packed -2 16 256 True
+liba.so packed 0 16 256 True
+liba.so packed 16 12 240 False
+liba2.so strict -2 16 256 True
+liba2.so strict 0 16 256 True
+liba2.so strict 16 16 256 True
+liba2.so packed -2 16 256 True
+liba2.so packed 0 16 256 True
+liba2.so packed 16 12 240 False
