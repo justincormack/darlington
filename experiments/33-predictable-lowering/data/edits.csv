@@ -1,0 +1,12 @@
+arm,base_structural,base_runtime,n,edge,ops,no_record,structural,checked,performance,joint,raw_sha_unchanged,post_sha_unchanged,sha_unchanged,distinct_with_base,unresolved,worst_key,worst_cell,ratio,qualifies
+BH,1,pass,6,6,6,6,6,6,1,1,0,2,6,1,5,BHhelperR3,0/aligned,1.050428681861838,0
+BE,0,slow,6,0,6,6,0,6,0,0,3,3,5,2,0,BEhelperR3,32/short,2.5729438513246343,0
+BI,1,pass,6,6,6,6,6,6,6,6,0,0,5,2,0,BIhelperR3,0/aligned,1.0474037655524475,1
+CH,1,pass,6,6,6,6,6,6,4,4,2,3,5,2,2,CHhelperR3,32/short,1.0502752584413877,0
+CE,0,pass,6,0,6,6,0,6,4,0,3,3,6,1,2,CEhelperR3,32/sparse,0.9771472846621281,0
+CI,1,pass,6,6,6,6,6,6,6,6,0,0,6,1,0,CIorderR3,32/short,0.9971739617885613,1
+TH,1,slow,6,6,6,6,6,6,0,0,4,4,5,2,0,THbaseR3,32/tail,1.1968631478160354,0
+TE,1,pass,6,6,6,6,6,6,6,6,3,3,6,1,0,TEnameR3,32/short,1.0208313907199265,1
+TI,1,pass,6,6,6,6,6,6,6,6,0,1,5,2,0,TIaggregateR3,32/short,1.0024530944315833,1
+BEexpand,1,slow,6,6,6,6,6,6,0,0,3,3,5,2,0,BEexpandR3,32/short,1.3068873253394113,0
+CEexpand,1,pass,6,6,6,6,6,6,5,5,3,3,6,1,1,CEorderexpandR3,0/short,1.0277844127072169,0
