@@ -46,6 +46,53 @@
    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   }
  },
+ "H1v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "a98b84ec9fd2c9718ec7faee5ff1777cc0538fb7a493550f0ca87c3ce1fb1d79",
+  "pads": {
+   "0": "be2dc3ee3aca4997aea8b290f06b7e1135ca8e13282aff62f1bb4c14bade156e",
+   "32": "ada70e2fdbfa94f162e519039e1b742b3ba747be1bc4d46629fbd62219cad11d"
+  },
+  "seconds": 0.011425701901316643,
+  "source": "H1v.S",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
  "H2": {
   "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
   "commands": [
@@ -86,6 +133,53 @@
   },
   "seconds": 0.012537467293441296,
   "source": "H2.S",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "H2v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "fec803907f6473dba1c1dcfc214a3c239df3335bb187c348e6198a10a43faf82",
+  "pads": {
+   "0": "ab62b5bc554f6012a317597d8ed0ebd19f1bcb809774eff0e7bd6c092bd8b50f",
+   "32": "dc3e94ca5b675a8ef15e07571359287907302a0452cdd9d5ac8b0cbd36ec055c"
+  },
+  "seconds": 0.012284677475690842,
+  "source": "H2v.S",
   "toolchain": {
    "clang-19": "Debian clang version 19.1.7 (3+b1)",
    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
@@ -140,6 +234,53 @@
    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   }
  },
+ "H3v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "b30dc5aa2ef9a5554a2366978ab4dbaacc186bbe343cee1d44323cb0422e4e4f",
+  "pads": {
+   "0": "52babd6820fb4d7e989ad53538bfbeeb16017e590529a1105c01a2d3c4570406",
+   "32": "51ca0bedfd193be4fb12246c198d50505abe7a41841a7ee46d5d86a32bb1474f"
+  },
+  "seconds": 0.010846360586583614,
+  "source": "H3v.S",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
  "HT": {
   "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
   "commands": [
@@ -180,6 +321,53 @@
   },
   "seconds": 0.011668800376355648,
   "source": "HT.S",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "HTv": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "37cfb98a8dd756b5da1f05404f2c945f6cc83d33a5df2fd298e948364c627542",
+  "pads": {
+   "0": "6e3d6d1a275b85cf8bb7bd80d0a16e16de8636247013965d26c22ab888949249",
+   "32": "b5cd0b0f59ba86bb0d2be2446ea429331b8a6c133a106a9ca87253b6d56f16b1"
+  },
+  "seconds": 0.01248884666711092,
+  "source": "HTv.S",
   "toolchain": {
    "clang-19": "Debian clang version 19.1.7 (3+b1)",
    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
@@ -240,6 +428,59 @@
    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   }
  },
+ "P1v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=1",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "5a3c054044754fe8a64322a97b052e0a86ec14e3ac9f83c20653752b57a140f9",
+  "pads": {
+   "0": "089e43d1b9e47f594bb55b844f7bc6c7b0709a81aee0def065cc97cd4d24cc94",
+   "32": "b781c4f1cd2fc9d77b05e0bf304657bdb4fbe4244bdf1d32172b37e60cdb9c6e"
+  },
+  "seconds": 0.03500071167945862,
+  "source": "P1.rs",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
  "P2": {
   "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
   "commands": [
@@ -282,6 +523,56 @@
    "32": "65e7b9c040e709c65f8e50c126dfa492289b1d665d002d7b9ec52555cf057148"
   },
   "seconds": 0.029326927848160267,
+  "source": "P2.ll",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "P2v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "clang-19",
+    "-march=x86-64-v3",
+    "-O1",
+    "-c",
+    "-fPIC",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "98f4f4afc2cfb2ebbc35f2fab4bf4cfb9636058cc40c620ae77470928ccb4d7e",
+  "pads": {
+   "0": "4245103dc7ed73f4b0c06f42234ee3e27e41555d820bc28acb16cda240440a53",
+   "32": "295e5bba103d87e284a45ad83676eb1afa7142c238e2ac0485d0d78798d6b2ab"
+  },
+  "seconds": 0.03104519471526146,
   "source": "P2.ll",
   "toolchain": {
    "clang-19": "Debian clang version 19.1.7 (3+b1)",
@@ -343,6 +634,59 @@
    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   }
  },
+ "P3v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=1",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "db86c155f6d01a4cd3036d0a59607f3c1b9e97304789a6cc0092c4c7b49207ee",
+  "pads": {
+   "0": "fb9438a61045c576328bb145b6ec953b3f0fb79a2a359517c7ea44793b4ba993",
+   "32": "80a078d2c2df47d87e2d2a732408add139985014e02a50b5bd04ed757cc5b7ce"
+  },
+  "seconds": 0.03402660321444273,
+  "source": "P3.rs",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
  "PT": {
   "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
   "commands": [
@@ -388,6 +732,59 @@
    "32": "207d6c69b4319166b6351cddc6dc301a46a0e2ed50fa8d152b79b30eb15f6b53"
   },
   "seconds": 0.03217402845621109,
+  "source": "PT.rs",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "PTv": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=1",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "be3b1e2c8bc41bdd40b3c9ba4560aa6c1d54ba0dad57e3a8b5fe7e0bd9f1f9be",
+  "pads": {
+   "0": "241cc97181070bdf556b5b3df51a3ecf6c9232689f2233a867e1dbdf5210ab07",
+   "32": "207d6c69b4319166b6351cddc6dc301a46a0e2ed50fa8d152b79b30eb15f6b53"
+  },
+  "seconds": 0.03252828400582075,
   "source": "PT.rs",
   "toolchain": {
    "clang-19": "Debian clang version 19.1.7 (3+b1)",
@@ -449,6 +846,59 @@
    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   }
  },
+ "R1v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=1",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "1208d02f1dfe2f56f3d9d9c53cb21d6ecdbc074ca68da9748acbc201f739a477",
+  "pads": {
+   "0": "e085d060a0cecd871b302a3cefde705339bf9fd55e9e186af65880f073f4b09e",
+   "32": "8337578cbaafe8ee3f41c477bb046207a18e8efb4183bfb680036556fe8e1b4c"
+  },
+  "seconds": 0.03537164721637964,
+  "source": "R1.rs",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
  "R3": {
   "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
   "commands": [
@@ -502,6 +952,59 @@
    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
   }
  },
+ "R3v": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=1",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "79250da948d37b6b193f32b90c02f9c2e0eaf15c7c40a82b5dac5b131b56fe5a",
+  "pads": {
+   "0": "e7f7d333103611542a8febc6496b2e9c8542e033524bf8aee958aea3a18e4ed2",
+   "32": "fc328a6176ddba0c2f01576586086d89925e738cdc9c257b909200881d078a09"
+  },
+  "seconds": 0.03679346572607756,
+  "source": "R3.rs",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
  "RT": {
   "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
   "commands": [
@@ -547,6 +1050,59 @@
    "32": "f1cb01c666d983b60132d556697a719ea94aad737e06b9becf409fcce6da9617"
   },
   "seconds": 0.034836248494684696,
+  "source": "RT.rs",
+  "toolchain": {
+   "clang-19": "Debian clang version 19.1.7 (3+b1)",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "ld": "GNU ld (GNU Binutils for Debian) 2.44",
+   "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  }
+ },
+ "RTv": {
+  "buildScript": "04bfbce0095b25eb9b1fcf79d16dd353892ab81432589db3eefc80d995206f70",
+  "commands": [
+   [
+    "rustc",
+    "--edition=2021",
+    "--crate-type=lib",
+    "--crate-name=leaf",
+    "--emit=obj",
+    "-Cpanic=abort",
+    "-Ctarget-cpu=x86-64-v3",
+    "-Copt-level=1",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "hash": "0c76874cdbbf47381b31dc807dbdaf11c311704a1ebacb342bb14428aeb27c94",
+  "pads": {
+   "0": "359e5950b7b5deee7d2d548121f6964d12c4e8d3e28e7bab73552e03ff82a476",
+   "32": "f1cb01c666d983b60132d556697a719ea94aad737e06b9becf409fcce6da9617"
+  },
+  "seconds": 0.03484589513391256,
   "source": "RT.rs",
   "toolchain": {
    "clang-19": "Debian clang version 19.1.7 (3+b1)",
