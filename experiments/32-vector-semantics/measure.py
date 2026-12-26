@@ -74,3 +74,8 @@ if __name__=='__main__':
         out=batch(key)
         cli.write(D/f'lean-{key}.json.gz',out)
         for v in out:print(v['key'],v['result'],str(v.get('reason',v.get('replay')))[:100],flush=True)
+
+def extra():
+    keys={q['key']:int(q['header_hex'],16) for q in cli.records(R/'corpus/regions.csv')}
+    return [kernel(k,path(k,p),p,k.startswith('Q'),keys[k])
+            for k in ['P1v','P3v','P5v','Q1v'] for p in (0,32)]
