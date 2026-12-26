@@ -51,6 +51,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 33](experiments/33-predictable-lowering/report.md) found that independently written flat LLVM IR met the reduced-pipeline target on all three tasks and all 18 ordinary edits. It took more work to write and change, with no clear saving in correspondence effort. Changing only the order of a worker and its helper reversed all six timing verdicts in a separate layout test.
 
+[Experiment 34](experiments/34-applicability/report.md) found that following hidden caller facts recovered four of five useful changes missed by a narrow automatic pass. Following a kernel alias recovered the fifth. An independent automatic implementation found all ten targets in the bounded caller language, cutting linked workload time by 31–32%.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -274,7 +276,7 @@ The programme is not tied to one implementation language. The critical question 
 12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is [complete](experiments/31-producer-evidence/report.md). It compared recovering loop invariants from machine code with supplying and checking them across changes in compilation.
 13. [32 — Reusable semantics for checking vector implementations](experiment-32-vector-semantics.md) is [complete](experiments/32-vector-semantics/report.md). It compared direct arguments, symbolic interpreters and checked vector equations across adjacent differences and bitmap scans.
 14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is [complete](experiments/33-predictable-lowering/report.md). It compared ordinary Rust, explicit C macros and flat typed IR under matched compiler pipelines, with a separate Machine IR pilot.
-15. [34 — The economics of applicability](experiment-34-applicability.md) is planned. It isolates the costs of transforming, checking preconditions, inferring applicability and automatically discovering sites, with direct agent implementation, profitability and incremental maintenance comparisons.
+15. [34 — The economics of applicability](experiment-34-applicability.md) is [complete](experiments/34-applicability/report.md). It compared finding applications, establishing caller facts and checking explicit evidence through independent construction, transfer and edits.
 
 Experiments 32 and 33 used [separate reserved implementations](experiments/32-vector-semantics/reserve.md). The [correspondence comparison](experiments/33-predictable-lowering/proof/report.md) records which checked rules transferred and what required additional work.
 
