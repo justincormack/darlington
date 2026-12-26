@@ -1,0 +1,119 @@
+{
+ "base": {
+  "source": "base.S",
+  "hash": "823adf9df347b3c4720bc47406c924fc599bdb333be63288ea6bfc5d9ef9a507",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "d8625c4be4bbbf71f23bb3daf950def10bf238d97f34d12020429da7120817b3",
+   "32": "cda3c856e0e05098e956d533d633fa0f7d54ae4415a54e6720f249b5f234f5f1"
+  }
+ },
+ "dev": {
+  "source": "dev.S",
+  "hash": "93d6a6f8a555ecbea0c4b001e5c07ee9c8fa5f069f6be716e124f35e55c547cb",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "37d5a1e28650744341fd00f0ad99646128c1f9d2559ad7384f63137cb6c98fa8",
+   "32": "274b4c88e2aa65381efb6472ceb2cd2ef623542e72fe0bb4982321fa8457c6a5"
+  }
+ },
+ "index": {
+  "source": "index.S",
+  "hash": "89057edae4f639f5b8a80b1fbdc9c67e114480a59ab7081e88054b74dc3fe2ff",
+  "commands": [
+   [
+    "gcc",
+    "-c",
+    "SRC",
+    "-o",
+    "OUT/leaf.o"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2000",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/0.so"
+   ],
+   [
+    "ld",
+    "-shared",
+    "-z",
+    "noexecstack",
+    "--build-id=none",
+    "-Ttext=0x2020",
+    "OUT/leaf.o",
+    "-o",
+    "OUT/32.so"
+   ]
+  ],
+  "pads": {
+   "0": "e4c5d0390d26124b163c936b74d9c18572cf17c65ba7f3b3e621464e1be6f950",
+   "32": "de2bfaa4b47060a4938821160728b4ea4c26b904e0f1a7416f587ccf8407d090"
+  }
+ }
+}
