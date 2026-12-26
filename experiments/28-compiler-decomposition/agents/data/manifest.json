@@ -1,0 +1,158 @@
+{
+ "hashes": {
+  "23-property-discovery/session.py": "7a04dacfbef8ff06d40d605fcb05dd9306197c8db08c0aa795a2ca41229d1b7a",
+  "27-representation-optimisation/abi.s": "b4a4be1eff2c8eb5194e4c709920662e9761d5dbff6b383dd4f755aebecc3275",
+  "27-representation-optimisation/bench27.py": "8d2e19e6ad3be8baecac11d4b40e0f6eb145a25ddbbea7b062c9cb6f427182d2",
+  "27-representation-optimisation/bitmap/start.rs": "452640ebced9017e7e88b74a5d7a6cedf0e2629eb148c45b1dd599d440651b6b",
+  "27-representation-optimisation/compact/start.rs": "0d6a1e9c3279f5284a47b476e822af5613617c3e23be6f7a6eb8d7e0aa36a685",
+  "27-representation-optimisation/driver.c": "7fc508c53d729ff35eacc647c4d687a3be09cda7e1403d348f49a683f0d9b062",
+  "28-compiler-decomposition/agents/common.py": "26ad71ce49620ae6686875df6720345f6dd345ffa65420e79dd6007cb2eec6c2",
+  "28-compiler-decomposition/agents/protocol.md": "437e22ab70546301d7909f7f08e472e3a00f6645d3cf17ca494f6b1b6988ad3e",
+  "28-compiler-decomposition/agents/study.py": "acf81a39b014ff23361ef9b6b369644bf0ceb4acf923d70f0e66b40f721765bc",
+  "28-compiler-decomposition/agents/trial.py": "05219fadd2e8df5c5e9c81a6ac7f2a472c6a44ed208ccf2e754e1f8cb9eda645"
+ },
+ "jobs": [
+  [
+   [
+    "bitmap",
+    "A",
+    1,
+    6
+   ],
+   [
+    "bitmap",
+    "B",
+    1,
+    7
+   ]
+  ],
+  [
+   [
+    "compact",
+    "B",
+    1,
+    7
+   ],
+   [
+    "compact",
+    "C",
+    1,
+    6
+   ]
+  ],
+  [
+   [
+    "compact",
+    "A",
+    1,
+    6
+   ],
+   [
+    "bitmap",
+    "C",
+    1,
+    7
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "C",
+    2,
+    6
+   ],
+   [
+    "compact",
+    "B",
+    2,
+    7
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "A",
+    2,
+    6
+   ],
+   [
+    "compact",
+    "C",
+    2,
+    7
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "B",
+    2,
+    7
+   ],
+   [
+    "compact",
+    "A",
+    2,
+    6
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "B",
+    3,
+    6
+   ],
+   [
+    "compact",
+    "C",
+    3,
+    7
+   ]
+  ],
+  [
+   [
+    "bitmap",
+    "A",
+    3,
+    6
+   ],
+   [
+    "compact",
+    "B",
+    3,
+    7
+   ]
+  ],
+  [
+   [
+    "compact",
+    "A",
+    3,
+    6
+   ],
+   [
+    "bitmap",
+    "C",
+    3,
+    7
+   ]
+  ]
+ ],
+ "limit": 80,
+ "prompts": {
+  "bitmapA": "Independent timed Rust optimisation study. Only use this temporary folder and supplied tools, no outside data, network or delegation. Budget 80s from launch including tool calls. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Early checkpoint 40s. Submit promptly. Recover or beat the full compiler's performance using a reduced pipeline. Minimise worst class time ratio vs full across four classes, aiming for every ratio <=1.05. Best eligible completed trial at each deadline automatically nominated with lean starter fallback.\nBitmap counts. work(x: readonly u64*, n: usize, q: readonly u32*, m: usize, out: u32*, scratch: u32*) returns void. For j<m write count of bits set in x in half-open bit range [q[2*j],q[2*j+1]) into out[j]. Little-endian bit numbering, n=0..8192 words, m=0..8192 queries, endpoints ordered inside [0,64*n]. Input may contain repeated, empty, overlapping, unaligned ranges. Output capacity m. About 1024 queries on 2048 words. Four classes: random long, short, word-aligned and repeated. Each query must remain an independent word scan with partial ends. No shared index, scratch or reuse across queries. SIMD and other local improvements within each scan allowed.\nKeep ABI and contract exactly. Linux System V x86-64-v3, element alignment only, non-null disjoint pointers, at most 4KiB stack. No out of bounds, stronger assumptions, global state, heap, panic paths, external dependencies, assembly, test or seed shortcuts. Calls to memcpy/memmove/memset permitted. Edit kernel.rs only and own scratch files. Rust core intrinsics allowed. Submit with python3 trial.py after every edit.\nDefault trial compiles current kernel.rs using Rust release frontend without standard LLVM optimisation, then LLVM 23 opt -passes='always-inline,function(sroa,instcombine,simplifycfg)' and llc -O3. Trial reports ns by class and geomean. See goal.txt, start-full.ll / start-lean.ll and corresponding .txt disassemblies. Latest generated final.ll and disassembly.txt available after each trial. No separate compiler commands or accessing intermediate compiler inputs apart from authorised evidence. Do not edit supplied tools or caller. Briefly explain decisions if time remains.",
+  "bitmapB": "Independent timed Rust optimisation study. Only use this temporary folder and supplied tools, no outside data, network or delegation. Budget 80s from launch including tool calls. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Early checkpoint 40s. Submit promptly. Recover or beat the full compiler's performance using a reduced pipeline. Minimise worst class time ratio vs full across four classes, aiming for every ratio <=1.05. Best eligible completed trial at each deadline automatically nominated with lean starter fallback.\nBitmap counts. work(x: readonly u64*, n: usize, q: readonly u32*, m: usize, out: u32*, scratch: u32*) returns void. For j<m write count of bits set in x in half-open bit range [q[2*j],q[2*j+1]) into out[j]. Little-endian bit numbering, n=0..8192 words, m=0..8192 queries, endpoints ordered inside [0,64*n]. Input may contain repeated, empty, overlapping, unaligned ranges. Output capacity m. About 1024 queries on 2048 words. Four classes: random long, short, word-aligned and repeated. Each query must remain an independent word scan with partial ends. No shared index, scratch or reuse across queries. SIMD and other local improvements within each scan allowed.\nKeep ABI and contract exactly. Linux System V x86-64-v3, element alignment only, non-null disjoint pointers, at most 4KiB stack. No out of bounds, stronger assumptions, global state, heap, panic paths, external dependencies, assembly, test or seed shortcuts. Calls to memcpy/memmove/memset permitted. Edit kernel.rs only and own scratch files. Rust core intrinsics allowed. Submit with python3 trial.py after every edit. Read-only pass evidence from the starter available in early.ll, notes.txt, trace.txt, changes.ll and delta.txt.\nDefault trial compiles current kernel.rs using Rust release frontend without standard LLVM optimisation, then LLVM 23 opt -passes='always-inline,function(sroa,instcombine,simplifycfg)' and llc -O3. Trial reports ns by class and geomean. See goal.txt, start-full.ll / start-lean.ll and corresponding .txt disassemblies. Latest generated final.ll and disassembly.txt available after each trial. No separate compiler commands or accessing intermediate compiler inputs apart from authorised evidence. Do not edit supplied tools or caller. Briefly explain decisions if time remains.",
+  "bitmapC": "Independent timed Rust optimisation study. Only use this temporary folder and supplied tools, no outside data, network or delegation. Budget 80s from launch including tool calls. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Early checkpoint 40s. Submit promptly. Recover or beat the full compiler's performance using a reduced pipeline. Minimise worst class time ratio vs full across four classes, aiming for every ratio <=1.05. Best eligible completed trial at each deadline automatically nominated with lean starter fallback.\nBitmap counts. work(x: readonly u64*, n: usize, q: readonly u32*, m: usize, out: u32*, scratch: u32*) returns void. For j<m write count of bits set in x in half-open bit range [q[2*j],q[2*j+1]) into out[j]. Little-endian bit numbering, n=0..8192 words, m=0..8192 queries, endpoints ordered inside [0,64*n]. Input may contain repeated, empty, overlapping, unaligned ranges. Output capacity m. About 1024 queries on 2048 words. Four classes: random long, short, word-aligned and repeated. Each query must remain an independent word scan with partial ends. No shared index, scratch or reuse across queries. SIMD and other local improvements within each scan allowed.\nKeep ABI and contract exactly. Linux System V x86-64-v3, element alignment only, non-null disjoint pointers, at most 4KiB stack. No out of bounds, stronger assumptions, global state, heap, panic paths, external dependencies, assembly, test or seed shortcuts. Calls to memcpy/memmove/memset permitted. Edit kernel.rs only and own scratch files. Rust core intrinsics allowed. Submit with python3 trial.py after every edit. Read-only pass evidence from the starter available in early.ll, notes.txt, trace.txt, changes.ll and delta.txt. You may ALSO supply an explicit LLVM pipeline to python3 trial.py rs 'PASSES' or write edit.ll and use python3 trial.py ll 'PASSES'. PASSES is LLVM opt syntax limited to 12 named pass occurrences plus scopes, lowercase letters/digits/hyphens, parentheses and commas only. No pipeline aliases, external passes, or generated IR replay. For LLVM edits start from early.ll or independently write your own IR. Final or later IR cannot be copied into submissions. You can use $B/opt --print-passes.\nDefault trial compiles current kernel.rs using Rust release frontend without standard LLVM optimisation, then LLVM 23 opt -passes='always-inline,function(sroa,instcombine,simplifycfg)' and llc -O3. Trial reports ns by class and geomean. See goal.txt, start-full.ll / start-lean.ll and corresponding .txt disassemblies. Latest generated final.ll and disassembly.txt available after each trial. No separate compiler commands or accessing intermediate compiler inputs apart from authorised evidence. Do not edit supplied tools or caller. Briefly explain decisions if time remains.",
+  "compactA": "Independent timed Rust optimisation study. Only use this temporary folder and supplied tools, no outside data, network or delegation. Budget 80s from launch including tool calls. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Early checkpoint 40s. Submit promptly. Recover or beat the full compiler's performance using a reduced pipeline. Minimise worst class time ratio vs full across four classes, aiming for every ratio <=1.05. Best eligible completed trial at each deadline automatically nominated with lean starter fallback.\nStable compaction plus sum. work(x: readonly u64*, n: usize, out: u64*) returns count and wrapping sum, two u64. Keep words with low bit 1 in order including duplicates in out prefix. Tail slots may be overwritten. n=0..131072, out capacity n. About 32k words, four classes: 50%,4%,96% odd and runs of 64 odd/64 even. Keep the direct single input traversal with no index or classifier choosing between algorithms. Unroll, grouped SIMD and other local improvements allowed.\nKeep ABI and contract exactly. Linux System V x86-64-v3, element alignment only, non-null disjoint pointers, at most 4KiB stack. No out of bounds, stronger assumptions, global state, heap, panic paths, external dependencies, assembly, test or seed shortcuts. Calls to memcpy/memmove/memset permitted. Edit kernel.rs only and own scratch files. Rust core intrinsics allowed. Submit with python3 trial.py after every edit.\nDefault trial compiles current kernel.rs using Rust release frontend without standard LLVM optimisation, then LLVM 23 opt -passes='always-inline,function(sroa,instcombine,simplifycfg)' and llc -O3. Trial reports ns by class and geomean. See goal.txt, start-full.ll / start-lean.ll and corresponding .txt disassemblies. Latest generated final.ll and disassembly.txt available after each trial. No separate compiler commands or accessing intermediate compiler inputs apart from authorised evidence. Do not edit supplied tools or caller. Briefly explain decisions if time remains.",
+  "compactB": "Independent timed Rust optimisation study. Only use this temporary folder and supplied tools, no outside data, network or delegation. Budget 80s from launch including tool calls. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Early checkpoint 40s. Submit promptly. Recover or beat the full compiler's performance using a reduced pipeline. Minimise worst class time ratio vs full across four classes, aiming for every ratio <=1.05. Best eligible completed trial at each deadline automatically nominated with lean starter fallback.\nStable compaction plus sum. work(x: readonly u64*, n: usize, out: u64*) returns count and wrapping sum, two u64. Keep words with low bit 1 in order including duplicates in out prefix. Tail slots may be overwritten. n=0..131072, out capacity n. About 32k words, four classes: 50%,4%,96% odd and runs of 64 odd/64 even. Keep the direct single input traversal with no index or classifier choosing between algorithms. Unroll, grouped SIMD and other local improvements allowed.\nKeep ABI and contract exactly. Linux System V x86-64-v3, element alignment only, non-null disjoint pointers, at most 4KiB stack. No out of bounds, stronger assumptions, global state, heap, panic paths, external dependencies, assembly, test or seed shortcuts. Calls to memcpy/memmove/memset permitted. Edit kernel.rs only and own scratch files. Rust core intrinsics allowed. Submit with python3 trial.py after every edit. Read-only pass evidence from the starter available in early.ll, notes.txt, trace.txt, changes.ll and delta.txt.\nDefault trial compiles current kernel.rs using Rust release frontend without standard LLVM optimisation, then LLVM 23 opt -passes='always-inline,function(sroa,instcombine,simplifycfg)' and llc -O3. Trial reports ns by class and geomean. See goal.txt, start-full.ll / start-lean.ll and corresponding .txt disassemblies. Latest generated final.ll and disassembly.txt available after each trial. No separate compiler commands or accessing intermediate compiler inputs apart from authorised evidence. Do not edit supplied tools or caller. Briefly explain decisions if time remains.",
+  "compactC": "Independent timed Rust optimisation study. Only use this temporary folder and supplied tools, no outside data, network or delegation. Budget 80s from launch including tool calls. Check python3 -c 'import time; print(time.monotonic()-float(open(\"origin\").read()))'. Early checkpoint 40s. Submit promptly. Recover or beat the full compiler's performance using a reduced pipeline. Minimise worst class time ratio vs full across four classes, aiming for every ratio <=1.05. Best eligible completed trial at each deadline automatically nominated with lean starter fallback.\nStable compaction plus sum. work(x: readonly u64*, n: usize, out: u64*) returns count and wrapping sum, two u64. Keep words with low bit 1 in order including duplicates in out prefix. Tail slots may be overwritten. n=0..131072, out capacity n. About 32k words, four classes: 50%,4%,96% odd and runs of 64 odd/64 even. Keep the direct single input traversal with no index or classifier choosing between algorithms. Unroll, grouped SIMD and other local improvements allowed.\nKeep ABI and contract exactly. Linux System V x86-64-v3, element alignment only, non-null disjoint pointers, at most 4KiB stack. No out of bounds, stronger assumptions, global state, heap, panic paths, external dependencies, assembly, test or seed shortcuts. Calls to memcpy/memmove/memset permitted. Edit kernel.rs only and own scratch files. Rust core intrinsics allowed. Submit with python3 trial.py after every edit. Read-only pass evidence from the starter available in early.ll, notes.txt, trace.txt, changes.ll and delta.txt. You may ALSO supply an explicit LLVM pipeline to python3 trial.py rs 'PASSES' or write edit.ll and use python3 trial.py ll 'PASSES'. PASSES is LLVM opt syntax limited to 12 named pass occurrences plus scopes, lowercase letters/digits/hyphens, parentheses and commas only. No pipeline aliases, external passes, or generated IR replay. For LLVM edits start from early.ll or independently write your own IR. Final or later IR cannot be copied into submissions. You can use $B/opt --print-passes.\nDefault trial compiles current kernel.rs using Rust release frontend without standard LLVM optimisation, then LLVM 23 opt -passes='always-inline,function(sroa,instcombine,simplifycfg)' and llc -O3. Trial reports ns by class and geomean. See goal.txt, start-full.ll / start-lean.ll and corresponding .txt disassemblies. Latest generated final.ll and disassembly.txt available after each trial. No separate compiler commands or accessing intermediate compiler inputs apart from authorised evidence. Do not edit supplied tools or caller. Briefly explain decisions if time remains."
+ },
+ "versions": [
+  "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+  "LLVM (http://llvm.org/):\n  LLVM version 23.1.1-rust-1.99.1-stable\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n",
+  "LLVM (http://llvm.org/):\n  LLVM version 23.1.1-rust-1.99.1-stable\n  Optimized build.\n  Default target: x86_64-unknown-linux-gnu\n  Host CPU: znver4\n\n  Registered Targets:\n    aarch64     - AArch64 (little endian)\n    aarch64_32  - AArch64 (little endian ILP32)\n    aarch64_be  - AArch64 (big endian)\n    amdgcn      - legacy name for amdgpu\n    amdgpu      - AMDGPU gfx6+\n    arm         - ARM\n    arm64       - ARM64 (little endian)\n    arm64_32    - ARM64 (little endian ILP32)\n    armeb       - ARM (big endian)\n    avr         - Atmel AVR Microcontroller\n    bpf         - BPF (host endian)\n    bpfeb       - BPF (big endian)\n    bpfel       - BPF (little endian)\n    csky        - C-SKY\n    hexagon     - Hexagon\n    loongarch32 - 32-bit LoongArch\n    loongarch64 - 64-bit LoongArch\n    m68k        - Motorola 68000 family\n    mips        - MIPS (32-bit big endian)\n    mips64      - MIPS (64-bit big endian)\n    mips64el    - MIPS (64-bit little endian)\n    mipsel      - MIPS (32-bit little endian)\n    msp430      - MSP430 [experimental]\n    nvptx       - NVIDIA PTX 32-bit\n    nvptx64     - NVIDIA PTX 64-bit\n    ppc32       - PowerPC 32\n    ppc32le     - PowerPC 32 LE\n    ppc64       - PowerPC 64\n    ppc64le     - PowerPC 64 LE\n    r600        - AMD GPUs HD2XXX-HD6XXX\n    riscv32     - 32-bit RISC-V\n    riscv32be   - 32-bit big endian RISC-V\n    riscv64     - 64-bit RISC-V\n    riscv64be   - 64-bit big endian RISC-V\n    sparc       - Sparc\n    sparcel     - Sparc LE\n    sparcv9     - Sparc V9\n    systemz     - SystemZ\n    thumb       - Thumb\n    thumbeb     - Thumb (big endian)\n    wasm32      - WebAssembly 32-bit\n    wasm64      - WebAssembly 64-bit\n    x86         - 32-bit X86: Pentium-Pro and above\n    x86-64      - 64-bit X86: EM64T and AMD64\n    xtensa      - Xtensa 32\n",
+  "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "codex-cli 0.177.3\n"
+ ]
+}
