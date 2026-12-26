@@ -1,0 +1,1 @@
+{"entry":"work","cc":"sysv64","readonly":{"rdi":"u64[rsi]"},"writable":{"rdx":"u64[rsi]"},"returns":{"rax":"count","rdx":"sum"},"preserve":["rbx","rbp","r12","r13","r14","r15"],"stack":"LIFO"}

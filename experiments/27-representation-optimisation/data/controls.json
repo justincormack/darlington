@@ -1,0 +1,68 @@
+{
+ "start": 1798286195.3954422,
+ "tests": {
+  "bad metadata": {
+   "binding": "9a3b7cdfb04487d04b20c6d66e03be343f3d6b0b83f567c38e7941c7c4252c44",
+   "reason": "interface mismatch",
+   "result": "refuted"
+  },
+  "bad pop": {
+   "binding": "ab532cd45b4d543f9d2b8df47e1985a3cefaba3d548733ccbdc40b42e90988c2",
+   "reason": "non-LIFO 9e pop rbp",
+   "result": "refuted"
+  },
+  "balanced": {
+   "binding": "96badc38d3740222461d2f85d4115a5fc2b63046bc4bcec238b288110c37b360",
+   "reason": "52 reachable instructions, 1 return sites",
+   "result": "accepted"
+  },
+  "callee clobber": {
+   "binding": "ae3b8b637fd84b8deb3193c15c482b9e9cdb14dc0c9c7458409618b721f805f5",
+   "reason": "unprotected destination 9d xor r12d,r12d",
+   "result": "refuted"
+  },
+  "lost restore": {
+   "binding": "793789faa47b2a389c48bd82406c762e5999574986ad7e8b5f1e1d45fabe0441",
+   "reason": "different stacks at join",
+   "result": "unknown"
+  },
+  "missing pop": {
+   "binding": "6410f274d6941511a0679be2055309df75c157bb19dec99f68c566956b8b6e6c",
+   "reason": "unbalanced return 9e ret ",
+   "result": "refuted"
+  },
+  "overread": {
+   "binding": "86b51e734ecb31ec6adf78f94ee6f408825e0b56bd24a771832d984d2c46712f",
+   "functional": "./program exit -11: ",
+   "reason": "50 reachable instructions, 1 return sites",
+   "result": "accepted"
+  },
+  "partial": {
+   "binding": "474ec408af5c6eee2a9d565bbc27ea85049c6c452b6d44457217ba685b841213",
+   "reason": "unprotected destination 9d inc bl",
+   "result": "refuted"
+  },
+  "stale": {
+   "binding": "96badc38d3740222461d2f85d4115a5fc2b63046bc4bcec238b288110c37b360",
+   "reason": "stale",
+   "result": "unknown"
+  },
+  "valid": {
+   "binding": "29e88453d6e7ebd6688dfaa89bf13062f1e661626a4955064316edecba583fe4",
+   "reason": "49 reachable instructions, 1 return sites",
+   "result": "accepted"
+  },
+  "valid unsupported": {
+   "binding": "b7f88ce12ce3571995d292d985a0a263fc80cd0fde4e3a88fc5b971c9dc914d1",
+   "reason": "9d pushf ",
+   "result": "unknown"
+  },
+  "wrong tail": {
+   "binding": "31443dc0afd00bd3b7e61b74a818ee5356e07dd7af1c7c1e5bd5b83cb66b87a9",
+   "functional": "./program exit -11: ",
+   "reason": "49 reachable instructions, 1 return sites",
+   "result": "accepted"
+  }
+ },
+ "wall": 1.8842647075653076
+}
