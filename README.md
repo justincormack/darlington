@@ -268,6 +268,10 @@ The programme is not tied to one implementation language. The critical question 
 10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is [complete](experiments/29-portable-verification/report.md). It measured proof reuse, checked resource limits after compilation and tested whether portable evidence improved optimisation search.
 11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is [complete](experiments/30-machine-code-correspondence/report.md). It compared instruction templates and data-flow checks, measured transfer to independent compaction loops and extended two cases through return.
 12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is [complete](experiments/31-producer-evidence/report.md). It compared recovering loop invariants from machine code with supplying and checking them across changes in compilation.
+13. [32 — Reusable semantics for checking vector implementations](experiment-32-vector-semantics.md) is planned. It compares per-implementation correspondence with reusable checked vector rules and measures construction, application, coverage and independent review costs.
+14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is planned. It compares ordinary Rust, explicit flat IR and machine-level representations at the same implementation strategy, including backend work and the cost of establishing corresponding correctness claims.
+
+Experiments 32 and 33 can run independently. A reusable semantics library from 32 can inform a separately costed follow-up to 33.
 
 ## Experimental record
 
