@@ -1,0 +1,534 @@
+{
+  "compiler": "cc",
+  "decoder": "5.0.7",
+  "parent_results": {
+    "packed": 0,
+    "dword": 0,
+    "AD1": 0,
+    "06d72e": 0,
+    "b14b0b": 0,
+    "MD1": 0
+  },
+  "seed": 301,
+  "cases": {
+    "used": {
+      "edits": [
+        {
+          "addr": "0x40300c",
+          "field": "data",
+          "before": "00",
+          "after": "01"
+        }
+      ],
+      "caller": 13
+    },
+    "unused": {
+      "edits": [
+        {
+          "addr": "0x403013",
+          "field": "data",
+          "before": "00",
+          "after": "06"
+        }
+      ],
+      "caller": 0
+    },
+    "wide": {
+      "edits": [
+        {
+          "addr": "0x401c94",
+          "field": "code",
+          "before": "c4827d311cd1",
+          "after": "c4827d331cd1",
+          "original": [
+            "401c94 vpmovzxbd ymm3, qword ptr [r9 + r10*8]"
+          ],
+          "replacement": [
+            "401c94 vpmovzxwd ymm3, xmmword ptr [r9 + r10*8]"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "scale": {
+      "edits": [
+        {
+          "addr": "0x401c94",
+          "field": "code",
+          "before": "c4827d311cd1",
+          "after": "c4827d311c91",
+          "original": [
+            "401c94 vpmovzxbd ymm3, qword ptr [r9 + r10*8]"
+          ],
+          "replacement": [
+            "401c94 vpmovzxbd ymm3, qword ptr [r9 + r10*4]"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "repeat": {
+      "edits": [
+        {
+          "addr": "0x401d0e",
+          "field": "code",
+          "before": "c5edd4d3",
+          "after": "c5edd4d2",
+          "original": [
+            "401d0e vpaddq ymm2, ymm2, ymm3"
+          ],
+          "replacement": [
+            "401d0e vpaddq ymm2, ymm2, ymm2"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "count": {
+      "edits": [
+        {
+          "addr": "0x401c6b",
+          "field": "code",
+          "before": "31c0",
+          "after": "89c8",
+          "original": [
+            "401c6b xor eax, eax"
+          ],
+          "replacement": [
+            "401c6b mov eax, ecx"
+          ]
+        }
+      ],
+      "caller": -11
+    },
+    "tail": {
+      "edits": [
+        {
+          "addr": "0x401dbc",
+          "field": "code",
+          "before": "41f6c301",
+          "after": "41f6c302",
+          "original": [
+            "401dbc test r11b, 1"
+          ],
+          "replacement": [
+            "401dbc test r11b, 2"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "previous": {
+      "edits": [
+        {
+          "addr": "0x401c94",
+          "field": "code",
+          "before": "4531db",
+          "after": "8842ff",
+          "original": [
+            "401c94 xor r11d, r11d"
+          ],
+          "replacement": [
+            "401c94 mov byte ptr [rdx - 1], al"
+          ]
+        }
+      ],
+      "caller": 11
+    },
+    "scratch": {
+      "edits": [
+        {
+          "addr": "0x401c94",
+          "field": "code",
+          "before": "4531db",
+          "after": "8804c2",
+          "original": [
+            "401c94 xor r11d, r11d"
+          ],
+          "replacement": [
+            "401c94 mov byte ptr [rdx + rax*8], al"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "partial": {
+      "edits": [
+        {
+          "addr": "0x401c94",
+          "field": "code",
+          "before": "4531db",
+          "after": "4030f6",
+          "original": [
+            "401c94 xor r11d, r11d"
+          ],
+          "replacement": [
+            "401c94 xor sil, sil"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "independent": {
+      "edits": [
+        {
+          "addr": "0x401c94",
+          "field": "code",
+          "before": "4531db",
+          "after": "4189c3",
+          "original": [
+            "401c94 xor r11d, r11d"
+          ],
+          "replacement": [
+            "401c94 mov r11d, eax"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "stride": {
+      "edits": [
+        {
+          "addr": "0x401c9c",
+          "field": "code",
+          "before": "41c1e205",
+          "after": "41c1e204",
+          "original": [
+            "401c9c shl r10d, 5"
+          ],
+          "replacement": [
+            "401c9c shl r10d, 4"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "swap": {
+      "edits": [
+        {
+          "addr": "0x401c89",
+          "field": "code",
+          "before": "c5fd50d2c4e3554bd920c5fdd4c34189d1c1e205c4c17d6f2410c4e25d36e1c5fe7f24c1f3450fb8c94c01c8",
+          "after": "c4e3554bd920c5fd70d24ec5fd50d2c5fdd4c3c1e205c4c17d6f2410c4e25d36e1c5fe7f24c1f30fb8d201d0",
+          "original": [
+            "401c89 vmovmskpd edx, ymm2",
+            "401c8d vblendvpd ymm3, ymm5, ymm1, ymm2",
+            "401c93 vpaddq ymm0, ymm0, ymm3",
+            "401c97 mov r9d, edx",
+            "401c9a shl edx, 5",
+            "401c9d vmovdqa ymm4, ymmword ptr [r8 + rdx]",
+            "401ca3 vpermd ymm4, ymm4, ymm1",
+            "401ca8 vmovdqu ymmword ptr [rcx + rax*8], ymm4",
+            "401cad popcnt r9d, r9d",
+            "401cb2 add rax, r9"
+          ],
+          "replacement": [
+            "401c89 vblendvpd ymm3, ymm5, ymm1, ymm2",
+            "401c8f vpshufd ymm2, ymm2, 0x4e",
+            "401c94 vmovmskpd edx, ymm2",
+            "401c98 vpaddq ymm0, ymm0, ymm3",
+            "401c9c shl edx, 5",
+            "401c9f vmovdqa ymm4, ymmword ptr [r8 + rdx]",
+            "401ca5 vpermd ymm4, ymm4, ymm1",
+            "401caa vmovdqu ymmword ptr [rcx + rax*8], ymm4",
+            "401caf popcnt edx, edx",
+            "401cb3 add eax, edx"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "identity": {
+      "edits": [
+        {
+          "addr": "0x401c89",
+          "field": "code",
+          "before": "c5fd50d2c4e3554bd920c5fdd4c34189d1c1e205c4c17d6f2410c4e25d36e1c5fe7f24c1f3450fb8c94c01c8",
+          "after": "c4e3554bd920c5fd70d2e4c5fd50d2c5fdd4c3c1e205c4c17d6f2410c4e25d36e1c5fe7f24c1f30fb8d201d0",
+          "original": [
+            "401c89 vmovmskpd edx, ymm2",
+            "401c8d vblendvpd ymm3, ymm5, ymm1, ymm2",
+            "401c93 vpaddq ymm0, ymm0, ymm3",
+            "401c97 mov r9d, edx",
+            "401c9a shl edx, 5",
+            "401c9d vmovdqa ymm4, ymmword ptr [r8 + rdx]",
+            "401ca3 vpermd ymm4, ymm4, ymm1",
+            "401ca8 vmovdqu ymmword ptr [rcx + rax*8], ymm4",
+            "401cad popcnt r9d, r9d",
+            "401cb2 add rax, r9"
+          ],
+          "replacement": [
+            "401c89 vblendvpd ymm3, ymm5, ymm1, ymm2",
+            "401c8f vpshufd ymm2, ymm2, 0xe4",
+            "401c94 vmovmskpd edx, ymm2",
+            "401c98 vpaddq ymm0, ymm0, ymm3",
+            "401c9c shl edx, 5",
+            "401c9f vmovdqa ymm4, ymmword ptr [r8 + rdx]",
+            "401ca5 vpermd ymm4, ymm4, ymm1",
+            "401caa vmovdqu ymmword ptr [rcx + rax*8], ymm4",
+            "401caf popcnt edx, edx",
+            "401cb3 add eax, edx"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "advance": {
+      "edits": [
+        {
+          "addr": "0x401ccd",
+          "field": "code",
+          "before": "4189d1",
+          "after": "4589c9",
+          "original": [
+            "401ccd mov r9d, edx"
+          ],
+          "replacement": [
+            "401ccd mov r9d, r9d"
+          ]
+        },
+        {
+          "addr": "0x401ce3",
+          "field": "code",
+          "before": "f3450fb8c9",
+          "after": "9090909090",
+          "original": [
+            "401ce3 popcnt r9d, r9d"
+          ],
+          "replacement": [
+            "401ce3 nop",
+            "401ce4 nop",
+            "401ce5 nop",
+            "401ce6 nop",
+            "401ce7 nop"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "rename": {
+      "edits": [
+        {
+          "addr": "0x401c9d",
+          "field": "code",
+          "before": "c4c17d6f2410c4e25d36e1c5fe7f24c1",
+          "after": "c4c17d6f3410c4e24d36f1c5fe7f34c1",
+          "original": [
+            "401c9d vmovdqa ymm4, ymmword ptr [r8 + rdx]",
+            "401ca3 vpermd ymm4, ymm4, ymm1",
+            "401ca8 vmovdqu ymmword ptr [rcx + rax*8], ymm4"
+          ],
+          "replacement": [
+            "401c9d vmovdqa ymm6, ymmword ptr [r8 + rdx]",
+            "401ca3 vpermd ymm6, ymm6, ymm1",
+            "401ca8 vmovdqu ymmword ptr [rcx + rax*8], ymm6"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "handoff": {
+      "edits": [
+        {
+          "addr": "0x401d6c",
+          "field": "code",
+          "before": "c4e37d39c101",
+          "after": "c4e37d39c100",
+          "original": [
+            "401d6c vextracti128 xmm1, ymm0, 1"
+          ],
+          "replacement": [
+            "401d6c vextracti128 xmm1, ymm0, 0"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "flags": {
+      "edits": [
+        {
+          "addr": "0x401e63",
+          "field": "code",
+          "before": "4c8d51104883c1204839f14c89d1",
+          "after": "4c8d51204939f24883c1104989ca",
+          "original": [
+            "401e63 lea r10, [rcx + 0x10]",
+            "401e67 add rcx, 0x20",
+            "401e6b cmp rcx, rsi",
+            "401e6e mov rcx, r10"
+          ],
+          "replacement": [
+            "401e63 lea r10, [rcx + 0x20]",
+            "401e67 cmp r10, rsi",
+            "401e6a add rcx, 0x10",
+            "401e6e mov r10, rcx"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "signs": {
+      "edits": [
+        {
+          "addr": "0x401d9f",
+          "field": "code",
+          "before": "c57d50cb",
+          "after": "c57d50cc",
+          "original": [
+            "401d9f vmovmskpd r9d, ymm3"
+          ],
+          "replacement": [
+            "401d9f vmovmskpd r9d, ymm4"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "mixed": {
+      "edits": [
+        {
+          "addr": "0x401e43",
+          "field": "code",
+          "before": "c4e25536d3",
+          "after": "c4e25536d2",
+          "original": [
+            "401e43 vpermd ymm2, ymm5, ymm3"
+          ],
+          "replacement": [
+            "401e43 vpermd ymm2, ymm5, ymm2"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "half": {
+      "edits": [
+        {
+          "addr": "0x40300d",
+          "field": "data",
+          "before": "01",
+          "after": "00"
+        }
+      ],
+      "caller": 13
+    },
+    "reorder": {
+      "edits": [
+        {
+          "addr": "0x401da6",
+          "field": "code",
+          "before": "c5fe7f34c24801c8c5fe6f5720",
+          "after": "c5fe6f5720c5fe7f34c24801c8",
+          "original": [
+            "401da6 vmovdqu ymmword ptr [rdx + rax*8], ymm6",
+            "401dab add rax, rcx",
+            "401dae vmovdqu ymm2, ymmword ptr [rdi + 0x20]"
+          ],
+          "replacement": [
+            "401da6 vmovdqu ymm2, ymmword ptr [rdi + 0x20]",
+            "401dab vmovdqu ymmword ptr [rdx + rax*8], ymm6",
+            "401db0 add rax, rcx"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "blend": {
+      "edits": [
+        {
+          "addr": "0x401d8d",
+          "field": "code",
+          "before": "c4e37d4be230",
+          "after": "c4e37d4be220",
+          "original": [
+            "401d8d vblendvpd ymm4, ymm0, ymm2, ymm3"
+          ],
+          "replacement": [
+            "401d8d vblendvpd ymm4, ymm0, ymm2, ymm2"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "limit": {
+      "edits": [
+        {
+          "addr": "0x401de5",
+          "field": "code",
+          "before": "4883fe08",
+          "after": "4883fe09",
+          "original": [
+            "401de5 cmp rsi, 8"
+          ],
+          "replacement": [
+            "401de5 cmp rsi, 9"
+          ]
+        }
+      ],
+      "caller": 0
+    },
+    "next": {
+      "edits": [
+        {
+          "addr": "0x401ddd",
+          "field": "code",
+          "before": "4883c740",
+          "after": "4883c720",
+          "original": [
+            "401ddd add rdi, 0x40"
+          ],
+          "replacement": [
+            "401ddd add rdi, 0x20"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "spare": {
+      "edits": [
+        {
+          "addr": "0x403040",
+          "field": "data",
+          "before": "00",
+          "after": "80"
+        }
+      ],
+      "caller": 0
+    },
+    "index": {
+      "edits": [
+        {
+          "addr": "0x401cc9",
+          "field": "code",
+          "before": "c5fe6f5ccf20",
+          "after": "c5fe6f1ccf90",
+          "original": [
+            "401cc9 vmovdqu ymm3, ymmword ptr [rdi + rcx*8 + 0x20]"
+          ],
+          "replacement": [
+            "401cc9 vmovdqu ymm3, ymmword ptr [rdi + rcx*8]",
+            "401cce nop"
+          ]
+        }
+      ],
+      "caller": 13
+    },
+    "merge": {
+      "edits": [
+        {
+          "addr": "0x401cc5",
+          "field": "code",
+          "before": "c5e5d4c9",
+          "after": "c5e5fec9",
+          "original": [
+            "401cc5 vpaddq ymm1, ymm3, ymm1"
+          ],
+          "replacement": [
+            "401cc5 vpaddd ymm1, ymm3, ymm1"
+          ]
+        }
+      ],
+      "caller": 13
+    }
+  }
+}
