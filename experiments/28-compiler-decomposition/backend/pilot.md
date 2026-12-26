@@ -1,0 +1,7 @@
+# Admission pilot
+
+Started 13:32:14 UTC. By 13:34:18 the fixed cohort and timings were registered. Development included inspecting the scalar compaction checkpoint, the explicit vector variant's retained helpers, legal pass controls and stack sizes. Rust's LLVM options rejected a direct debug-pass-manager request. Capture IR dump headers using print-after-all and retain opt's pass-manager traces and llc's pass argument trace. The guessed name prologepilog was rejected. The pinned backend lists prolog-epilog instead.
+
+At 13:35:17 the first compaction worker passed the reference, emitted B, full standalone F, its explicitly expanded replay, and both smaller controls on development seed 601. The reachable graph at nominal placement matched across the four full routes. Expanded F matched the F object. An independent driver, read-only inputs and guards, callee-save probe and alternate protected stacks all passed. Continue to the frozen cases with candidate checks on each route.
+
+The C caller, ABI probe and scalar starters belong to Experiment 27. The stack diagnostic swaps to a guarded page while inside the fixed ABI probe, for both alignments modulo 32. This tests stack extent at runtime for the exercised paths, with the call's return address also on that page. It does not statically rule out a jump over a guard or certify all paths. The extra driver from 27 varies alignments, lengths, sentinels and workloads. No new alignment promises are supplied.
