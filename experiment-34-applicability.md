@@ -1,6 +1,13 @@
 # Experiment 34 — The economics of applicability
 
-**How much of the cost of compiler optimisation comes from making the compiler discover where a transformation applies, rather than expressing the desired transformation and checking that its conditions hold?**
+**When does it pay to automate finding and justifying an optimisation?**
+
+Measure two outcomes cumulatively as applications and edits accumulate.
+
+1. **Cost at fixed delivery.** What is the cheapest way to deliver the same set of checked, useful optimisations?
+2. **Benefit at fixed budget.** How much verified performance improvement does each approach deliver at the same engineering and computational budgets?
+
+Estimate the costs of the particular mechanisms tested here. Estimating the share of total optimisation time that production compilers spend on applicability would require a separate study.
 
 [Experiment 26](experiments/26-diversity-density/report.md) found that agents made useful structural and local improvements that a bounded tuner missed. Cheap compiler optimisation was not a reliable predictor of further refinement potential. [Experiment 28](experiments/28-compiler-decomposition/report.md) found that explicit implementation choices can still need compiler-driven abstraction elimination. [Experiment 33](experiments/33-predictable-lowering/report.md) showed that flat typed IR could realise selected strategies with little middle-end work, but maintaining that IR manually was more costly and did not reduce verification effort. [Experiment 32](experiments/32-vector-semantics/report.md) showed the difficulty of generalising a machine-level argument across independently invented state representations.
 
@@ -28,7 +35,7 @@ apply(region, transformation, applicability_evidence)
 
 An automatic pass might have to discover the region, transformation and evidence. An explicitly invoked pass need only consume them, though provision of the evidence may itself cost substantial effort. Both can use the same transformation, theorem and checker. Nothing here precludes automating a commonly useful step, caching decisions, using compiler analyses as tools, or running the ordinary optimising backend.
 
-**Primary questions:**
+**Questions that explain those outcomes**
 - What are the incremental costs of explicit invocation, automatic candidate recognition, and automatic applicability discharge, holding the transformation and claim fixed?
 - At what observed reuse frequency, distribution of opportunities and code evolution does reuse pay back its construction?
 - Can application-specific evidence or a limited reusable rule outperform a global discovery pass in quality, maintenance effort or recurring work?
@@ -37,42 +44,54 @@ An automatic pass might have to discover the region, transformation and evidence
 
 ## 34.2 — Choose transformations with real applicability conditions
 
-Prefer small but nontrivial cases from the prior experiments rather than designing a new general-purpose optimisation system. Use a bounded pilot to select **two primary transformations** with independently variable matching, validity and profitability. Include a small simple transformation as a control for the cases where automatic inference is easy. Suggested cases:
+Pilot all three changes below on development examples only. Before the pilot, set a common effort cap per case, a material performance margin and a repeatability criterion. Keep each change small enough to compare the same implementation across evidence routes.
 
 ### A. Packed stable compaction with a full-width output store
 
-Re-use the [ordered compaction and modular sum](experiments/29-portable-verification/report.md) and its known permutation theorem. The alternative packs retained words into a prefix of each group and stores a full-width vector at the current output position. It is functionally correct only with a valid table, lane order, progress bound, input tail and output contract. A caller may permit writes into uncommitted output slots or prohibit them. A store within the allocation is not necessarily within the set of permitted writes.
+Start with the [strict packed worker from Experiment 29](experiments/29-portable-verification/compact/report.md). Replace only the masked store of retained words with a full-width store at the current output position. Hold the permutation table, lane order, predicate, modular sum, progress and scalar tail fixed. Reuse the table theorem and check the additional obligations for this change.
 
-Vary caller capacity, aliasing, permitted writes, tail/offset and interface facts. Construct legal cases where the necessary output extent is evident from the type or allocation, cases needing a compositional relation between committed count and input progress, cases needing a caller certificate, and genuinely illegal cases (protected suffix, missing extent, overlapping storage). Guarded or masked variants are different transformations with different costs; do not quietly redefine what full-width stores do.
+For example, if `c` words have been committed after consuming `i`, then `c ≤ i` and `i + 4 ≤ n` put a four-word store within an output view of length `n`. Check the actual view offset, permission to write every lane, and interference with unread input. Four rejected words with a protected suffix can separate permission from capacity. Distinguish an unknown extent from a demonstrated shortfall. Where the language and interface permit overlap, include both safe overlap and a store that clobbers a future read. Keep the original worker valid in every negative example.
 
-Separate legal but unprofitable cases (small input, sparse/dense or different predictability, tight code size) from illegal ones. Reuse the existing mathematical table argument. If machine-level correspondence is out of scope for a particular proof, keep the native claim and resource guard separate; do not count a proof of table contents as a proof of arbitrary compiled code.
+Vary input length, density and predictability on legal calls. Score any guarded fallback as a separate transformation.
 
-### B. Conditional allocation/reuse or bounded reservation
+### B. Sparse snapshot reads to current-value reads
 
-Use capped run-length encoding or compaction from [Experiments 23–24](experiments/24-typed-low-level/report.md), with a concrete resource contract. The operation may reserve using an established bound on emitted records, or reuse a buffer only when incoming capacity/ownership facts suffice. Compare the *same chosen transformation* across evidence routes. Include the misleading-prefix order and over-reserved caller cases, and legitimate sharing/snapshot cases where a fresh copy is allowed.
+Reuse the [Experiment 02 kernels and theorem](experiments/02-property-driven-updates/report.md). Change where the update reads each old value, keeping the schedule, operation and invalid-input behaviour fixed. Distinct in-bounds indices suffice for equality. Include a repeated increment that changes the result, an invalid suffix, schedules guaranteed by construction, and equivalent schedules whose guarantees need a producer proof. Where validation is required, preserve rejection before any update.
 
-For encoding, a positive count limit provides a mathematical lower bound on the number of records. It can justify a conservative reservation policy under a specified growth model. Returning an inherited backing allocation requires an independent capacity premise. A resource theorem over an abstract model is conditional on the model's correspondence to the executable; validate or expose this boundary, as in Experiment 24. Choose a transformation for which the applicability predicate is precise and checkable. Avoid repeating a broad experiment about Lean runtime semantics without isolating the applicability costs.
+Vary unique ownership and genuine snapshot retention independently of distinctness. Ownership affects copy avoidance. Vary array size, update count and distribution to measure its value. Charge producer changes, validation, copying and destruction in the complete caller, using [Experiment 03](experiments/03-static-selection/report.md) as a static-selection control.
 
-### Control and alternative
+### C. Bounded reservation
 
-Try a simple exact integer identity or a wrapping-reduction transformation with a straightforward, mechanically decidable condition, and a standard compiler control. This tests whether an inexpensive conventional analysis already provides the desired benefit. For a more demanding second primary case, consider the delayed bit-plane count from Experiment 32: a transformation to postpone and combine reductions under explicit invariant/carry/width constraints. It requires independently specified semantics and may be too ambitious for the pilot; do not choose it merely to make the automatic route fail.
+Change only the initial reservation of the capped run-length encoder from 32 to 64. [Experiment 24](experiments/24-typed-low-level/report.md) observed 224 capacity violations in 960 calls with 64 slots. Its timing ratio against 32 slots went from 0.879 on the first pass to 0.995 on the third. Reassess performance on the legal subset.
 
-Use Lean for precise functional contracts and checked preconditions, with executable Lean or Rust and native oracle/guard checks as appropriate. One primary case should have a practically useful interface/caller relationship; one should have several independently valid program shapes for the same transformation. Prefer the smallest common semantic representation in which a direct rewrite and a reusable checked transformation can be compared. Use a bounded typed model or ordinary code plus an exact correspondence check rather than build a general-purpose compiler. For a Rust model, separate model theorems, source-to-model correspondence, native tests and checked machine properties. Report the strongest *common* correctness claim across routes, and stronger ones separately.
+Under the [growth model](experiments/24-typed-low-level/Bounds.lean) with exclusive consumption after the first push, capacity is at most `max(64, 2*r)` for `r` records. Thus `r ≥ 11` suffices for the `3*r + 32` contract. Test both sides of the boundary. A positive run limit and input length can establish a lower bound on records before encoding. Include misleading prefixes and check runtime assumptions independently. Returning an inherited buffer would require a different rule.
+
+### Selection and controls
+
+Select **two primary transformations** with different evidence requirements. Each must admit independently varied program shapes and legality, a checkable claim, and an executable comparison. Require a useful caller relationship and a reproducible material change in the benefit of a legal rewrite across workloads in at least one selected case. Prefer compaction and sparse updates when multiple pairs qualify. If no pair qualifies, publish the failed criteria and revise the pilot before freezing the main study. Keep all three pilot results.
+
+Include a simple integer identity or wrapping reduction with a mechanically decidable condition and an ordinary optimising compiler control. Check whether inexpensive conventional analysis already gives the desired result.
+
+Use Lean for precise functional contracts and checked preconditions, with executable Lean or Rust and native oracle/guard checks as appropriate. Prefer the smallest common semantic representation in which a direct rewrite and a reusable checked transformation can be compared. Use a bounded typed model or ordinary code plus an exact correspondence check rather than build a general-purpose compiler. For a Rust model, separate model theorems, source-to-model correspondence, native tests and checked machine properties. Report the strongest *common* correctness claim across routes, and stronger ones separately.
 
 ## 34.3 — Freeze a corpus that tests discovery, not only successful applications
 
 A corpus containing only cases known to benefit from the transformation cannot answer the main question. Construct independent sites or small modules with the same external contract and varied program shapes. Include multiple eligible sites in one module and many ordinary unrelated sites, to measure the cost of *finding* opportunities and the amount of work on programs that do not need the transformation. Retain prior known counterexamples but commission some fresh implementations from independent agents without prescribing the transformation's syntactic shape.
 
-Register the scope of the transformation before scoring. Separate:
-- candidate regions that clearly match and have an explicit sufficient fact;
-- matches requiring some analysis, conditional proof or cross-function property;
-- semantically suitable but non-obvious program shapes;
-- inappropriate regions that look similar syntactically;
-- real matches with missing or false preconditions;
-- legal but unprofitable applications, and profitable applications under different workload regimes;
-- unrelated code on which a general pass should spend little or no effort.
+Within the corpus, construct matched families with the same loop and vary the caller, producer or interface. Keep the public inputs to each route identical apart from the intervention being tested. Include these contrasts across the two cases.
 
-Establish ground truth independently of the matcher and proof tool under test. For each site, specify what it means to be within the supported domain of the transformation, whether the precondition is genuinely established, and why. Use an independently reviewed proof/witness or counterexample for the legality labels. If applicability remains unknown, mark it unknown; a test suite cannot establish a universal precondition. Do not equate an unknown conservative refusal with an incorrect rejection. A semantically legal application might be outside the *declared* pattern or representation support; report recognition failure and scope limitation separately.
+| Case | Independent finding | Evidence available to the implementation |
+| --- | --- | --- |
+| Explicit | Required property holds | Interface guarantee |
+| Local | Same property holds | Local deduction |
+| Across calls | Same property holds | Producer or interprocedural reasoning |
+| Hidden | Same property holds in the actual caller | Exposing it requires a new argument, proof or interface change |
+| Violated | Rewrite breaks the contract | Concrete counterexample |
+| Beyond the rule | Rewrite is legal | A sufficient condition of the registered theorem fails, with a separate justification of legality |
+
+Register the supported program shapes and sufficient conditions before scoring. For each binding (region, transformation, operands and caller), record separately the semantic and resource verdicts, structural scope, truth of the rule premises, facts exposed to the route, and eventual proof outcome. Independently review legality, scope and premises using proofs, witnesses or counterexamples. Log the exposed facts and proof outcome separately for each route. Keep unknowns explicit. A failed sufficient condition alone establishes no violation. A test suite cannot establish a universal precondition.
+
+For example, a caller that guarantees all lanes are retained may admit the full-width store even under a strict suffix policy. A rule requiring blanket permission for speculative writes could miss that case. Include valid unfamiliar shapes, syntactic lookalikes, unrelated code and sites with different profitability across workloads. Count matched variants as one family for transfer and keep the whole family on one side of the development split.
 
 Use an independent native measurement sweep to establish which legal applications are beneficial at specified workloads and resource limits. Its results are hidden until scoring. A compiler's cost model, source code resemblance and a successful legality check are not profitability ground truth.
 
@@ -82,18 +101,27 @@ Freeze construction/development examples, same-family modifications, held-out in
 
 Build one shared transformation and checked legality interface per primary case. The mathematical theorem should describe the actual transformation on the declared domain and the needed evidence, rather than only a postulated property of a parameterised family. Bind proof/certificate, transformation identity, source region/model and assumptions to the generated code. Require reproducible source, build and native checks. Retain the exact implementation decisions rather than relying on the optimiser to realise a vague hint.
 
-In the primary diagnostic **hold the rewrite, checked claim, generated implementation, ordinary backend and workload constant**. Measure the following crossed mechanisms. Start with a fixed sequence of sites, not a quality-seeking search.
+### Mandatory factorial comparison
 
-| Route | Region/transform selection | Applicability evidence |
+Hold the rewrite, checked claim, generated worker for each accepted binding, ordinary backend and workload fixed. Vary two inputs independently.
+
+| How the application is located | Checked evidence supplied | Evidence inferred automatically |
 | --- | --- | --- |
-| K · known application (lower bound) | Exact region and transformation supplied | Checked facts/witness supplied by independent construction |
-| N · named transformation | Explicit invocation identifies the region and requested transformation | Obtain or ask for the necessary evidence, check it |
-| P · automatic proof/analysis at named site | Same explicit region and desired transformation | Infer/determine the needed preconditions automatically; check result |
-| G · general discovery | Traverse/match candidate regions and choose applicable transformations | Same analysis/discharge and checker as P |
+| Exact region, transformation and bindings supplied | K · check and apply | P · infer, check and apply |
+| Search an unmarked module | M · match, retrieve evidence, check and apply | G · match, infer, check and apply |
 
-K measures cheap checking and generation once everything important is provided. Record and charge the external effort that prepared these answers if comparing end-to-end. N includes active agent/manual evidence production. P isolates automatic discharge from structural recognition; G adds automatic discovery. For additional diagnostic controls, provide the same program facts to all arms and separately vary whether the region is named (matching versus no matching) and whether a checked witness is available (validation versus generation). This allows a near-factorial comparison even if N and P use different evidence-production mechanisms. Document any non-orthogonal differences.
+Use one matcher for M/G and one inference procedure for P/G. All four use the same checker and generator. K is the lower bound given the answers. M may look up a witness only **after** recording a candidate binding. Hide witness indexes, annotations added for evaluation, revealing names and other location clues from the matcher. Allow ordinary program facts equally. On negative or unresolved candidates, record the cost of a missing witness or refusal. Never supply an invented positive witness. Test deliberately corrupt witnesses separately.
 
-Where possible use the **same** general proof procedure and candidate matcher in their relevant routes, rather than comparing unrelated implementations. Use existing analyses/type inference if available. Let the automatic route access the identical explicit source properties, module contracts and cached facts underlying N/P; do not artificially deprive it of useful information to favour the explicit route. Conversely, when an interface fact must be newly established or a caller modified, charge that cost. If automatic discovery cannot infer a fact but can ask for it, retain this as a separately measured hybrid, including the escalation cost.
+Keep **N** as a separate evidence-production comparison. Given the same named binding as P, an agent obtains or constructs the missing facts and submits them to the checker. Compare N with P, including failed attempts and requests to change callers. Charge the cost of producing supplied locations and witnesses in end-to-end accounts.
+
+### Two measurements
+
+1. **Controlled replay.** Independently freeze an ordered manifest of bindings, including near matches, refusals and expensive failures. Time recognition separately against the manifest without exposing it to the matcher. Replay the identical manifest through evidence retrieval or inference and checking, even for bindings the matcher missed. Compare generation on common accepted bindings and verify worker identities. Report pass-disabled and traversal-only baselines, then marginal costs with existing analyses available and the cost of obtaining those analyses from cold.
+2. **End-to-end delivery.** Run each route with its actual nominations, early exits, caches and failures. Use independent nominations for the named routes, including the cost of finding them (§34.5). Keep replay caches separate. Supply no corrective replay. Report total work, candidate counts, false nominations, missed opportunities and useful deliveries. Compare M with K and G with P for discovery, P with K and G with M for inference, and report how the differences interact. Use the replay to explain differences in work performed. A route can finish sooner simply by missing expensive sites.
+
+If matching and inference share work that cannot be separated, report the combined cost and the limit on attribution.
+
+Give each route access to the same existing analyses, module contracts and cached source facts. Charge any work to establish a new interface fact or modify a caller. If automatic discovery cannot infer a fact but can ask for it, retain this as a separately measured hybrid, including the escalation cost.
 
 Implement the automatic mechanism over the declared common language/IR subset. It need not search arbitrary Rust or all LLVM IR. Compare a simple narrow matcher plus sufficient condition with a more flexible matcher/analysis if there is a demonstrated need. Record time spent building and reviewing the matcher, rule domain, extraction, cross-boundary analysis and proof-producing/discharging machinery. Do not claim that a pass must support all possible programs to be useful. A compiler-style mechanism can be opportunistic, conservative and cached; permit cheap prefilters and early rejection. Explicit invocation can itself be implemented by a simple transformation API, macro or named source directive with mandatory success or a reported unmet obligation. Do not add a hidden matcher to the explicit route without charging it.
 
@@ -103,7 +131,25 @@ For each candidate record: recognised region, eligibility condition, source of e
 
 Include changed buffers/alias/lifetimes, wrong or stale supplied proof, a correct full-width store for one contract but not another, wrong prefix or tail, misleading reservation, omitted calls/incorrect bindings, and independently constructed valid unfamiliar shapes. Test the actual artefact, not only the checker's return. Use guarded native tests, independent functional oracle and external Lean rechecking; measure review effort where the correspondence remains manually trusted. A semantic proof about a model does not establish actual resource compliance unless the resource semantics and correspondence hold. Unknown is not a proof of applicability. Keep false accepts, correctly rejected invalid cases, missed valid regions and unknowns separate. A false accept invalidates that version's relevant claim; perform any repair outside the frozen evaluation and report it.
 
-## 34.5 — Generalisation has an up-front cost
+## 34.5 — Measure site selection and generalisation
+
+### What does it cost to name an application?
+
+Give fresh independent agents the same mixed modules, contracts, public training evidence and budget. Vary the information provided. Use a small balanced subset of held-out modules, including one with no worthwhile application. Keep the independent manifest, other sessions' work and reserve timings hidden.
+
+| Information supplied | Work requested |
+| --- | --- |
+| Exact binding and transformation | Establish applicability and deliver the checked change (N) |
+| Function and transformation | Locate the region and bind the operands first |
+| Transformation library alone | Find and nominate applications in unmarked code |
+| Same library plus an automatic shortlist | Review nominations, supply missing evidence and deliver useful changes |
+| Ordinary tooling alone | Improve the program directly under the same contract |
+
+Use the cheap matcher before proof search for the shortlist. Freeze its settings on development examples. Record omissions, false leads, inspection time and any opportunities the agent adds independently. Charge generation and review of the shortlist. For supplied bindings and functions, measure preparation on unmarked code and show both the conditional cost given that information and the cost including its provision.
+
+Save initial nominations before proof work, then log revisions and time to checked delivery. Separate time spent locating sites, obtaining facts and judging profitability. Allow an empty nomination. Compare recognition and binding quality on common transformations. Score unrestricted improvements on delivered benefit and assurance even when they use a different strategy. Reuse compatible sessions in the workflow comparison below and charge each once.
+
+### What does it cost to generalise?
 
 The matched diagnostic holds a transformation fixed, so it does not establish whether constructing any reusable rule is worth doing. Run a separate construction/application study. Start from the same working reference, agreed mathematical properties, concrete improvement example and scope of tasks.
 
@@ -132,29 +178,54 @@ For the common matched mechanisms, measure:
 
 Use fixed sequences and multiple portfolio sizes/densities. Plot cost versus total inspected sites and versus number of actual transformations. Include builds with no applicable sites. Test cold and cached analysis/receipts. Allow both approaches to cache successful or negative results against the exact dependencies and premises; repeated unchanged code should not imply repeated analysis if nothing forces it. Account for cache construction, lookup and invalidation. A normal compiler can reuse existing incremental mechanisms; give it credit for measured savings. Measure unrelated modules/changes without imposing a deliberately inefficient full scan on automatic discovery.
 
-Include a realistic incremental build/evolution sequence:
-1. unchanged rebuild (cold and with warmed caches);
-2. unrelated edit;
-3. semantically equivalent change of syntax or helper organisation;
-4. changed caller fact (e.g. writable extent withdrawn or ownership/capacity changed);
-5. changed workload only (profitability changes, legality may survive);
-6. one new implementation family or target property.
+Start equivalent deliveries from the same revision and replay the same edit history under three retention strategies.
 
-Check whether old evidence is still valid and whether the transformed code can be regenerated or simply retained. Test stale receipts. For the explicit route, charge maintenance of the named application and certificate; for the automatic route, charge rediscovery/rule repair only when necessary. Record whether a new proof, locator, analysis, transformation or mere measurement is needed after each change.
+| Retained artefact | Work to measure |
+| --- | --- |
+| Transformed source | Maintain the implementation and revalidate its evidence |
+| Explicit invocation and certificate | Locate the intended binding again, recheck and regenerate as needed |
+| Automatic rule | Invalidate affected results, rediscover and reapply as needed |
+
+Include the following sequence, keeping unrelated dependencies unchanged where possible.
+
+1. Rebuild unchanged with cold and warm caches, then edit an unrelated module.
+2. Respell, move or extract a helper, then split or duplicate a computation. Include two similar regions with different caller contracts.
+3. Withdraw a required fact at one caller. Confirm that a stale positive result cannot authorise the rewrite.
+4. Establish a previously unavailable guarantee at another caller. Check that a cached refusal is reconsidered and the new opportunity becomes available.
+5. Change only the workload. Check whether the proof survives while the preferred choice changes.
+6. Introduce one new implementation family or target property.
+
+Freeze the intended application identities across edits independently. Require a unique correct binding or an explicit report that the invocation needs attention. Distinguish applying a legal change to the wrong site from accepting an unsafe change. Record locator repair, proof invalidation, regenerated code, renewed analysis and remeasurement separately. Give credit for retaining valid work and charge manual maintenance, including changes to the transformed source.
 
 ## 34.7 — Legality is not profitability
 
-At least one primary case should have a legal transformation that is often not beneficial. After legality is established, compare:
-- apply every verified legal opportunity;
-- apply named opportunities selected by an agent using public cost/measurement evidence;
-- a simple predeclared cost heuristic or profile-guided rule;
-- optional adaptive measurement or cheap automated probe of uncertain cases.
+Always include the unchanged implementation. On legal applications compare applying every opportunity, agent selection using public evidence, and a simple predeclared heuristic or profile rule. Add adaptive measurement only if the pilot identifies a specific uncertainty worth probing. Include preparation, runtime guards, dispatch and fallback costs. Preserve the independent contract checks for every choice.
 
-Use an independently measured legal portfolio on development workloads as calibration; hold out input shapes, caller regimes and targets as practical. Freeze selection policy before reserve. Score resulting whole-program/whole-call performance, size and memory, missed worthwhile opportunities, legal-but-unprofitable applications and selection overhead. Separate cost of legality checking from cost of profiling/benchmarking and decision. Compare equal feasibility and correctness assurance; do not let a faster but illegal candidate win. Include optional no transformation and compile-time or boundary selection. Runtime guard and dispatch are optimisations with their own costs (as previously observed), not free ways to make applicability universal.
+Calibrate on development workloads and freeze policies, workload weights, materiality margins, uncertainty rules and class-level regression limits before reserve evaluation. Score by binding, caller, workload and target. Include identical-binary controls throughout. [Experiment 33](experiments/33-predictable-lowering/report.md) recorded five unresolved timing comparisons for byte-identical shared objects at one placement. Use paired shuffled measurements, independent seeds, placement and sibling controls, and separate warm and fresh-process results. Report ties within the margin separately from unresolved rankings.
 
-Where useful, compute **opportunity regret** of the available eligible portfolio against the best observed valid variant for the reserve regime. Report this as a bounded observed comparison, not true global optimum. Use paired/shuffled native timing, warm and fresh-process separation, independent seeds and placement/sibling controls. Keep unresolved rankings and class-level regressions. A correctness failure cannot be exchanged for a small time saving.
+Use an independent reserve sweep to identify promising legal choices. Confirm important differences, including the apparent best observed choice and frozen nominations, on fresh measurements without revising the policy. Report opportunity regret against the best confirmed eligible alternative where distinguishable. This is a bounded comparison. Measure each selected combination as a linked whole against the unchanged program on identical inputs. Individual speedups need not compose. Report text size, memory and class regressions alongside runtime.
+
+For each confirmed missed benefit, record the earliest responsible stage and retain secondary causes where known.
+
+1. Outside the declared shape or theorem domain.
+2. Missed or incorrectly bound during recognition or nomination.
+3. Evidence unavailable, inference failed or checking failed.
+4. A legal opportunity was rejected on profitability grounds.
+5. Generation or lowering failed to realise the intended implementation.
+
+Keep inconclusive timing separate from confirmed losses. Report false accepts as correctness failures regardless of speed. Keep losses for the linked combination separate where attribution to a single site is unsupported.
 
 ## 34.8 — Economics and interpretation
+
+### Primary comparisons
+
+**Cost at fixed delivery.** Before route evaluation, the independent evaluator freezes a common target set of supported applications with reviewed evidence and confirmed material benefit over unchanged code. Keep the target list hidden from search sessions. Use a separate confirmation sample for final performance scoring. Require the same bindings, intended changes and assurance per revision. Record cumulative cost to complete the set at each checkpoint, including work on unsuccessful candidates. If a route falls short by its deadline, report coverage, remaining obligations and expenditure to date. Never rank partial delivery as cheaper completion. Report any separately timed assisted completion explicitly.
+
+**Benefit at fixed budget.** Freeze common engineering and compute limits and intermediate deadlines after pilot calibration. At each deadline evaluate the latest frozen, checked portfolio on the independent workloads, with unchanged code where no eligible improvement was delivered. Report paired whole-program time saved against the unchanged baseline under the fixed workload mix, each class separately, and cumulative work through each application and edit. Report invalid submissions and assurance gaps separately. Allow different implementations here, including unrestricted direct changes.
+
+Use the first comparison for routes pursuing identical applications and the second for broader workflow choices. Show tradeoffs when agent effort and machine costs rank the routes differently. Keep the evaluator's hidden scoring work separate from measurement or review needed to deliver a change.
+
+### Cost records
 
 Use explicit ledgers for:
 - discovery of useful transformation and applicability conditions;
@@ -168,18 +239,16 @@ Use explicit ledgers for:
 
 Record elapsed active session/operation intervals, agent tokens when available, machine CPU/wall time and investigator/review effort separately. Do not convert unlike resources into monetary costs unless actual prices are available. Separate shared setup and independent study-only ground truth from route-specific work. Reuse charges count once across a genuine campaign; give a cold-start and inherited-infrastructure account. Show cost and useful verified/eligible delivery versus actual uses, not only per successful site. A site not applied may still have consumed discovery cost. Report observed crossovers and uncertainty; do not extrapolate a break-even based on an assumed constant marginal cost. Repeated synthetic calls cannot establish a lifetime payoff if maintenance or coverage failures dominate.
 
-We particularly want to know the **incremental** economics of:
-- E over D: when a checked reusable transformation is worth constructing instead of writing an implementation;
-- P over N: when automating the discharge of applicability conditions is worth it;
-- G over P: when automatically finding matching regions is worth it rather than naming the desired transformation;
-- applying all legal transformations versus selective, workload-driven choices.
+Report the incremental cost and benefit of E over D for generalisation, P over N for automatic evidence production, and both discovery contrasts in the factorial study. Compare explicit nomination, shortlist review and automatic discovery at equal budgets. Show how retention changes these comparisons over the edit history and how much benefit remains after selective application.
 
 Possible results are that narrow explicit transforms work well, that automatic discovery is almost free and effective for common patterns, that generalisation is too costly at the observed reuse horizon, or that manual evidence production dominates all approaches. It may be best to keep a direct implementation, a domain-specific rule, or a general pass depending on the frequency, shape variation and cost of applicability. Evidence for one domain does not establish a universal optimum. Retain useful mechanisms without mandating their architecture in ordinary development.
 
 ## 34.9 — Deliverables
 
+Report standalone pieces in order. Publish the pilot and freeze first, then the factorial replay. Check the common claim, binding identities, negative controls and stage accounting before running the nomination and end-to-end trials. Follow with the independent construction and maintenance comparisons. Preserve failed versions and publish any amended protocol before a fresh evaluation.
+
 Under `experiments/34-applicability/` retain the pilot and frozen protocol, common specifications and exact claims, transformation and proof libraries, explicit API, automatic discovery/discharge tools, source/binary identities and candidate corpus with independent legality ground truth and reserve split, negative controls, agent/review logs, per-stage costs, raw performance results, maintenance and cache records, and reproduction instructions.
 
-Report a matrix by phase, evidence route, site type and observed benefit. Include cumulative cost versus eligible deliveries, cost versus opportunity density/number of sites (cold and incremental), recognition/legality/unknown rates and profitability regret. Identify concrete examples where a named region, explicit caller fact or verified property saved work, and where automatic discovery found a useful opportunity an agent missed. Explain whether the dominant difficulty was recognising the pattern, establishing the property, constructing the reusable abstraction, validating the lowered executable or predicting profitability.
+Retain the ordered replay manifest, actual nomination streams and shortlist, witness provenance, edit mappings and invalidations, identical-binary controls and independent confirmation measurements. Lead with cumulative cost at matched delivery and verified benefit at common deadlines. Report a matrix by phase, evidence route, site type and observed benefit. Include cumulative cost versus eligible deliveries, cost versus opportunity density/number of sites (cold and incremental), recognition/legality/unknown rates and profitability regret. Identify concrete examples where a named region, explicit caller fact or verified property saved work, and where automatic discovery found a useful opportunity an agent missed. Explain whether the dominant difficulty was recognising the pattern, establishing the property, constructing the reusable abstraction, validating the lowered executable or predicting profitability.
 
 The result should tell us whether Darlington needs a library of *explicitly invocable checked transformations*, mechanisms for discovering their applicability automatically, both, or neither for the tested use cases. Do not build a general-purpose optimisation language to answer this question. Start with existing language, proof and compiler tooling and use a small explicit transformation interface if required.
