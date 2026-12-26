@@ -39,6 +39,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 27](experiments/27-representation-optimisation/report.md) compared Rust, LLVM IR and assembly on compaction and bitmap queries. All 48 final choices improved on their own starting implementations. The results gave little support to a general rule of discovering in Rust and refining in assembly. Live register checks changed what agents wrote. No spontaneous preservation failure occurred, so the prevention benefit remains open.
 
+[Experiment 28](experiments/28-compiler-decomposition/report.md) found that explicit SIMD often displaced automatic vectorisation while increasing the value of inlining, cleanup and optimising register allocation. Two builds passed output checks but exceeded the stack budget after inlining without cleanup. All six finalists with pass control beat their paired inspection-only finalists on worst-class time. Their source changes also qualified under full optimisation.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -256,9 +258,9 @@ The programme is not tied to one implementation language. The critical question 
 6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is [complete](experiments/25-verified-exploration/report.md). It compared proof scheduling, held-out transformation combinations and seven sequential delivery decisions.
 7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is [complete](experiments/26-diversity-density/report.md). It compared compiler screening, portfolio refinement and open search on lookup and aggregation.
 8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is [complete](experiments/27-representation-optimisation/report.md). It compared Rust, LLVM IR and assembly for discovery and refinement, with separate advice and live checking trials.
-9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is planned. It tests how explicit implementation decisions change the value of LLVM optimisation, whether reduced pipelines transfer, and how agents benefit from inspecting or controlling individual passes.
+9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is [complete](experiments/28-compiler-decomposition/report.md). It measured how source decisions interact with LLVM optimisation, tested reduced pipeline transfer and compared agent inspection and control.
 
-Experiments 26 and 27 ran independently. Their results motivate the compiler decomposition study. The [previous cross-representation and portable correctness proposal](experiment-28-cross-representation.md) is deferred until we have better evidence about the mechanisms and representations worth retaining.
+The [cross-representation and portable correctness proposal](experiment-28-cross-representation.md) remains deferred.
 
 ## Experimental record
 
@@ -293,6 +295,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [25](experiments/25-verified-exploration/report.md) | Proof reuse, dense exploration and sequential delivery in Lean |
 | [26](experiments/26-diversity-density/report.md) | Compiler screening, implementation diversity and search budgets in Rust |
 | [27](experiments/27-representation-optimisation/report.md) | Discovery, local refinement and register checks in Rust, LLVM IR and assembly |
+| [28](experiments/28-compiler-decomposition/report.md) | LLVM pass ablations, backend decomposition, pipeline transfer and agent control |
 
 ## What we are not assuming
 
