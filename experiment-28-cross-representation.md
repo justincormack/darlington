@@ -1,4 +1,6 @@
-# Experiment 28 — Cross-representation optimisation and portable correctness arguments
+# Deferred proposal — Cross-representation optimisation and portable correctness arguments
+
+**Deferred, not the current Experiment 28.** The active plan is now [Experiment 28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md). Preserve this earlier proposal for reconsideration after those results. The original numbering and prospective deliverable paths below are historical; assign a new number before dispatching this work.
 
 **Can an agent-directed environment choose the appropriate representation for each optimisation activity and reuse correctness evidence across changes of strategy, rather than forcing all implementations into a single representation or executable family?**
 
