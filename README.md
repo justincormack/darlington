@@ -256,9 +256,9 @@ The programme is not tied to one implementation language. The critical question 
 6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is [complete](experiments/25-verified-exploration/report.md). It compared proof scheduling, held-out transformation combinations and seven sequential delivery decisions.
 7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is [complete](experiments/26-diversity-density/report.md). It compared compiler screening, portfolio refinement and open search on lookup and aggregation.
 8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is [complete](experiments/27-representation-optimisation/report.md). It compared Rust, LLVM IR and assembly for discovery and refinement, with separate advice and live checking trials.
-9. [28 — Cross-representation optimisation and portable correctness arguments](experiment-28-cross-representation.md) is planned, following 26 and 27. It compares fixed and adaptive representation switching, and explicit transformations with reusable correctness evidence.
+9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is planned. It isolates the contributions of frontend, LLVM middle-end pass families and the machine-code backend, then tests retaining useful transformations explicitly in source, LLVM IR or Machine IR.
 
-Experiments 26 and 27 ran independently. Their results can now inform the next study.
+Experiments 26 and 27 ran independently. Their results motivate the compiler decomposition study. The [previous cross-representation and portable correctness proposal](experiment-28-cross-representation.md) is deferred until we have better evidence about the mechanisms and representations worth retaining.
 
 ## Experimental record
 
