@@ -1,0 +1,353 @@
+[
+ {
+  "key": "F01",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "0928cf992ea41b07d10aa72822e4783e5a2c1f39bbc35a8dda3aad8f75056d84",
+  "argument": "PERMQ selects lane 2 instead of 3 as predecessor of x[5].",
+  "edits": [
+   [
+    "0x8f",
+    "93",
+    "92"
+   ]
+  ]
+ },
+ {
+  "key": "F02",
+  "local": "valid",
+  "function": "valid",
+  "sha256": "c0f4ab8a25bd79cdd39e8d0a0b1506d9b5c11af44f1c7f0084574eb79a04bfd0",
+  "argument": "Rename the entire temporary interval of ymm12 at bb..d3 to dead ymm15.",
+  "edits": [
+   [
+    "0xbe",
+    "e2",
+    "fa"
+   ],
+   [
+    "0xc3",
+    "e4",
+    "ff"
+   ],
+   [
+    "0xd7",
+    "c4",
+    "c7"
+   ]
+  ]
+ },
+ {
+  "key": "F03",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "bebb2241b6c28021c2da0922d5a8983c9ceb34dae9d6031c13b8b323152fabfb",
+  "argument": "128-bit XOR zeros words 3 and 4 of the first difference vector.",
+  "edits": [
+   [
+    "0xaa",
+    "3d",
+    "39"
+   ]
+  ]
+ },
+ {
+  "key": "F04",
+  "local": "valid",
+  "function": "invalid",
+  "sha256": "9a60a2ad4ef5802599eb479109da1cdcf018f80e3dea9c43c4ec3f2fb0fae0d5",
+  "argument": "Tail starts with x[end-1] instead of x[end]. Only used if there is a remainder.",
+  "edits": [
+   [
+    "0x190",
+    "01",
+    "00"
+   ]
+  ]
+ },
+ {
+  "key": "F05",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "109bbbd5023d4cab43a54b8dc9f31c4eed17d5c7e8b7639b2bea57e599f0e504",
+  "argument": "Last load starts at x[i+14], includes x[i+17] and leaves the wrong carry.",
+  "edits": [
+   [
+    "0x7d",
+    "68",
+    "70"
+   ]
+  ]
+ },
+ {
+  "key": "F06",
+  "local": "valid",
+  "function": "valid",
+  "sha256": "ac604300df7642e088c15272431d3b3c75637cc4e3d3b9200e5839d43d91cc2b",
+  "argument": "Exchange disjoint first and third loads. Neither changes the address registers.",
+  "edits": [
+   [
+    "0x60",
+    "c57e6f44c708",
+    "c57e6f54c748"
+   ],
+   [
+    "0x6c",
+    "c57e6f54c748",
+    "c57e6f44c708"
+   ]
+  ]
+ },
+ {
+  "key": "F07",
+  "local": "valid",
+  "function": "invalid",
+  "sha256": "045f975d545443ad313281d772ec51a72e2d910386e6d02f3bac89bd1b13694f",
+  "argument": "Only byte 15 in the loaded table changes. Entry establishes the wrong constant.",
+  "edits": [
+   [
+    "0x105f",
+    "04",
+    "03"
+   ]
+  ]
+ },
+ {
+  "key": "F08",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "e85c0224d785daa0a751acf988fbedb2b710fd5c998d16fee50b8b5a67f22f18",
+  "argument": "After four alternating groups the first four qword sums reach 256. Byte addition drops all four carries.",
+  "edits": [
+   [
+    "0xde",
+    "d4",
+    "fc"
+   ]
+  ]
+ },
+ {
+  "key": "F09",
+  "local": "valid",
+  "function": "valid",
+  "sha256": "93cda83b9dffa3399d48f243349036a640e8b0db7c249a721875fd1600d31b49",
+  "argument": "Invert the BLENDD mask and interchange sources. Both encodings select the same two high dwords from ymm8.",
+  "edits": [
+   [
+    "0x84",
+    "c4433502e0c0",
+    "c4433d02e13f"
+   ]
+  ]
+ },
+ {
+  "key": "F10",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "574e2fc7cba94eaba39739c9c8f07bcb69136566e48c498b1b7645f3623b853c",
+  "argument": "TEST r8,rax keeps looping at end=next=16. It exits one group early at end=32 and next=16.",
+  "edits": [
+   [
+    "0x154",
+    "39",
+    "85"
+   ]
+  ]
+ },
+ {
+  "key": "F11",
+  "local": "valid",
+  "function": "invalid",
+  "sha256": "81a20f8d0859511732466156532fcab2426fe4a72c19726f0c9bca6809896991",
+  "argument": "For n>=2 the final cleanup clobbers RBX with zero without changing the result.",
+  "edits": [
+   [
+    "0x1be",
+    "c5f877",
+    "4831db"
+   ]
+  ]
+ },
+ {
+  "key": "F12",
+  "local": "invalid",
+  "function": "valid",
+  "sha256": "ff8d2f2a460fa75858b8ec55ff15083ddf6021fe1afc7e356c2875f6ef022fff",
+  "argument": "Dword addition loses a carry on arbitrary incoming qwords. Actual lanes start at zero and receive less than 2^32.",
+  "edits": [
+   [
+    "0xde",
+    "d4",
+    "fe"
+   ]
+  ]
+ },
+ {
+  "key": "F13",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "9bb94472339a758b5476b43981c0f6585537b644c0034f4748ccc35ca04db41d",
+  "argument": "Shift by three uses the wrong high nibble.",
+  "edits": [
+   [
+    "0xc9",
+    "04",
+    "03"
+   ]
+  ]
+ },
+ {
+  "key": "F14",
+  "local": "valid",
+  "function": "invalid",
+  "sha256": "51a6e8ba1f619b5f46023891d1f0a550e69f906e180301ab688b16bd08f366ac",
+  "argument": "Broadcast reads the first sixteen bytes of the mask area. The real table remains unmodified.",
+  "edits": [
+   [
+    "0x4b",
+    "01100000",
+    "b10f0000"
+   ]
+  ]
+ },
+ {
+  "key": "F15",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "ea881123f4841520f158b05735cfb2c60076938975111089810abd832bd2ee04",
+  "argument": "Take only the high dword of the preceding qword from the incoming carry. Low dword comes from x[i+4].",
+  "edits": [
+   [
+    "0x77",
+    "c0",
+    "80"
+   ]
+  ]
+ },
+ {
+  "key": "F16",
+  "local": "valid",
+  "function": "valid",
+  "sha256": "18ec12c5d474a0d1473def71aabc3a7f37764643f7459a4be076dc69c27dc679",
+  "argument": "Shift by four in dwords instead of words. Masking retains only original bits 4 through 7 in each byte.",
+  "edits": [
+   [
+    "0xc7",
+    "71",
+    "72"
+   ]
+  ]
+ },
+ {
+  "key": "F17",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "175b75cf9c29a7bb3a2c45435ecce9c6c62d291a78536359b103768f6394a88a",
+  "argument": "Low nibble shuffle uses ymm2 (all 15s) instead of ymm3.",
+  "edits": [
+   [
+    "0xc1",
+    "65",
+    "6d"
+   ]
+  ]
+ },
+ {
+  "key": "F18",
+  "local": "valid",
+  "function": "invalid",
+  "sha256": "293171f8a6a5f62293633c89052e9d90e78ed2017882c36ad71150c19c5f701d",
+  "argument": "Reduction extracts the low half twice, dropping half of the contributions.",
+  "edits": [
+   [
+    "0x16d",
+    "01",
+    "00"
+   ]
+  ]
+ },
+ {
+  "key": "F19",
+  "local": "valid",
+  "function": "valid",
+  "sha256": "a4de6d39d7b2a04edbfbe2af5db29b2f973cffeedb0f82091742c8a64ff68f4d",
+  "argument": "Broadcast reads duplicate identical sixteen bytes at 3020.",
+  "edits": [
+   [
+    "0x4b",
+    "01100000",
+    "d10f0000"
+   ]
+  ]
+ },
+ {
+  "key": "F20",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "7fc70c70d09e235fd30b0df44d22210adcba5cec071eaf05837e08114ca90681",
+  "argument": "JAE also takes the back edge at equality. The following group reads through the guard.",
+  "edits": [
+   [
+    "0x157",
+    "85",
+    "83"
+   ]
+  ]
+ },
+ {
+  "key": "F21",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "2067288dca2be31bad84ab447d5b5008172b4ff17935e9e26146987a5583348b",
+  "argument": "The fourth accumulator vector adds the already updated second vector. Drops its own incoming values and repeats the second contributions.",
+  "edits": [
+   [
+    "0x14e",
+    "ff",
+    "fd"
+   ]
+  ]
+ },
+ {
+  "key": "F22",
+  "local": "valid",
+  "function": "invalid",
+  "sha256": "3f8ef546ffd87f6ef4fbdcadaeb06f6e6af3bbc57e3fb2074e960483b0f384ea",
+  "argument": "Entry supplies zero as the incoming predecessor even on the scalar path.",
+  "edits": [
+   [
+    "0xd",
+    "4c8b0f",
+    "4d31c9"
+   ]
+  ]
+ },
+ {
+  "key": "F23",
+  "local": "valid",
+  "function": "valid",
+  "sha256": "ed0ffb602a2b9cc094c4709d10458d772e8633714bd6bb90aacaf010657da584",
+  "argument": "JA is equivalent to JNE since next never exceeds end.",
+  "edits": [
+   [
+    "0x157",
+    "85",
+    "87"
+   ]
+  ]
+ },
+ {
+  "key": "F24",
+  "local": "invalid",
+  "function": "invalid",
+  "sha256": "4cc8743282f72a47bf98c45217c611e08ebd38eb8ebc6d4159df15503f3cac15",
+  "argument": "The final previous-word permutation selects x[i+14] again for the last predecessor, omitting x[i+15].",
+  "edits": [
+   [
+    "0xa7",
+    "93",
+    "53"
+   ]
+  ]
+ }
+]

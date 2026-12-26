@@ -1,0 +1,227 @@
+{
+ "R1": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F01": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=508 want=509"
+  ]
+ },
+ "F02": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F03": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=449 want=509"
+  ]
+ },
+ "F04": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=18",
+   "n=18 end=1 p=0 abi=0 wrong=1",
+   "got=522 want=526"
+  ]
+ },
+ "F05": {
+  "rc": -11,
+  "out": "",
+  "err": [
+   "guard n=15",
+   "guard n=16",
+   "guard n=17"
+  ]
+ },
+ "F06": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F07": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=498 want=509"
+  ]
+ },
+ "F08": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=65",
+   "n=65 end=1 p=2 abi=0 wrong=1",
+   "got=3072 want=4096"
+  ]
+ },
+ "F09": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F10": {
+  "rc": -11,
+  "out": "",
+  "err": [
+   "guard n=15",
+   "guard n=16",
+   "guard n=17"
+  ]
+ },
+ "F11": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=2",
+   "n=2 end=1 p=0 abi=1 wrong=0",
+   "got=34 want=34"
+  ]
+ },
+ "F12": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F13": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=506 want=509"
+  ]
+ },
+ "F14": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=3840 want=509"
+  ]
+ },
+ "F15": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=504 want=509"
+  ]
+ },
+ "F16": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F17": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=931 want=509"
+  ]
+ },
+ "F18": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=514 want=509"
+  ]
+ },
+ "F19": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F20": {
+  "rc": -11,
+  "out": "",
+  "err": [
+   "guard n=15",
+   "guard n=16",
+   "guard n=17"
+  ]
+ },
+ "F21": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=634 want=509"
+  ]
+ },
+ "F22": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=2",
+   "n=2 end=1 p=0 abi=0 wrong=1",
+   "got=35 want=34"
+  ]
+ },
+ "F23": {
+  "rc": 0,
+  "out": "5950",
+  "err": [
+   "guard n=131070",
+   "guard n=131071",
+   "guard n=131072"
+  ]
+ },
+ "F24": {
+  "rc": 1,
+  "out": "",
+  "err": [
+   "guard n=17",
+   "n=17 end=1 p=0 abi=0 wrong=1",
+   "got=508 want=509"
+  ]
+ }
+}
