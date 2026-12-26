@@ -47,6 +47,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 31](experiments/31-producer-evidence/report.md) found that one producer-supplied counter equation survived register renaming and improved automatic coverage. With manual repair, both approaches established the same 11 of 16 intended builds at similar cost. A small inference rule recovered the counter after exposure. Independent review took most of the time on successful deliveries.
 
+[Experiment 32](experiments/32-vector-semantics/report.md) checked the vector lane equations in both Rust loops left open by Experiment 31. All seven new implementations accumulated part of the count in bit planes. The frozen checker covered none of their complete groups. An independently reviewed counter argument recovered two assembly loops after inspection. How a loop represents the running total and where it starts mattered as much as the individual instructions.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -268,10 +270,10 @@ The programme is not tied to one implementation language. The critical question 
 10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is [complete](experiments/29-portable-verification/report.md). It measured proof reuse, checked resource limits after compilation and tested whether portable evidence improved optimisation search.
 11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is [complete](experiments/30-machine-code-correspondence/report.md). It compared instruction templates and data-flow checks, measured transfer to independent compaction loops and extended two cases through return.
 12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is [complete](experiments/31-producer-evidence/report.md). It compared recovering loop invariants from machine code with supplying and checking them across changes in compilation.
-13. [32 — Reusable semantics for checking vector implementations](experiment-32-vector-semantics.md) is planned. It compares per-implementation correspondence with reusable checked vector rules and measures construction, application, coverage and independent review costs.
+13. [32 — Reusable semantics for checking vector implementations](experiment-32-vector-semantics.md) is [complete](experiments/32-vector-semantics/report.md). It compared direct arguments, symbolic interpreters and checked vector equations across adjacent differences and bitmap scans.
 14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is planned. It compares ordinary Rust, explicit flat IR and machine-level representations at the same implementation strategy, including backend work and the cost of establishing corresponding correctness claims.
 
-Experiments 32 and 33 can run independently. A reusable semantics library from 32 can inform a separately costed follow-up to 33.
+Experiment 33 has a [separate reserve](experiments/32-vector-semantics/reserve.md). The checked rules from 32 are available for a separately costed comparison.
 
 ## Experimental record
 
@@ -310,6 +312,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [29](experiments/29-portable-verification/report.md) | Proof reuse, linked code checks and optimisation search across implementations |
 | [30](experiments/30-machine-code-correspondence/report.md) | Machine-code correspondence, register roles and the cost of checking complete functions |
 | [31](experiments/31-producer-evidence/report.md) | Producer equations, automatic register mapping and the cost of checking changed lowerings |
+| [32](experiments/32-vector-semantics/report.md) | Checked vector equations, delayed counting and the cost of independent review |
 
 ## What we are not assuming
 
