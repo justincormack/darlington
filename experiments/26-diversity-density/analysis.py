@@ -187,7 +187,7 @@ def fidelity():
 
 def pair_table():
     for t in TASKS:
-        for pad in [0, 4, 36]:
+        for pad in [0, 4, 36, 16, 48]:
             p = read(DATA / f"pair-{t}-{pad}.json.gz")
             runs = defaultdict(dict)
             for r in p["runs"]:

@@ -33,9 +33,20 @@ def paired(job, cpu):
             (d / "candidate.rs").write_text(sources[k])
             b = outcome(k)["build"]
             _, cc = lab.execute(d, b["cc"]["args"], cpu)
-            _, ld = lab.execute(
-                d, [*b["ld"]["args"], "-Clink-arg=-Wl,--build-id=0x" + "26" * pad], cpu
-            )
+            flags = ["-Clink-arg=-Wl,--build-id=0x" + "26" * pad]
+            if pad in (16, 48):
+                (d / "pad.s").write_text(
+                    '.section .text.labpad,"ax",@progbits\n.globl labpad\nlabpad:\n.space '
+                    + str(pad)
+                    + ', 0x90\n.section .note.GNU-stack,"",@progbits\n'
+                )
+                (d / "order.txt").write_text("labpad\n")
+                sp.run(["as", "pad.s", "-o", "pad.o"], check=True, cwd=d)
+                flags = [
+                    "-Clink-arg=pad.o",
+                    "-Clink-arg=-Wl,--undefined=labpad,--symbol-ordering-file=order.txt",
+                ]
+            _, ld = lab.execute(d, [*b["ld"]["args"], *flags], cpu)
             _, check = lab.execute(d, ["./bench"], cpu)
             r["builds"][k] = dict(
                 cc=cc,
@@ -57,4 +68,6 @@ def paired(job, cpu):
 
 
 if __name__ == "__main__":
-    work([(t, n) for t in TASKS for n in [0, 4, 36]], paired)
+    if "shift" not in sys.argv:
+        work([(t, n) for t in TASKS for n in [0, 4, 36]], paired)
+    work([(t, n) for t in TASKS for n in [16, 48]], paired)

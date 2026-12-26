@@ -80,6 +80,9 @@ def campaigns_figure(ax, t):
     ax.set_xticks(DEADLINES)
     ax.set_xlabel("Allowed wall seconds")
     ax.set_yscale("log")
+    ax.set_yticks(
+        [0.25, 0.5, 1, 2, 4] if t == "lookup" else [0.5, 0.6, 0.7, 0.8, 0.9, 1]
+    )
     ax.yaxis.set_major_formatter(mpl.ticker.StrMethodFormatter("{x:g}"))
     ax.yaxis.set_minor_formatter(mpl.ticker.NullFormatter())
     ax.legend(ncol=4, fontsize=8)

@@ -108,3 +108,13 @@ candidate or changing the harness can change the generated sweep, hash,
 placement or timing. The repeated builds are fresh rustc invocations on
 a warm installation, with the harness always at O3. There is no incremental
 or cold filesystem cache experiment.
+
+The 16 and 48 byte placements in pairs.py use an unreachable NOP prefix
+ordered before ordinary text. The earlier 4 and 36 byte linker notes
+are retained as negative controls. After pairs.py, run python3 stable.py
+to repeat the final interleaved single-core diagnostic. It requires the
+original external builds and the two shifted copies. That diagnostic and
+the separate 128-batch reuse probe never enter nomination. Phase charges
+in the records do not include offline replay or later fingerprint repairs.
+The per-build compiler archive at 63317dc predates the correction for
+operand widths. Its score fields and executable hashes are unchanged.

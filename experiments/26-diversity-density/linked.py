@@ -79,7 +79,7 @@ def graph(d):
                         "XMMWORD": 16,
                         "YMMWORD": 32,
                         "ZMMWORD": 64,
-                    }.get(asm.split(" ")[1], 8)
+                    }.get(asm.split(" PTR ")[0].split(",")[-1].split()[-1], 8)
                     pos = off + addr - base
                     name = "data:" + blob[pos : pos + n].hex()
                 else:

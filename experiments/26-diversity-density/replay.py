@@ -6,7 +6,7 @@ from scored import *
 def fingerprint(job, cpu):
     t, s, opt, binary = job
     key = binary[:24]
-    out = WORK / "fingerprints" / key
+    out = WORK / "fingerprints-v2" / key
     if out.exists():
         return
     d = WORK / f"replay-{cpu}"
@@ -30,7 +30,7 @@ def collect():
     print(len(jobs), "unique linked artifacts", flush=True)
     work(list(jobs.values()), fingerprint)
     write(
-        DATA / "replay.json.gz", {k: read(WORK / "fingerprints" / k[:24]) for k in jobs}
+        DATA / "replay.json.gz", {k: read(WORK / "fingerprints-v2" / k[:24]) for k in jobs}
     )
 
 
