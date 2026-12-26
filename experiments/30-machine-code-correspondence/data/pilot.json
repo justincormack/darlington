@@ -1,0 +1,18 @@
+{
+ "AD1": {
+  "binary": "906e95b586b281953179292d0d447c35b6250251f1f1351d22b5184b70378064",
+  "result": "unknown",
+  "wall": 0.00021826289594173431
+ },
+ "adaptation": "65 matched instructions\ncontrol rejected vpsllq ymm2,ymm1,0x3f\n",
+ "dword": {
+  "binary": "1cc851f50ed9af5327bc66bc0b6205f1f3141e2ee8648b0062314c8d61761c30",
+  "result": "ok",
+  "wall": 0.00046295393258333206
+ },
+ "packed": {
+  "binary": "90c9171ac459e72a7eb581394ab5e029866cfae9d512f056b2e5dc66d01c9247",
+  "result": "ok",
+  "wall": 0.0008215559646487236
+ }
+}
