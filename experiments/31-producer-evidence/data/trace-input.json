@@ -1,0 +1,958 @@
+[
+ {
+  "headers": {
+   "117": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rdi": "x",
+     "rdx": "i",
+     "rsi": "m"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "m-m%4",
+     "rdi": "x",
+     "rdx": "i",
+     "rsi": "m"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H1",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "117": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rdi": "x",
+     "rdx": "i",
+     "rsi": "m"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "m-m%4",
+     "rdi": "x",
+     "rdx": "i",
+     "rsi": "m"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H1",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 2,
+    "regs": {
+     "r8": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rdx": "word",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "H2",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 2,
+    "regs": {
+     "r8": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rdx": "word",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "H2",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "110": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "r8": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H3",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "110": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "r8": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H3",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "16": {
+    "k": 2,
+    "regs": {
+     "rax": "sum",
+     "rcx": "(m-i)//2",
+     "rdi": "x+8*i",
+     "rdx": "y+4*i",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "HT",
+  "op": "bitmap",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "16": {
+    "k": 2,
+    "regs": {
+     "rax": "sum",
+     "rcx": "(m-i)//2",
+     "rdi": "x+8*i",
+     "rdx": "y+4*i",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "HT",
+  "op": "bitmap",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   }
+  },
+  "key": "P1",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   }
+  },
+  "key": "P1",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "109": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rdx": "(m-i)//4",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "P3",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "109": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rdx": "(m-i)//4",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "P3",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "11": {
+    "k": 1,
+    "regs": {
+     "rax": "i",
+     "rcx": "sum",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "n"
+    },
+    "stack": []
+   }
+  },
+  "key": "PT",
+  "op": "bitmap",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "11": {
+    "k": 1,
+    "regs": {
+     "rax": "i",
+     "rcx": "sum",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "n"
+    },
+    "stack": []
+   }
+  },
+  "key": "PT",
+  "op": "bitmap",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "224": {
+    "k": 1,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "x+8*(m-m%8)",
+     "rdx": "y+4*(m-m%8+1)",
+     "rsi": "i-(m-m%8)"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "i",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "m-m%8"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "RT",
+  "op": "bitmap",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "224": {
+    "k": 1,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "x+8*(m-m%8)",
+     "rdx": "y+4*(m-m%8+1)",
+     "rsi": "i-(m-m%8)"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "i",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "m-m%8"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "RT",
+  "op": "bitmap",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "117": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "i",
+     "rdi": "x",
+     "rsi": "m"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "i",
+     "rdi": "x",
+     "rdx": "m-m%4",
+     "rsi": "m"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H1v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "117": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "i",
+     "rdi": "x",
+     "rsi": "m"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "i",
+     "rdi": "x",
+     "rdx": "m-m%4",
+     "rsi": "m"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H1v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 2,
+    "regs": {
+     "r10": "(m-i)//2",
+     "r11": "word",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "H2v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 2,
+    "regs": {
+     "r10": "(m-i)//2",
+     "r11": "word",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "H2v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "110": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "r11": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H3v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "110": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "r11": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "H3v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "16": {
+    "k": 2,
+    "regs": {
+     "r10": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rdx": "y+4*i",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "HTv",
+  "op": "bitmap",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "16": {
+    "k": 2,
+    "regs": {
+     "r10": "(m-i)//2",
+     "rax": "sum",
+     "rdi": "x+8*i",
+     "rdx": "y+4*i",
+     "rsi": "m%2"
+    },
+    "stack": [],
+    "where": [
+     "i%2"
+    ]
+   }
+  },
+  "key": "HTv",
+  "op": "bitmap",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   }
+  },
+  "key": "P1v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "32": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   }
+  },
+  "key": "P1v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "109": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rdx": "(m-i)//4",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "P3v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "109": {
+    "k": 1,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rsi": "m-i"
+    },
+    "stack": []
+   },
+   "32": {
+    "k": 4,
+    "regs": {
+     "rax": "sum",
+     "rcx": "word",
+     "rdi": "x+8*i",
+     "rdx": "(m-i)//4",
+     "rsi": "m%4"
+    },
+    "stack": [],
+    "where": [
+     "i%4"
+    ]
+   }
+  },
+  "key": "P3v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "11": {
+    "k": 1,
+    "regs": {
+     "rax": "i",
+     "rcx": "sum",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "n"
+    },
+    "stack": []
+   }
+  },
+  "key": "PTv",
+  "op": "bitmap",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "11": {
+    "k": 1,
+    "regs": {
+     "rax": "i",
+     "rcx": "sum",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "n"
+    },
+    "stack": []
+   }
+  },
+  "key": "PTv",
+  "op": "bitmap",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "208": {
+    "k": 1,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*(m-m%8)",
+     "rdx": "i-m+m%8"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*i",
+     "rdx": "m-m%8-i"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "R1v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "208": {
+    "k": 1,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*(m-m%8)",
+     "rdx": "i-m+m%8"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*i",
+     "rdx": "m-m%8-i"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "R1v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "208": {
+    "k": 1,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*(m-m%8)",
+     "rdx": "i-(m-m%8)"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*i",
+     "rdx": "m-m%8-i"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "R1v",
+  "op": "pair",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "208": {
+    "k": 1,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*(m-m%8)",
+     "rdx": "i-(m-m%8)"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "word",
+     "rax": "sum",
+     "rcx": "m%8",
+     "rdi": "x+8*i",
+     "rdx": "m-m%8-i"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "R1v",
+  "op": "pair",
+  "pad": 32
+ },
+ {
+  "headers": {
+   "224": {
+    "k": 1,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "x+8*(m-m%8)",
+     "rdx": "y+4*(m-m%8+1)",
+     "rsi": "i-(m-m%8)"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "i",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "m-m%8"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "RTv",
+  "op": "bitmap",
+  "pad": 0
+ },
+ {
+  "headers": {
+   "224": {
+    "k": 1,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "x+8*(m-m%8)",
+     "rdx": "y+4*(m-m%8+1)",
+     "rsi": "i-(m-m%8)"
+    },
+    "stack": [],
+    "where": [
+     "i//8-m//8"
+    ]
+   },
+   "48": {
+    "k": 8,
+    "regs": {
+     "r8": "sum",
+     "rax": "m%8",
+     "rcx": "i",
+     "rdi": "x",
+     "rdx": "y",
+     "rsi": "m-m%8"
+    },
+    "stack": [],
+    "where": [
+     "i%8"
+    ]
+   }
+  },
+  "key": "RTv",
+  "op": "bitmap",
+  "pad": 32
+ }
+]
