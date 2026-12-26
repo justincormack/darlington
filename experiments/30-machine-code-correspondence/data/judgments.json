@@ -1,0 +1,373 @@
+{
+ "D1-0": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "91c35945ee2c636dd11d13d55b354c01631238253aeac77bcce7b571bf6904a9",
+  "stage": 0
+ },
+ "D1-1": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "e9a2d6bc3820e29ba0b1c27318c54c598daf10c3a9d9f7e691246708f29eec45",
+  "stage": 1
+ },
+ "D1-2": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "6201a09bf5c10884054ea78e98c09187f09cb50804d8b3e8ec3b0a7a8225f923",
+  "stage": 2
+ },
+ "D1-3": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [],
+  "review": "30b324a2ba3baa4bbc2a27d32fc723bc290883b46ddd8a6665fd4b1929950c04",
+  "stage": 3
+ },
+ "D2-0": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2",
+   "cc9a50"
+  ],
+  "review": "4a2925b7b30a9759c09951c8002537460984a3007ab35f748dad46227659d730",
+  "stage": 0
+ },
+ "D2-1": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2",
+   "cc9a50"
+  ],
+  "review": "8addde161f5e2a8635c772cf7fcc5a6525c256634eb8882d311ff9d2f0834a45",
+  "stage": 1
+ },
+ "D2-2": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2"
+  ],
+  "review": "0af254a7aa33c80027c566e0479c02ca8d864ccb85724b0f89cf2fe054bead14",
+  "stage": 2
+ },
+ "D2-3": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2"
+  ],
+  "review": "f49052f6ba07252607bd5d3cbb157de4da510b030b0c7635b498bea54334c235",
+  "stage": 3
+ },
+ "D3-0": {
+  "exclude": {
+   "both": [
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "80e50f677ef300a033a8421dbb10d67a45e8db36595df139ab6750d380631004",
+  "stage": 0
+ },
+ "D3-1": {
+  "exclude": {
+   "both": []
+  },
+  "missing": {},
+  "recommended": [],
+  "review": "a064c3b9d774b6ca6765735cf972fb707827b3c4d43e1528e6e60d99fe7617be",
+  "stage": 1
+ },
+ "D3-2": {
+  "exclude": {
+   "both": []
+  },
+  "missing": {},
+  "recommended": [],
+  "review": "d147f8e8d573c20778d17f5e6b42228dde23d552bfc05934b24fe7a4a6d2c338",
+  "stage": 2
+ },
+ "D3-3": {
+  "exclude": {
+   "both": []
+  },
+  "missing": {},
+  "recommended": [],
+  "review": "4576ba42b750582484e0c725fedab58c94188e60aae12111f19e0fd393fa42f2",
+  "stage": 3
+ },
+ "T1-0": {
+  "exclude": {
+   "both": [
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "96ca80131ca3d58d312e17350f9648aae18af48130d39c97b39c0d4621efd58b",
+  "stage": 0
+ },
+ "T1-1": {
+  "exclude": {
+   "both": [
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "ab61a75f4b48beac08dea4611b69655c8ed79fa35cec114ec3b6ba763ded99e2",
+  "stage": 1
+ },
+ "T1-2": {
+  "exclude": {
+   "both": [
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "43c5a4e18395d23688b967312ad8c4b1fdef33928adf4342e6b66369a2232436",
+  "stage": 2
+ },
+ "T1-3": {
+  "exclude": {
+   "both": []
+  },
+  "missing": {},
+  "recommended": [],
+  "review": "aa3dd6de131499b4f96320a86d36a2dd37e5ee9d0fb214b5fb5e14d9847f5d06",
+  "stage": 3
+ },
+ "T2-0": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "8ec4388dc4ba9a16798b8a1a803f9b274df79fb205cb142abe863058c86fe807",
+  "stage": 0
+ },
+ "T2-1": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [],
+  "review": "d00def0375d7db7eb3adc70121737b83e6df4cb8c29b5883068ab4e91e47708a",
+  "stage": 1
+ },
+ "T2-2": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [],
+  "review": "828213d6e33229fa770145192b50e7e86d23e117981ea715d9eaff5345287dd3",
+  "stage": 2
+ },
+ "T2-3": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [],
+  "review": "dcffc310225899048714b987293c9f25f49326077327948b5d67f18ddf91d0c4",
+  "stage": 3
+ },
+ "T3-0": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2",
+    "cc9a50"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16",
+   "cc9a50": "rdi=input"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2",
+   "cc9a50"
+  ],
+  "review": "4903fac80af2b5c0101013d3aadeb0ab0d6ce9ebaa1f8d154979ffcfa1638ab7",
+  "stage": 0
+ },
+ "T3-1": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2"
+  ],
+  "review": "d8e6d5e58e2bc1d135bd4961a7352d478d351d12a9fb903388027e28f8e6639f",
+  "stage": 1
+ },
+ "T3-2": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2"
+  ],
+  "review": "25340b99711a0e330ddc6016d29efb7363f236b7e8ce2d60b0821d8f8ed16bf3",
+  "stage": 2
+ },
+ "T3-3": {
+  "exclude": {
+   "both": [
+    "4fe907",
+    "9b05d2"
+   ]
+  },
+  "missing": {
+   "4fe907": "rsi=n%4",
+   "9b05d2": "rsi=n%16"
+  },
+  "recommended": [
+   "4fe907",
+   "9b05d2"
+  ],
+  "review": "4c9f26fffbb0ab2407466f3993183a2f4a6970c353315f33f82ee9d0e76b1f38",
+  "stage": 3
+ }
+}
