@@ -1,0 +1,9 @@
+test_dev (__main__.Trial.test_dev) ... ok
+test_schedule (__main__.Trial.test_schedule) ... ok
+test_small_profile (__main__.Trial.test_small_profile) ... ok
+test_view (__main__.Trial.test_view) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

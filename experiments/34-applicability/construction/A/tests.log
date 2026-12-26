@@ -1,0 +1,8 @@
+test_fallback (test_solution.TestFinder.test_fallback) ... ok
+test_indirect (test_solution.TestFinder.test_indirect) ... ok
+test_updates (test_solution.TestFinder.test_updates) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

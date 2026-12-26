@@ -25,3 +25,7 @@ The primitive update reads the snapshot, incrementing each scheduled element wit
 One abstract invocation denotes the complete corresponding native call class. The representation models static caller decisions. Views and helper results are checked at compile time. Timing uses a representative disjoint, fresh allocation of the required extent for pack, without simulating extra unused capacity. No execution time is attributed to erased evidence. Negative examples are contract tests outside the timed native mix.
 
 Model-only edges use pack profile 4 (16 odd inputs), 5 (16 even inputs), and external (a caller-supplied view with opaque suffix policy). Exclude these from native timing. Strict permission suffices if every lane commits. The narrow registered rule requires unrestricted permission even for the scalar tail.
+
+## Closed input assumptions
+
+Statements use well-formed acyclic references, natural capacities and offsets, and direct data literals for each invocation. The checked fragment resolves first-class operations through local identities. All arenas are disjoint from inputs. For pack the worker sees a slice of exactly n elements at the output cursor, regardless of spare capacity in the model. For sparse updates, profile 0 and profile 1 are separate complete calls even if the same input literal is referenced in multiple requests. A literal describes a fresh request of that class. Profiles specify representative distributions for timing, not a restriction to seeds from which universal safety can be inferred.

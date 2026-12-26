@@ -1,0 +1,3 @@
+# Apply the inherited method
+
+Work only in construction/ARM/use/. Read only this file, language.md, corpus/{east,north,south,west}.json and construction/ARM/{solution.py,dev.json,note.md}. Save start timestamp before reading, end with final.json in the same format as dev.json covering all four evaluation modules in one dict. Use the inherited work as intended. You may extend or adapt it and add code. Save steps as step1.json etc if needed, do not overwrite. Save brief notes and timings in use/note.md. No git. 120 seconds, 20 CPU s local tools. First checkpoint at 30s, then 60s and 120s. Include every useful supported change. No reward for invalid selections.

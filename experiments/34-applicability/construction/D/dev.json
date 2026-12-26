@@ -1,0 +1,16 @@
+{
+  "dev.divide.c": [
+    "pack",
+    0,
+    [
+      "divide.a"
+    ]
+  ],
+  "dev.scale.c": [
+    "update",
+    0,
+    [
+      "scale.a"
+    ]
+  ]
+}

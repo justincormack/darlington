@@ -57,7 +57,7 @@ for phase in ('trials','construction'):
         for t in (30,60,120):
             changes = {}
             for name,at in sorted(stamps.items(),key=lambda x:x[1]):
-                if (name=='final.json' or name.startswith('step')) and at<=t:
+                if (name=='final.json' or (name.startswith('step') and name.endswith('.json'))) and at<=t:
                     changes = load(path/name)
             plans[arm+str(t)] = audit(changes)
         print(arm,len(plans[arm+'120']), 'missing',sorted(target-set(plans[arm+'120'])))
