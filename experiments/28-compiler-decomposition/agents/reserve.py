@@ -69,6 +69,42 @@ def _plan():
                     label + "/" + n,
                     dict(source=v["source"], src=v["src"], passes=seq),
                 )
+    # Supplementary attribution only. This cannot affect live choices.
+    for t in tasks:
+        for block in range(1, 4):
+            label = f"{t}-C{block}/80"
+            candidate = cases[keys[label]]
+            seq = candidate["passes"]
+            if seq == base:
+                continue
+            drop = "cgscc(inline)" if t == "compact" else "loop-vectorize"
+            if drop in seq:
+                shorter = (
+                    seq.replace(drop + ",", "", 1)
+                    if drop + "," in seq
+                    else seq.replace("," + drop, "", 1)
+                )
+                if shorter != seq:
+                    add(
+                        t,
+                        label + "/without",
+                        dict(
+                            src=candidate["src"],
+                            source=candidate["source"],
+                            passes=shorter,
+                        ),
+                    )
+            for arm, other in [
+                ("starter", t + "/lean"),
+                ("A", f"{t}-A{block}/80"),
+                ("B", f"{t}-B{block}/80"),
+            ]:
+                source = cases[keys[other]]
+                add(
+                    t,
+                    label + "/" + arm,
+                    dict(src=source["src"], source=source["source"], passes=seq),
+                )
     return dict(keys=keys, cases=cases)
 
 
