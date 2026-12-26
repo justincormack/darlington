@@ -119,3 +119,15 @@ screen including the two extra diagnostic classes. No timing from classes
 all full campaign accounts, including live nominations. Report the hard
 cutoff sensitivity if a final attempt crosses it. Automated selection uses
 Python arithmetic over existing records, report this overhead separately.
+
+The original public driver differs from the offline driver in the two
+shifted distributions. Debit both O3 builds when screening a live source
+with the latter, even for the same candidate object. Only the supplied
+offline starter avoids a second O3 build. For the matched automated route
+the O3 screen and delivery share the same offline binary. For matched live
+sessions use their clock as recorded, with a common supplied starting score
+as a separate fallback. Archive unselected matched generator points for
+descriptive saturation only. The supplementary stress probe includes
+million-row cases, late outliers and collision-heavy histories. These tests
+sample the heap obligation. They cannot certify the maximum over all valid
+combinations of batch counts, totals and skew.
