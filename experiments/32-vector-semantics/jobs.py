@@ -26,5 +26,5 @@ def job(item):
         print(key,round(q['elapsed'],2),q['status'],list(q['watched']),flush=True)
 def launch(stage,prev,ks,cap):
     order=[a+str(i+1) for i,s in enumerate(['IRV','RVI','VIR']) for a in s]
-    with cf.ThreadPoolExecutor(6) as pool:list(pool.map(job,[(j,stage,prev,ks,cap) for j in order]))
+    with cf.ThreadPoolExecutor(9) as pool:list(pool.map(job,[(j,stage,prev,ks,cap) for j in order]))
 if __name__=='__main__':launch(sys.argv[1],None if sys.argv[2]=='-' else sys.argv[2],sys.argv[4:],int(sys.argv[3]))
