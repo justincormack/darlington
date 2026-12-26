@@ -193,6 +193,62 @@ def campaigns():
     write(file, overheads)
 
 
+def strict_controls():
+    from decisions import stricter
+
+    for x in landscape + policies:
+        if x.get("route") == "agent":
+            arm = x["family"]
+            t = x["task"]
+            start = x["start"]
+            offset = 0
+            seq = [
+                option(
+                    t,
+                    arm,
+                    sources[start],
+                    train_score(t, sources[start], 37),
+                    0,
+                    "starter",
+                )
+            ]
+        elif (
+            x.get("arm") == "local"
+            and x["task"] == "lookup"
+            and x["block"] == 3
+            and x["horizon"] == 170
+        ):
+            t = x["task"]
+            arm = "local"
+            offset = x["init"] + 90
+            seq = [
+                z
+                for z in next(
+                    v
+                    for v in logs
+                    if v["task"] == t and v["arm"] == arm and v["block"] == 3
+                )["trace"]
+                if z["end"] <= offset
+            ]
+        else:
+            continue
+        live(seq, t, arm, x["block"], offset, arm)
+        key = f"{t}-{arm}-{x['block']}"
+        eligible = [
+            z
+            for z in seq
+            if not z["action"].startswith(key) or not stricter(key, sources[z["id"]])
+        ]
+        y = best(eligible, x["horizon"])
+        yield dict(
+            session=key,
+            horizon=x["horizon"],
+            original=x["id"],
+            strict=y["id"],
+            excluded=len(seq) - len(eligible),
+        )
+
+
 def freeze():
     matched()
     campaigns()
@@ -201,6 +257,9 @@ def freeze():
     table(DATA / "nominations.csv", policies)
     write(DATA / "choices.json.gz", logs)
     keys = {x["id"] for x in landscape + policies + sweeps}
+    strict = list(strict_controls())
+    table(DATA / "strict.csv", strict)
+    keys.update(row["strict"] for row in strict)
     write(DATA / "frozen.json.gz", {k: sources[k] for k in keys})
     print(len(keys), "distinct sources including all matched parameter controls")
 

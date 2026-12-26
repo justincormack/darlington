@@ -67,7 +67,7 @@ the former. Use a new worktree for new measurements. Build identity checks
 assume an unchanged compiler and host. For live code fingerprints, replay.py
 compiles archived source with the original public driver, checks the exact
 linked binary hash, and analyses the matching binaries. controls.py compares
-a renamed-equivalent source and a modified helper. The fingerprint is an
+a comment-only source change and a modified helper. The fingerprint is an
 x86-64 diagnostic. It follows direct targets and resolvable relative
 relocations from worker, retains constants, and records boundaries and
 unresolved transfers. It can miss shared library logic, indirect targets
@@ -98,7 +98,7 @@ temporary packet. The environment omits the experiment path variables.
    python3 live.py local,open and python3 portfolio.py train.
 5. Adjudicate local strategy membership in decisions.py before looking at
    any independent timing. Run python3 nominate.py and freeze the decisions.
-6. Run python3 evaluate.py, python3 pairs.py, python3 controls.py and
+6. Run python3 evaluate.py, python3 pairs.py, python3 reuse.py, python3 controls.py and
    python3 replay.py. Pack with python3 archive.py pack. Analyse, audit
    and plot as above. Retain any errors and adapt the reporting code if
    the new cohort contains missing or failed outcomes.
