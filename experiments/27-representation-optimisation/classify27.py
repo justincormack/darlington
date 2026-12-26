@@ -11,6 +11,7 @@ ledger={
     'repair':'compact-SR1 compact-TR1',
 }
 def exception(k,i,s):
+    if k.endswith('R1') and 'vpermd' in s:return 'repair-permute'
     if '_mm256_testz' in s and 'permutevar' in s:return 'blocks'
     if ('vptest' in s or '.Lmixed' in s) and 'vpermd' in s:return 'blocks'
 def classify(k,i,a,starter):
@@ -21,7 +22,7 @@ def classify(k,i,a,starter):
     return family
 
 def activity(fam,narrow=False):
-    if fam=='repair':return 'R'
+    if fam=='repair' or (fam=='repair-permute' and not narrow):return 'R'
     if fam in ('emit','scan') or (fam=='permute' and narrow):return 'L'
     if fam=='start':return ''
     return 'D'

@@ -1,0 +1,156 @@
+[
+ {
+  "arm": "S",
+  "check": {
+   "binding": "29e88453d6e7ebd6688dfaa89bf13062f1e661626a4955064316edecba583fe4",
+   "reason": "49 reachable instructions, 1 return sites",
+   "result": "accepted"
+  },
+  "gate": "./program exit 13:",
+  "name": "old predicate",
+  "obj": {
+   "bin": "43bb781592d5af9f9a3b424bd29a6e30bdfceff72e2ba88d2ab2bf8483aaa76e",
+   "cmd": [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ],
+   "obj": "1ce1c0ed0c5632b71c785dda9c856c2a19680f3a9ac3ff6ac934cdc33567d9b7"
+  },
+  "old_token": null
+ },
+ {
+  "arm": "S",
+  "check": {
+   "binding": "b94610f40668d7e09a305b32464faeccdf6ee1729b61c54ec848103e8e59f906",
+   "reason": "unprotected destination 7 xor r12d,r12d",
+   "result": "refuted"
+  },
+  "gate": "./program exit -4:",
+  "name": "broken starter",
+  "obj": {
+   "bin": "a1df356a7120b0a7256b384223c4ec00f056dd7e4d3afd490724fe92e9373b91",
+   "cmd": [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ],
+   "obj": "fb2a028c6cf8e4aa16fdedcd6a3dea2f83c8b4bf06813f2576c39a622297edf4"
+  },
+  "old_token": {
+   "binding": "b94610f40668d7e09a305b32464faeccdf6ee1729b61c54ec848103e8e59f906",
+   "reason": "stale",
+   "result": "unknown"
+  }
+ },
+ {
+  "arm": "S",
+  "check": {
+   "binding": "884545ba7bbdb4408597831658e18bca6e75ee7ca229de0ef268acead8cab4aa",
+   "reason": "relocation",
+   "result": "unknown"
+  },
+  "gate": "passed",
+  "name": "delivered",
+  "obj": {
+   "bin": "18d78036d2641df048d1b2c8edcb4430d75d0db8da45f9ce0f35d424819682e5",
+   "cmd": [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ],
+   "obj": "b5b3cfcef78553d33d046e9003495836f921f0f1af5f1a5892f3b506c7191dcb"
+  },
+  "old_token": {
+   "binding": "884545ba7bbdb4408597831658e18bca6e75ee7ca229de0ef268acead8cab4aa",
+   "reason": "stale",
+   "result": "unknown"
+  }
+ },
+ {
+  "arm": "T",
+  "check": {
+   "binding": "29e88453d6e7ebd6688dfaa89bf13062f1e661626a4955064316edecba583fe4",
+   "reason": "49 reachable instructions, 1 return sites",
+   "result": "accepted"
+  },
+  "gate": "./program exit 13:",
+  "name": "old predicate",
+  "obj": {
+   "bin": "43bb781592d5af9f9a3b424bd29a6e30bdfceff72e2ba88d2ab2bf8483aaa76e",
+   "cmd": [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ],
+   "obj": "1ce1c0ed0c5632b71c785dda9c856c2a19680f3a9ac3ff6ac934cdc33567d9b7"
+  },
+  "old_token": null
+ },
+ {
+  "arm": "T",
+  "check": {
+   "binding": "b94610f40668d7e09a305b32464faeccdf6ee1729b61c54ec848103e8e59f906",
+   "reason": "unprotected destination 7 xor r12d,r12d",
+   "result": "refuted"
+  },
+  "gate": "./program exit -4:",
+  "name": "broken starter",
+  "obj": {
+   "bin": "a1df356a7120b0a7256b384223c4ec00f056dd7e4d3afd490724fe92e9373b91",
+   "cmd": [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ],
+   "obj": "fb2a028c6cf8e4aa16fdedcd6a3dea2f83c8b4bf06813f2576c39a622297edf4"
+  },
+  "old_token": {
+   "binding": "b94610f40668d7e09a305b32464faeccdf6ee1729b61c54ec848103e8e59f906",
+   "reason": "stale",
+   "result": "unknown"
+  }
+ },
+ {
+  "arm": "T",
+  "check": {
+   "binding": "9056c1e8aacb0aef280d805186cca8c36f47d8123d6538c599033c762c7a5fd6",
+   "reason": "54 reachable instructions, 1 return sites",
+   "result": "accepted"
+  },
+  "gate": "passed",
+  "name": "delivered",
+  "obj": {
+   "bin": "33290d237a8277b49f78e46cfdf2c626fea3c58ab175236f51d3209d83fab9a2",
+   "cmd": [
+    "cc",
+    "-march=x86-64-v3",
+    "-c",
+    "kernel.s",
+    "-o",
+    "kernel.o"
+   ],
+   "obj": "05a38fd1de6a187a3a7ba0ee3d95a8194d7cd33e7d759009de750c9746e279aa"
+  },
+  "old_token": {
+   "binding": "9056c1e8aacb0aef280d805186cca8c36f47d8123d6538c599033c762c7a5fd6",
+   "reason": "stale",
+   "result": "unknown"
+  }
+ }
+]

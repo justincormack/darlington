@@ -41,6 +41,7 @@ ulimit -c 0
 python3 controls27.py
 python3 pilot27.py
 python3 classify27.py
+python3 repair27.py
 python3 replay27.py
 python3 reserve27.py
 python3 tables27.py
