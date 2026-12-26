@@ -1,0 +1,103 @@
+{
+  "results": {
+    "stack": {
+      "sha256": "bc79f0740372e1083d8afebac241f27ebe54c4da95a375682f3c6aed670e6a82",
+      "symbols": "0000000000001000 T work\n",
+      "status": 1,
+      "error": "n=0 m=0 kind=0 edge=-1 abi=0 bounds=1 wrong=0\n",
+      "seconds": 0.01589919626712799,
+      "cpu": 0.015207000000000026
+    },
+    "guard": {
+      "sha256": "9cd08e5fcac5cc03f0d550cd7d723a9dd1f3477f66d6e5a9db1b3c3ee362d1ba",
+      "symbols": "0000000000001000 T work\n",
+      "status": -11,
+      "error": "",
+      "seconds": 0.016296041198074818,
+      "cpu": 0.015542
+    },
+    "input": {
+      "sha256": "23107d672987575719d86e7cd4c4950f9b310310a6b035ffb53e8ce5c4b84c5e",
+      "symbols": "0000000000001000 T work\n",
+      "status": -11,
+      "error": "",
+      "seconds": 0.017684821039438248,
+      "cpu": 0.01701699999999995
+    },
+    "register": {
+      "sha256": "fb266c9de0f2ccfb0aef53b0f8b8f57f13b0e83dae0cdebd7e1262aa80c94b0b",
+      "symbols": "0000000000001000 T work\n",
+      "status": 1,
+      "error": "n=0 m=0 kind=0 edge=-1 abi=1 bounds=0 wrong=0\n",
+      "seconds": 0.015962203964591026,
+      "cpu": 0.015338999999999992
+    },
+    "direction": {
+      "sha256": "5d5ed8d59f8aa8740606b804b1575827f94f24d2f7d0aa300f9340103404333c",
+      "symbols": "0000000000001000 T work\n",
+      "status": 1,
+      "error": "n=0 m=0 kind=0 edge=-1 abi=1 bounds=0 wrong=0\n",
+      "seconds": 0.016722870990633965,
+      "cpu": 0.016212000000000004
+    },
+    "wrong": {
+      "sha256": "d2a422caae1970a01ea8404a92ae9bc440d3e3d8b02ba5b01f24d35dbf59f18d",
+      "symbols": "0000000000001000 T work\n",
+      "status": 1,
+      "error": "n=0 m=0 kind=0 edge=-1 abi=0 bounds=0 wrong=1\n",
+      "seconds": 0.016493937000632286,
+      "cpu": 0.015971999999999986
+    },
+    "output": {
+      "sha256": "9d40bbd073c502f2f1fe0411ae70d1516bf7f5d99ea647fbfd5106be4c8bb81f",
+      "symbols": "0000000000001000 T work\n",
+      "status": -11,
+      "error": "",
+      "seconds": 0.016294908709824085,
+      "cpu": 0.015641000000000016
+    },
+    "scratch": {
+      "sha256": "6f2735bbf38666ce14de1035b5379e215952140e0594659fdf2d1b54e5e5ddbe",
+      "symbols": "0000000000001000 T work\n",
+      "status": -11,
+      "error": "",
+      "seconds": 0.016215762123465538,
+      "cpu": 0.015551000000000037
+    },
+    "B": {
+      "sha256": "aa69366dfeb056c7f12017579c2f36c52f2fa37a22f666b770b1f30d5aa3e847",
+      "symbols": "0000000000001000 T work\n",
+      "status": 0,
+      "error": "",
+      "calls": 2082,
+      "stack_changed_bytes": 0,
+      "seconds": 0.3582522002980113,
+      "cpu": 0.3570050000000001
+    },
+    "C": {
+      "sha256": "dc4954eb29bfb139f03c4ffe0f088160e58f4f476b8308ec1ce80792c6af3e6b",
+      "symbols": "0000000000001000 T work\n",
+      "status": 0,
+      "error": "",
+      "calls": 2872,
+      "stack_changed_bytes": 0,
+      "seconds": 0.2446678737178445,
+      "cpu": 0.24373200000000006
+    },
+    "T": {
+      "sha256": "46c4d04fbe636b4fef81965f16b9d5946ff6baef3e98292a68d786476f98f47f",
+      "symbols": "0000000000001000 T work\n",
+      "status": 0,
+      "error": "",
+      "calls": 6354,
+      "stack_changed_bytes": 0,
+      "seconds": 0.250333184376359,
+      "cpu": 0.24592400000000003
+    }
+  },
+  "exe_sha256": "24d85d610a4b234d3f603d4e981bb441901855d4ae2d1313279a2bc7dd1470c9",
+  "start": 1798306422.313446,
+  "end": 1798306423.6558151,
+  "children_cpu": 1.326368,
+  "peak_child_kib": 58760
+}

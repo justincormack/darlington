@@ -1,0 +1,4 @@
+key,task,ref,checked,qualified,worst,verdict,worst_cell,slow,unresolved,shifted
+BHbaseF3,B,BHbaseRust,1,1,1.0023253416419433,pass,0/random,0,0,1
+CHbaseF3,C,CHbaseRust,1,1,1.024032778652229,pass,0/short,0,0,1
+THbaseF3,T,THbaseRust,1,1,1.0001575897769261,pass,0/stream,0,0,1

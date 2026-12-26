@@ -1,0 +1,7 @@
+key,task,ref,checked,qualified,worst,verdict,worst_cell,slow,unresolved,shifted
+Bscalar,B,Bscalar,1,0,1.0,pilot,32/aligned,0,10,1
+Bvector,B,Bscalar,1,0,1.1065600416097783,pilot,0/short,0,10,1
+Cscalar,C,Cscalar,1,0,1.0,pilot,32/dense,0,10,1
+Casm,C,Cscalar,1,0,1.8929893721865594,pilot,32/sparse,0,10,1
+Tscalar,T,Tscalar,1,0,1.0,pilot,32/stream,0,6,1
+TMbaseR3,T,Tscalar,1,0,3.526012066579513,pilot,0/short,0,6,1

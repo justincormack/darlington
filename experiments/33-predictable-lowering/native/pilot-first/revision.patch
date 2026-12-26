@@ -1,0 +1,54 @@
+--- old/run.py
++++ new/run.py
+@@ -44 +44 @@
+-def test(task,path):
++def test(task,path,seeds=()):
+@@ -55 +55 @@
+-            p = sp.run([EXE,'test',task,'_',path],capture_output=True,text=True,timeout=10)
++            p = sp.run([EXE,'test',task,'_',path,*map(str,seeds)],capture_output=True,text=True,timeout=10)
+@@ -232 +232 @@
+-            group['tests'][k] = {str(p):test(task,path(k,p)) for p in PADS}
++            group['tests'][k] = {str(p):test(task,path(k,p),seeds) for p in PADS}
+--- old/native.c
++++ new/native.c
+@@ -127,3 +127,2 @@
+-static void check(Worker w,U n,U m,U kind,int edge) {
+-    state=330001 + 99991*n + 137*m + kind;
+-    Input a=prepare(n,m,kind,edge,1);
++static void validate(Worker w,Input a,U kind,int edge) {
++    U n=a.n, m=a.m;
+@@ -131 +130,3 @@
+-    static U ref[MAX];
++    static U packed[MAX];
++    static W bitmap[MAX_B];
++    void *ref=task=='B' ? (void*)bitmap : (void*)packed;
+@@ -155,0 +157,4 @@
++static void check(Worker w,U n,U m,U kind,int edge) {
++    state=330001 + 99991*n + 137*m + kind;
++    validate(w,prepare(n,m,kind,edge,1),kind,edge);
++}
+@@ -171 +176 @@
+-    printf("%u %u\n",calls,depth);
++
+@@ -237 +242,15 @@
+-    if (!strcmp(argv[1],"test")) { tests(load(argv[4])); return 0; }
++    if (!strcmp(argv[1],"test")) {
++        Worker worker=load(argv[4]);
++        tests(worker);
++        // Replay every timing pool once on the protected stack before admission.
++        for (int j=5;j<argc;++j) {
++            U seed=strtoul(argv[j],NULL,10);
++            for (unsigned cls=0;cls<(task=='T'?3u:5u);++cls) {
++                setup(cls,seed);
++                for (unsigned i=0;i<count;++i)
++                    validate(worker,pool[i],cls,(i+seed)%2);
++            }
++        }
++        printf("%u %u\n",calls,depth);
++        return 0;
++    }
+--- old/controls.py
++++ new/controls.py
+@@ -20 +20 @@
+-           'input':('T','mov byte ptr [rdi],0',-11),
++           'input':('T','test rsi,rsi\n jz 1f\n mov byte ptr [rdi],0\n1:',-11),

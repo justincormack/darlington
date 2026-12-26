@@ -1,0 +1,14 @@
+--- old/run.py
++++ new/run.py
+@@ -181,0 +182 @@
++    ap.add_argument('--parallel',action='store_true')
+@@ -231,2 +232,7 @@
+-        for k in keys:
+-            group['tests'][k] = {str(p):test(task,path(k,p),seeds) for p in PADS}
++        if args.parallel:
++            from parallel import guards
++            data['sources']['parallel.py']=sha(HERE/'parallel.py')
++            group['tests'],group['guards']=guards(test,task,keys,path,PADS,seeds)
++        else:
++            for k in keys:
++                group['tests'][k] = {str(p):test(task,path(k,p),seeds) for p in PADS}
