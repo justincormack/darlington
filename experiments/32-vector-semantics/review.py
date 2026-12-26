@@ -5,6 +5,7 @@ def listingfile(d,k):
     (d/'listing').write_text(''.join(f'{j} {m} {s}\n' for j,m,s in listing(path(k))))
 def audit(item):
     stage,k=item
+    if (D/"review"/f"{k}.json.gz").exists() or (W/"cli"/("audit"+k)/"events").exists():return
     ids=sorted(cli.read(D/f'proof-{stage}.json.gz'))
     random.Random('review32'+k).shuffle(ids)
     proposals={}
