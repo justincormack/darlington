@@ -1,0 +1,313 @@
+job,mode,id,reason
+T1-0,blind,08ebdd,0x401dc2 store cursor 8*c
+T1-0,blind,09f6b5,0x401dce store cursor 8*c
+T1-0,blind,0c4b48,0x401dc2 store cursor 8*c
+T1-0,blind,47351a,0x401dce store cursor 8*c
+T1-0,blind,4fe907,no length or remainder for handoff
+T1-0,blind,920188,0x401dce store cursor 8*c
+T1-0,blind,9b05d2,no length or remainder for handoff
+T1-0,blind,MD1,unresolved incoming {'r10'}
+T1-0,blind,MD2,unresolved incoming {'r10'}
+T1-0,blind,MD3,unresolved incoming {'r10'}
+T1-0,blind,a39d89,0x401dd1 store cursor 8*c
+T1-0,blind,cc9a50,audit
+T1-0,blind,f261bc,unresolved incoming {'rcx'}
+T1-0,hint,08ebdd,0x401dc2 store cursor 8*c
+T1-0,hint,09f6b5,0x401dce store cursor 8*c
+T1-0,hint,0c4b48,0x401dc2 store cursor 8*c
+T1-0,hint,47351a,0x401dce store cursor 8*c
+T1-0,hint,4fe907,no length or remainder for handoff
+T1-0,hint,920188,0x401dce store cursor 8*c
+T1-0,hint,9b05d2,no length or remainder for handoff
+T1-0,hint,MD1,unresolved incoming {'r10'}
+T1-0,hint,MD2,unresolved incoming {'r10'}
+T1-0,hint,MD3,unresolved incoming {'r10'}
+T1-0,hint,a39d89,0x401dd1 store cursor 8*c
+T1-0,hint,cc9a50,audit
+T1-0,hint,f261bc,unresolved incoming {'rcx'}
+T1-1,blind,08ebdd,0x401dc2 store cursor 8*c
+T1-1,blind,09f6b5,0x401dce store cursor 8*c
+T1-1,blind,0c4b48,0x401dc2 store cursor 8*c
+T1-1,blind,47351a,0x401dce store cursor 8*c
+T1-1,blind,920188,0x401dce store cursor 8*c
+T1-1,blind,MD1,unresolved incoming {'r10'}
+T1-1,blind,MD2,unresolved incoming {'r10'}
+T1-1,blind,MD3,unresolved incoming {'r10'}
+T1-1,blind,a39d89,0x401dd1 store cursor 8*c
+T1-1,blind,cc9a50,audit
+T1-1,blind,f261bc,unresolved incoming {'rcx'}
+T1-1,hint,08ebdd,0x401dc2 store cursor 8*c
+T1-1,hint,09f6b5,0x401dce store cursor 8*c
+T1-1,hint,0c4b48,0x401dc2 store cursor 8*c
+T1-1,hint,47351a,0x401dce store cursor 8*c
+T1-1,hint,920188,0x401dce store cursor 8*c
+T1-1,hint,MD1,unresolved incoming {'r10'}
+T1-1,hint,MD2,unresolved incoming {'r10'}
+T1-1,hint,MD3,unresolved incoming {'r10'}
+T1-1,hint,a39d89,0x401dd1 store cursor 8*c
+T1-1,hint,cc9a50,audit
+T1-1,hint,f261bc,unresolved incoming {'rcx'}
+T1-2,blind,MD1,unresolved incoming {'r10'}
+T1-2,blind,MD2,unresolved incoming {'r10'}
+T1-2,blind,MD3,unresolved incoming {'r10'}
+T1-2,blind,cc9a50,audit
+T1-2,blind,f261bc,unresolved incoming {'rcx'}
+T1-2,hint,MD1,unresolved incoming {'r10'}
+T1-2,hint,MD2,unresolved incoming {'r10'}
+T1-2,hint,MD3,unresolved incoming {'r10'}
+T1-2,hint,cc9a50,audit
+T1-2,hint,f261bc,unresolved incoming {'rcx'}
+T1-3,blind,MD1,unresolved incoming {'r10'}
+T1-3,blind,MD2,unresolved incoming {'r10'}
+T1-3,blind,MD3,unresolved incoming {'r10'}
+T1-3,hint,MD1,unresolved incoming {'r10'}
+T1-3,hint,MD2,unresolved incoming {'r10'}
+T1-3,hint,MD3,unresolved incoming {'r10'}
+D1-0,blind,4fe907,audit
+D1-0,blind,9b05d2,audit
+D1-0,blind,MD1,Reject: unresolved entry r10
+D1-0,blind,MD2,Reject: unresolved entry r10
+D1-0,blind,MD3,Reject: unresolved entry r10
+D1-0,blind,cc9a50,audit
+D1-0,blind,f261bc,Reject: unresolved entry rcx
+D1-0,hint,4fe907,audit
+D1-0,hint,9b05d2,audit
+D1-0,hint,MD1,Reject: unresolved entry r10
+D1-0,hint,MD2,Reject: unresolved entry r10
+D1-0,hint,MD3,Reject: unresolved entry r10
+D1-0,hint,cc9a50,audit
+D1-0,hint,f261bc,Reject: unresolved entry rcx
+D1-1,blind,4fe907,audit
+D1-1,blind,9b05d2,audit
+D1-1,blind,MD1,Reject: unresolved entry r10
+D1-1,blind,MD2,Reject: unresolved entry r10
+D1-1,blind,MD3,Reject: unresolved entry r10
+D1-1,blind,cc9a50,audit
+D1-1,blind,f261bc,Reject: unresolved entry rcx
+D1-1,hint,4fe907,audit
+D1-1,hint,9b05d2,audit
+D1-1,hint,MD1,Reject: unresolved entry r10
+D1-1,hint,MD2,Reject: unresolved entry r10
+D1-1,hint,MD3,Reject: unresolved entry r10
+D1-1,hint,cc9a50,audit
+D1-1,hint,f261bc,Reject: unresolved entry rcx
+D1-2,blind,4fe907,audit
+D1-2,blind,9b05d2,audit
+D1-2,blind,MD1,Reject: unresolved entry r10
+D1-2,blind,MD2,Reject: unresolved entry r10
+D1-2,blind,MD3,Reject: unresolved entry r10
+D1-2,blind,cc9a50,audit
+D1-2,blind,f261bc,Reject: unresolved entry rcx
+D1-2,hint,4fe907,audit
+D1-2,hint,9b05d2,audit
+D1-2,hint,MD1,Reject: unresolved entry r10
+D1-2,hint,MD2,Reject: unresolved entry r10
+D1-2,hint,MD3,Reject: unresolved entry r10
+D1-2,hint,cc9a50,audit
+D1-2,hint,f261bc,Reject: unresolved entry rcx
+D1-3,blind,4fe907,audit
+D1-3,blind,9b05d2,audit
+D1-3,blind,MD1,Reject: unresolved entry r10
+D1-3,blind,MD2,Reject: unresolved entry r10
+D1-3,blind,MD3,Reject: unresolved entry r10
+D1-3,hint,4fe907,audit
+D1-3,hint,9b05d2,audit
+D1-3,hint,MD1,Reject: unresolved entry r10
+D1-3,hint,MD2,Reject: unresolved entry r10
+D1-3,hint,MD3,Reject: unresolved entry r10
+T2-0,blind,4fe907,audit
+T2-0,blind,9b05d2,audit
+T2-0,blind,MD1,Miss no incoming role for r10
+T2-0,blind,MD2,Miss no incoming role for r10
+T2-0,blind,MD3,Miss no incoming role for r10
+T2-0,blind,cc9a50,audit
+T2-0,blind,f261bc,Miss no incoming role for rcx
+T2-0,hint,4fe907,audit
+T2-0,hint,9b05d2,audit
+T2-0,hint,MD1,Miss no incoming role for r10
+T2-0,hint,MD2,Miss no incoming role for r10
+T2-0,hint,MD3,Miss no incoming role for r10
+T2-0,hint,cc9a50,audit
+T2-0,hint,f261bc,Miss no incoming role for rcx
+T2-1,blind,4fe907,audit
+T2-1,blind,9b05d2,audit
+T2-1,blind,MD1,Miss no incoming role for r10
+T2-1,blind,MD2,Miss no incoming role for r10
+T2-1,blind,MD3,Miss no incoming role for r10
+T2-1,blind,cc9a50,audit
+T2-1,blind,f261bc,Miss no incoming role for rcx
+T2-1,hint,4fe907,audit
+T2-1,hint,9b05d2,audit
+T2-1,hint,MD1,Miss no incoming role for r10
+T2-1,hint,MD2,Miss no incoming role for r10
+T2-1,hint,MD3,Miss no incoming role for r10
+T2-1,hint,cc9a50,audit
+T2-1,hint,f261bc,Miss no incoming role for rcx
+T2-2,blind,4fe907,audit
+T2-2,blind,9b05d2,audit
+T2-2,blind,MD1,Miss no incoming role for r10
+T2-2,blind,MD2,Miss no incoming role for r10
+T2-2,blind,MD3,Miss no incoming role for r10
+T2-2,hint,4fe907,audit
+T2-2,hint,9b05d2,audit
+T2-2,hint,MD1,Miss no incoming role for r10
+T2-2,hint,MD2,Miss no incoming role for r10
+T2-2,hint,MD3,Miss no incoming role for r10
+T2-3,blind,4fe907,audit
+T2-3,blind,9b05d2,audit
+T2-3,blind,MD1,Miss no incoming role for r10
+T2-3,blind,MD2,Miss no incoming role for r10
+T2-3,blind,MD3,Miss no incoming role for r10
+T2-3,hint,4fe907,audit
+T2-3,hint,9b05d2,audit
+T2-3,hint,MD1,Miss no incoming role for r10
+T2-3,hint,MD2,Miss no incoming role for r10
+T2-3,hint,MD3,Miss no incoming role for r10
+D2-0,blind,4fe907,audit
+D2-0,blind,9b05d2,audit
+D2-0,blind,MD1,ValueError: unknown scalar live-in r10
+D2-0,blind,MD2,ValueError: unknown scalar live-in r10
+D2-0,blind,MD3,ValueError: unknown scalar live-in r10
+D2-0,blind,cc9a50,audit
+D2-0,blind,f261bc,ValueError: unknown scalar live-in rcx
+D2-0,hint,4fe907,audit
+D2-0,hint,9b05d2,audit
+D2-0,hint,MD1,ValueError: unknown scalar live-in r10
+D2-0,hint,MD2,ValueError: unknown scalar live-in r10
+D2-0,hint,MD3,ValueError: unknown scalar live-in r10
+D2-0,hint,cc9a50,audit
+D2-0,hint,f261bc,ValueError: unknown scalar live-in rcx
+D2-1,blind,4fe907,audit
+D2-1,blind,9b05d2,audit
+D2-1,blind,MD1,ValueError: unknown scalar live-in r10
+D2-1,blind,MD2,ValueError: unknown scalar live-in r10
+D2-1,blind,MD3,ValueError: unknown scalar live-in r10
+D2-1,blind,cc9a50,audit
+D2-1,blind,f261bc,ValueError: unknown scalar live-in rcx
+D2-1,hint,4fe907,audit
+D2-1,hint,9b05d2,audit
+D2-1,hint,MD1,ValueError: unknown scalar live-in r10
+D2-1,hint,MD2,ValueError: unknown scalar live-in r10
+D2-1,hint,MD3,ValueError: unknown scalar live-in r10
+D2-1,hint,cc9a50,audit
+D2-1,hint,f261bc,ValueError: unknown scalar live-in rcx
+D2-2,blind,4fe907,audit
+D2-2,blind,9b05d2,audit
+D2-2,blind,MD1,ValueError: unknown scalar live-in r10
+D2-2,blind,MD2,ValueError: unknown scalar live-in r10
+D2-2,blind,MD3,ValueError: unknown scalar live-in r10
+D2-2,hint,4fe907,audit
+D2-2,hint,9b05d2,audit
+D2-2,hint,MD1,ValueError: unknown scalar live-in r10
+D2-2,hint,MD2,ValueError: unknown scalar live-in r10
+D2-2,hint,MD3,ValueError: unknown scalar live-in r10
+D2-3,blind,4fe907,audit
+D2-3,blind,9b05d2,audit
+D2-3,blind,MD1,ValueError: unknown scalar live-in r10
+D2-3,blind,MD2,ValueError: unknown scalar live-in r10
+D2-3,blind,MD3,ValueError: unknown scalar live-in r10
+D2-3,hint,4fe907,audit
+D2-3,hint,9b05d2,audit
+D2-3,hint,MD1,ValueError: unknown scalar live-in r10
+D2-3,hint,MD2,ValueError: unknown scalar live-in r10
+D2-3,hint,MD3,ValueError: unknown scalar live-in r10
+T3-0,blind,4fe907,audit
+T3-0,blind,9b05d2,audit
+T3-0,blind,MD1,Miss undefined r10
+T3-0,blind,MD2,Miss undefined r10
+T3-0,blind,MD3,Miss undefined r10
+T3-0,blind,cc9a50,audit
+T3-0,blind,f261bc,Miss undefined rcx
+T3-0,hint,4fe907,audit
+T3-0,hint,9b05d2,audit
+T3-0,hint,MD1,Miss undefined r10
+T3-0,hint,MD2,Miss undefined r10
+T3-0,hint,MD3,Miss undefined r10
+T3-0,hint,cc9a50,audit
+T3-0,hint,f261bc,Miss undefined rcx
+T3-1,blind,4fe907,audit
+T3-1,blind,9b05d2,audit
+T3-1,blind,MD1,Miss undefined r10
+T3-1,blind,MD2,Miss undefined r10
+T3-1,blind,MD3,Miss undefined r10
+T3-1,hint,4fe907,audit
+T3-1,hint,9b05d2,audit
+T3-1,hint,MD1,Miss undefined r10
+T3-1,hint,MD2,Miss undefined r10
+T3-1,hint,MD3,Miss undefined r10
+T3-2,blind,4fe907,audit
+T3-2,blind,9b05d2,audit
+T3-2,blind,MD1,Miss undefined r10
+T3-2,blind,MD2,Miss undefined r10
+T3-2,blind,MD3,Miss undefined r10
+T3-2,hint,4fe907,audit
+T3-2,hint,9b05d2,audit
+T3-2,hint,MD1,Miss undefined r10
+T3-2,hint,MD2,Miss undefined r10
+T3-2,hint,MD3,Miss undefined r10
+T3-3,blind,4fe907,audit
+T3-3,blind,9b05d2,audit
+T3-3,blind,MD1,Miss undefined r10
+T3-3,blind,MD2,Miss undefined r10
+T3-3,blind,MD3,Miss undefined r10
+T3-3,hint,4fe907,audit
+T3-3,hint,9b05d2,audit
+T3-3,hint,MD1,Miss undefined r10
+T3-3,hint,MD2,Miss undefined r10
+T3-3,hint,MD3,Miss undefined r10
+D3-0,blind,08ebdd,"ValueError 401dc2 vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,blind,09f6b5,"ValueError 401dce vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,blind,0c4b48,"ValueError 401dc2 vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,blind,47351a,"ValueError 401dce vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,blind,4fe907,ValueError no residual n
+D3-0,blind,920188,"ValueError 401dce vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,blind,9b05d2,ValueError no residual n
+D3-0,blind,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-0,blind,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-0,blind,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-0,blind,a39d89,"ValueError 401dd1 vmovdqu ymmword ptr [rdx + rcx*8], ymm3: store cursor 0"
+D3-0,blind,cc9a50,audit
+D3-0,blind,f261bc,"ValueError 401e3b cmp rcx, r8: unbound rcx"
+D3-0,hint,08ebdd,"ValueError 401dc2 vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,hint,09f6b5,"ValueError 401dce vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,hint,0c4b48,"ValueError 401dc2 vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,hint,47351a,"ValueError 401dce vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,hint,4fe907,ValueError no residual n
+D3-0,hint,920188,"ValueError 401dce vmovdqu ymmword ptr [rdx + r9*8], ymm3: store cursor 0"
+D3-0,hint,9b05d2,ValueError no residual n
+D3-0,hint,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-0,hint,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-0,hint,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-0,hint,a39d89,"ValueError 401dd1 vmovdqu ymmword ptr [rdx + rcx*8], ymm3: store cursor 0"
+D3-0,hint,cc9a50,audit
+D3-0,hint,f261bc,"ValueError 401e3b cmp rcx, r8: unbound rcx"
+D3-1,blind,4fe907,ValueError no residual n
+D3-1,blind,9b05d2,ValueError no residual n
+D3-1,blind,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-1,blind,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-1,blind,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-1,hint,4fe907,ValueError no residual n
+D3-1,hint,9b05d2,ValueError no residual n
+D3-1,hint,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-1,hint,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-1,hint,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-2,blind,4fe907,ValueError no residual n
+D3-2,blind,9b05d2,ValueError no residual n
+D3-2,blind,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-2,blind,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-2,blind,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-2,hint,4fe907,ValueError no residual n
+D3-2,hint,9b05d2,ValueError no residual n
+D3-2,hint,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-2,hint,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-2,hint,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-3,blind,4fe907,ValueError no residual n
+D3-3,blind,9b05d2,ValueError no residual n
+D3-3,blind,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-3,blind,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-3,blind,MD3,"ValueError 401d06 add r10, -2: unbound r10"
+D3-3,hint,4fe907,ValueError no residual n
+D3-3,hint,9b05d2,ValueError no residual n
+D3-3,hint,MD1,"ValueError 401d06 add r10, -2: unbound r10"
+D3-3,hint,MD2,"ValueError 401d00 add r10, -2: unbound r10"
+D3-3,hint,MD3,"ValueError 401d06 add r10, -2: unbound r10"

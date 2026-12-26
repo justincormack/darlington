@@ -1,0 +1,37 @@
+job,mode,released,prior,now,gained,lost,gained_reserve,lost_reserve
+T1-1,blind,AD2,1,1,0,0,2,0
+T1-1,hint,AD2,1,1,0,0,2,0
+T1-2,blind,HD2,1,1,0,0,6,0
+T1-2,hint,HD2,1,1,0,0,6,0
+T1-3,blind,cc9a50 f261bc,0,2,2,0,0,0
+T1-3,hint,cc9a50 f261bc,0,2,2,0,0,0
+D1-1,blind,AD2,1,1,0,0,0,0
+D1-1,hint,AD2,1,1,0,0,0,0
+D1-2,blind,HD2,1,1,0,0,0,0
+D1-2,hint,HD2,1,1,0,0,0,0
+D1-3,blind,cc9a50 f261bc,0,2,2,0,0,0
+D1-3,hint,cc9a50 f261bc,0,2,2,0,0,0
+T2-1,blind,HD2,1,1,0,0,0,0
+T2-1,hint,HD2,1,1,0,0,0,0
+T2-2,blind,cc9a50 f261bc,0,2,2,0,0,0
+T2-2,hint,cc9a50 f261bc,0,2,2,0,0,0
+T2-3,blind,AD2,1,1,0,0,0,0
+T2-3,hint,AD2,1,1,0,0,0,0
+D2-1,blind,HD2,1,1,0,0,0,0
+D2-1,hint,HD2,1,1,0,0,0,0
+D2-2,blind,cc9a50 f261bc,0,2,2,0,0,0
+D2-2,hint,cc9a50 f261bc,0,2,2,0,0,0
+D2-3,blind,AD2,1,1,0,0,0,0
+D2-3,hint,AD2,1,1,0,0,0,0
+T3-1,blind,cc9a50 f261bc,0,2,2,0,0,0
+T3-1,hint,cc9a50 f261bc,0,2,2,0,0,0
+T3-2,blind,AD2,1,1,0,0,0,0
+T3-2,hint,AD2,1,1,0,0,0,0
+T3-3,blind,HD2,1,1,0,0,0,0
+T3-3,hint,HD2,1,1,0,0,0,0
+D3-1,blind,cc9a50 f261bc,0,2,2,0,6,0
+D3-1,hint,cc9a50 f261bc,0,2,2,0,6,0
+D3-2,blind,AD2,1,1,0,0,0,0
+D3-2,hint,AD2,1,1,0,0,0,0
+D3-3,blind,HD2,1,1,0,0,0,0
+D3-3,hint,HD2,1,1,0,0,0,0

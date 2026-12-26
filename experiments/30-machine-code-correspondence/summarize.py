@@ -1,6 +1,6 @@
 """Build the registered paired contrasts from raw receipts and review decisions."""
 from bindings import *
-from collections import Counter
+
 
 held_ids=set(i for g in held for i in groups[g].split())
 reps=set(reg['reps'].values())
@@ -62,7 +62,7 @@ def summarize():
                     unseen=len(passed&held_ids),primary=len(passed&reps),representatives=number(passed&reps),
                     all_ids=number(passed)))
                 for i in sorted(case):
-                    rs=[rows[k+'.'+p]['result'] for k in [i] for p in ('0','32')]
+                    rs=[rows[i+'.'+p]['result'] for p in ('0','32')]
                     coverage.append(dict(**ident,id=i,held=int(i in held_ids),primary=int(i in reps),
                         pad0=rs[0]['status'],pad32=rs[1]['status'],mapped=int(i in matched),
                         reviewed=int(i in valid),admit=int(i in passed)))

@@ -46,6 +46,7 @@ python3 rescue.py
 lean Counter.lean
 python3 surrounding.py
 python3 locator.py
+python3 adjudicate.py
 python3 summarize.py
 MPLBACKEND=Agg python3 plot.py
 ```
@@ -69,6 +70,8 @@ python3 reviewers.py
 python3 extension.py
 python3 surrounding.py write
 python3 bindings.py write
+python3 cache.py write
+python3 role_audit.py
 ```
 
-The original schedule let a matched pair advance after both finished a stage. It froze all final versions before held-out evaluation, ran the extension concurrently and let each sequence enter review after its own replays. The serial commands above enforce the same information boundaries with different contention. Do not assume identical agent decisions or timings. Preserve new reviews and adjudicate any disputes before generating the new summaries.
+The original schedule let a matched pair advance after both finished a stage. It froze all final versions before held-out evaluation, ran the extension concurrently and let each sequence enter review after its own replays. The serial commands above enforce the same information boundaries with different contention. Do not assume identical agent decisions or timings. Preserve new reviews and adjudicate any disputes before generating the new summaries. The recorded adjudication and role spellings apply only to these authors. Update those for new review findings before running `python3 adjudicate.py write`, `python3 summarize.py write` and `python3 plot.py`.
