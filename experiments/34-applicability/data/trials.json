@@ -1,0 +1,34 @@
+{
+ "named": {
+  "initial.json": 7.1102,
+  "final.json": 28.5262,
+  "choose.py": 33.1461,
+  "note.md": 45.2661
+ },
+ "function": {
+  "initial.json": 23.8637,
+  "final.json": 36.1436,
+  "prove.py": 36.1236,
+  "find.py": 23.8517,
+  "note.md": 47.5476
+ },
+ "library": {
+  "initial.json": 15.2374,
+  "final.json": 26.7894,
+  "prove.py": 26.7694,
+  "find.py": 15.2214,
+  "note.md": 41.4533
+ },
+ "shortlist": {
+  "initial.json": 6.5952,
+  "final.json": 18.3831,
+  "choose.py": 18.3671,
+  "note.md": 33.6631
+ },
+ "direct": {
+  "initial.json": 11.978,
+  "derive.py": 27.6339,
+  "final.json": 27.6459,
+  "note.md": 40.3858
+ }
+}

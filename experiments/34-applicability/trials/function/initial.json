@@ -1,0 +1,18 @@
+[
+  "east.alder.c",
+  "east.alder.e",
+  "east.larch.d",
+  "east.fir.d",
+  "east.fir.f",
+  "west.blue.d",
+  "west.green.t",
+  "west.gold.t",
+  "west.silver.t",
+  "west.red.t",
+  "south.cedar.c",
+  "south.oak.c",
+  "north.batch.first",
+  "north.batch.second",
+  "north.archive.entry",
+  "north.rollup.current"
+]

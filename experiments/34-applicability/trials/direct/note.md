@@ -1,0 +1,5 @@
+I read the four modules directly and listed all 16 pack and update calls matching the supplied profitable profiles, including indirect invocations. Finding took about 10 s including reading the instructions. Choosing the profile filter and recording candidates took about 2 s more (11.98 s elapsed to initial.json). I used the supplied prior and equal baseline weights. Six other calls remained on their original workers by profile.
+
+I spent about 15.67 s more writing and running derive.py to check the candidate set, recover each argument path and apply the contracts. Final selection ran in the same pass (27.65 s elapsed to final.json). Python process_time measured 0.00038 CPU seconds for the script body. Other tools were short shell file and time operations. No benchmarking or external checker was used.
+
+Six pack calls have unrestricted arenas with at least 32799 slots after cuts. Four update calls have distinct in-bounds stride-16 schedules. Four strict arenas and two repeated schedules were rejected. The script handles the supplied profiles conservatively and assumes the stated well-formed acyclic language. Actual profitability remains unmeasured.
