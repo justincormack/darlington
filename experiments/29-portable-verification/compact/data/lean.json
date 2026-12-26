@@ -1,0 +1,18 @@
+[
+ {
+  "bad": false,
+  "rc": 0,
+  "seconds": 0.7873022938147187,
+  "src": "c92b798c45f69e3978fa399240f7b495348c706faca93f5990fbbed03aef9820",
+  "stderr": "",
+  "stdout": "'transfer' depends on axioms: [propext, Classical.choice]\n'linked_dword_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_dword_32_valid' depends on axioms: [propext, Classical.choice]\n'linked_even_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_even_32_valid' depends on axioms: [propext, Classical.choice]\n'linked_packed_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_packed_32_valid' depends on axioms: [propext, Classical.choice]\n'linked_strict_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_strict_32_valid' depends on axioms: [propext, Classical.choice]\n"
+ },
+ {
+  "bad": true,
+  "rc": 1,
+  "seconds": 0.7309282934293151,
+  "src": "465479ea00d3f1e6c9fffe180869a6465ee600ca492ae1aa15af7cec143d4169",
+  "stderr": "",
+  "stdout": "'transfer' depends on axioms: [propext, Classical.choice]\n'linked_dword_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_dword_32_valid' depends on axioms: [propext, Classical.choice]\n'linked_even_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_even_32_valid' depends on axioms: [propext, Classical.choice]\n/home/justin/src/github.com/justincormack/darlington/.lake/e29-compact/Bridge.lean:146:74: error: Tactic `decide` proved that the proposition\n  ∀ (m : Fin 16), linked_packed_0[↑m]!.length = 8 ∧ rowWords linked_packed_0 ↑m = bytes ↑m\nis false\n'linked_packed_0_valid' depends on axioms: [propext, sorryAx, Classical.choice]\n'linked_packed_32_valid' depends on axioms: [propext, Classical.choice]\n'linked_strict_0_valid' depends on axioms: [propext, Classical.choice]\n'linked_strict_32_valid' depends on axioms: [propext, Classical.choice]\n"
+ }
+]
