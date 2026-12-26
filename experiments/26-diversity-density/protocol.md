@@ -66,3 +66,37 @@ that delivery. Report distinct source and native counts and cold/marginal
 costs. Pilot setup includes common work 11:50:24–11:52:59 UTC, generator,
 seed and pilot work 11:52:59–11:55:18 including waits. Seed sessions overlap
 these windows. No active investigator token attribution.
+
+## Measurement details before delivery scoring
+
+The class mixture uses total request time. Primary ranks and nominations
+use one scalar geometric mean of 0–3 per build. Per-class diagnostics
+re-rank the same nominations without access to reserve. Changed cases are
+a tiny sparse table and a repeated hot key range with many duplicate rows,
+and an almost empty report and short two-group report in scored.py. The
+agent packet sees only the earlier pilot generators, never these variants.
+Do not deploy per-class dispatch using an oracle class label.
+
+Keep K sweeps and automated inline trials in generation order. For live
+discovery inspect the recorded algorithms by filename and source, merging
+renames and local changes. The common seed counts towards the five. Fork
+agents see at most one success per distinct strategy and the recorded O3
+scores. Supply a common measured starter if discovery skipped testing it.
+Prefer the original representative when a family is repeated. Assign
+hybrids selecting between algorithms a distinct family and keep fixed
+size-threshold tweaks within that family. Compact or alternative storage
+of the same information with otherwise identical traversal is ambiguous.
+Report sensitivity of flagged cases. Agents and automated sources are checked
+at the same external boundary. A build that cannot run in 30 s is recorded
+as a failure. Check attempts against contract and tests, no formal assurance.
+
+For each nominated source run a fresh release build, independent edge cases,
+memory probe, and five shuffled independent seeds with warmup and seven
+rounds. Retain all eligibility failures. Confirmation seeds only choose
+references. Use reserve seed medians for the reported winner comparisons.
+Use deterministic hash of source to order jobs within a frozen block,
+assign processes across 0–3, repeat the important decisions in paired
+single-core runs. Keep diagnostic extra placements separate from the score.
+Input setup, scalar oracle and destructive equality checks are outside the
+clock. Reclaiming the returned result is timed. Each measured repetition
+is followed by a separate, fully checked request on the same input.
