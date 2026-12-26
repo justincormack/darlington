@@ -265,6 +265,7 @@ The programme is not tied to one implementation language. The critical question 
 9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is [complete](experiments/28-compiler-decomposition/report.md). It measured how source decisions interact with LLVM optimisation, tested reduced pipeline transfer and compared agent inspection and control.
 10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is [complete](experiments/29-portable-verification/report.md). It measured proof reuse, checked resource limits after compilation and tested whether portable evidence improved optimisation search.
 11. [30 — The cost of establishing machine-code correspondence](experiment-30-machine-code-correspondence.md) is [complete](experiments/30-machine-code-correspondence/report.md). It compared instruction templates and data-flow checks, measured transfer to independent compaction loops and extended two cases through return.
+12. [31 — Who should establish the meaning of machine state?](experiment-31-producer-evidence.md) is planned. It compares the cost of recovering loop invariants from machine code with supplying and checking them across changes in compilation.
 
 ## Experimental record
 
