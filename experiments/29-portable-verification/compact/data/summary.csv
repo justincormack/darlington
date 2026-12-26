@@ -1,0 +1,12 @@
+worker,base,bytes,mod0,mod32,absolute_ns,gm,worst,pad0,pad32,quiet_worst,competitive,class0,class1,class2,class3
+asm,c0,158,6,38,13441.7,1.25194,1.708988,1.602171,1.708988,1.708988,0,unclear,slower,unclear,slower
+c0,c0,258,16,48,10732.5,1.0,1.0,1.0,1.0,1.0,1,unclear,unclear,unclear,unclear
+c1,c0,252,16,48,11836.91,1.10254,1.853775,1.853775,1.842101,1.853775,0,faster,slower,slower,slower
+dword,c0,558,16,48,4732.91,0.43853,0.724476,0.724476,0.72275,0.724476,1,faster,faster,faster,faster
+dword,packed,558,16,48,4732.91,0.99481,1.025634,0.997473,1.025634,1.025634,,unclear,unclear,unclear,unclear
+even,evenRef,558,16,48,5163.75,0.4754,0.7826,0.76857,0.7826,0.7826,1,faster,faster,faster,faster
+even,packed,558,16,48,5163.75,1.07518,1.122899,1.111664,1.122899,1.122899,,slower,slower,unclear,unclear
+evenRef,evenRef,258,16,48,10785.35,1.0,1.0,1.0,1.0,1.0,1,unclear,unclear,unclear,unclear
+packed,c0,526,16,48,4775.67,0.44164,0.727158,0.725123,0.727158,0.727158,1,faster,faster,faster,faster
+strict,c0,606,16,48,14324.28,1.3312,2.21934,2.21934,2.143821,2.21934,0,faster,slower,slower,slower
+strict,packed,606,16,48,14324.28,2.99391,3.166356,3.122807,3.166356,3.166356,,slower,slower,slower,slower
