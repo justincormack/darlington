@@ -156,6 +156,27 @@ def verify():
     d = read(D / "reserve.json.gz")
     spec, p = records_for_reserve()
     assert spec == d["spec"] and set(p) == set(d["proofs"])
+    assert not ({r["thread"] for r in trials()} & {r["thread"] for r in sessions()})
+    for key, z in d["results"].items():
+        assert z["ok"] and z["obj"] == spec["builds"][key]["obj"]
+        assert z["links"]["0"]["binary"] == spec["builds"][key]["binary"]
+        assert all(
+            g["witness"] == starter("compact")["witness"] for g in z["links"].values()
+        )
+    for h, z in p.items():
+        program = goal().replace(
+            "-- PROOF", "\n".join("  " + line for line in z["proof"].splitlines())
+        )
+        assert sha(program) == h
+        assert d["proofs"][h]["proof"] == z["proof"]
+        assert z["witness"] == starter("compact")["witness"]
+        if "direct_filter_eq" in z["proof"] and "block_step" not in z["proof"]:
+            assert "Unknown identifier" in d["proofs"][h]["without"]
+            assert set(d["proofs"][h]["onlyDirect"].split(", ")) <= {
+                "propext",
+                "Classical.choice",
+                "Quot.sound",
+            }
     rows, s = measurements(d)
     tables = {
         "classes": rows,
