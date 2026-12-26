@@ -250,6 +250,11 @@ The programme is not tied to one implementation language. The critical question 
 4. [23 — Property discovery and constraint-guided optimisation](experiment-23-property-discovery.md) is [complete](experiments/23-property-discovery/report.md). It tested how well a prior implementation, measurements, explanations and resource checks transfer to related computations.
 5. [24 — Resource guarantees and typed machine-oriented representations](experiment-24-typed-low-level.md) is [complete](experiments/24-typed-low-level/report.md). It compared stated limits, diagnostics and enforcement, then tested the effect of spare input capacity on storage reuse.
 6. [25 — Verification as infrastructure for dense optimisation exploration](experiment-25-verified-exploration.md) is [complete](experiments/25-verified-exploration/report.md). It compared proof scheduling, held-out transformation combinations and seven sequential delivery decisions.
+7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is planned. It compares strategy discovery, automated refinement and hybrid allocation, and tests whether cheap compiler-optimised performance predicts the potential of a strategy.
+8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is planned. It tests the interaction of representation level and optimisation activity, separating low-level structural information from mechanical enforcement.
+9. [28 — Cross-representation optimisation and portable correctness arguments](experiment-28-cross-representation.md) is planned, following 26 and 27. It compares fixed and adaptive representation switching, and explicit transformations with reusable correctness evidence.
+
+Experiments 26 and 27 can run independently; use their results to choose the concrete scope of Experiment 28.
 
 ## Experimental record
 
