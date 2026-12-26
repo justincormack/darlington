@@ -1,0 +1,8 @@
+{
+ "blue":[["a", "data", 0], ["b", "kernel", "pack"], ["c", "arena", 32799, 1], ["d", "call", "b", "a", "c"], ["e", "kernel", "hash"], ["f", "call", "e", "a", "c"]],
+ "green":[["i", "kernel", "update"], ["j", "id", "i"], ["x", "data", 0], ["s", "stride", 16], ["t", "call", "j", "x", "s"]],
+ "gold":[["i", "kernel", "pack"], ["a", "data", 2], ["b", "arena", 33000, 1], ["s", "seal", "b"], ["t", "call", "i", "a", "s"]],
+ "silver":[["i", "kernel", "update"], ["a", "data", 0], ["b", "repeat"], ["t", "call", "i", "a", "b"]],
+ "red":[["i", "kernel", "pack"], ["a", "data", 0], ["b", "arena", 33000, 0], ["t", "call", "i", "a", "b"]],
+ "violet":[["a", "data", 1], ["b", "stride", 16], ["c", "seal", "b"], ["d", "update", "a", "c"]]
+}

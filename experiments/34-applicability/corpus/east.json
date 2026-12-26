@@ -1,0 +1,8 @@
+{
+ "maple":[["y", "arena", 32803, 1], ["w", "cut", "y", 4]],
+ "pine":[["q", "stride", 16], ["r", "id", "q"]],
+ "alder":[["a", "data", 0], ["b", "get", "maple"], ["c", "pack", "a", "b"], ["d", "get", "pine"], ["e", "update", "a", "d"], ["f", "count", "a", "b"]],
+ "larch":[["a", "get", "maple"], ["b", "data", 2], ["c", "seal", "a"], ["d", "pack", "b", "c"], ["e", "span"], ["f", "update", "b", "e"]],
+ "fir":[["a", "data", 0], ["b", "get", "pine"], ["c", "seal", "b"], ["d", "update", "a", "c"], ["e", "arena", 32803, 0], ["f", "pack", "a", "e"]],
+ "ash":[["a", "data", 1], ["b", "stride", 16], ["c", "update", "a", "b"], ["d", "arena", 12, 1], ["e", "pack", "a", "d"]]
+}

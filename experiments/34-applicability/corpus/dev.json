@@ -1,0 +1,7 @@
+{
+ "divide":[["a", "arena", 33000, 1], ["b", "data", 0], ["c", "pack", "b", "a"]],
+ "scale":[["a", "stride", 16], ["b", "data", 0], ["c", "update", "b", "a"]],
+ "merge":[["a", "repeat"], ["b", "data", 0], ["c", "update", "b", "a"]],
+ "measure":[["a", "arena", 33000, 0], ["b", "data", 0], ["c", "pack", "b", "a"]],
+ "load":[["a", "data", 0], ["b", "span"], ["c", "hash", "a", "b"]]
+}

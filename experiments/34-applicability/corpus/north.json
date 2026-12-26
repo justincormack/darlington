@@ -1,0 +1,44 @@
+{
+  "page": [
+    ["block", "arena", 32832, 1],
+    ["body", "cut", "block", 32],
+    ["result", "seal", "body"]
+  ],
+  "batch": [
+    ["items", "data", 0],
+    ["target", "get", "page"],
+    ["first", "pack", "items", "target"],
+    ["records", "data", 2],
+    ["reserve", "arena", 36896, 1],
+    ["area", "cut", "reserve", 4096],
+    ["emit", "kernel", "pack"],
+    ["second", "call", "emit", "records", "area"]
+  ],
+  "archive": [
+    ["rows", "data", 0],
+    ["buffer", "arena", 33024, 0],
+    ["destination", "id", "buffer"],
+    ["entry", "pack", "rows", "destination"]
+  ],
+  "column": [
+    ["indices", "stride", 16],
+    ["result", "id", "indices"]
+  ],
+  "rollup": [
+    ["sample", "data", 0],
+    ["positions", "get", "column"],
+    ["apply", "kernel", "update"],
+    ["current", "call", "apply", "sample", "positions"],
+    ["history", "data", 1],
+    ["selection", "stride", 16],
+    ["previous", "update", "history", "selection"]
+  ],
+  "summary": [
+    ["values", "data", 2],
+    ["range", "span"],
+    ["total", "update", "values", "range"],
+    ["source", "data", 0],
+    ["offsets", "get", "column"],
+    ["digest", "hash", "source", "offsets"]
+  ]
+}
