@@ -41,6 +41,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 28](experiments/28-compiler-decomposition/report.md) found that explicit SIMD often displaced automatic vectorisation while increasing the value of inlining, cleanup and optimising register allocation. Two builds passed output checks but exceeded the stack budget after inlining without cleanup. All six finalists with pass control beat their paired inspection-only finalists on worst-class time. Their source changes also qualified under full optimisation.
 
+[Experiment 29](experiments/29-portable-verification/report.md) found that all 45 compaction maintenance proofs reused earlier theorems. Direct authors created reusable lemmas and finished first in all three matched blocks. A single proof covered the table contents in 46 packed binaries. The original instruction checker could not establish how any of those loops used its table.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -259,7 +261,7 @@ The programme is not tied to one implementation language. The critical question 
 7. [26 — Diversity, density and the compiler as an estimator](experiment-26-diversity-density.md) is [complete](experiments/26-diversity-density/report.md). It compared compiler screening, portfolio refinement and open search on lookup and aggregation.
 8. [27 — Representation and optimisation](experiment-27-representation-optimisation.md) is [complete](experiments/27-representation-optimisation/report.md). It compared Rust, LLVM IR and assembly for discovery and refinement, with separate advice and live checking trials.
 9. [28 — Decomposing the optimising compiler](experiment-28-compiler-decomposition.md) is [complete](experiments/28-compiler-decomposition/report.md). It measured how source decisions interact with LLVM optimisation, tested reduced pipeline transfer and compared agent inspection and control.
-10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is planned. It compares proof reuse across independent implementations, tests resource guarantees after compilation and measures whether agents benefit from portable evidence with full optimisation available.
+10. [29 — Portable correctness evidence across optimisation strategies](experiment-29-portable-verification.md) is [complete](experiments/29-portable-verification/report.md). It measured proof reuse, checked resource limits after compilation and tested whether portable evidence improved optimisation search.
 
 ## Experimental record
 
@@ -295,6 +297,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [26](experiments/26-diversity-density/report.md) | Compiler screening, implementation diversity and search budgets in Rust |
 | [27](experiments/27-representation-optimisation/report.md) | Discovery, local refinement and register checks in Rust, LLVM IR and assembly |
 | [28](experiments/28-compiler-decomposition/report.md) | LLVM pass ablations, backend decomposition, pipeline transfer and agent control |
+| [29](experiments/29-portable-verification/report.md) | Proof reuse, linked code checks and optimisation search across implementations |
 
 ## What we are not assuming
 
