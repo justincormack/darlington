@@ -73,7 +73,7 @@ Both edited direct variants replace six INC64r operations with ADD64ri8 of one. 
 
 [Linked results](data/linked.csv) include first calls, class times, sizes and executable identities. Class indices 0–3 mean mixed, sparse, dense and clustered for compact and random, short, aligned and repeated for bitmap. [Ratios](data/ratios.csv) include both verified entry placements. Five seeds each run seven rounds per class. Four of five paired observations at each placement must support the same side or interior of the reciprocal 5% band. Qualification uses its upper bound per class. Placement matters particularly on scan M/F (1.53 and 2.55). Sibling ticks occurred in 30 of 830 primary process runs. Excluding affected pairs moved the first table's mix ratios by under 0.2%.
 
-From this directory, regenerate tables from the archives with `python3 summaries.py` and `python3 paths.py`. The compressed JSON includes tool commands, pass traces, disassembly, checkpoint data, hashes, order and samples. To replace the archives in a separate checkout with the same CPU numbering, Rust LLVM tools, GNU tools and Python 3.13, run
+From this directory, regenerate tables from the archives with `python3 summaries.py` and `python3 paths.py`. These checks need only Python on Linux and the repository, with no compiler or affinity setup. The compressed JSON includes tool commands, pass traces, disassembly, checkpoint data, hashes, order and samples. To replace the archives in a separate checkout with the same CPU numbering, Rust LLVM tools, GNU tools and Python 3.13, run
 
 ```sh
 python3 backend.py pilot
@@ -85,4 +85,4 @@ python3 summaries.py
 python3 paths.py collect
 ```
 
-One agent spent about 15 minutes including analysis and reporting. The pilot finished after about three minutes. Main builds took about 108 s including 104.65 s for checking and linking. Recorded rustc, opt and llc subprocesses there totalled 0.44, 0.35 and 1.36 s respectively, excluding the separate MIR study. Primary timing took 79.13 s wall and 77.76 s child CPU. The diagnostic took another 11.64 s including builds. No inference billing data or practical compile-time saving established.
+One agent spent about 15 minutes including analysis and reporting. The pilot finished after about three minutes. Main builds took about 108 s including 104.65 s for checking and linking. Recorded rustc, opt and llc subprocesses there totalled 0.44, 0.35 and 1.36 s respectively, excluding the separate MIR study. Primary timing took 79.13 s wall and 77.76 s child CPU. The diagnostic took another 11.64 s including builds. A final archive portability check regenerated the CSV files byte for byte and repeated the six direct pilot routes twice (about 7 s), matching linked identities. Inference billing data was unavailable. These costs do not establish a practical compilation saving.

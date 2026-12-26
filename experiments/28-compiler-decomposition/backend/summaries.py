@@ -18,6 +18,8 @@ def audit():
         if s == "asm":
             continue
         assert rows["F-O3"]["object"] == rows["exp-O3"]["object"]
+        assert rows["F-O3"]["object"] == rows["B-O3"]["object"]
+        assert rows["F-O3"]["pads"]["0"]["linked"] == rows["ref"]["pads"]["0"]["linked"]
         for n, back in product(PIPES, BACK):
             r = rows[n + "-" + back]
             assert not r.get("failure")

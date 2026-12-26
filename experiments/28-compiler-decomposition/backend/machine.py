@@ -68,7 +68,7 @@ def checkpoint(d, tag, point, pipeline="F", b="O3", archive=False):
     x = {}
     try:
         run(
-            d, x, *LLC, *BACK[b], "-stop-" + point, pipeline + ".bc", "-o", tag + ".mir"
+            d, x, *llc(), *BACK[b], "-stop-" + point, pipeline + ".bc", "-o", tag + ".mir"
         )
         p = d / (tag + ".mir")
         data = p.read_text()
@@ -108,13 +108,13 @@ def resume(d, s, tag, point, mode, orig):
         if mode == "edit":
             src = patch(d, x, tag)
         if mode == "cp":
-            run(d, x, *LLC, "-O3", "-run-pass=machine-cp", src, "-o", "cp.mir")
+            run(d, x, *llc(), "-O3", "-run-pass=machine-cp", src, "-o", "cp.mir")
             src = "cp.mir"
             x["edit"] = (d / src).read_text()
         run(
             d,
             x,
-            *LLC,
+            *llc(),
             "-O3",
             "-start-" + point,
             "-filetype=obj",
@@ -173,4 +173,5 @@ def study():
 
 
 if __name__ == "__main__":
+    native()
     study()

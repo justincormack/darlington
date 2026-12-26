@@ -41,8 +41,8 @@ def register():
         cmd[0].split("/")[-1]: sp.check_output(cmd, text=True).splitlines()[:5]
         for cmd in [
             ["rustc", "-vV"],
-            [str(BIN / "opt"), "--version"],
-            [str(BIN / "llc"), "--version"],
+            [str(compiler_bin() / "opt"), "--version"],
+            [str(compiler_bin() / "llc"), "--version"],
             ["cc", "--version"],
             ["ld", "--version"],
             ["objdump", "--version"],
@@ -63,6 +63,8 @@ def register():
 
 
 def measure():
+    from context27 import sibling
+
     os.sched_setaffinity(0, {4})
     doc = read(D / "manifest.json.gz")
     jobs = doc["jobs"]
@@ -107,6 +109,7 @@ def measure():
 
 
 if __name__ == "__main__":
+    native()
     if sys.argv[1] == "register":
         register()
     if sys.argv[1] == "measure":

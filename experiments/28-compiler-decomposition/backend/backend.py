@@ -10,24 +10,36 @@ P = ROOT.parents[1] / "27-representation-optimisation"
 D = ROOT / "data"
 W = ROOT.parents[2] / ".lake/e28-backend"
 sys.path.insert(0, str(P))
-from fingerprint27 import fingerprint
-from context27 import sibling, prep
-from hidden27 import extra
+from functools import cache
 from bench27 import sample, times, link, validate, sha
 
-os.sched_setaffinity(0, {4, 5})
-resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-for d in [D, W]:
-    d.mkdir(exist_ok=True, parents=True)
-BIN = (
-    Path(
+
+def native():
+    # Importing the old driver also sets affinity. Constrain it to this cohort.
+    import context27
+
+    os.sched_setaffinity(0, {4, 5})
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+    for d in [D, W]:
+        d.mkdir(exist_ok=True, parents=True)
+    return context27
+
+
+@cache
+def compiler_bin():
+    return Path(
         sp.check_output(["rustc", "--print", "target-libdir"], text=True).strip()
-    ).parent
-    / "bin"
-)
+    ).parent / "bin"
+
+
+def llc():
+    return [
+        compiler_bin() / "llc", "-mcpu=x86-64-v3",
+        "-relocation-model=pic", "-verify-machineinstrs",
+    ]
+
+
 RUST = "rustc --edition=2021 --crate-type=lib -Ctarget-cpu=x86-64-v3 -Copt-level=3 -Cpanic=abort -Ccodegen-units=1 kernel.rs".split()
-OPT = [BIN / "opt", "-mcpu=x86-64-v3", "-verify-each"]
-LLC = [BIN / "llc", "-mcpu=x86-64-v3", "-relocation-model=pic", "-verify-machineinstrs"]
 CLEAN = "function(sroa,instcombine,simplifycfg)"
 M = "always-inline," + CLEAN
 PIPES = {"M": M, "R": M + ",cgscc(inline)," + CLEAN + ",globaldce", "F": "default<O3>"}
@@ -146,6 +158,9 @@ int main(int argc,char **argv) {
 
 
 def check(d, t, r, key):
+    from fingerprint27 import fingerprint
+    from hidden27 import extra
+
     dst = d / key
     dst.mkdir(exist_ok=True)
     start = time.perf_counter()
@@ -174,7 +189,7 @@ def lower(d, r, f, opt):
     run(
         d,
         r,
-        *LLC,
+        *llc(),
         *BACK[opt],
         "-debug-pass=Arguments",
         "-filetype=obj",
@@ -186,10 +201,13 @@ def lower(d, r, f, opt):
 
 
 def prep0(d, s):
+    from context27 import prep
+
     prep(d, TASK[s], "A" if s == "asm" else "H", 601, source(s))
 
 
 def one(s):
+    opt = [compiler_bin() / "opt", "-mcpu=x86-64-v3", "-verify-each"]
     t = TASK[s]
     d = W / s
     prep0(d, s)
@@ -227,14 +245,14 @@ def one(s):
                 v["expanded"] = run(
                     d,
                     v,
-                    *OPT,
+                    *opt,
                     "-passes=" + passes,
                     "-disable-output",
                     "-print-pipeline-passes",
                     "A.bc",
                 ).strip()
-            run(d, v, *OPT, "-passes=" + passes, "-debug-pass-manager", "A.bc", "-o", f)
-        v["llvm"] = run(d, v, BIN / "llvm-dis", f, "-o", "-")
+            run(d, v, *opt, "-passes=" + passes, "-debug-pass-manager", "A.bc", "-o", f)
+        v["llvm"] = run(d, v, compiler_bin() / "llvm-dis", f, "-o", "-")
         lower(d, v, f, "O3")
         check(d, t, v, n + "-O3")
     assert rows["F-O3"]["object"] == rows["exp-O3"]["object"]
@@ -275,6 +293,7 @@ def make(s):
 
 
 if __name__ == "__main__":
+    native()
     if sys.argv[1] == "pilot":
         rows = one("direct")
         snapshot("direct", rows)

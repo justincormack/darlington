@@ -14,6 +14,7 @@ MODES = {
 
 
 def collect():
+    sibling = native().sibling
     rows = {}
     jobs = []
     BACK.update(MODES)
@@ -69,6 +70,14 @@ def collect():
 def report():
     d = read(D / "paths.json.gz")
     assert len(d["runs"]) == 4 * len(PADS) * len(TEST) * len(MODES)
+    for s in list(TASK)[:-1]:
+        archived = read(D / (s + ".json.gz"))
+        for k in MODES:
+            r = d["rows"][s + "/" + k]
+            assert r["input"] == archived["F-O3"]["input"]
+            assert r["bounded"] and r["extra"] and r["checkpoint"]["stats"]
+            if k in ("O0", "O3"):
+                assert r["pads"] == archived["F-" + k]["pads"]
     summary.SEEDS = TEST
     summary.busy = {}
     summary.values = {}
