@@ -1,0 +1,4 @@
+{
+  "32": {"frame":["rbp"],"map": {"rbp":"frame", "r10": "i", "rax": "k"}, "facts": ["i<m"]},
+  "81": {"frame":["rbp"],"map": {"rbp":"frame", "r10": "i", "rax": "k", "rdx": "_"}, "facts": ["i>=m", "i<n"]}
+}

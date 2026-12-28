@@ -1,0 +1,5 @@
+{
+  "64": {"frame":["r14","rbx"],"map":{"rax":"i","r9":"m","r10":"k","r11":"0","r14":"0","rbx":"m-even"},"facts":["even","i+1<m"]},
+  "158": {"frame":["r14","rbx"],"map":{"r9":"m","r10":"k","r11":"0"},"facts":["i=m"],"rank":1},
+  "224": {"frame":["r14","rbx"],"map":{"r9":"i","r10":"k","r11":"0","rdx":"_"},"facts":["i>=m","i+1<n","n-i even"],"rank":2}
+}
