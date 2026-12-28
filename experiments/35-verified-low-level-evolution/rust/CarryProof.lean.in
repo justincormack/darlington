@@ -1,0 +1,8 @@
+theorem exact_adc (a b : BitVec 64) (cin : Bool) :
+    let r := adc a b cin
+    r.1.toNat + (if r.2 then 2^64 else 0) = a.toNat + b.toNat + (if cin then 1 else 0) := by
+  have ha := a.isLt
+  have hb := b.isLt
+  cases cin <;> simp [adc, addOverflow, BitVec.toNat_add] <;> split <;> omega
+#print axioms exact_adc
+end Smoke35

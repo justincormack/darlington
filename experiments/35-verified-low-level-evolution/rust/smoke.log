@@ -1,0 +1,12 @@
+commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+compile 0.02s wall 0.00s user 0.02s system
+extract 0.01s wall 0.01s user 0.00s system
+'Smoke35.exact_adc' depends on axioms: [propext, Classical.choice, Quot.sound]
+check 0.26s wall 0.17s user 0.11s system
+4326dd90601862445e1f00847433c991cb5da87311dca5dc7e4ecc21c7434119  carry.rs
+6fa6c37c72ce05517523c1d5e8a85392f4341fa830fed233faa23cc9a809775a  smoke.py
+f1f068d4af5ea59bf49aff166977638b0d71e8e3d2d78e5e39d5b14b60d97e58  Carry.lean
+3da1f06ac19380f884b029bd9cdf40ee64e07e6691d96a6f143fa77fa0a3a260  CarryProof.lean.in
+6cba091a8daf89f14978343c0c514567fd88da71bee6db8ea722eebf2167d631  carry.mir
+8722fa154371f74494655d13214b572974a3c813e70b2a42e460be42c44d5756  carry.o
