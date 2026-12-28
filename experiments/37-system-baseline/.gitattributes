@@ -1,0 +1,2 @@
+# A blank context line in a unified diff carries a literal space.
+workers/*.patch whitespace=-blank-at-eol

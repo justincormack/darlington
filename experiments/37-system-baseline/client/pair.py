@@ -8,7 +8,7 @@ root = Path.home()/'.cache'/'darl37'
 root.mkdir(parents=True, exist_ok=True)
 
 def call(binary, *args):
-    return subprocess.check_output([binary, *map(str,args)],text=True)
+    return subprocess.check_output([binary, *map(str,args)],text=True,timeout=10)
 
 def compare(base, other, seed, history, reps):
     rng=random.Random(seed+history)
@@ -29,7 +29,7 @@ def compare(base, other, seed, history, reps):
             restore()
             call(b,'boundary',db,seed)
             restore()
-            assert subprocess.run([b,'crash',db,str(seed)]).returncode==73
+            assert subprocess.run([b,'crash',db,str(seed)],timeout=10).returncode==73
             for reader in [base,b]:
                 recovered=Path(tmp)/'recovery'
                 shutil.copyfile(db,recovered)
