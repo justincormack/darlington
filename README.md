@@ -55,6 +55,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 35](experiments/35-verified-low-level-evolution/report.md) found that retained Lean evidence shortened recovery of a starting theorem, with no recurring saving from the full model over helper contracts in two edits. Rust and assembly remained within 5% on a bounded polynomial client. Making carry explicit in the machine checker recovered six of seven unresolved alternatives without changing their code.
 
+[Experiment 36](experiments/36-portability/report.md) found that adding Arm64 to a repeated caller edit cost 39–41% extra in Rust and 70–73% in separate assembly. Shared arithmetic proofs and an extended checker covered all four initial addition workers on both targets. The later Rust intrinsic still lacked an AMD64 machine proof. Native Arm64 performance remains pending.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -280,7 +282,7 @@ The programme is not tied to one implementation language. The critical question 
 14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is [complete](experiments/33-predictable-lowering/report.md). It compared ordinary Rust, explicit C macros and flat typed IR under matched compiler pipelines, with a separate Machine IR pilot.
 15. [34 — The economics of applicability](experiment-34-applicability.md) is [complete](experiments/34-applicability/report.md). It compared finding applications, establishing caller facts and checking explicit evidence through independent construction, transfer and edits.
 16. [35 — Evolving verified low-level implementations](experiment-35-verified-low-level-evolution.md) is [complete at bounded scope](experiments/35-verified-low-level-evolution/report.md). It compared Rust MIR and linked proofs, tested the value of retaining Lean abstractions and followed a two-word library through independent edits.
-17. [36 — The economics of portability](experiment-36-portability.md) is proposed. It compares portable Rust and machine-oriented IR with separate native implementations and shared Lean correctness evidence across AMD64 and Arm64, including porting, evolution and transfer of optimisation knowledge.
+17. [36 — The economics of portability](experiment-36-portability.md) has [local results](experiments/36-portability/report.md) for Rust, LLVM IR, CLIF and assembly. It covered AMD64 and Arm64 porting, worker verification and matched maintenance. Native performance was measured on AMD64 only.
 
 Experiments 32 and 33 used [separate reserved implementations](experiments/32-vector-semantics/reserve.md). The [correspondence comparison](experiments/33-predictable-lowering/proof/report.md) records which checked rules transferred and what required additional work.
 
@@ -325,6 +327,7 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [33](experiments/33-predictable-lowering/report.md) | Predictable lowering, compiler effort, linked layout and correspondence across matched implementations |
 | [34](experiments/34-applicability/report.md) | Establishing applicability through caller facts and checked evidence |
 | [35](experiments/35-verified-low-level-evolution/report.md) | Retained proofs, linked arithmetic and maintenance in Rust and assembly |
+| [36](experiments/36-portability/report.md) | Second-target costs, shared arithmetic proofs and independent optimisation transfer |
 
 ## What we are not assuming
 
