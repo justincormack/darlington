@@ -1,0 +1,2 @@
+machine checks wall/user/sys 4.20 4.01 0.20
+faults wall/user/sys 2.01 1.81 0.19

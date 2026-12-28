@@ -1,0 +1,8 @@
+2026-12-28 13:03 UTC, before injecting faults in either architecture or language
+
+add_into    adc → add             SAT status/output/length on carry from low half
+add_into    invert cap branch     SAT malformed metadata or false 255
+add_into    displace store        bounds assertion, outside both private and output ranges
+client      call vmul             resolved direct call mismatch (target guard or PC equality)
+vlen        use RBX/X19           SAT preserved state even though scalar result correct
+vlen        use RDX/X17           PASS harmless scratch reassignment and relink

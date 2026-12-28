@@ -1,0 +1,5 @@
+Recorded build identities, tests, decode, 36 machine verdicts and 24 controls matched
+build/amd64/rust machine checks 0.956 wall 0.958 CPU
+build/amd64/asm machine checks 0.835 wall 0.837 CPU
+build/arm64/rust machine checks 1.095 wall 1.098 CPU
+build/arm64/asm machine checks 1.007 wall 1.010 CPU

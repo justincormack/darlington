@@ -1,0 +1,61 @@
+'Library35.carry_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.product_high_fits' depends on axioms: [propext]
+'Library35.len_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.cmp_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.add_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.sub_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.mul_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.madd_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.horner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.horner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.High.step_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.polyHigh_eq' does not depend on any axioms
+'Library35.client_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Library35.alias_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean wall/user/sys 0.86 1.25 0.58
+../../35-verified-low-level-evolution/library/bench/../A/caller/alias.rs a729a3371120a673283f9d3c42335f07b133538d4e3d77c9fc445d80d165bdcf
+build/6/worker.o 823ed3d4fba7dbcacd332ad04fdeaa08ba6c4c8ca3493a08b94454c80086fa53
+build/6/bench0 83933896249d2eabdde8f225f32b122565e63098dff7be2b75354f7e7701387e
+build/6/bench32 585863a0b6953df3c37ef5fa8eee47def8093268379223880f854f992ab0c89e
+../../35-verified-low-level-evolution/library/bench/../B/caller/alias.S 85a517304824071a2e87c848f908e6cc28c7b0b691f3f46ca5b232035a68c013
+build/7/worker.o 9ae4b9bbf4bb61984358e95e426017f7c71e9fc6eeb083691474cde6bffb0955
+build/7/bench0 09824b9773197b9ebad4f0c1d7df333db1b028f2a3dbeeaef939fadeeb2e9451
+build/7/bench32 2b093c9f73c00985146aad4a3ce8afaf32981352068a042fb1f2585f34a34163
+Rebuild wall/user/sys 0.31 0.22 0.09
+build/6/bench0 vlen {'': 3} 0.0195
+build/6/bench0 vcmp {'': 138} 0.1517
+build/6/bench0 vadd {'': 30} 0.0402
+build/6/bench0 vsub {'': 90} 0.1028
+build/6/bench0 vmul {'': 2} 0.0134
+build/6/bench0 poly {'': 12} 0.1871
+build/6/bench0 client {'1': 3, '011': 7, '0101': 7, '0100': 7, '001': 6, '000': 3} 0.0993
+build/6/bench0 vmadd {'': 11} 0.0723
+build/6/bench0 add_into ({'1': 3, '011': 32, '010': 30, '001': 21, '000': 50}, {'1': 3, '011': 32, '010': 30, '001': 21, '000': 50}) 0.3787
+build/6/bench32 vlen {'': 2} 0.0134
+build/6/bench32 vcmp {'': 138} 0.1488
+build/6/bench32 vadd {'': 30} 0.0427
+build/6/bench32 vsub {'': 93} 0.1042
+build/6/bench32 vmul {'': 2} 0.014
+build/6/bench32 poly {'': 12} 0.1978
+build/6/bench32 client {'1': 3, '011': 7, '0101': 7, '0100': 7, '001': 7, '000': 3} 0.1048
+build/6/bench32 vmadd {'': 12} 0.0787
+build/6/bench32 add_into ({'1': 2, '011': 33, '010': 30, '001': 21, '000': 51}, {'1': 3, '011': 33, '010': 32, '001': 21, '000': 52}) 0.3882
+build/7/bench0 vlen {'': 2} 0.0137
+build/7/bench0 vcmp {'': 27} 0.037
+build/7/bench0 vadd {'': 27} 0.0394
+build/7/bench0 vsub {'': 92} 0.1048
+build/7/bench0 vmul {'': 2} 0.0137
+build/7/bench0 poly {'': 12} 0.1899
+build/7/bench0 client {'1': 3, '011': 7, '0101': 6, '0100': 7, '001': 7, '000': 2} 0.0899
+build/7/bench0 vmadd {'': 12} 0.0658
+build/7/bench0 add_into ({'1': 3, '011': 23, '010': 54, '001': 22, '0001': 2, '0000': 26}, {'1': 2, '011': 23, '010': 54, '001': 22, '0001': 2, '0000': 25}) 0.381
+build/7/bench32 vlen {'': 2} 0.0132
+build/7/bench32 vcmp {'': 27} 0.0375
+build/7/bench32 vadd {'': 27} 0.0393
+build/7/bench32 vsub {'': 91} 0.1035
+build/7/bench32 vmul {'': 2} 0.0139
+build/7/bench32 poly {'': 12} 0.1848
+build/7/bench32 client {'1': 3, '011': 7, '0101': 7, '0100': 6, '001': 7, '000': 2} 0.0969
+build/7/bench32 vmadd {'': 12} 0.0651
+build/7/bench32 add_into ({'1': 4, '011': 22, '010': 53, '001': 23, '0001': 3, '0000': 24}, {'1': 3, '011': 24, '010': 56, '001': 22, '0001': 3, '0000': 24}) 0.375
+Verify wall/user/sys 4.11 3.70 0.41

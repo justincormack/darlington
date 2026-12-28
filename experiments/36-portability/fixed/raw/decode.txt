@@ -1,0 +1,40 @@
+build/amd64/rust add_into 0x401450 88 27 [] adc add cmovae cmp ja je jne mov ret setae setne test xor
+build/amd64/rust vlen 0x401540 24 7 [] cmove cmp mov ret setne xor
+build/amd64/rust vcmp 0x401510 47 14 [] adc cmovb cmp mov ret sbb xor
+build/amd64/rust vadd 0x401500 16 5 [] adc add mov ret
+build/amd64/rust vsub 0x4015c0 16 5 [] mov ret sbb sub
+build/amd64/rust vmul 0x401590 33 10 [] add imul mov mul ret
+build/amd64/rust vmadd 0x401560 41 12 [] adc add imul mov mul ret
+build/amd64/rust poly 0x4014b0 78 23 [] adc add imul mov mul ret
+build/amd64/rust client 0x4013d0 127 40 ['0x4014b0'] add call cmp ja jb je jmp jne mov movdqa movq movups nop pop punpcklqdq push ret setne sub test xor
+build/amd64/rust total 470 143 ELF bytes 16528
+build/amd64/asm add_into 0x401570 74 24 [] adc add cmp ja je jne mov ret test xor
+build/amd64/asm vlen 0x401450 24 7 [] cmovne cmp mov ret setne xor
+build/amd64/asm vcmp 0x401470 39 12 [] cmovne cmp mov ret sbb seta xor
+build/amd64/asm vadd 0x4014a0 16 5 [] adc add mov ret
+build/amd64/asm vsub 0x4014b0 16 5 [] mov ret sbb sub
+build/amd64/asm vmul 0x4014c0 36 11 [] add imul mov mul ret
+build/amd64/asm vmadd 0x401540 44 13 [] adc add imul mov mul ret
+build/amd64/asm poly 0x4014f0 72 21 [] adc add imul mov mul ret
+build/amd64/asm client 0x4013d0 127 40 ['0x4014f0'] add call cmp ja jb je jmp jne mov movdqa movq movups nop pop punpcklqdq push ret setne sub test xor
+build/amd64/asm total 448 138 ELF bytes 16424
+build/arm64/rust add_into 0x400a98 112 28 [] adc adds b.ls b.ne cbz cmp csel cset ldp ldr mov ret stp str tbz
+build/arm64/rust vlen 0x400b9c 28 7 [] cmp csel cset ldp mov ret
+build/arm64/rust vcmp 0x400b68 52 13 [] cinc cmp csel cset ldp ldr mov ret sbcs
+build/arm64/rust vadd 0x400b50 24 6 [] adc adds ldp ldr ret
+build/arm64/rust vsub 0x400c04 24 6 [] ldp ldr ret sbc subs
+build/arm64/rust vmul 0x400be4 32 8 [] ldp ldr madd mul ret umulh
+build/arm64/rust vmadd 0x400bb8 44 11 [] adc adds ldp ldr madd mul ret umulh
+build/arm64/rust poly 0x400b08 72 18 [] adc adds ldp ldr madd mul ret umulh
+build/arm64/rust client 0x400a20 120 30 ['0x400b08'] b b.hi b.lo b.ne bl cbz cmp cset ldp mov ret stp str
+build/arm64/rust total 508 127 ELF bytes 71664
+build/arm64/asm add_into 0x400bd0 88 22 [] adc adds b.hi cbz cmp csel cset ldp mov ret str
+build/arm64/asm vlen 0x400aa0 28 7 [] cmp csel cset ldp mov ret
+build/arm64/asm vcmp 0x400ac0 36 9 [] cinc cmp csel cset ldp ret
+build/arm64/asm vadd 0x400af0 20 5 [] adc adds ldp ret
+build/arm64/asm vsub 0x400b10 20 5 [] ldp ret sbc subs
+build/arm64/asm vmul 0x400b30 32 8 [] ldp madd mov mul ret umulh
+build/arm64/asm vmadd 0x400b50 40 10 [] adc adds ldp madd mul ret umulh
+build/arm64/asm poly 0x400b80 68 17 [] adc adds ldp madd mul ret umulh
+build/arm64/asm client 0x400a20 120 30 ['0x400b80'] b b.hi b.lo b.ne bl cbz cmp cset ldp mov ret stp str
+build/arm64/asm total 452 113 ELF bytes 71376
