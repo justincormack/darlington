@@ -1,0 +1,4 @@
+Error: "%inc: specify system_v"
+Error: "unknown %other"
+Error: ParseError { location: Location { line_number: 4 }, message: "Unknown opcode: 'iadd_imm'", is_warning: false }
+Error: "signature mismatch calling %inc"

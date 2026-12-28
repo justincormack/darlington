@@ -1,0 +1,76 @@
+
+build/x86_64-rust-bit.o:     file format elf64-x86-64
+
+
+Disassembly of section .text.adc64:
+
+0000000000000000 <adc64>:
+   0:	0f ba e2 00          	bt     $0x0,%edx
+   4:	48 11 f7             	adc    %rsi,%rdi
+   7:	0f 92 c0             	setb   %al
+   a:	0f b6 c0             	movzbl %al,%eax
+   d:	48 89 39             	mov    %rdi,(%rcx)
+  10:	c3                   	ret
+
+Disassembly of section .text.hi64:
+
+0000000000000000 <hi64>:
+   0:	48 89 f0             	mov    %rsi,%rax
+   3:	48 f7 e7             	mul    %rdi
+   6:	48 89 d0             	mov    %rdx,%rax
+   9:	c3                   	ret
+
+Disassembly of section .text.lz64:
+
+0000000000000000 <lz64>:
+   0:	b8 7f 00 00 00       	mov    $0x7f,%eax
+   5:	48 0f bd c7          	bsr    %rdi,%rax
+   9:	48 83 f0 3f          	xor    $0x3f,%rax
+   d:	c3                   	ret
+
+Disassembly of section .text.mix64:
+
+0000000000000000 <mix64>:
+   0:	48 89 f0             	mov    %rsi,%rax
+   3:	48 f7 e7             	mul    %rdi
+   6:	b8 7f 00 00 00       	mov    $0x7f,%eax
+   b:	48 0f bd c6          	bsr    %rsi,%rax
+   f:	48 83 f0 3f          	xor    $0x3f,%rax
+  13:	48 01 d0             	add    %rdx,%rax
+  16:	c3                   	ret
+
+Disassembly of section .text.words64:
+
+0000000000000000 <words64>:
+   0:	4c 89 c0             	mov    %r8,%rax
+   3:	48 85 c9             	test   %rcx,%rcx
+   6:	74 61                	je     69 <words64+0x69>
+   8:	48 83 f9 01          	cmp    $0x1,%rcx
+   c:	75 05                	jne    13 <words64+0x13>
+   e:	45 31 c0             	xor    %r8d,%r8d
+  11:	eb 40                	jmp    53 <words64+0x53>
+  13:	49 89 c9             	mov    %rcx,%r9
+  16:	49 83 e1 fe          	and    $0xfffffffffffffffe,%r9
+  1a:	45 31 c0             	xor    %r8d,%r8d
+  1d:	0f 1f 00             	nopl   (%rax)
+  20:	4e 8b 14 c2          	mov    (%rdx,%r8,8),%r10
+  24:	0f ba e0 00          	bt     $0x0,%eax
+  28:	4e 13 14 c6          	adc    (%rsi,%r8,8),%r10
+  2c:	4e 89 14 c7          	mov    %r10,(%rdi,%r8,8)
+  30:	4a 8b 44 c2 08       	mov    0x8(%rdx,%r8,8),%rax
+  35:	4a 13 44 c6 08       	adc    0x8(%rsi,%r8,8),%rax
+  3a:	4a 89 44 c7 08       	mov    %rax,0x8(%rdi,%r8,8)
+  3f:	4d 8d 40 02          	lea    0x2(%r8),%r8
+  43:	0f 92 c0             	setb   %al
+  46:	0f b6 c0             	movzbl %al,%eax
+  49:	4d 39 c1             	cmp    %r8,%r9
+  4c:	75 d2                	jne    20 <words64+0x20>
+  4e:	f6 c1 01             	test   $0x1,%cl
+  51:	74 16                	je     69 <words64+0x69>
+  53:	4a 8b 0c c2          	mov    (%rdx,%r8,8),%rcx
+  57:	0f ba e0 00          	bt     $0x0,%eax
+  5b:	4a 13 0c c6          	adc    (%rsi,%r8,8),%rcx
+  5f:	0f 92 c0             	setb   %al
+  62:	0f b6 c0             	movzbl %al,%eax
+  65:	4a 89 0c c7          	mov    %rcx,(%rdi,%r8,8)
+  69:	c3                   	ret

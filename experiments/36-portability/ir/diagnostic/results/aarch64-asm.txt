@@ -1,0 +1,38 @@
+
+build/aarch64-asm.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	f100045f 	cmp	x2, #0x1
+   4:	ba010000 	adcs	x0, x0, x1
+   8:	f9000060 	str	x0, [x3]
+   c:	9a9f37e0 	cset	x0, cs	// cs = hs, nlast
+  10:	d65f03c0 	ret
+
+0000000000000014 <hi64>:
+  14:	9bc17c00 	umulh	x0, x0, x1
+  18:	d65f03c0 	ret
+
+000000000000001c <lz64>:
+  1c:	dac01000 	clz	x0, x0
+  20:	d65f03c0 	ret
+
+0000000000000024 <mix64>:
+  24:	9bc17c00 	umulh	x0, x0, x1
+  28:	dac01021 	clz	x1, x1
+  2c:	8b010000 	add	x0, x0, x1
+  30:	d65f03c0 	ret
+
+0000000000000034 <words64>:
+  34:	f100049f 	cmp	x4, #0x1
+  38:	b40000e3 	cbz	x3, 54 <words64+0x20>
+  3c:	f8408425 	ldr	x5, [x1], #8
+  40:	f8408446 	ldr	x6, [x2], #8
+  44:	ba0600a5 	adcs	x5, x5, x6
+  48:	f8008405 	str	x5, [x0], #8
+  4c:	d1000463 	sub	x3, x3, #0x1
+  50:	b5ffff63 	cbnz	x3, 3c <words64+0x8>
+  54:	9a9f37e0 	cset	x0, cs	// cs = hs, nlast
+  58:	d65f03c0 	ret

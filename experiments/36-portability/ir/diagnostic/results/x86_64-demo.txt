@@ -1,0 +1,38 @@
+
+build/x86_64-demo.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <inc>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	48 8d 47 01          	lea    0x1(%rdi),%rax
+   8:	48 89 ec             	mov    %rbp,%rsp
+   b:	5d                   	pop    %rbp
+   c:	c3                   	ret
+
+000000000000000d <step>:
+   d:	55                   	push   %rbp
+   e:	48 89 e5             	mov    %rsp,%rbp
+  11:	48 83 ec 10          	sub    $0x10,%rsp
+  15:	4c 89 24 24          	mov    %r12,(%rsp)
+  19:	4c 89 6c 24 08       	mov    %r13,0x8(%rsp)
+  1e:	49 89 fa             	mov    %rdi,%r10
+  21:	49 89 f4             	mov    %rsi,%r12
+  24:	49 8b 3a             	mov    (%r10),%rdi
+  27:	4d 89 d5             	mov    %r10,%r13
+  2a:	e8 00 00 00 00       	call   2f <step+0x22>
+			2b: R_X86_64_PLT32	inc-0x4
+  2f:	4c 89 ef             	mov    %r13,%rdi
+  32:	48 89 07             	mov    %rax,(%rdi)
+  35:	4c 89 e6             	mov    %r12,%rsi
+  38:	48 3b f0             	cmp    %rax,%rsi
+  3b:	0f 87 03 00 00 00    	ja     44 <step+0x37>
+  41:	48 89 f0             	mov    %rsi,%rax
+  44:	4c 8b 24 24          	mov    (%rsp),%r12
+  48:	4c 8b 6c 24 08       	mov    0x8(%rsp),%r13
+  4d:	48 83 c4 10          	add    $0x10,%rsp
+  51:	48 89 ec             	mov    %rbp,%rsp
+  54:	5d                   	pop    %rbp
+  55:	c3                   	ret

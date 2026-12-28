@@ -1,0 +1,19 @@
+function %inc(i64) -> i64 system_v {
+block0(v0: i64):
+    v2 = iconst.i64 1
+    v1 = iadd v0, v2
+    return v1
+}
+
+function %step(i64, i64) -> i64 system_v {
+    sig0 = (i64) -> i64 system_v
+    fn0 = colocated %inc sig0
+block0(v0: i64, v1: i64):
+    v2 = load.i64 v0
+    v3 = call fn0(v2)
+    store v3, v0
+    v4 = icmp ugt v1, v3
+    brif v4, block1(v3), block1(v1)
+block1(v5: i64):
+    return v5
+}

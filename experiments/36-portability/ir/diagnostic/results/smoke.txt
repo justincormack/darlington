@@ -1,0 +1,22 @@
+x86_64 demo direct call ok
+x86_64 rust ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 reduced ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 full ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 none ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 speed ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 speed_and_size ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 asm ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 rust-bit ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 reduced-bit ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+x86_64 full-bit ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 demo direct call ok
+aarch64 rust ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 reduced ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 full ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 none ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 speed ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 speed_and_size ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 asm ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 rust-bit ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 reduced-bit ok adc=10368 hi=5184 lz=72 mix=5184 words=1586
+aarch64 full-bit ok adc=10368 hi=5184 lz=72 mix=5184 words=1586

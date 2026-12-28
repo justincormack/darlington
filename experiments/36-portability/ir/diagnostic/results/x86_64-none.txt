@@ -1,0 +1,74 @@
+
+build/x86_64-none.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	f6 da                	neg    %dl
+   6:	48 13 fe             	adc    %rsi,%rdi
+   9:	41 0f 92 c2          	setb   %r10b
+   d:	48 89 39             	mov    %rdi,(%rcx)
+  10:	49 0f b6 c2          	movzbq %r10b,%rax
+  14:	48 89 ec             	mov    %rbp,%rsp
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+
+0000000000000019 <hi64>:
+  19:	55                   	push   %rbp
+  1a:	48 89 e5             	mov    %rsp,%rbp
+  1d:	48 89 f8             	mov    %rdi,%rax
+  20:	48 f7 e6             	mul    %rsi
+  23:	48 89 d0             	mov    %rdx,%rax
+  26:	48 89 ec             	mov    %rbp,%rsp
+  29:	5d                   	pop    %rbp
+  2a:	c3                   	ret
+
+000000000000002b <lz64>:
+  2b:	55                   	push   %rbp
+  2c:	48 89 e5             	mov    %rsp,%rbp
+  2f:	48 c7 c2 ff ff ff ff 	mov    $0xffffffffffffffff,%rdx
+  36:	48 0f bd f7          	bsr    %rdi,%rsi
+  3a:	48 0f 44 f2          	cmove  %rdx,%rsi
+  3e:	b8 3f 00 00 00       	mov    $0x3f,%eax
+  43:	48 2b c6             	sub    %rsi,%rax
+  46:	48 89 ec             	mov    %rbp,%rsp
+  49:	5d                   	pop    %rbp
+  4a:	c3                   	ret
+
+000000000000004b <mix64>:
+  4b:	55                   	push   %rbp
+  4c:	48 89 e5             	mov    %rsp,%rbp
+  4f:	48 89 f8             	mov    %rdi,%rax
+  52:	48 f7 e6             	mul    %rsi
+  55:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+  5c:	4c 0f bd c6          	bsr    %rsi,%r8
+  60:	4c 0f 44 c7          	cmove  %rdi,%r8
+  64:	b8 3f 00 00 00       	mov    $0x3f,%eax
+  69:	49 2b c0             	sub    %r8,%rax
+  6c:	48 03 c2             	add    %rdx,%rax
+  6f:	48 89 ec             	mov    %rbp,%rsp
+  72:	5d                   	pop    %rbp
+  73:	c3                   	ret
+
+0000000000000074 <words64>:
+  74:	55                   	push   %rbp
+  75:	48 89 e5             	mov    %rsp,%rbp
+  78:	4d 33 c9             	xor    %r9,%r9
+  7b:	4c 3b c9             	cmp    %rcx,%r9
+  7e:	0f 84 26 00 00 00    	je     aa <words64+0x36>
+  84:	49 6b c1 08          	imul   $0x8,%r9,%rax
+  88:	4c 8b 14 06          	mov    (%rsi,%rax,1),%r10
+  8c:	4c 8b 1c 02          	mov    (%rdx,%rax,1),%r11
+  90:	41 f6 d8             	neg    %r8b
+  93:	4d 13 d3             	adc    %r11,%r10
+  96:	41 0f 92 c0          	setb   %r8b
+  9a:	4c 89 14 07          	mov    %r10,(%rdi,%rax,1)
+  9e:	49 81 c1 01 00 00 00 	add    $0x1,%r9
+  a5:	e9 d1 ff ff ff       	jmp    7b <words64+0x7>
+  aa:	49 0f b6 c0          	movzbq %r8b,%rax
+  ae:	48 89 ec             	mov    %rbp,%rsp
+  b1:	5d                   	pop    %rbp
+  b2:	c3                   	ret

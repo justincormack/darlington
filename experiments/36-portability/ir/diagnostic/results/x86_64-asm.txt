@@ -1,0 +1,52 @@
+
+build/x86_64-asm.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	31 c0                	xor    %eax,%eax
+   2:	f6 da                	neg    %dl
+   4:	48 11 f7             	adc    %rsi,%rdi
+   7:	48 89 39             	mov    %rdi,(%rcx)
+   a:	0f 92 c0             	setb   %al
+   d:	c3                   	ret
+
+000000000000000e <hi64>:
+   e:	48 89 f8             	mov    %rdi,%rax
+  11:	48 f7 e6             	mul    %rsi
+  14:	48 89 d0             	mov    %rdx,%rax
+  17:	c3                   	ret
+
+0000000000000018 <lz64>:
+  18:	48 c7 c2 ff ff ff ff 	mov    $0xffffffffffffffff,%rdx
+  1f:	48 0f bd ff          	bsr    %rdi,%rdi
+  23:	48 0f 44 fa          	cmove  %rdx,%rdi
+  27:	b8 3f 00 00 00       	mov    $0x3f,%eax
+  2c:	48 29 f8             	sub    %rdi,%rax
+  2f:	c3                   	ret
+
+0000000000000030 <mix64>:
+  30:	48 89 f8             	mov    %rdi,%rax
+  33:	48 f7 e6             	mul    %rsi
+  36:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+  3d:	48 0f bd f6          	bsr    %rsi,%rsi
+  41:	48 0f 44 f7          	cmove  %rdi,%rsi
+  45:	48 8d 42 3f          	lea    0x3f(%rdx),%rax
+  49:	48 29 f0             	sub    %rsi,%rax
+  4c:	c3                   	ret
+
+000000000000004d <words64>:
+  4d:	4c 89 c0             	mov    %r8,%rax
+  50:	48 85 c9             	test   %rcx,%rcx
+  53:	74 1d                	je     72 <words64+0x25>
+  55:	4d 31 c9             	xor    %r9,%r9
+  58:	41 f6 d8             	neg    %r8b
+  5b:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  5f:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  63:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  67:	49 ff c1             	inc    %r9
+  6a:	48 ff c9             	dec    %rcx
+  6d:	75 ec                	jne    5b <words64+0xe>
+  6f:	0f 92 c0             	setb   %al
+  72:	c3                   	ret

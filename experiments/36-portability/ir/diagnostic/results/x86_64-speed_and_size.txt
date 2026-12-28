@@ -1,0 +1,73 @@
+
+build/x86_64-speed_and_size.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	55                   	push   %rbp
+   1:	48 89 e5             	mov    %rsp,%rbp
+   4:	f6 da                	neg    %dl
+   6:	48 13 fe             	adc    %rsi,%rdi
+   9:	41 0f 92 c2          	setb   %r10b
+   d:	48 89 39             	mov    %rdi,(%rcx)
+  10:	49 0f b6 c2          	movzbq %r10b,%rax
+  14:	48 89 ec             	mov    %rbp,%rsp
+  17:	5d                   	pop    %rbp
+  18:	c3                   	ret
+
+0000000000000019 <hi64>:
+  19:	55                   	push   %rbp
+  1a:	48 89 e5             	mov    %rsp,%rbp
+  1d:	48 89 f8             	mov    %rdi,%rax
+  20:	48 f7 e6             	mul    %rsi
+  23:	48 89 d0             	mov    %rdx,%rax
+  26:	48 89 ec             	mov    %rbp,%rsp
+  29:	5d                   	pop    %rbp
+  2a:	c3                   	ret
+
+000000000000002b <lz64>:
+  2b:	55                   	push   %rbp
+  2c:	48 89 e5             	mov    %rsp,%rbp
+  2f:	48 c7 c2 ff ff ff ff 	mov    $0xffffffffffffffff,%rdx
+  36:	48 0f bd f7          	bsr    %rdi,%rsi
+  3a:	48 0f 44 f2          	cmove  %rdx,%rsi
+  3e:	b8 3f 00 00 00       	mov    $0x3f,%eax
+  43:	48 2b c6             	sub    %rsi,%rax
+  46:	48 89 ec             	mov    %rbp,%rsp
+  49:	5d                   	pop    %rbp
+  4a:	c3                   	ret
+
+000000000000004b <mix64>:
+  4b:	55                   	push   %rbp
+  4c:	48 89 e5             	mov    %rsp,%rbp
+  4f:	48 89 f8             	mov    %rdi,%rax
+  52:	48 f7 e6             	mul    %rsi
+  55:	48 c7 c7 ff ff ff ff 	mov    $0xffffffffffffffff,%rdi
+  5c:	4c 0f bd c6          	bsr    %rsi,%r8
+  60:	4c 0f 44 c7          	cmove  %rdi,%r8
+  64:	b8 3f 00 00 00       	mov    $0x3f,%eax
+  69:	49 2b c0             	sub    %r8,%rax
+  6c:	48 03 c2             	add    %rdx,%rax
+  6f:	48 89 ec             	mov    %rbp,%rsp
+  72:	5d                   	pop    %rbp
+  73:	c3                   	ret
+
+0000000000000074 <words64>:
+  74:	55                   	push   %rbp
+  75:	48 89 e5             	mov    %rsp,%rbp
+  78:	4d 33 c9             	xor    %r9,%r9
+  7b:	4c 3b c9             	cmp    %rcx,%r9
+  7e:	0f 84 22 00 00 00    	je     a6 <words64+0x32>
+  84:	4a 8b 04 ce          	mov    (%rsi,%r9,8),%rax
+  88:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  8c:	41 f6 d8             	neg    %r8b
+  8f:	49 13 c2             	adc    %r10,%rax
+  92:	41 0f 92 c0          	setb   %r8b
+  96:	4a 89 04 cf          	mov    %rax,(%rdi,%r9,8)
+  9a:	49 81 c1 01 00 00 00 	add    $0x1,%r9
+  a1:	e9 d5 ff ff ff       	jmp    7b <words64+0x7>
+  a6:	49 0f b6 c0          	movzbq %r8b,%rax
+  aa:	48 89 ec             	mov    %rbp,%rsp
+  ad:	5d                   	pop    %rbp
+  ae:	c3                   	ret

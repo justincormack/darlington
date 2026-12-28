@@ -1,0 +1,81 @@
+
+build/x86_64-full-bit.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	0f ba e2 00          	bt     $0x0,%edx
+   4:	48 11 f7             	adc    %rsi,%rdi
+   7:	48 89 39             	mov    %rdi,(%rcx)
+   a:	0f 92 c0             	setb   %al
+   d:	0f b6 c0             	movzbl %al,%eax
+  10:	c3                   	ret
+  11:	66 66 66 66 66 66 2e 	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  18:	0f 1f 84 00 00 00 00
+  1f:	00
+
+0000000000000020 <hi64>:
+  20:	48 89 f0             	mov    %rsi,%rax
+  23:	48 f7 e7             	mul    %rdi
+  26:	48 89 d0             	mov    %rdx,%rax
+  29:	c3                   	ret
+  2a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+
+0000000000000030 <lz64>:
+  30:	48 85 ff             	test   %rdi,%rdi
+  33:	74 09                	je     3e <lz64+0xe>
+  35:	48 0f bd c7          	bsr    %rdi,%rax
+  39:	48 83 f0 3f          	xor    $0x3f,%rax
+  3d:	c3                   	ret
+  3e:	b8 40 00 00 00       	mov    $0x40,%eax
+  43:	c3                   	ret
+  44:	66 66 66 2e 0f 1f 84 	data16 data16 cs nopw 0x0(%rax,%rax,1)
+  4b:	00 00 00 00 00
+
+0000000000000050 <mix64>:
+  50:	48 89 f0             	mov    %rsi,%rax
+  53:	48 f7 e7             	mul    %rdi
+  56:	48 85 f6             	test   %rsi,%rsi
+  59:	74 0c                	je     67 <mix64+0x17>
+  5b:	48 0f bd c6          	bsr    %rsi,%rax
+  5f:	48 83 f0 3f          	xor    $0x3f,%rax
+  63:	48 01 d0             	add    %rdx,%rax
+  66:	c3                   	ret
+  67:	b8 40 00 00 00       	mov    $0x40,%eax
+  6c:	48 01 d0             	add    %rdx,%rax
+  6f:	c3                   	ret
+
+0000000000000070 <words64>:
+  70:	4c 89 c0             	mov    %r8,%rax
+  73:	48 85 c9             	test   %rcx,%rcx
+  76:	74 61                	je     d9 <words64+0x69>
+  78:	48 83 f9 01          	cmp    $0x1,%rcx
+  7c:	75 05                	jne    83 <words64+0x13>
+  7e:	45 31 c0             	xor    %r8d,%r8d
+  81:	eb 3b                	jmp    be <words64+0x4e>
+  83:	49 89 c9             	mov    %rcx,%r9
+  86:	49 83 e1 fe          	and    $0xfffffffffffffffe,%r9
+  8a:	45 31 c0             	xor    %r8d,%r8d
+  8d:	0f 1f 00             	nopl   (%rax)
+  90:	4e 8b 14 c6          	mov    (%rsi,%r8,8),%r10
+  94:	0f ba e0 00          	bt     $0x0,%eax
+  98:	4e 13 14 c2          	adc    (%rdx,%r8,8),%r10
+  9c:	4e 89 14 c7          	mov    %r10,(%rdi,%r8,8)
+  a0:	4e 8b 54 c6 08       	mov    0x8(%rsi,%r8,8),%r10
+  a5:	4e 13 54 c2 08       	adc    0x8(%rdx,%r8,8),%r10
+  aa:	0f 92 c0             	setb   %al
+  ad:	0f b6 c0             	movzbl %al,%eax
+  b0:	4e 89 54 c7 08       	mov    %r10,0x8(%rdi,%r8,8)
+  b5:	49 83 c0 02          	add    $0x2,%r8
+  b9:	4d 39 c1             	cmp    %r8,%r9
+  bc:	75 d2                	jne    90 <words64+0x20>
+  be:	f6 c1 01             	test   $0x1,%cl
+  c1:	74 16                	je     d9 <words64+0x69>
+  c3:	4a 8b 0c c6          	mov    (%rsi,%r8,8),%rcx
+  c7:	0f ba e0 00          	bt     $0x0,%eax
+  cb:	4a 13 0c c2          	adc    (%rdx,%r8,8),%rcx
+  cf:	0f 92 c0             	setb   %al
+  d2:	0f b6 c0             	movzbl %al,%eax
+  d5:	4a 89 0c c7          	mov    %rcx,(%rdi,%r8,8)
+  d9:	c3                   	ret

@@ -1,0 +1,41 @@
+
+build/aarch64-full-bit.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	12000048 	and	w8, w2, #0x1
+   4:	7100051f 	cmp	w8, #0x1
+   8:	ba010008 	adcs	x8, x0, x1
+   c:	1a9f37e0 	cset	w0, cs	// cs = hs, nlast
+  10:	f9000068 	str	x8, [x3]
+  14:	d65f03c0 	ret
+
+0000000000000018 <hi64>:
+  18:	9bc07c20 	umulh	x0, x1, x0
+  1c:	d65f03c0 	ret
+
+0000000000000020 <lz64>:
+  20:	dac01000 	clz	x0, x0
+  24:	d65f03c0 	ret
+
+0000000000000028 <mix64>:
+  28:	9bc07c28 	umulh	x8, x1, x0
+  2c:	dac01029 	clz	x9, x1
+  30:	8b080120 	add	x0, x9, x8
+  34:	d65f03c0 	ret
+
+0000000000000038 <words64>:
+  38:	b4000143 	cbz	x3, 60 <words64+0x28>
+  3c:	f8408428 	ldr	x8, [x1], #8
+  40:	1200008a 	and	w10, w4, #0x1
+  44:	f8408449 	ldr	x9, [x2], #8
+  48:	7100055f 	cmp	w10, #0x1
+  4c:	ba090108 	adcs	x8, x8, x9
+  50:	1a9f37e4 	cset	w4, cs	// cs = hs, nlast
+  54:	f1000463 	subs	x3, x3, #0x1
+  58:	f8008408 	str	x8, [x0], #8
+  5c:	54ffff01 	b.ne	3c <words64+0x4>  // b.any
+  60:	aa0403e0 	mov	x0, x4
+  64:	d65f03c0 	ret

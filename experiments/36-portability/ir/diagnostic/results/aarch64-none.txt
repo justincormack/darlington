@@ -1,0 +1,46 @@
+
+build/aarch64-none.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <adc64>:
+   0:	53001c46 	uxtb	w6, w2
+   4:	710004df 	cmp	w6, #0x1
+   8:	ba010009 	adcs	x9, x0, x1
+   c:	9a9f37eb 	cset	x11, cs	// cs = hs, nlast
+  10:	f9000069 	str	x9, [x3]
+  14:	53001d60 	uxtb	w0, w11
+  18:	d65f03c0 	ret
+
+000000000000001c <hi64>:
+  1c:	9bc17c00 	umulh	x0, x0, x1
+  20:	d65f03c0 	ret
+
+0000000000000024 <lz64>:
+  24:	dac01000 	clz	x0, x0
+  28:	d65f03c0 	ret
+
+000000000000002c <mix64>:
+  2c:	9bc17c05 	umulh	x5, x0, x1
+  30:	dac01026 	clz	x6, x1
+  34:	8b0600a0 	add	x0, x5, x6
+  38:	d65f03c0 	ret
+
+000000000000003c <words64>:
+  3c:	d2800006 	mov	x6, #0x0                   	// #0
+  40:	d2800105 	mov	x5, #0x8                   	// #8
+  44:	eb0300df 	cmp	x6, x3
+  48:	54000160 	b.eq	74 <words64+0x38>  // b.none
+  4c:	9b057cc7 	mul	x7, x6, x5
+  50:	f8676828 	ldr	x8, [x1, x7]
+  54:	f8676849 	ldr	x9, [x2, x7]
+  58:	53001c84 	uxtb	w4, w4
+  5c:	7100049f 	cmp	w4, #0x1
+  60:	ba090108 	adcs	x8, x8, x9
+  64:	9a9f37e4 	cset	x4, cs	// cs = hs, nlast
+  68:	f8276808 	str	x8, [x0, x7]
+  6c:	910004c6 	add	x6, x6, #0x1
+  70:	17fffff5 	b	44 <words64+0x8>
+  74:	53001c80 	uxtb	w0, w4
+  78:	d65f03c0 	ret
