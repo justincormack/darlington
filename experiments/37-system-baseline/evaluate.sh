@@ -21,7 +21,7 @@ for patch in workers/*.patch; do
  if [[ $phase = confirmation ]]; then cmp data/evaluation/"$id".sha256 "$out/$id.sha256"; fi
  size "$bin" | tail -1 | awk '{print $1,$2,$3}' > "$out/$id.size"
  for history in $histories; do
-   /usr/bin/time -o "$out/$id-$history.time" -f '%e %U %S %M' taskset -c 5 python3 client/pair.py "$ref" "$bin" "$seed" "$history" 7 > "$out/${id}_$history.csv"
+   python3 quiet.py "$out/${id}_$history.csv" /usr/bin/time -o "$out/$id-$history.time" -f '%e %U %S %M' taskset -c 5 python3 client/pair.py "$ref" "$bin" "$seed" "$history" 7
  done
 done
 python3 score.py "$out" > "$out/scores.csv"
