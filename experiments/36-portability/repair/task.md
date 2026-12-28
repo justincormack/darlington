@@ -1,0 +1,3 @@
+## Post-score intervention
+
+Base releases, ports, unsuccessful retries, maps and initial verdicts are frozen. Keep new verifier, logs and maps here. Budget 600 s including development. Prioritise covering the A AMD64 release (stack, unroll, remainder), B Arm64, C AMD64 and original C Arm64. Use existing induction, strict whitelists and solver. Include other initial attempts if feasible. No weakening. Charge specialist maps separately. Preserve false starts and gaps. Do not modify originals. New code for out-of-sample evaluation withheld until freeze. Run pilot negative controls, repair-specific negative control and base checks. Record start and end. A separate evaluator replays everything.
