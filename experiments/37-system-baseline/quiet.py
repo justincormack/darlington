@@ -14,16 +14,22 @@ def sample():
     return max(n,m), (a-x)/max(1,b-y)
 
 def block(output,cmd):
+    if output.exists():
+        assert len(output.read_text().splitlines())==805, 'incomplete block, review before resuming'
+        return
     log=output.parent/'activity.csv'
+    rejected=output.parent/'interference'
+    start=1+len(list(rejected.glob(output.stem+'-*.csv')))
     with log.open('a') as f:
         writer=csv.writer(f,lineterminator='\n')
         if f.tell()==0:writer.writerow(['id','attempt','stage','utc_epoch','compilers','sibling_busy'])
-        for attempt in range(1,4):
+        for attempt in range(start,start+10):
             good=0
             while good<2:
                 n,busy=sample()
                 writer.writerow([output.stem,attempt,'gate',time.time(),n,round(busy,4)])
                 good=good+1 if n==0 and busy<.25 else 0
+                f.flush()
                 if n:time.sleep(2)
             contaminated=False
             with output.open('w') as raw:
