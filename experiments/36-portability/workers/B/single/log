@@ -1,0 +1,10 @@
+1798463903.202525478
+Forecast before editing. The separate seed leaf should transfer the existing forward loop idiom and leave step and both AMD64 proof cuts unchanged. Use one-pass copy tracking one past the last nonzero index via select. Only arithmetic is i + 1 <= 4096 and 8*i <= 32760. Expect scalar compare and conditional move. Risks include eager reads on empty input, incorrect index for high zero words, and optimizer loop widening or unrolling. Guard before access and disable unrolling.
+1798463903.206367471
+1798463904.075446547
+1798463909.174899116
+1798463909.399052114
+1798463917.524407650
+1798463918.348884112
+Epoch stamps mark forecast, trial start/end (+21.51 to +22.38 s), step proof start/end (+27.48 to +27.70 s), timing rerun start/end (+35.83 to +36.65 s). CPU 3 oracle passed 3,463,301 checks on each link in both runs (trial1.raw, timing.raw). Optional 190 reps as in base produced dense 1229409/1235301 and kernel 878061/915230. Same hashes across runs. Original step object unchanged, original bench0 cut map passed all 8 paths in 0.140 s (proof1.raw).
+Inspected dump1.raw. Seed is a 53-byte scalar leaf without calls or stack allocation. Empty branches to zero return before any data access. For n>0, RCX runs from 1 through n, indexing disjoint aligned arrays at offsets 8*(RCX-1), with exactly one load and corresponding store even for zero limbs. RAX starts at zero, cmovne updates it only for a nonzero limb, maintaining the minimal prefix length. The loop exits when RCX-n+1 (before RCX increment, modulo 2^64) equals 1, exactly at n under the given bounds. No seed machine proof, only tests and inspection. First implementation retained.

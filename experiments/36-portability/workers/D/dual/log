@@ -1,0 +1,11 @@
+1798463782.373849285
+Forecast direct transfer of increasing indexed loop and highest nonzero position from AMD64 to AArch64, requiring separate code, conditional move vs select, and moving the Arm return value after using x0 for d. No carry arithmetic. Index + 1 <= 4096, scaled offset <= 32760. Risks are selecting the wrong condition, overwriting flags before selecting, losing zero-length guard, and skipping writes of high zero words. Keep step unchanged with existing maps.
+AMD64 trial 1798463782.377807610
+AMD64 proof 1798463783.090651116
+AMD64 finished 1798463783.350499039
+AArch64 trial 1798463793.571499938
+AArch64 proof 1798463797.007303112
+AArch64 finished 1798463797.259217201
+Elapsed from start: forecast +20.43s, AMD64 trial +20.44s, proof +21.15s, finished +21.41s. AArch64 trial +31.63s, proof +35.06s, finished +35.32s.
+CPU 1 level 1 oracle passed 3,463,301 checks at each placement (0 and 32) on each ISA. Trial driver reported build costs and no runtime samples. Base step proof passed all eight paths on both bench0 executables with unchanged maps (AMD64 0.143s, AArch64 0.144s). No failed attempts. New seed checked by tests and inspection only.
+Inspected bench0 disassemblies dis1 (40 bytes) and port.dis1 (48 bytes). Both guard n=0 before memory access and initialize copied and length to zero. At loop entry copied=i<n, destination prefix matches source, length is zero or one past the highest nonzero word in that prefix. Each iteration reads then writes word i, including zeros, increments i, and uses TEST/CMOVNE or CMP/CSEL NE to replace length by the incremented i exactly for nonzero words. Unsigned JB or B.LO repeats while i<n, so n-i decreases to zero with no wrap. Valid disjoint aligned ranges suffice. No calls or stack allocation. Caller-saved registers only. Arm copies x4 into x0 at exit. The same invariant transferred as forecast.

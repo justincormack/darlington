@@ -1,0 +1,9 @@
+1798463954.462250200
+Expect one forward i64 copy and select loop to transfer unchanged from x86_64 to aarch64, using cmov or csel. Keep the last nonzero position plus one, starting at zero. No carry arithmetic. The largest index is 4095, so scaling and increment cannot wrap. Risks include accessing null on an empty input, a select with reversed arms, a missed final word or an x86 frame prologue still blocking step verification. Use step.clif on AMD64 and step-arm.clif on Arm64 per release logs.
+1798463954.465895009
+1798463955.293775807
+1798463966.545087930
+1798463966.738429882
+1798463967.200954685
+Elapsed from start, seconds. 20.04 seed.clif written, 20.87 AMD64 trial done, 32.12 Arm64 trial done, 32.31 AMD64 step proof rechecked, 32.77 Arm64 step proof rechecked. One unchanged seed implementation across both. CPU 2 trial.py PASS level=1 checks=3463301 for each target and each layout (0,32). Both AMD64 step checks still blocked at push rbp. Both Arm64 checks verified all eight paths. See {x86,arm}.trial.out and .proof{0,32}.out.
+Inspected seed (.dis{0,32}.out). AMD64 74 bytes with balanced frame, Arm64 72 bytes frameless. Empty guard returns zero before any input/output access. Each iteration loads and stores one identical word at index i scaled by 8. Unsigned loop tests after increment stop at n. For valid disjoint aligned buffers and n <= 4096 all accesses are in bounds. CMOVNE / CSEL NE update the result to i+1 only when the loaded word is nonzero. Thus the result stays zero for all zeros and otherwise counts through the last nonzero, even though every high zero is copied. No calls or heap use. Seed tested and inspected only.

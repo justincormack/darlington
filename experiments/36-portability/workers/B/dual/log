@@ -1,0 +1,8 @@
+1798463938.962861108
+Forecast unchanged portable LLVM lowering on AMD64 and AArch64. Copy and track the last nonzero index plus one in a single ascending scalar loop. Empty path before memory access. The only arithmetic is index plus one and address scaling, safe by n<=4096 and valid disjoint ranges. Expect conditional move/select, no calls. Check for unwanted unrolling, non-scalar code, ABI differences and step checker gaps.
+AMD64 trial 1798463953.754402573
+AArch64 trial 1798463954.554212931
+Verifier launch 1798463958.136862588
+Verifier end 1798463958.479003657
+Elapsed from start: forecast +9.46s, AMD64 trial +24.26s, Arm +25.06s, step verification +28.64s to +28.98s. One seed.ll unchanged across targets. CPU 1 trials both PASS level 1 for both placements, 3463301 checks per placement each ISA (x86.trial.raw, arm.trial.raw). Step bench0 recheck AMD64 PASS 8 paths 0.132s. AArch64 still blocked by unsupported cinc x0,x13,hs at +44, see arm.proof.raw. No machine proof claimed for seed.
+Both placements inspected. AMD64 (53 bytes) loads/stores word rcx-1, cmovne updates rax to rcx for nonzero, termination is rcx-n+1 == 1 modulo 2^64 with rcx ranging 1..n. Arm (60 bytes) uses x9=0..n-1, csinc keeps x8 on zero else takes x9+1, stops when x11=x9+1 equals n. Both test n=0 before access and return zero then. Each copies one aligned word per iteration in increasing order including high zeros. Length starts at zero and equals one past the highest nonzero in the processed prefix, giving zero for all-zero. Neither has calls, spills, vectorization or callee-saved clobbers. Bounds and disjointness supplied by caller.

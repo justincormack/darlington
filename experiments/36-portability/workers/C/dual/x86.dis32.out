@@ -1,0 +1,34 @@
+
+build/x86_64/bench32:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405998 <seed>:
+  405998:	55                   	push   %rbp
+  405999:	48 89 e5             	mov    %rsp,%rbp
+  40599c:	48 89 f0             	mov    %rsi,%rax
+  40599f:	48 33 f6             	xor    %rsi,%rsi
+  4059a2:	48 85 d2             	test   %rdx,%rdx
+  4059a5:	0f 84 0b 00 00 00    	je     4059b6 <seed+0x1e>
+  4059ab:	48 89 c1             	mov    %rax,%rcx
+  4059ae:	48 89 f0             	mov    %rsi,%rax
+  4059b1:	e9 08 00 00 00       	jmp    4059be <seed+0x26>
+  4059b6:	48 89 f0             	mov    %rsi,%rax
+  4059b9:	e9 1f 00 00 00       	jmp    4059dd <seed+0x45>
+  4059be:	4c 8b 04 f1          	mov    (%rcx,%rsi,8),%r8
+  4059c2:	4c 89 04 f7          	mov    %r8,(%rdi,%rsi,8)
+  4059c6:	48 81 c6 01 00 00 00 	add    $0x1,%rsi
+  4059cd:	4d 85 c0             	test   %r8,%r8
+  4059d0:	48 0f 45 c6          	cmovne %rsi,%rax
+  4059d4:	48 3b f2             	cmp    %rdx,%rsi
+  4059d7:	0f 82 e1 ff ff ff    	jb     4059be <seed+0x26>
+  4059dd:	48 89 ec             	mov    %rbp,%rsp
+  4059e0:	5d                   	pop    %rbp
+  4059e1:	c3                   	ret
+
+Disassembly of section .fini:

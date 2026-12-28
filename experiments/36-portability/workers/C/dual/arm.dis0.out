@@ -1,0 +1,31 @@
+
+build/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405094 <seed>:
+  405094:	aa0003eb 	mov	x11, x0
+  405098:	d2800004 	mov	x4, #0x0                   	// #0
+  40509c:	b4000062 	cbz	x2, 4050a8 <seed+0x14>
+  4050a0:	aa0403e0 	mov	x0, x4
+  4050a4:	14000003 	b	4050b0 <seed+0x1c>
+  4050a8:	aa0403e0 	mov	x0, x4
+  4050ac:	1400000b 	b	4050d8 <seed+0x44>
+  4050b0:	f864782d 	ldr	x13, [x1, x4, lsl #3]
+  4050b4:	aa0b03e3 	mov	x3, x11
+  4050b8:	f824786d 	str	x13, [x3, x4, lsl #3]
+  4050bc:	91000484 	add	x4, x4, #0x1
+  4050c0:	eb1f01bf 	cmp	x13, xzr
+  4050c4:	9a801080 	csel	x0, x4, x0, ne	// ne = any
+  4050c8:	eb02009f 	cmp	x4, x2
+  4050cc:	54000062 	b.cs	4050d8 <seed+0x44>  // b.hs, b.nlast
+  4050d0:	aa0303eb 	mov	x11, x3
+  4050d4:	17fffff7 	b	4050b0 <seed+0x1c>
+  4050d8:	d65f03c0 	ret
+
+Disassembly of section .fini:

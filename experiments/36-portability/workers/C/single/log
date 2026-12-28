@@ -1,0 +1,9 @@
+1798463956.053438767
+AMD64 forecast. Reuse the step prefix guard, word indexing, and block arguments. Track the highest nonzero position plus one with select while copying. The index advances to at most 4096, the largest byte offset is 32760. Guard null pointers at length zero and preserve the previous length on zero words. Check select lowering, loop exits, and possible frame instructions. Expect the step checker may again reject push rbp. No carry arithmetic needed.
+1798463965.758115929
+trial status 0
+1798463966.587516048
+proof status 1
+1798463972.091572259
+Forecast at +10 s, implementation 1 ready +20 s, trial completed +21 s, step recheck +26 s. Unchanged step.clif plus seed.clif, CPU 3. Both links 0 and 32 passed level 1 with 3,463,301 checks each (trial1.out). The prescribed trial emitted build costs and oracle results only. Step proof remains blocked at entry by unsupported push rbp (proof1.out).
+Inspected 74-byte seed (dis1.out). RDX=0 branches before any array access and returns zero. Otherwise RSI starts at 0 and increments through n. Each iteration copies exactly one 64-bit word via R8 from RCX+8*i to RDI+8*i, including zeros. RAX starts at zero. After the increment, test R8 and cmovne update RAX to i+1 only for nonzero words, preserving the highest nonzero position plus one or zero for the empty/all-zero prefix. Unsigned jb repeats exactly while the new index is below n. Bounds and disjoint valid storage exclude arithmetic and alias hazards. No calls, balanced frame, baseline integer operations. Manual review only for seed.

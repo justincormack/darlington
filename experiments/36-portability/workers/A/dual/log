@@ -1,0 +1,9 @@
+1798463895.562229054
+Expect unchanged Rust seed to transfer to Arm. Copy forward once and track the last nonzero index plus one. Both counters fit u64 and usize through 4096. Use a 13-bit counter mask (identity in range) to discourage LLVM vectorization or unrolling. Check for helper calls, SIMD and zero-length touches. Retained step binaries should show the old x86 unsupported push and Arm proof unless codegen changes.
+1798463896.496125711
+AMD64 passed 3463301 checks per layout (0 and 32). step checker refused push r14 at entry as expected. seed is 45 bytes, tests n before accessing, copies with two movq, increments and masks ecx, cmovne updates rax iff nonzero, unsigned jb continues while i < n.
+1798463907.261290443
+Unchanged seed on Arm passed 3463301 checks per layout (0 and 32). Arm step proof passed all six paths in 0.114s. Arm seed is 52 bytes. cbz skips memory on empty, ldr/str copy x10 at index x9 before masked increment takes effect, csel retains x8 on zero else sets to next index, b.lo repeats until n. Both targets use only scalar caller-saved registers and no calls. At each loop head the copied prefix length is i and the result tracks one past its last nonzero word or zero. Masked increments are exact up to n <= 4096, so termination and exactly n copies follow. Caller must enforce length and disjoint valid aligned ranges. No formal seed proof.
+Elapsed checkpoint 20.931s
+Elapsed checkpoint 21.864s
+Elapsed checkpoint 32.630s

@@ -1,0 +1,8 @@
+1798463890.041018507
+Forecast before editing: transfer AMD64 SysV argument order and indexed memory operations from step. Only one increasing index and last nonzero length needed, no carry or overflow (n<=4096). Risks are touching null for zero count, selecting index instead of index+1, and overwriting test flags ahead of conditional move. Expect step proof to transfer unchanged, with seed checked via oracle and disassembly.
+1798463899.289565454
+1798463900.003655840
+1798463900.231598908
+Elapsed checkpoints from start: forecast +12.17 s, trial +21.42 s, step proof +22.13 s, disassembly captured +22.36 s.
+First implementation. trial1 CPU 1 oracle PASS level 1 at both placements (0,32), 3,463,301 checks each. proof1 passed 8 paths in 0.1398 s for unchanged 71-byte step on bench0. Seed checked manually and by oracle, no formal proof.
+dis1 shows a 40-byte baseline SysV leaf using only volatile registers. JE returns zero before any data access for n=0. At loop entry RCX=i<n and RAX is the length ignoring high zeros of the first i copied words, initially zero. One indexed load/store copies word i between disjoint valid buffers. INC then TEST/CMOVNE updates length to i+1 exactly for a nonzero word. Unsigned JB repeats only for i+1<n. Index cannot wrap and offset <=32760. Thus exactly n copied and all-zero returns zero. Assumes adapter upholds storage and bounds contract.

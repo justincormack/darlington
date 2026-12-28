@@ -1,0 +1,19 @@
+
+build/x86_64/bench0:	file format elf64-x86-64
+
+Disassembly of section .text:
+
+0000000000405950 <seed>:
+  405950: 31 c0                        	xorl	%eax, %eax
+  405952: 31 c9                        	xorl	%ecx, %ecx
+  405954: 48 85 d2                     	testq	%rdx, %rdx
+  405957: 74 1e                        	je	0x405977 <seed+0x27>
+  405959: 0f 1f 80 00 00 00 00         	nopl	(%rax)
+  405960: 4c 8b 04 ce                  	movq	(%rsi,%rcx,8), %r8
+  405964: 4c 89 04 cf                  	movq	%r8, (%rdi,%rcx,8)
+  405968: 48 ff c1                     	incq	%rcx
+  40596b: 4d 85 c0                     	testq	%r8, %r8
+  40596e: 48 0f 45 c1                  	cmovneq	%rcx, %rax
+  405972: 48 39 d1                     	cmpq	%rdx, %rcx
+  405975: 72 e9                        	jb	0x405960 <seed+0x10>
+  405977: c3                           	retq

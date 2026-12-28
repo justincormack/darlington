@@ -1,0 +1,11 @@
+usage: trial.py [-h] [--reps REPS] [--cpu CPU]
+                {x86_64,aarch64} srcs [srcs ...]
+
+positional arguments:
+  {x86_64,aarch64}
+  srcs
+
+options:
+  -h, --help        show this help message and exit
+  --reps REPS
+  --cpu CPU

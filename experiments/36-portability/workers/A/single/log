@@ -1,0 +1,14 @@
+1798463723.193461353
+Forecast (+19.5 s). Transfer the base raw-pointer ABI and disjoint access conditions, no changes to step or map. Expect same unsupported push r14 in step. Copy forward recording one plus most recent nonzero index. No limb arithmetic, i+1 at most 4096, offsets fit usize and isize. Risks are empty-null pointer arithmetic, trailing zero stores being skipped, or compiler unrolling complicating inspection. Expect scalar moves and conditional selects.
+1798463723.197950808
+Implementation ready. Starting AMD64 trial on CPU 1.
+Trial status 0
+1798463724.026183562
+Checker status 1
+1798463733.413893204
+Attempt 1 passed 3463301 checks for each layout but emitted SSE2 vector reductions for sufficiently large inputs, failing scalar requirement (dis1). Checker again rejects push r14. Attempt 2 will use volatile reads to keep every word scalar. Same safety conditions and arithmetic, compiler may still unroll.
+Trial 2 status 0
+1798463734.261784965
+Checker 2 status 1
+1798463743.114591540
+Submit second attempt seed.rs. Both layouts pass 3463301 checks each (trial2). Unchanged step still unproved because push r14 unsupported (check2). Inspected dis2, 186 bytes, no SIMD, calls or stack. Empty returns zero before access. For n>=4, each block copies indices r8-2 through r8+1 with unconditional qword stores, starting r8=2 and increasing by 4 until n rounded down to 4 words have been copied. RCX counts the remaining n mod 4 words. Each test and conditional move chain retains zero initially or the latest nonzero limb's one-based index, including through the scalar tail. Volatile reads require the same initialization and alignment. Future compiler versions could change lowering. Manual inspection only for seed.

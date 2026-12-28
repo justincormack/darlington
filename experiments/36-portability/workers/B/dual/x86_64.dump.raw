@@ -1,0 +1,62 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405970 <seed>:
+  405970:	48 85 d2             	test   %rdx,%rdx
+  405973:	74 2d                	je     4059a2 <seed+0x32>
+  405975:	48 f7 da             	neg    %rdx
+  405978:	b9 01 00 00 00       	mov    $0x1,%ecx
+  40597d:	31 c0                	xor    %eax,%eax
+  40597f:	90                   	nop
+  405980:	4c 8b 44 ce f8       	mov    -0x8(%rsi,%rcx,8),%r8
+  405985:	4d 85 c0             	test   %r8,%r8
+  405988:	48 0f 45 c1          	cmovne %rcx,%rax
+  40598c:	4c 89 44 cf f8       	mov    %r8,-0x8(%rdi,%rcx,8)
+  405991:	4c 8d 04 0a          	lea    (%rdx,%rcx,1),%r8
+  405995:	49 ff c0             	inc    %r8
+  405998:	48 ff c1             	inc    %rcx
+  40599b:	49 83 f8 01          	cmp    $0x1,%r8
+  40599f:	75 df                	jne    405980 <seed+0x10>
+  4059a1:	c3                   	ret
+  4059a2:	31 c0                	xor    %eax,%eax
+  4059a4:	c3                   	ret
+
+Disassembly of section .fini:
+
+build/x86_64/bench32:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405990 <seed>:
+  405990:	48 85 d2             	test   %rdx,%rdx
+  405993:	74 2d                	je     4059c2 <seed+0x32>
+  405995:	48 f7 da             	neg    %rdx
+  405998:	b9 01 00 00 00       	mov    $0x1,%ecx
+  40599d:	31 c0                	xor    %eax,%eax
+  40599f:	90                   	nop
+  4059a0:	4c 8b 44 ce f8       	mov    -0x8(%rsi,%rcx,8),%r8
+  4059a5:	4d 85 c0             	test   %r8,%r8
+  4059a8:	48 0f 45 c1          	cmovne %rcx,%rax
+  4059ac:	4c 89 44 cf f8       	mov    %r8,-0x8(%rdi,%rcx,8)
+  4059b1:	4c 8d 04 0a          	lea    (%rdx,%rcx,1),%r8
+  4059b5:	49 ff c0             	inc    %r8
+  4059b8:	48 ff c1             	inc    %rcx
+  4059bb:	49 83 f8 01          	cmp    $0x1,%r8
+  4059bf:	75 df                	jne    4059a0 <seed+0x10>
+  4059c1:	c3                   	ret
+  4059c2:	31 c0                	xor    %eax,%eax
+  4059c4:	c3                   	ret
+
+Disassembly of section .fini:
