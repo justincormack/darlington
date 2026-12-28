@@ -1,0 +1,38 @@
+1798464198.248586986
+Forecast before changing step. Keep the AMD64 carry intrinsic but explicitly chain eight overlap limbs per group in place of LLVM's four. Expect less flag materialisation and fewer branches on dense and carry requests. Short and sparse may see additional remainder costs. Tail with no b input unchanged. Longer chains may also increase pressure on registers. Expect a checker gap for callee saves and remainder state. m <= n <= 4097, initialized readable inputs, aligned nonwrapping contiguous ranges in single allocations, writable d disjoint except d == a, b disjoint from d. No conflicting references. Empty may be null. Freeze Arm ../base/second.rs. The AMD64 intrinsic has no direct Arm transfer.
+1798464230.443413400
+Initial pair below is the decision run. Dense at 0 misses the required threshold and sparse at 32 shows a large regression. Do not adopt. Repeat two more pairs in alternating order to characterize variability only. Keep all measurements.
+CPU 1, 190 reps, ../dual/seed.rs and ../active/fold.rs, x86_64. Repeated links match initial hashes. Pair order AB BA AB. Each layout passed 3463781 level 2 checks every time.
+placement class incumbent candidate elapsed reduction (positive is faster)
+Decision pair
+0 dense 916654 879094 +4.10%
+0 sparse 975202 893000 +8.43%
+0 short 2480070 2234397 +9.91%
+0 carry 873473 837496 +4.12%
+0 error 885185 811769 +8.29%
+0 kernel 794126 556788 +29.89%
+32 dense 922263 842957 +8.60%
+32 sparse 971074 4991899 -414.06%
+32 short 2517810 2220572 +11.81%
+32 carry 882169 836115 +5.22%
+32 error 883682 813834 +7.90%
+32 kernel 612391 576004 +5.94%
+Diagnostic median of three
+0 dense 917685 859217 +6.37%
+0 sparse 969801 887489 +8.49%
+0 short 2517180 2234397 +11.23%
+0 carry 878694 832688 +5.24%
+0 error 885185 809886 +8.51%
+0 kernel 676950 556788 +17.75%
+32 dense 922263 842957 +8.60%
+32 sparse 976734 887339 +9.15%
+32 short 2517810 2220572 +11.81%
+32 carry 884423 829742 +6.18%
+32 error 884394 804917 +8.99%
+32 kernel 616258 570875 +7.36%
+
+Retain ../shift/step.rs as incumbent. Preserve step.rs here for stress. The sparse placement 32 spike did not recur and three-run medians would clear both timing criteria. Subsequent runs were motivated by the first result so they do not replace that comparison. No cause assigned to the variability.
+
+Inspection old.0.dis and new.0.dis. step grows from 299 to 508 bytes. At +32 the candidate advances RAX in groups of eight up to R10 = m & ~7, using add $255 on R9B to restore CF then eight adc operations and setb R9B at the last one. This doubles the incumbent four-word overlap chain. Each read pair precedes its corresponding store. Every group ends at or before m, and the remainder uses scalar and four-limb overlap loops. The tail to n uses scalar and four-limb adc $0. Carry in R9B represents zero or one throughout the loop boundaries. movzbl returns it. Empty loops avoid all input and output accesses. Only scalar GPRs and no calls. A conditional push/pop RBX costs 8 stack bytes on some remainder paths, replacing the incumbent two unconditional saves.
+
+Frozen checker new.check stopped at a segment override (the CS-prefixed alignment nop at +18 precedes the first group). old.check stopped at push r14. x86.json gives tentative offsets and partial facts only. Missing grouped bound, remainder/counter constraints, R9B-only carry and stack handling. No AMD64 correspondence or formal proof of the seed, fold or public composition. Arm remains ../base/second.rs with masked index, one limb per iteration via portable carrying_add and overflowing_add, register-only ADCS/ADDS and CSET with prior Arm check. No native Arm comparison.

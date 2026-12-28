@@ -1,0 +1,15 @@
+{"arch": "x86_64", "sources": ["351792fc7d13cb656c354297adb4dbf2f76f4f111e4997948835f7d1389d3b22", "f096901ae6b0dacd559568f4da6bc305a39e21f279e9cdee886c9bd64706456d", "33e9426e5cfd60bc769132596c44e965fa5c935260d08d871cb8f33ee92620b3"], "objects": ["1405e08ac8048bdde0749acb51f14944b8f905211a0265e956df7bac53114f6c", "a36c51e2f6aec9a97641128f7cd21502d9caf323cd814e399fdc1ff02072c0a5", "3c585c973c3d873f67c7d74b48942b4dfcf95032c1e88fee999fd0097b7c45ac"], "costs": [["rustc", 0.06397, 0.03192], ["rustc", 0.03253, 0.02289], ["rustc", 0.03265, 0.02784], ["x86_64-linux-gnu-gcc", 0.31628, 0.26639], ["x86_64-linux-gnu-gcc", 0.00795, 0.00605], ["x86_64-linux-gnu-gcc", 0.0178, 0.01276], ["x86_64-linux-gnu-gcc", 0.00756, 0.00523], ["x86_64-linux-gnu-gcc", 0.01693, 0.01225]], "links": [{"hash": "5c730b25bd4fcae78a988ef52a994d452ca04c2893ca7c97f3ae9b6f17f0c2e6", "symbols": {"accumulate": [4216304, 193], "add36": [4216512, 181], "fold": [4217648, 239], "seed": [4217600, 45], "seeded": [4216704, 350], "step": [4217088, 508]}}, {"hash": "8dfd6bc7c0f0c99de2823ee637f727eb227c5ce82b4bc2e05deb0dcd361e6af7", "symbols": {"accumulate": [4216304, 193], "add36": [4216512, 181], "fold": [4217680, 239], "seed": [4217632, 45], "seeded": [4216704, 350], "step": [4217120, 508]}}]}
+0 PASS level=2 checks=3463781
+dense 879094
+sparse 893000
+short 2234397
+carry 837496
+error 811769
+kernel 556788
+32 PASS level=2 checks=3463781
+dense 842957
+sparse 4991899
+short 2220572
+carry 836115
+error 813834
+kernel 576004

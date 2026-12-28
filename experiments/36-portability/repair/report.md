@@ -1,0 +1,26 @@
+# Post-score verifier intervention
+
+All 16 base release links pass the extended worker check. All seven other retained base links and the four pilot links also pass. Original scores and submissions are unchanged. The checker and maps were developed against these bodies, so this is in-sample coverage. No later rounds or unseen submissions entered development.
+
+| Checked group | Links | Segment paths | Locally feasible | Checker seconds |
+|---|---:|---:|---:|---:|
+| Release, two layouts | 16 | 134 | 132 | 4.174 |
+| Other attempts | 7 | 52 | 52 | 1.653 |
+| Pilots | 4 | 20 | 20 | 0.727 |
+
+Run `sha256sum -c freeze.sha256` then `bash run.sh "$(mktemp -d)"` from here with the existing environment. See [link and map paths](evidence/links.log), [counts](evidence/summary.tsv) and [controls](evidence/controls.log). Each evidence file includes the ELF digest, step bytes, submitted equations, complete branch strings and both feasibility and proof times. Only the zero-offset original C Arm64 link was retained. No claims about that body's other layout. No links rebuilt.
+
+## What changed
+
+The [pilot induction](../pilot-review.md) and its trust assumptions still apply, including manual review of the actual operand forms, ordinary aligned memory and a disjoint ABI stack. The [checker](loop.py) retains the same solver timeout, read-before-overwrite rule, eight-word window, bounds through 4097, progress rule and refusal limits. Each branch path now has a separate satisfiability query for its assumptions. Each origin must have a feasible path, and every cut and return must occur in the graph reached from entry through feasible segments. This establishes local consistency and connectivity. It does not establish that every abstract state occurs in a whole execution.
+
+* AMD64 allows only the exact register push/pop encodings for RBX, RBP and R14, one live slot per register. A cut's ordered `frame` list describes private slots below the entry return address. For depth j the stack pointer must be entry RSP minus 8j, checked before and after instructions, with the ABI increment on RET. Triton supplies no LEA AST for these implicit stack references. Exact encodings, symbolic RSP obligations and matching concrete 8-byte slots supply the address argument. Each push must save the entry value. At a cut each occupied slot must still contain that value. On resumption the working register is independent of the saved symbol unless mapped. The inverse pop must fetch that symbol and restore the register. Returns require an empty frame, preserved registers, original return target and adjusted stack. Ordinary accesses remain confined to the data regions. The largest observed save area is 16 bytes.
+* A on AMD64 uses cuts at 64, 158 and 224. The paired prefix keeps an even index with two common words available and RBX equal to m rounded down to even. Its final iteration may discharge a third word. The join requires exactly m processed. The suffix handles an odd initial word and then pairs with an even remaining length. A zero-store transition from 158 to 224 increases rank. Path 158/000 would require a positive even suffix of length one and is infeasible in both layouts. All reachable instruction bodies are covered, with only padding NOPs absent from feasible traces.
+* C on AMD64 keeps RBP equal to the current frame pointer. A's second AMD64 attempt only needs a saved RBX. These and the first A AMD64 map are the three specialist changes. Nine other maps were copied from the respective submissions.
+* Arm64 admits only the register encodings for CINC Xd,Xn,HS, CSINC Wd,Wn,WZR,LO and UXTB Wd,Wn using registers below 18. The first two select the increment on carry. The latter clears all but the low byte and zero-extends the W result. Triton handles the semantics. No general spills, calls, vector code or new memory forms were added.
+
+## Negative checks and costs
+
+Nine pilot mutations, nine additional machine mutations and two extra cut controls were refused. The stack tests include saving a clobbered R14 in the right slot and shifting RSP by a carry whose concrete representative is zero. The disconnected and inconsistent origins fail separately. The [first control run](try1.controls) stopped because C's empty path caught a mismatched save at restore before any cut, earlier than the expected rejection. Moving the mismatched save to A isolates cut validation. [Second](try2.controls) and [expanded](try3.controls) runs passed. An initial exploratory decode used A's control directory as a file. The retained links are inside it. The [initial positive run](try1.tsv) matched all final proofs after excluding timing fields. An explicit feasible-outgoing-path requirement was added before freeze.
+
+Timestamps in this directory are epoch seconds. Charge the [specialist map interval](map.log) separately at 19.91 seconds within the total, including some related design. Prior inspection of the disassembly and existing maps belongs to checker development. The final complete replay took 10.57 seconds including interpreter startups, controls and summary. The total from start to end includes replay and reporting. Freeze hashes were recorded immediately before checks.start.
