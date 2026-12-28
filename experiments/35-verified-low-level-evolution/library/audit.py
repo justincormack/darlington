@@ -1,11 +1,9 @@
 """Audit the exact reserve links with the common post-trial checker."""
 import hashlib
-import io
 import json
 import sys
 import time
 from pathlib import Path
-from elftools.elf.elffile import ELFFile
 from check import extract, verify
 
 def sha(data):
@@ -19,7 +17,7 @@ def audit(group):
         base=Path('bench')/run['out']/str(idx)
         assert sha((base/'worker.o').read_bytes())==build['obj']
         names=['vlen','vcmp','vadd','vsub','vmul','poly','client']
-        if src.stem in ('layout','madd','alias'): names.append('vmadd')
+        if src.stem.startswith(('layout','madd','alias')): names.append('vmadd')
         if src.stem=='alias': names.append('add_into')
         for shift in ('bench0','bench32'):
             blob=(base/shift).read_bytes()

@@ -1,0 +1,8 @@
+{"stage": "base", "language": "A", "common": [0.07839, 0.07803], "pad": [0.00661, 0.00636], "compile": [0.03326, 0.03487], "link": [0.0136, 0.01328], "sha256": "ea16bc4ba84e749aceb1fb66b56d7c0c964af0cc873de4602b5a9c27df07fdfb"}
+{"stage": "continuous/madd", "language": "A", "compile": [0.03338, 0.03536], "link": [0.01364, 0.01338], "sha256": "978638771a4c056f7d59d48ed705abd5a3b11fa6eb968f30bcd7808891bfb2da"}
+{"stage": "continuous/layout", "language": "A", "compile": [0.03424, 0.0357], "link": [0.0142, 0.01395], "sha256": "978638771a4c056f7d59d48ed705abd5a3b11fa6eb968f30bcd7808891bfb2da"}
+{"stage": "caller/alias", "language": "A", "compile": [0.03561, 0.03742], "link": [0.01359, 0.01336], "sha256": "83933896249d2eabdde8f225f32b122565e63098dff7be2b75354f7e7701387e"}
+{"stage": "base", "language": "B", "common": [0.07665, 0.07645], "pad": [0.00803, 0.00781], "compile": [0.00708, 0.00694], "link": [0.01442, 0.01427], "sha256": "579b4366a888514be6a241c250bf1c4ea73c4c03fae155e29e9e4e1752dad55f"}
+{"stage": "continuous/madd", "language": "B", "compile": [0.00855, 0.00836], "link": [0.01302, 0.0128], "sha256": "20771d44462e237f994e12da036f6412faf7aa17d6af583505526b2f35e28737"}
+{"stage": "continuous/layout", "language": "B", "compile": [0.00688, 0.00669], "link": [0.01326, 0.01304], "sha256": "6d85c0662c8c6c9ab2520ebaf317c660669077d40f30c8b8e8965fa864cc6581"}
+{"stage": "caller/alias", "language": "B", "compile": [0.00686, 0.00671], "link": [0.01284, 0.01264], "sha256": "09824b9773197b9ebad4f0c1d7df333db1b028f2a3dbeeaef939fadeeb2e9451"}
