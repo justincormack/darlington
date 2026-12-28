@@ -1,0 +1,4 @@
+second
+*.o
+*.olean
+open-elf
