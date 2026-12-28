@@ -1,0 +1,42 @@
+Mon Dec 28 13:49:45 UTC 2026
+Linux 6.18.65-135.196.amzn2023.aarch64 aarch64
+PRETTY_NAME="Amazon Linux 2023.12.20261219"
+Architecture:                            aarch64
+CPU op-mode(s):                          64-bit
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               ARM
+Model:                                   1
+Thread(s) per core:                      1
+Core(s) per socket:                      16
+Socket(s):                               1
+Stepping:                                r0p1
+BogoMIPS:                                2000.00
+Flags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti
+L1d cache:                               1 MiB (16 instances)
+L1i cache:                               1 MiB (16 instances)
+L2 cache:                                32 MiB (16 instances)
+L3 cache:                                36 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+processor	: 0
+BogoMIPS	: 2000.00
+Features	: fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 asimddp sha512 sve asimdfhm dit uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svepmull svebitperm svesha3 flagm2 frint svei8mm svebf16 i8mm bf16 dgh rng bti
+CPU implementer	: 0x41
+CPU architecture: 8
+CPU variant	: 0x0
+CPU part	: 0xd4f
+CPU revision	: 1
+
+glibc 2.34
+4096
+Python 3.9.25
+6
+CPU 6 governor unavailable
+393ca646b316f6cb31dc82dc72becff344bf6491458f98c07036fea73f1db55e  ld-linux-aarch64.so.1
+ce67859ef338d8558a7fd7cff9a1effe5677ff9f7eea90641a2c051c51fab7ac  libc.so.6
+ld.so (Debian GLIBC 2.41-11) stable release version 2.41.
+	linux-vdso.so.1 (<ASLR>)
+	libc.so.6 => ./libc.so.6 (<ASLR>)
+	/lib/ld-linux-aarch64.so.1 => ./ld-linux-aarch64.so.1 (<ASLR>)
