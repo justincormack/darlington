@@ -1,0 +1,11 @@
+Forecast. AMD64 SysV places len in RCX, already the REP MOVSQ count. Check unsigned capacity before any copy, save len in RAX and move scratch into RSI. This should cover zero lengths directly and copy exactly the requested words using caller-saved registers. Depends on ABI direction flag clear. Risks include reversed unsigned comparison, bad error encoding, and committing too early in the caller. Expect no changes to tuned step or its map.
+1798464440.091565724
+1798464440.094417312
+trial1 status 0
+1798464440.976885786
+proof1 status 0
+dis1 status 0
+dis32 status 0
+Timestamps above record forecast, trial and proof starts. AMD64 CPU 3, unchanged tuned step and map, dual seed and active fold. Both placements PASS level 3 at 4,867,914 checks each. No failed attempts. bench0 step checker PASS on 13 paths in 0.513 s.
+Inspected dis1 and dis32. Both have identical 23-byte publish. CMP/JA branches on unsigned len > cap to return 0xfffffffffffffffd before any data access. Otherwise RAX saves len. REP MOVSQ reads scratch into out in increasing order with DF clear by SysV. After i words, out[0..i) equals scratch[0..i), addresses advance 8i bytes and RCX=len-i decreases to zero. The valid disjoint ranges and len<=cap ensure no scratch write or output suffix access. Zero count bypasses both pointers, even when null. No calls, frame allocation, heap or callee-saved register changes.
+The adapter must validate before consuming data. Its early errors store nothing. Seed and fold operate only on disjoint scratch, so all input reads, including reads of operand zero, see original words until the final canonical length is ready. All reads finish before publish and the alias is safe even when out exactly equals operand zero. A late overflow skips every output store and leaves inputs intact. Only step is machine checked under its instruction model, ABI, 0<=m<=n<=4097, aligned nonwrapping ranges and in-place or disjoint alias assumptions. Seed, fold, stack and call discipline, bounds, validation, adapter ordering, aliasing and publish rely on contracts, tests and manual review.

@@ -1,0 +1,23 @@
+Forecast. An unsigned range check before the first store plus a scalar indexed copy on each ISA should handle null empty ranges and late overflow, with no extra stack. Expect success cost linear in canonical length, overflow constant in publish. Risks include reversed compare, preserving the return length and distinguishing zero from overflow. Keep tuned x86 step and base Arm step. Use CPU 1.
+1798464416.890256375
+x86_64 trial1 status 0
+1798464431.990959266
+x86_64 proof1 status 0
+x86_64 dis0 status 0
+x86_64 dis32 status 0
+1798464432.600543411
+aarch64 trial1 status 0
+1798464437.508901964
+aarch64 proof1 status 0
+aarch64 dis0 status 0
+aarch64 dis32 status 0
+1798464437.739271477
+Times above denote AMD64 trial, AMD64 proof, Arm trial, Arm proof and inspection completion. First attempt passed on both ISAs with CPU 1, no failed attempts or retries. trial1 and port.trial1 report level 3 PASS at placements 0 and 32, 4,867,914 checks per placement per target. No runtime measurements. bench0 step checker PASS with ../tune/x86.json (13 paths, 0.5167s) and ../base/arm.json (8 paths, 0.1437s), raw proof1 and port.proof1. Used unchanged ../dual seed and ../active fold.
+
+Reviewed dis0 (also saved as dis1), dis32 and port equivalents. Same bytes per ISA at both placements. AMD64 publish 37 bytes, unsigned JA on len > cap returns -3 before any data access. RAX counts up from zero, JE skips the loop for len zero, JB repeats while RAX < len. Arm publish 52 bytes, B.HI goes to -3, CBZ handles zero, X4 counts up, B.LO repeats while X4 < len, X0 receives X4 at success. Both are leaves using only caller-saved registers with no extra stack or heap.
+
+Before each copy iteration 0 <= i < len <= cap <= 4097, out[0..i) equals scratch[0..i), all other data unchanged. The load from scratch then store to out at offset 8*i <= 32768 preserve this invariant for the next index or complete the prefix. Disjoint aligned valid nonwrapping ranges suffice. len-i decreases, the last increment yields len, no scratch stores or output tail accesses. Neither empty range requires a dereference.
+
+The adapter checks metadata and scratch bounds before any limb writes. Fold reads descriptors and operands, writing only to its disjoint scratch and private stack. All input reads, including those of operand zero, finish before publish receives the canonical length. An exact alias with operand zero is therefore safe even with late overflow. On any earlier error publish is bypassed, and on overflow publish performs no stores. Only success can modify the aliased output prefix.
+
+Proof scope remains step only under the reviewed instruction model, valid ABI and memory assumptions including 0<=m<=n<=4097 and exact d=a with b disjoint when used in place. Validation, seed, fold, bounds, stack, alias safety, call integration and publish rely on review and testing.

@@ -1,0 +1,21 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004062a0 <publish>:
+  4062a0:	48 39 f1             	cmp    %rsi,%rcx
+  4062a3:	77 0a                	ja     4062af <publish+0xf>
+  4062a5:	48 89 c8             	mov    %rcx,%rax
+  4062a8:	48 89 d6             	mov    %rdx,%rsi
+  4062ab:	f3 48 a5             	rep movsq %ds:(%rsi),%es:(%rdi)
+  4062ae:	c3                   	ret
+  4062af:	48 c7 c0 fd ff ff ff 	mov    $0xfffffffffffffffd,%rax
+  4062b6:	c3                   	ret
+
+Disassembly of section .fini:

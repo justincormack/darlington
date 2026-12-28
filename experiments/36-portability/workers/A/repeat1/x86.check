@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/justin/src/github.com/justincormack/darlington/experiments/36-portability/workers/A/repeat1/../../../pilot/loop.py", line 195, in <module>
+    result=verify(Path(sys.argv[1]).read_bytes(),json.loads(Path(sys.argv[2]).read_text()))
+  File "/home/justin/src/github.com/justincormack/darlington/experiments/36-portability/workers/A/repeat1/../../../pilot/loop.py", line 187, in verify
+    p=segment(arm,start,code,cuts,origin,bits)
+  File "/home/justin/src/github.com/justincormack/darlington/experiments/36-portability/workers/A/repeat1/../../../pilot/loop.py", line 127, in segment
+    raise ValueError(str(inst))
+ValueError: <CsInsn 0x406100 [4156]: push r14>

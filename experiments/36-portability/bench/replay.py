@@ -13,7 +13,9 @@ for group in sys.argv[1:]:
             exe=Path('build')/group/tag/arch/f'bench{pad}'
             assert sha(exe)==link['hash']
             mp=Path(link['proof']['map'])
-            if 'base' in mp.parts and 'workers' in mp.parts:
+            if tag=='Rtarget': mp=Path('repair/A-x86-2.json')
+            elif tag=='Mtarget': mp=Path('repair/D-x86.json')
+            elif 'base' in mp.parts and 'workers' in mp.parts:
                 trial={'Aretry':'-2','Bretry':'-2','Acommon':'-1','Ccommon':'-1'}.get(tag,'')
                 if mp.name=='port.control.json': trial='-1'
                 mp=Path('repair')/(tag[0]+'-'+isa+trial+'.json')
