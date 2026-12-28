@@ -1,0 +1,37 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405900 <step>:
+  405900:	31 c0                	xor    %eax,%eax
+  405902:	45 31 c9             	xor    %r9d,%r9d
+  405905:	4d 85 c0             	test   %r8,%r8
+  405908:	74 1d                	je     405927 <step+0x27>
+  40590a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405910:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405914:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  405918:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40591c:	49 ff c1             	inc    %r9
+  40591f:	48 ff c9             	dec    %rcx
+  405922:	49 ff c8             	dec    %r8
+  405925:	75 e9                	jne    405910 <step+0x10>
+  405927:	48 ff c1             	inc    %rcx
+  40592a:	48 ff c9             	dec    %rcx
+  40592d:	74 14                	je     405943 <step+0x43>
+  40592f:	90                   	nop
+  405930:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405934:	49 11 c2             	adc    %rax,%r10
+  405937:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40593b:	49 ff c1             	inc    %r9
+  40593e:	48 ff c9             	dec    %rcx
+  405941:	75 ed                	jne    405930 <step+0x30>
+  405943:	48 11 c0             	adc    %rax,%rax
+  405946:	c3                   	ret
+
+Disassembly of section .fini:

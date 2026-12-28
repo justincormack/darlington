@@ -35,8 +35,14 @@ def variants(arch):
         live=[step,pair[1]]+[file('active','fold')]
         yield lang+'active',live,mp
         for task,prior in [('shift',pair),('tune',live)]:
-            if file(task,'step').exists():
+            if not arm and file(task,'step').exists():
                 yield lang+task,[file(task,'step'),*prior[1:]],w/task/(isa+'.json')
+        old=b/('step.rs' if lang=='A' else isa+'.S')
+        prior_map=b/('port.control.json' if arm and lang=='A' else isa+'.json')
+        yield lang+'prior',[old,*live[1:],file('prior','publish')],prior_map
+        if lang=='D' and not arm:
+            live[0]=file('tune','step')
+            mp=w/'tune/x86.json'
         for task in ['final','repeat','control','repeat1']:
             if not arm or task in ['final','repeat']:
                 yield lang+task,live+[file(task,'publish')],mp

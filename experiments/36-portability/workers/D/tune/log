@@ -1,0 +1,28 @@
+Forecast. AMD64 six-word unroll to amortize branches and count updates while keeping the backward branch short. Load two A limbs ahead of two ADCs, alternate two registers, store in order. Save CF to AL each group and restore with BT, then finish the original scalar shared loop and tail. Use one sub-and-borrow gate per group to prove availability. Expect >5% lower dense runtime, sparse and carry also benefit for long shared regions. Short may regress on setup and branch placement. No shortcuts for noncanonical limbs, empty inputs, or in-place requests. Arm remains frozen with the original scalar loop.
+1798464234.013717069
+1798464273.565842092
+1798464282.374444275
+1798464292.696570151
+Timestamps above for incumbent, candidate, bench0 proof, bench32 proof starts.
+PASS frozen checker 0x405900 13 paths 0.5055659376084805 s
+PASS frozen checker 0x405920 13 paths 0.5286433100700378 s
+Both trials x86_64, CPU 2, 190 reps, unchanged ../dual/x86.S and ../active/x86.S. Both placements PASS level 2 at 3,463,781 checks each.
+placement class incumbent_ns candidate_ns elapsed_reduction
+0 dense 945407 897648 5.0517%
+0 sparse 981664 999827 -1.8502%
+0 short 2077527 2059795 0.8535%
+0 carry 972246 973879 -0.1680%
+0 error 888821 859267 3.3251%
+0 kernel 704882 629112 10.7493%
+32 dense 1006659 752621 25.2358%
+32 sparse 1073372 808013 24.7220%
+32 short 2236070 2083799 6.8098%
+32 carry 835323 671340 19.6311%
+32 error 1008293 725360 28.0606%
+32 kernel 882741 543865 38.3891%
+
+Decision. Select tune/x86.S and tune/x86.json as local AMD64 override. Both dense times clear 5% and the largest observed regression is 1.8502% on sparse at placement 0. The narrow margin on dense at 0 and large variation including error timings make this single comparison sensitive to noise and placement. Keep the candidate available for stress tests. Arm step and map stay in ../base, no native Arm measurements.
+
+Inspection of dis0, dis1 and dis32. Step grows from 71 to 217 bytes. Both new linked step byte strings match. No calls, stack storage, callee-saved register changes or ISA extensions. The original and frozen Arm implementations handle one limb per iteration with flag-preserving control flow. This variant handles m<6 via TEST clearing CF and the scalar loops. Otherwise at +0xb7 the remaining counts are n-i and m-i and RAX holds carry. SUB/JAE enters a six-limb block exactly when m-i>=6. BT restores carry and three pairs of reads, ADCs and ordered stores update the shared prefix. SETB saves CF in AL with high bits zero and two LEAs update i and n-i. On borrow, BT restores CF, MOV clears EAX, and LEA +7 then DEC undoes the six-word subtraction modulo 2^64 while testing the remainder and preserving CF. Scalar cleanup at +0x14 and single-input tail at +0x33 each consume one word and preserve CF across count updates. Final ADC returns the carry. No reads at length zero. Every back edge decreases remaining length or enters the higher-ranked cleanup.
+
+Proof scope. Frozen loop.py discharges step only, subject to the reviewed instruction model, ABI, 0<=m<=n<=4097, valid aligned nonwrapping ranges and disjoint data or d=a with b disjoint from d. Read-only sharing remains allowed. Reads of both limbs precede matching stores and no later access uses a consumed input. Validation, seed, fold, stack and adapter integration continue to rely on external assumptions, review and tests. No changes to those components.
