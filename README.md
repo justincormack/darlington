@@ -53,6 +53,8 @@ Several conclusions motivate a change in research emphasis:
 
 [Experiment 34](experiments/34-applicability/report.md) found that following hidden caller facts recovered four of five useful changes missed by a narrow automatic pass. Following a kernel alias recovered the fifth. An independent automatic implementation found all ten targets in the bounded caller language, cutting linked workload time by 31–32%.
 
+[Experiment 35](experiments/35-verified-low-level-evolution/report.md) found that retained Lean evidence shortened recovery of a starting theorem, with no recurring saving from the full model over helper contracts in two edits. Rust and assembly remained within 5% on a bounded polynomial client. Making carry explicit in the machine checker recovered six of seven unresolved alternatives without changing their code.
+
 These results establish useful mechanisms and constraints, but leave harder questions open.
 
 ## 1. Which program representations are best for agents?
@@ -277,7 +279,7 @@ The programme is not tied to one implementation language. The critical question 
 13. [32 — Reusable semantics for checking vector implementations](experiment-32-vector-semantics.md) is [complete](experiments/32-vector-semantics/report.md). It compared direct arguments, symbolic interpreters and checked vector equations across adjacent differences and bitmap scans.
 14. [33 — Predictable lowering, explicit abstractions and machine-code correspondence](experiment-33-predictable-lowering.md) is [complete](experiments/33-predictable-lowering/report.md). It compared ordinary Rust, explicit C macros and flat typed IR under matched compiler pipelines, with a separate Machine IR pilot.
 15. [34 — The economics of applicability](experiment-34-applicability.md) is [complete](experiments/34-applicability/report.md). It compared finding applications, establishing caller facts and checking explicit evidence through independent construction, transfer and edits.
-16. [35 — Evolving verified low-level implementations](experiment-35-verified-low-level-evolution.md) is proposed. It compares proofs of Rust source, compiled Rust and assembly, then tests which Lean abstractions pay for themselves as an arithmetic library and polynomial evaluator evolve.
+16. [35 — Evolving verified low-level implementations](experiment-35-verified-low-level-evolution.md) is [complete at bounded scope](experiments/35-verified-low-level-evolution/report.md). It compared Rust MIR and linked proofs, tested the value of retaining Lean abstractions and followed a two-word library through independent edits.
 
 Experiments 32 and 33 used [separate reserved implementations](experiments/32-vector-semantics/reserve.md). The [correspondence comparison](experiments/33-predictable-lowering/proof/report.md) records which checked rules transferred and what required additional work.
 
@@ -320,6 +322,8 @@ The [experiments directory](experiments/) contains reports, code, scripts and ev
 | [31](experiments/31-producer-evidence/report.md) | Producer equations, automatic register mapping and the cost of checking changed lowerings |
 | [32](experiments/32-vector-semantics/report.md) | Checked vector equations, delayed counting and the cost of independent review |
 | [33](experiments/33-predictable-lowering/report.md) | Predictable lowering, compiler effort, linked layout and correspondence across matched implementations |
+| [34](experiments/34-applicability/report.md) | Establishing applicability through caller facts and checked evidence |
+| [35](experiments/35-verified-low-level-evolution/report.md) | Retained proofs, linked arithmetic and maintenance in Rust and assembly |
 
 ## What we are not assuming
 
