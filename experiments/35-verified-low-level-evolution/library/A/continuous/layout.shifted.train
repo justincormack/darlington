@@ -1,0 +1,4 @@
+0 madd.rs 2.651 ns/call 100.0% of first
+0 layout.rs 2.633 ns/call 99.6% of first
+32 madd.rs 2.648 ns/call 100.0% of first
+32 layout.rs 2.645 ns/call 99.9% of first

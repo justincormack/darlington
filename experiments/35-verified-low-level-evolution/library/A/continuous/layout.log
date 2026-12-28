@@ -1,0 +1,12 @@
+1798460203.770701306 Forecast layout.rs equivalent to madd.rs in speed and emitted code. Use a local repr(C) high-first struct for t with conversions both ways and static offset checks. New proof obligation is that converting V to HighFirst and back preserves every bit of both limbs. Both total conversions assign fields by name. Arithmetic, shared helper, caller layout, and all other routines retain existing proofs. Inspect emitted poly at both placements and verify linked symbols and client.
+1798460203.782453882 original native start madd.rs layout.rs
+1798460204.153280116 original native exit 0, begin alternate checker
+1798460206.267760142 original checker exit 0
+1798460215.307340960 original poly code comparison for bench0 diff exit 0
+1798460215.319273121 original poly code comparison for bench32 diff exit 0
+1798460215.321081343 shifted native start madd.rs layout.rs
+1798460215.685396192 shifted native exit 0, begin alternate checker
+1798460217.841308344 shifted checker exit 0
+1798460217.853609217 shifted poly code comparison for bench0 diff exit 0
+1798460217.864564530 shifted poly code comparison for bench32 diff exit 0
+1798460225.160396313 Both native oracles and both full symbolic checks passed, including vmadd and client. Original native 0.371s, check 2.114s. Shifted native 0.364s, check 2.156s. Four objdump comparisons excluding filenames show identical instructions per placement. Compiler erased conversions, with t.hi in RSI and t.lo in RCX immediately after ADC and no private stores. Layout alternate original 2.904/2.901 vs previous 2.896/2.899 ns. Shifted 2.633/2.645 vs previous 2.651/2.648 ns. Retain madd.rs for further work, since no placement achieved a 5% gain. Total elapsed through decision about 37.12s.
