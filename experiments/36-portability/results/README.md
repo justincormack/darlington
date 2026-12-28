@@ -6,6 +6,7 @@ Use a disposable checkout on the registered host. Scripts below regenerate track
 set -e
 cargo build --locked --manifest-path ir/clif/Cargo.toml
 p=../../.lake/e35env/bin/python
+python3 bench/identities.py
 bash pilot/build.sh > /dev/null
 bash map/build.sh
 (cd proof && lean -DwarningAsError=true -o Model.olean Model.lean &&
@@ -22,6 +23,8 @@ python3 bench/ledger.py
 python3 bench/coverage.py early late fresh transfer
 "$p" review/compare.py
 ```
+
+The [identity check](identities.log) builds into temporary directories and compares with the retained data before any regeneration. All 142 link records reproduced. All 1,620 native samples including duplicates and repeats matched their recorded executable, seed and layout keys.
 
 For fixed-width ports, mapping recovery, diagnostics and the independent review see [fixed](../fixed/report.md), [map](../map/report.md), [IR](../ir/README.md) and [audit](../review.md). The [staging script](../bench/controls.sh) supplies ignored author build paths from the early reserve builds and checks the original hashes, including the saved C control. Use it in a clean checkout in place of calling repair/run.sh directly. The [pre-freeze regression](../pilot/segment_control.py) runs in that replay against the second verifier. Run both pilot/faults.py and pilot/segment_control.py from pilot for the frozen verifier. The fixed suite uses a separate checker.
 
