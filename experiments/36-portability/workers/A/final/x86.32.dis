@@ -1,0 +1,29 @@
+
+build/x86_64/bench32:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000406370 <publish>:
+  406370:	48 c7 c0 fd ff ff ff 	mov    $0xfffffffffffffffd,%rax
+  406377:	48 39 f1             	cmp    %rsi,%rcx
+  40637a:	77 2b                	ja     4063a7 <publish+0x37>
+  40637c:	31 c0                	xor    %eax,%eax
+  40637e:	48 85 c9             	test   %rcx,%rcx
+  406381:	74 24                	je     4063a7 <publish+0x37>
+  406383:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  40638a:	84 00 00 00 00 00
+  406390:	48 8b 34 c2          	mov    (%rdx,%rax,8),%rsi
+  406394:	48 89 34 c7          	mov    %rsi,(%rdi,%rax,8)
+  406398:	ff c0                	inc    %eax
+  40639a:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  40639f:	48 39 c8             	cmp    %rcx,%rax
+  4063a2:	72 ec                	jb     406390 <publish+0x20>
+  4063a4:	48 89 c8             	mov    %rcx,%rax
+  4063a7:	c3                   	ret
+
+Disassembly of section .fini:

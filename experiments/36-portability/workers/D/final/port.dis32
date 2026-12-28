@@ -1,0 +1,26 @@
+
+build/aarch64/bench32:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405940 <publish>:
+  405940:	eb01007f 	cmp	x3, x1
+  405944:	54000148 	b.hi	40596c <publish+0x2c>  // b.pmore
+  405948:	d2800004 	mov	x4, #0x0                   	// #0
+  40594c:	b40000c3 	cbz	x3, 405964 <publish+0x24>
+  405950:	f8647845 	ldr	x5, [x2, x4, lsl #3]
+  405954:	f8247805 	str	x5, [x0, x4, lsl #3]
+  405958:	91000484 	add	x4, x4, #0x1
+  40595c:	eb03009f 	cmp	x4, x3
+  405960:	54ffff83 	b.cc	405950 <publish+0x10>  // b.lo, b.ul, b.last
+  405964:	aa0403e0 	mov	x0, x4
+  405968:	d65f03c0 	ret
+  40596c:	92800040 	mov	x0, #0xfffffffffffffffd    	// #-3
+  405970:	d65f03c0 	ret
+
+Disassembly of section .fini:

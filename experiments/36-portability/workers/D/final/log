@@ -1,0 +1,17 @@
+Forecast. Both ABIs can use an unsigned capacity check followed by a guarded forward scalar copy. Arm must retain x0 as the destination until completion. Risks include reversed compare operands and a zero-count access. Expect linear work and no extra frame or calls, with no change to step, seed or fold. Use the selected tuned AMD64 step and base Arm step.
+x86_64 trial 1798464364.942994097
+trial exit 0 proof 1798464365.904496111
+proof exit 0 disassembly 1798464366.528118235
+disassembly 0 exit 0
+disassembly 32 exit 0
+aarch64 trial 1798464366.538304272
+trial exit 0 proof 1798464371.619835142
+proof exit 0 disassembly 1798464371.857472617
+disassembly 0 exit 0
+disassembly 32 exit 0
+
+CPU 3, first attempt successful on both targets. Both placements 0 and 32 PASS level 3, 4,867,914 checks each on AMD64 and AArch64. No trial or proof failures. An auxiliary read of the trial as a single JSON document failed on the PASS lines. Inspected those lines directly. bench0 step passed the frozen checker on AMD64 (tune map, 13 paths, 0.53535s) and Arm (base map, 8 paths, 0.14787s). Commands in run.sh, outputs trial1, proof1, dis0, dis32 and corresponding port.* files.
+
+Reviewed publish in both placements. AMD64 37 bytes at 0x4062a0/0x4062c0, CMP RCX against RSI and JA, index RAX, transfer via R8 from RDX to RDI. AArch64 52 bytes at 0x405920/0x405940, CMP X3 against X1 and B.HI, index X4, transfer via X5 from X2 to X0, then X4 to X0 at success. Both overflow branches return 0xfffffffffffffffd before any data accesses. Zero length bypasses the loop, including for null pointers. At each loop head 0 <= i < len <= cap, out[0..i) equals scratch[0..i), no other data has changed. Load and store just word i in the two disjoint regions, then advance i. Offset <= 32768, i never exceeds 4097. JB/B.LO takes the back edge exactly while more words remain. len-i decreases to zero and the returned index equals len. No stack allocation, calls or callee-saved register changes.
+
+The adapter validates first and accumulates entirely in disjoint scratch, so reads of every input, including any shared data and the first operand, see the original values through the end of fold. The retained span is initialized by seed or by extension before each in-place step and trimmed only after the last descriptor. The sum bound excludes a carry beyond 4097 limbs. Publishing the canonical length now overwrites at most the successful prefix, even when out equals the first operand, with no pending input reads. Validation failures never reach this copy and late overflow takes the store-free path. Scratch may change during accumulation. Assume the contract's accessible aligned nonwrapping regions, permitted aliasing only, private stack and ABI. Automated proof covers step alone under its model and bounds. Seed, fold, stack and call discipline, validation, canonicalization, publish, alias guarantees and overall integration remain manual review and test obligations.

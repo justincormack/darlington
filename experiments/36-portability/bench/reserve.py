@@ -29,6 +29,7 @@ def variants(arch):
         pair=[step,file('dual','seed')]
         yield lang+'dual',pair,mp
         if lang not in 'AD': continue
+        if not arm: yield lang+"dualLocal",pair,mp
         if not arm and lang=='A':
             step=file('shift','step')
             mp=w/'shift/x86.json'

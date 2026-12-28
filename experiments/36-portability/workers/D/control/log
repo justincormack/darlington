@@ -1,0 +1,13 @@
+Forecast. Keep the selected AMD64 step, seed and fold unchanged. Publish should need only an unsigned capacity check followed by a counted REP MOVSQ with the SysV direction flag clear. Expect a short leaf without stack use. Risks include unsigned comparison direction, the overflow constant, preserving length across REP and ensuring no null access for zero count. Timing for short copies may depend on CPU string support.
+1798464350.222540310
+1798464350.224951204
+trial1 status 0
+1798464351.113025804
+proof1 status 0
+dis1 status 0
+dis32 status 0
+Timestamps above follow forecast, precede trial and precede proof respectively.
+AMD64 only on CPU 2. First attempt passed level 3 at both placements, 4,867,914 checks each. Driver reports build costs, no runtime data. Rechecked bench0 step using ../tune/x86.json with e35env, all 13 paths PASS in 0.5115 s.
+Inspected dis1 and dis32. Same 23-byte publish leaf at 0x4062a0 and 0x4062c0, only caller-saved registers, no calls, no allocation. CMP and JB branch if cap < len unsigned, returning 0xfffffffffffffffd without data accesses. Otherwise RAX saves len before REP MOVSQ copies scratch into out. At iteration i, RCX=len-i, RSI and RDI point at word i and the copied prefix equals scratch. DF clear on SysV entry yields forward movement. Each iteration decreases RCX by one. The ranges are disjoint and nonwrapping and i<len<=cap, so the only stores are to out[0..len). Empty copy skips all accesses, permitting null. No scratch writes.
+The adapter must validate metadata and scratch before touching limbs. Fold reads original operands into a sum in disjoint scratch, writing only scratch and its private frame. Thus all input reads, including those from any shared read-only data, see original values. Scratch holds a canonical sum on exit. The first possible output write follows consumption of every input and a successful capacity check, making exact alias of output with operand zero safe. Earlier errors skip commit, late overflow branches before any store.
+Proof scope remains step only, under the reviewed instruction model, ABI and validated length, access and alias assumptions. Seed, fold, publish (including REP semantics), validation, integration, stack and caller obligations rely on review and tests.

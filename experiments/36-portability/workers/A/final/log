@@ -1,0 +1,11 @@
+Forecast before editing. Copy only after a single unsigned capacity guard. Use the same portable scalar masked increment as seed to avoid a memcpy helper. Expect no memory operations for length zero or excess, leaf routines on both targets, successful trials, AMD64 step still unsupported and Arm step still verified.
+1798464304.898231102
+1798464306.001004501
+1798464311.692742446
+One attempt with identical publish.rs for both architectures. CPU 1. Level 3 passed 4,867,914 checks at each offset 0 and 32 on both targets. See *.trial, *.check, *.dis and status for raw results and exit codes. No timings reported for the workload.
+
+The C adapter must reject invalid metadata and scratch size before any output store and validate inputs before reading limbs. Only private scratch is used for accumulating. In particular step can overwrite the scratch prefix after reading each corresponding word, but does not overwrite an input operand. Thus the first operand, even when also out, remains intact throughout every input read. Once all operands are consumed and fold has returned the canonical length, no subsequent read requires the old output. Only then is publish called. A final overflow returns UINT64_MAX-2 before any store. For success, at index i exactly the first i words have been copied. The next access when i < len <= cap reads initialized scratch and writes a disjoint output slot. The 13-bit mask leaves i+1 unchanged up through 4097. This yields exactly len iterations and preserves scratch and the suffix, including zero iterations with null pointers.
+
+In both placements the 56-byte AMD64 routine preloads -3 in RAX, exits on unsigned ja for excess, then zeroes RAX and exits on je for empty. The loop copies via RSI from RDX to RDI with RAX scaled by 8, masks after increment and repeats on jb. Arm64 also uses 56 bytes. Unsigned b.ls skips the -3 return, cbz bypasses the loop for zero and ldr/str copy via X9 at X8 scaled by 8 from X2 to X0. The masked increment repeats on b.lo. Both return len on success, with no calls, spills or stack frames.
+
+At offset 0 the unchanged Arm step passed six checker paths. AMD64 step still fails the checker at push r14 and the loop map is tentative. Neither target has automated proof of seed, fold, publish, adapter validation or their composition.

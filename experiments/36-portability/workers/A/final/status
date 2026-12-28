@@ -1,0 +1,8 @@
+x86 trial 0
+x86 check 1
+x86 disassembly 0 0
+x86 disassembly 32 0
+arm trial 0
+arm check 0
+arm disassembly 0 0
+arm disassembly 32 0

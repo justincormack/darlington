@@ -1,0 +1,11 @@
+Forecast before editing. Use an unsigned length guard then a simple scalar loop like seed. Mask increments to 13 bits to discourage vectorization and helper calls. Expect both AMD64 placements to pass alias and overflow checks, no stack or helper for publish, and the existing step checker rejection at push r14.
+1798464303.868642106
+trial status 0
+step check status 1
+disassembly 0 status 0
+disassembly 32 status 0
+AMD64 only, CPU 3, first attempt. x86.trial reports level 3 pass with 4867914 checks at each placement. The caller validates before reads and accumulates only into disjoint scratch. Hence even repeated reads of operand zero see unchanged data. Its backing allocation must accommodate the declared output, with no conflicting live references. Only after the last input read can publish store, and then only if len fits cap. Earlier validation failures bypass commit. Late overflow returns UINT64_MAX-2 without storing, preserving the entire original operand and output.
+
+Both x86.dis and x86.32.dis show 56 bytes. Unsigned ja exits with -3 on overflow and je returns zero on empty before any pointer access. At loop entry RAX=i, out[0..i) equals scratch[0..i) and the rest is untouched. The sole load and store copy word i from RDX to RDI via RSI. Increment and mask preserve all counts through 4097 and jb repeats while i<len, so the loop terminates with exactly len copied and returns RCX. No scratch stores, helper calls, stack frame or callee-saved register use.
+
+x86.check rejected push r14 at step entry. Its map remains tentative, with partial-register carry and remainder bounds unresolved. No automated proof of AMD64 step, seed, fold, publish, caller validation or composition.
