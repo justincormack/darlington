@@ -1,0 +1,71 @@
+Retained guards, mixed ends, delete, abort, reopen and multimap OK
+error: used `assert!` to check that a value is not empty
+   --> src/db.rs:307:9
+   --> src/lib.rs:2:22
+error: used `assert!` to check that a value is not empty
+   --> src/db.rs:367:9
+error: using `chunks_exact` with a constant chunk size
+  --> src/transactions.rs:97:14
+  --> src/lib.rs:2:9
+error: used `assert!` to check that a value is not empty
+   --> src/transactions.rs:283:9
+error: used `assert!` to check that a value is empty
+   --> src/tree_store/btree.rs:490:9
+error: you have declared `#[inline(always)]` on `fixed_key_position`. This is usually a bad idea
+   --> src/tree_store/btree_base.rs:503:1
+error: you have declared `#[inline(always)]` on `position`. This is usually a bad idea
+   --> src/tree_store/btree_base.rs:564:5
+error: you have declared `#[inline(always)]` on `key_end`. This is usually a bad idea
+   --> src/tree_store/btree_base.rs:622:5
+error: you have declared `#[inline(always)]` on `value_end`. This is usually a bad idea
+   --> src/tree_store/btree_base.rs:649:5
+error: you have declared `#[inline(always)]` on `entry_ranges`. This is usually a bad idea
+   --> src/tree_store/btree_base.rs:726:5
+error: used `assert!` to check that a value is not empty
+    --> src/tree_store/btree_base.rs:1649:13
+error: you have declared `#[inline(always)]` on `child_for_key`. This is usually a bad idea
+    --> src/tree_store/btree_base.rs:1933:5
+error: you have declared `#[inline(always)]` on `prepare_leaf`. This is usually a bad idea
+   --> src/tree_store/btree_cursor.rs:208:1
+error: you have declared `#[inline(always)]` on `entry`. This is usually a bad idea
+   --> src/tree_store/btree_cursor.rs:233:1
+error: you have declared `#[inline(always)]` on `ensure_has_entry`. This is usually a bad idea
+   --> src/tree_store/btree_cursor.rs:540:5
+error: you have declared `#[inline(always)]` on `next`. This is usually a bad idea
+   --> src/tree_store/btree_cursor.rs:583:5
+error: you have declared `#[inline(always)]` on `prev`. This is usually a bad idea
+   --> src/tree_store/btree_cursor.rs:595:5
+error: used `assert!` to check that a value is empty
+   --> src/tree_store/btree_cursor.rs:792:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1009:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1053:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1107:9
+error: used `assert!` to check that a value is not empty
+    --> src/tree_store/btree_cursor.rs:1224:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1439:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1453:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1481:9
+error: you have declared `#[inline(always)]` on `advance_cursor`. This is usually a bad idea
+   --> src/tree_store/btree_cursor_range.rs:195:5
+error: you have declared `#[inline(always)]` on `entry_within_open_bound`. This is usually a bad idea
+   --> src/tree_store/btree_cursor_range.rs:203:5
+error: you have declared `#[inline(always)]` on `next_from`. This is usually a bad idea
+   --> src/tree_store/btree_cursor_range.rs:220:5
+error: you have declared `#[inline(always)]` on `next_from_inner`. This is usually a bad idea
+   --> src/tree_store/btree_cursor_range.rs:232:5
+error: used `debug_assert!` to check that a value is not empty
+    --> src/tree_store/btree_mutator.rs:1316:9
+error: using `chunks_exact` with a constant chunk size
+   --> src/tree_store/page_store/bitmap.rs:280:52
+   --> src/tree_store/page_store/bitmap.rs:280:52
+error: unnecessary trailing comma
+   --> src/tree_store/page_store/buddy_allocator.rs:300:95
+error: used `debug_assert!` with an equality comparison
+   --> src/types.rs:474:13
+error: could not compile `redb` (lib) due to 33 previous errors

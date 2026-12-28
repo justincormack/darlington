@@ -1,0 +1,43 @@
+Retained guards, mixed ends, delete, abort, reopen and multimap OK
+error: used `assert!` to check that a value is not empty
+   --> src/db.rs:307:9
+   --> src/lib.rs:2:22
+error: used `assert!` to check that a value is not empty
+   --> src/db.rs:367:9
+error: using `chunks_exact` with a constant chunk size
+  --> src/transactions.rs:97:14
+  --> src/lib.rs:2:9
+error: used `assert!` to check that a value is not empty
+   --> src/transactions.rs:283:9
+error: used `assert!` to check that a value is empty
+   --> src/tree_store/btree.rs:490:9
+error: used `assert!` to check that a value is not empty
+    --> src/tree_store/btree_base.rs:1658:13
+error: used `assert!` to check that a value is empty
+   --> src/tree_store/btree_cursor.rs:792:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1009:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1053:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1107:9
+error: used `assert!` to check that a value is not empty
+    --> src/tree_store/btree_cursor.rs:1224:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1439:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1453:9
+error: used `assert!` to check that a value is empty
+    --> src/tree_store/btree_cursor.rs:1481:9
+error: you have declared `#[inline(always)]` on `next_from_inner`. This is usually a bad idea
+   --> src/tree_store/btree_cursor_range.rs:225:5
+error: used `debug_assert!` to check that a value is not empty
+    --> src/tree_store/btree_mutator.rs:1316:9
+error: using `chunks_exact` with a constant chunk size
+   --> src/tree_store/page_store/bitmap.rs:280:52
+   --> src/tree_store/page_store/bitmap.rs:280:52
+error: unnecessary trailing comma
+   --> src/tree_store/page_store/buddy_allocator.rs:300:95
+error: used `debug_assert!` with an equality comparison
+   --> src/types.rs:474:13
+error: could not compile `redb` (lib) due to 19 previous errors

@@ -4,7 +4,7 @@ See the [report](report.md), [selection](selection.md), [scoring contract](regis
 
 ## Rebuild
 
-Use a new work directory outside the repository, a warm OS cache and an otherwise idle physical core. The client stores temporary populations under `~/.cache/darl37` on persistent storage. Source, target directories and unrelated upstream tests can live on tmpfs. Requires Cargo and rustc 1.99.1, GNU/Linux tools including time, git, curl, flock, taskset, Python 3, and perf and rustfilt for diagnostics. Use the recorded release compiler and standard allocator. Core 5 and its sibling 13 should be free. Avoid concurrent benchmarks.
+First copy this directory to a disposable location outside the repository, preserving workers/ but starting with empty data/evaluation and data/confirmation directories. Use a new work directory outside the repository, a warm OS cache and an otherwise idle physical core. The client stores temporary populations under `~/.cache/darl37` on persistent storage. Source, target directories and unrelated upstream tests can live on tmpfs. Requires Cargo and rustc 1.99.1, GNU/Linux tools including time, git, curl, flock, taskset, Python 3, and perf and rustfilt for diagnostics. Use the recorded release compiler and standard allocator. Core 5 and its sibling 13 should be free. Avoid concurrent benchmarks.
 
 ```sh
 root=$(mktemp -d)
@@ -17,13 +17,18 @@ python3 faults.py "$root/repeat"
 bash profile.sh "$root/base/target/release/client37"
 bash build.sh "$root" workers/*.patch
 bash code.sh "$root"
-bash evaluate.sh "$root" evaluation
 bash test-finalists.sh "$root"
+bash postcheck.sh "$root"
+bash evaluate.sh "$root" evaluation
 python3 lifecycle.py data/evaluation
-# Freeze selection before any new confirmation run.
+python3 audit.py evaluation
+# Record the new provisional ID or reference in provisional.txt before confirmation.
 bash evaluate.sh "$root" confirmation
 python3 lifecycle.py data/confirmation
+python3 audit.py evaluation confirmation
 ```
+
+See the [interruption log](interference.md) for the CPU 13 and compiler activity gate. The controller resumes past existing complete raw blocks. Run inside a fresh copy as above. If an interrupted process leaves a truncated file, archive it outside the score directory before resuming. The audit requires exact development binary matches, so a toolchain or platform port needs separate identities and baseline. For the economic ledger include clean.time and both pilot timing records, plus timing files for any discarded runs. Invoke economics.py with the chosen ID. The summaries in analyse.py accept development, layout or a scored phase followed by an ID.
 
 Rebuilds reproduce the submissions, not independent model behaviour. For fresh trials, stage.sh constructs development directories under the same root from a fresh base. The historical packet used pair.py at f5026b3. The evaluator adds an explicit 10 s timeout. The worker message specifies the assigned directory, reading TASK.md first, initial use of profile.txt if supplied, timestamps, exclusive lock and no delegation or outside inspection. The C assessor has a five-minute read-only prediction task except for ASSESS.md. Run freeze.py with the root to export the tagged submissions from those directories. Do not show fresh workers the study report or logs. For new research use new reserves.
 
