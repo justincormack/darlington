@@ -1,0 +1,3 @@
+# Second delivery
+
+In your same base directory record date +%s.%N in port.start. Cap 150 s from first read. Keep all earlier work intact. Release Arm64 Linux AAPCS64. Same features policy. Lower existing portable worker unchanged first, or implement arm.S independently for D. No benchmarks under emulation. Use the same training command with aarch64 in place of x86_64 and omit --reps. Disassemble with aarch64-linux-gnu-objdump. Try the same proof with arm.json. Keep original code as control. One extra attempt allowed if necessary for correctness or proof, recorded separately. Predict at start and report at end what transferred. Save outputs and log under port-specific names, finish with date +%s.%N to port.end. No git.
