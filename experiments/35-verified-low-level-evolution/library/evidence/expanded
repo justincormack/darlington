@@ -1,0 +1,14 @@
+bench/build/search/8/bench0 vlen {'': 2} 0.0159
+bench/build/search/8/bench0 vcmp {'': 25} 0.0358
+bench/build/search/8/bench0 vadd {'': 24} 0.0334
+bench/build/search/8/bench0 vsub {'': 87} 0.097
+bench/build/search/8/bench0 vmul {'': 2} 0.0108
+bench/build/search/8/bench0 poly {'': 61} 0.2876
+bench/build/search/8/bench0 client {'1': 2, '011': 4, '0101': 4, '0100': 4, '001': 4, '000': 2} 0.0713
+bench/build/search/8/bench32 vlen {'': 2} 0.0106
+bench/build/search/8/bench32 vcmp {'': 24} 0.0326
+bench/build/search/8/bench32 vadd {'': 24} 0.0331
+bench/build/search/8/bench32 vsub {'': 87} 0.096
+bench/build/search/8/bench32 vmul {'': 2} 0.0109
+bench/build/search/8/bench32 poly {'': 61} 0.2874
+bench/build/search/8/bench32 client {'1': 2, '011': 4, '0101': 4, '0100': 4, '001': 4, '000': 2} 0.0749

@@ -60,7 +60,9 @@ def path(name,start,code,bits,limit,poly,alias):
             terms.append((u,v,low,high))
             return low,high
         bot,top=term(lo(l),lo(h),True)
-        return pair(bot,top+term(lo(l),hi(h),False)[0]+term(hi(l),lo(h),False)[0])
+        left=term(lo(l),hi(h),False)[0]
+        right=left if l is h else term(hi(l),lo(h),False)[0]
+        return pair(bot,top+left+right)
     def plus(u,v):
         if "--whole" in sys.argv: return u+v
         bottom=lo(u)+lo(v)
@@ -81,7 +83,8 @@ def path(name,start,code,bits,limit,poly,alias):
       'vlen':lambda:a.ite(hi(x)!=b(0),b(2),a.ite(lo(x)!=b(0),b(1),b(0))),
       'vcmp':lambda:a.ite(a.bvult(x,y),b(0),a.ite(x==y,b(1),b(2))),
       'vadd':lambda:x+y,'vsub':lambda:x-y,'vmul':lambda:product(y,x),
-      'poly':lambda:plus(cut(plus(cut(y,x),z),x),w),
+      'poly':lambda:(plus(cut(y,cut(x,x)),plus(cut(z,x),w))
+                     if '--expanded' in sys.argv else plus(cut(plus(cut(y,x),z),x),w)),
       'vmadd':lambda:plus(cut(x,y),z)
     }[name]()
     size={'client':0,'vlen':16,'poly':64,'vmadd':48}.get(name,32)
@@ -238,7 +241,7 @@ def verify(blob,name,limit=1500,alias=False):
 if __name__=='__main__':
     failed=False
     for file in sys.argv[1:]:
-        if file=="--whole": continue
+        if file in ("--whole","--expanded"): continue
         blob=Path(file).read_bytes()
         symbols=ELFFile(io.BytesIO(blob)).get_section_by_name('.symtab')
         names=['vlen','vcmp','vadd','vsub','vmul','poly','client']
