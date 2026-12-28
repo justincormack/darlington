@@ -1,0 +1,524 @@
+[
+  {
+    "file": "build/early/Acommon/aarch64/bench0",
+    "hash": "16b9ca935f796680930d1ecd3a176b187a4249c96ceb3fa23cac1dbb6d819f71",
+    "group": "early",
+    "tag": "Acommon",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Acommon/aarch64/bench32",
+    "hash": "5cd2bc4b09a90bb9655bcef73b706fc1ffe18712b09018548a00c3ee558f9e37",
+    "group": "early",
+    "tag": "Acommon",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Abase/aarch64/bench0",
+    "hash": "bd4fe68e5c7df781164c9ffcc20c2409753c63aafda186608ee637ffa735498a",
+    "group": "early",
+    "tag": "Abase",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Abase/aarch64/bench32",
+    "hash": "eec20a122cf71c54df534353daa5bdcf0e2273586bb23128d5be1f3e8a0cbbed",
+    "group": "early",
+    "tag": "Abase",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Adual/aarch64/bench0",
+    "hash": "5c5ed6b8bdb46961df66767a8c605dd68f6eebeb1aef3678575f0fc5914b4dfa",
+    "group": "early",
+    "tag": "Adual",
+    "pad": 0,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Adual/aarch64/bench32",
+    "hash": "f450e98e981b044275e54478eddb736baf50e189c46c57ee2208581518db62ee",
+    "group": "early",
+    "tag": "Adual",
+    "pad": 32,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Bretry/aarch64/bench0",
+    "hash": "c2b6d3c2c23d2e11afa730215a84f3181294994639425f96cdbf4802aca354a8",
+    "group": "early",
+    "tag": "Bretry",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Bretry/aarch64/bench32",
+    "hash": "9c715f98be56859a976624e285ffed239e7ac6abe1b8f06ea3d35b6ce8b648db",
+    "group": "early",
+    "tag": "Bretry",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Bbase/aarch64/bench0",
+    "hash": "96b369d16ffd8178770367a6354d03845e0bfa6007542109889b13ea5150d3b6",
+    "group": "early",
+    "tag": "Bbase",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Bbase/aarch64/bench32",
+    "hash": "f722d7a5fbbda754be2c89f45ca632a1c862155db89151771965e5c6d45cd9ce",
+    "group": "early",
+    "tag": "Bbase",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Bdual/aarch64/bench0",
+    "hash": "2cbad12221067c244199ad31811cd289e440b4ead36f30f71c74dc6eb0316c39",
+    "group": "early",
+    "tag": "Bdual",
+    "pad": 0,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Bdual/aarch64/bench32",
+    "hash": "2090906223fd050429c08ab8953989a1ddf7b4bfb5be72ae9ee0e3ae85ba3f18",
+    "group": "early",
+    "tag": "Bdual",
+    "pad": 32,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Ccommon/aarch64/bench0",
+    "hash": "65287b259797b57ddcfc665c3c6bacd7ad553f85663172dc0fe46561af2185c2",
+    "group": "early",
+    "tag": "Ccommon",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Ccommon/aarch64/bench32",
+    "hash": "897c1157075f2e348c4d3280b80a1ba8f5663541e02d2266b82b7d4abe0e39fa",
+    "group": "early",
+    "tag": "Ccommon",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Cbase/aarch64/bench0",
+    "hash": "ae75472a76f4065a5c2bebc47cc26605dc19ff5b8c024943491bf8e3eeb6bc06",
+    "group": "early",
+    "tag": "Cbase",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Cbase/aarch64/bench32",
+    "hash": "424850023aecefc6bca711e7464ffcbe3b437ed8a5ea73efb18372eb465a2314",
+    "group": "early",
+    "tag": "Cbase",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Cdual/aarch64/bench0",
+    "hash": "96098da958e555b4988c85ecd12728bcbdd1ea9a8db5ec476091b196edf194c2",
+    "group": "early",
+    "tag": "Cdual",
+    "pad": 0,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Cdual/aarch64/bench32",
+    "hash": "30d16b8a2a03ab9737347fe04620131f8730d2cdb8feb3e28f71603b3b52ff42",
+    "group": "early",
+    "tag": "Cdual",
+    "pad": 32,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Dbase/aarch64/bench0",
+    "hash": "e0d2dfd5c64417f3ce28068108526605d64a270ee3f4276782b0ceb600a8a9d9",
+    "group": "early",
+    "tag": "Dbase",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Dbase/aarch64/bench32",
+    "hash": "ca5abe258d5d112adab42c7b53cd07c2de9e5e648297ec0d02ba571264baeefe",
+    "group": "early",
+    "tag": "Dbase",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/Ddual/aarch64/bench0",
+    "hash": "4946cf3fb0987a3c92a7e77b11a44c0acc8b2ae99370689c23aa51e79e8265ef",
+    "group": "early",
+    "tag": "Ddual",
+    "pad": 0,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/Ddual/aarch64/bench32",
+    "hash": "879fe2528ec78a1e98cb81eb1c9b841b9ec7b9f11a183b6f110248776035ae75",
+    "group": "early",
+    "tag": "Ddual",
+    "pad": 32,
+    "oracle": "PASS level=1 checks=3463301"
+  },
+  {
+    "file": "build/early/ref/aarch64/bench0",
+    "hash": "92ef7ea88d3b8dedf22e78c35e2345a4829384174ee45be15e7f8a9c5de8b900",
+    "group": "early",
+    "tag": "ref",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/early/ref/aarch64/bench32",
+    "hash": "8d8adddf07c30e38967fefa2cb192839cd1e7d7948d317d25a8f382a17b41207",
+    "group": "early",
+    "tag": "ref",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/late/Aactive/aarch64/bench0",
+    "hash": "71d8ffc47c4e209dd411cd9f9caf27ab3a9d132bea8a25f8979e239477d7f751",
+    "group": "late",
+    "tag": "Aactive",
+    "pad": 0,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/late/Aactive/aarch64/bench32",
+    "hash": "6d6cc522208dd68a5e106cc07ac7d6383d77e49fe936772eca6df642fa31e633",
+    "group": "late",
+    "tag": "Aactive",
+    "pad": 32,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/late/Aprior/aarch64/bench0",
+    "hash": "6b178b2ed6372984b5c6b0f03c0952ad78ad2548b63bd4a18c5d71746a3e2a43",
+    "group": "late",
+    "tag": "Aprior",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Aprior/aarch64/bench32",
+    "hash": "1402f4030f8143980b0124d1946fba3048ba869c0c2ca5248f9fe9a5a1230ad2",
+    "group": "late",
+    "tag": "Aprior",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Afinal/aarch64/bench0",
+    "hash": "e36dbe1630c14c638263be19c4d34fae2305407d5061d55db5d2e1b235a0dfd1",
+    "group": "late",
+    "tag": "Afinal",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Afinal/aarch64/bench32",
+    "hash": "e290b37c6d5ef157bb3824be0522d6b531460017bad134a678628264a8e1d418",
+    "group": "late",
+    "tag": "Afinal",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Arepeat/aarch64/bench0",
+    "hash": "e36dbe1630c14c638263be19c4d34fae2305407d5061d55db5d2e1b235a0dfd1",
+    "group": "late",
+    "tag": "Arepeat",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Arepeat/aarch64/bench32",
+    "hash": "e290b37c6d5ef157bb3824be0522d6b531460017bad134a678628264a8e1d418",
+    "group": "late",
+    "tag": "Arepeat",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Dactive/aarch64/bench0",
+    "hash": "6fff932cc7819eb3076f20e6b19cfe027030b58fef91d6c502eb73aa9d12991b",
+    "group": "late",
+    "tag": "Dactive",
+    "pad": 0,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/late/Dactive/aarch64/bench32",
+    "hash": "483b0f1268f7a2d5da88e45d3f469fed12a765f6c9fd4a876e58d105eff845f5",
+    "group": "late",
+    "tag": "Dactive",
+    "pad": 32,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/late/Dprior/aarch64/bench0",
+    "hash": "54b69303572fb1f710fbbc16fe203360daa839674d3a3045e95370d9fc850f7b",
+    "group": "late",
+    "tag": "Dprior",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Dprior/aarch64/bench32",
+    "hash": "7c9d45313a2d5d9e3efb1985af726416eebb18ee38d2ab3d0bfe7f452d534d3d",
+    "group": "late",
+    "tag": "Dprior",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Dfinal/aarch64/bench0",
+    "hash": "eb211066ca9c4a8c0ea72b7e811a750f994a69e21428bdb1925831a830421ac4",
+    "group": "late",
+    "tag": "Dfinal",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Dfinal/aarch64/bench32",
+    "hash": "31a4dc3d5433a603c5971a5874431b55a5580f848307a922f5d61807f61d50a7",
+    "group": "late",
+    "tag": "Dfinal",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Drepeat/aarch64/bench0",
+    "hash": "b3397a5f87a9a773673c11aef500972b9ced1dbf7ea1797fd117556bd75d72d4",
+    "group": "late",
+    "tag": "Drepeat",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/Drepeat/aarch64/bench32",
+    "hash": "f1952846ed0bb1e3e8c9920c3c189e00d0a59c511c8636138e404cb3e30230af",
+    "group": "late",
+    "tag": "Drepeat",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/late/ref/aarch64/bench0",
+    "hash": "92ef7ea88d3b8dedf22e78c35e2345a4829384174ee45be15e7f8a9c5de8b900",
+    "group": "late",
+    "tag": "ref",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/late/ref/aarch64/bench32",
+    "hash": "8d8adddf07c30e38967fefa2cb192839cd1e7d7948d317d25a8f382a17b41207",
+    "group": "late",
+    "tag": "ref",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/fresh/fresh/aarch64/bench0",
+    "hash": "c584b5140230eb7bb7ac58311b4d7b03fd2b38b886e6c79336e80d0500996dd5",
+    "group": "fresh",
+    "tag": "fresh",
+    "pad": 0,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/fresh/fresh/aarch64/bench32",
+    "hash": "0c600379a4db68a351a95db30e07de56acc0c2841730afc2bdaf534d04cb7861",
+    "group": "fresh",
+    "tag": "fresh",
+    "pad": 32,
+    "oracle": "PASS level=0 checks=2473631"
+  },
+  {
+    "file": "build/supplement/AactiveAlt/aarch64/bench0",
+    "hash": "f03347c08b318bc8544204574f61d3d0940dec4b1d10c8b4123d60b74af9fe80",
+    "group": "supplement",
+    "tag": "AactiveAlt",
+    "pad": 0,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/supplement/AactiveAlt/aarch64/bench32",
+    "hash": "cb77e71b9bacb968f887f3420d396ca8a4b800a9bfa4b863d417d73d3969e8ce",
+    "group": "supplement",
+    "tag": "AactiveAlt",
+    "pad": 32,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/supplement/AfinalAlt/aarch64/bench0",
+    "hash": "6b178b2ed6372984b5c6b0f03c0952ad78ad2548b63bd4a18c5d71746a3e2a43",
+    "group": "supplement",
+    "tag": "AfinalAlt",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/supplement/AfinalAlt/aarch64/bench32",
+    "hash": "1402f4030f8143980b0124d1946fba3048ba869c0c2ca5248f9fe9a5a1230ad2",
+    "group": "supplement",
+    "tag": "AfinalAlt",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/supplement/DactiveAlt/aarch64/bench0",
+    "hash": "bf081ccfb6ca483748656d6ac642f04397b7d1c5d44dfe155129f9c7d2cacc16",
+    "group": "supplement",
+    "tag": "DactiveAlt",
+    "pad": 0,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/supplement/DactiveAlt/aarch64/bench32",
+    "hash": "6908c832fe78ce0a2c1c5317e30040e219d3b3d8d205adda7299c5feec7648f5",
+    "group": "supplement",
+    "tag": "DactiveAlt",
+    "pad": 32,
+    "oracle": "PASS level=2 checks=3463781"
+  },
+  {
+    "file": "build/supplement/DfinalAlt/aarch64/bench0",
+    "hash": "539b6a0b719b0fa629d6d287e0672ef5db57ce690f13492613d9ca0a1ee5204c",
+    "group": "supplement",
+    "tag": "DfinalAlt",
+    "pad": 0,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "build/supplement/DfinalAlt/aarch64/bench32",
+    "hash": "3925e8b4ecfda7a896ae27323f17b8c197bf3460689e3d1a4910aa62534efb97",
+    "group": "supplement",
+    "tag": "DfinalAlt",
+    "pad": 32,
+    "oracle": "PASS level=3 checks=4876126"
+  },
+  {
+    "file": "pilot/build/arm-r",
+    "hash": "64c668d73b13c922df4882efb87c0f2bf47a7a4926dc9c955f0ab56397571d38",
+    "group": "pilot",
+    "oracle": "1740 passed"
+  },
+  {
+    "file": "pilot/build/arm-d",
+    "hash": "a8b9743fffcc80c3570233bd33209b01e5b0a3273e968b7bd981e6e970a43a72",
+    "group": "pilot",
+    "oracle": "1740 passed"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-demo",
+    "hash": "3eca1b91b6ae97100fc07f4dcadae44f80e5f9c02b437dfb12c2fbace9eb5738",
+    "group": "ir",
+    "oracle": "direct call ok"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-rust",
+    "hash": "914b9fef48b351d5be5b628cd0dd529e7ccf24e61a0684997afd0fece4f730a0",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-reduced",
+    "hash": "fb3f7c6a1b72d13846ed4e0856bbf714ca19f37e3eebfb60c61ddb8135560c64",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-full",
+    "hash": "ce81ac07c9492a8c6853285222d55bf7d9d544b5650f4888cd8441e94c27fe60",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-none",
+    "hash": "763a87cc6e0c30432b2506330bd6c1c084075085efe7fe50598c42ba9c34f8eb",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-speed",
+    "hash": "5dd5ee0bb74c29ba12363fc62179def5a5f40120e5c9dbe7178062f4909ef48c",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-speed_and_size",
+    "hash": "5dd5ee0bb74c29ba12363fc62179def5a5f40120e5c9dbe7178062f4909ef48c",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-asm",
+    "hash": "4f0e1f68e3f3698a3d57fc72a6b5171b7c91fa9438df4ef77f07b1ee7957920c",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-rust-bit",
+    "hash": "0c5988c72bac47438761aba3f4d2b858d500ad4b83d6438665db392709ff13fe",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-reduced-bit",
+    "hash": "ed571514596c7b10ebdd99df5211a73aa5846ada3183eb3dcd00737656abf886",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "ir/diagnostic/build/aarch64-full-bit",
+    "hash": "8cc62bdcfc665a46f462b9eb91459710d3f68e444b346e57a72f2ab8f647c46d",
+    "group": "ir",
+    "oracle": "ok adc=10368 hi=5184 lz=72 mix=5184 words=1586"
+  },
+  {
+    "file": "build/fixed.bin",
+    "hash": "e6cec8a68a4aa4b1bb8b9f33df4b39a812ae46a9281c7fa106d686243d3d7b17"
+  },
+  {
+    "file": "fixed/build/arm64/rust",
+    "hash": "6b1e3fb663dce34d2b108d7e91266ac750b91e65ea406fb52e21d7be77017f41",
+    "group": "fixed",
+    "oracle": "f3d7578757857936a64ea03ff2fe6461cbe49b5cc961e2801f7e0127e18398ba"
+  },
+  {
+    "file": "fixed/build/arm64/asm",
+    "hash": "6a19391a744117cfbe9d9a0c12c885c596d6465509e11789bcaea7cbdc40f93a",
+    "group": "fixed",
+    "oracle": "f3d7578757857936a64ea03ff2fe6461cbe49b5cc961e2801f7e0127e18398ba"
+  },
+  {
+    "file": "ld-linux-aarch64.so.1",
+    "hash": "393ca646b316f6cb31dc82dc72becff344bf6491458f98c07036fea73f1db55e"
+  },
+  {
+    "file": "libc.so.6",
+    "hash": "ce67859ef338d8558a7fd7cff9a1effe5677ff9f7eea90641a2c051c51fab7ac"
+  },
+  {
+    "file": "native/run.py",
+    "hash": "e8b23e820e385ff0c66197bf2fed7017e0320064bfa1fd00e1b7cbfd0225d165"
+  }
+]
