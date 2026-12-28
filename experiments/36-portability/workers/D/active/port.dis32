@@ -1,0 +1,52 @@
+
+build/aarch64/bench32:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004050a0 <fold>:
+  4050a0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+  4050a4:	910003fd 	mov	x29, sp
+  4050a8:	a90153f3 	stp	x19, x20, [sp, #16]
+  4050ac:	a9025bf5 	stp	x21, x22, [sp, #32]
+  4050b0:	aa0003f3 	mov	x19, x0
+  4050b4:	aa0103f4 	mov	x20, x1
+  4050b8:	aa0203f5 	mov	x21, x2
+  4050bc:	aa0303f6 	mov	x22, x3
+  4050c0:	b4000296 	cbz	x22, 405110 <fold+0x70>
+  4050c4:	f94006a4 	ldr	x4, [x21, #8]
+  4050c8:	b40001e4 	cbz	x4, 405104 <fold+0x64>
+  4050cc:	eb04029f 	cmp	x20, x4
+  4050d0:	540000a2 	b.cs	4050e4 <fold+0x44>  // b.hs, b.nlast
+  4050d4:	f8347a7f 	str	xzr, [x19, x20, lsl #3]
+  4050d8:	91000694 	add	x20, x20, #0x1
+  4050dc:	eb04029f 	cmp	x20, x4
+  4050e0:	54ffffa3 	b.cc	4050d4 <fold+0x34>  // b.lo, b.ul, b.last
+  4050e4:	aa1303e0 	mov	x0, x19
+  4050e8:	aa1303e1 	mov	x1, x19
+  4050ec:	f94002a2 	ldr	x2, [x21]
+  4050f0:	aa1403e3 	mov	x3, x20
+  4050f4:	97ffffcb 	bl	405020 <step>
+  4050f8:	b4000060 	cbz	x0, 405104 <fold+0x64>
+  4050fc:	f8347a60 	str	x0, [x19, x20, lsl #3]
+  405100:	91000694 	add	x20, x20, #0x1
+  405104:	910062b5 	add	x21, x21, #0x18
+  405108:	f10006d6 	subs	x22, x22, #0x1
+  40510c:	54fffdc1 	b.ne	4050c4 <fold+0x24>  // b.any
+  405110:	aa1403e0 	mov	x0, x20
+  405114:	b40000c0 	cbz	x0, 40512c <fold+0x8c>
+  405118:	d1000401 	sub	x1, x0, #0x1
+  40511c:	f8617a62 	ldr	x2, [x19, x1, lsl #3]
+  405120:	b5000062 	cbnz	x2, 40512c <fold+0x8c>
+  405124:	aa0103e0 	mov	x0, x1
+  405128:	b5ffff80 	cbnz	x0, 405118 <fold+0x78>
+  40512c:	a9425bf5 	ldp	x21, x22, [sp, #32]
+  405130:	a94153f3 	ldp	x19, x20, [sp, #16]
+  405134:	a8c37bfd 	ldp	x29, x30, [sp], #48
+  405138:	d65f03c0 	ret
+
+Disassembly of section .fini:

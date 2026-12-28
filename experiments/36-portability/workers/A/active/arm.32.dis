@@ -1,0 +1,67 @@
+
+build/aarch64/bench32:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004050c8 <fold>:
+  4050c8:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+  4050cc:	a9015ff8 	stp	x24, x23, [sp, #16]
+  4050d0:	a90257f6 	stp	x22, x21, [sp, #32]
+  4050d4:	a9034ff4 	stp	x20, x19, [sp, #48]
+  4050d8:	910003fd 	mov	x29, sp
+  4050dc:	aa0103f3 	mov	x19, x1
+  4050e0:	aa0003f4 	mov	x20, x0
+  4050e4:	b4000463 	cbz	x3, 405170 <fold+0xa8>
+  4050e8:	aa0303f5 	mov	x21, x3
+  4050ec:	aa1f03e8 	mov	x8, xzr
+  4050f0:	91002056 	add	x22, x2, #0x8
+  4050f4:	52800317 	mov	w23, #0x18                  	// #24
+  4050f8:	aa0303ea 	mov	x10, x3
+  4050fc:	9b175909 	madd	x9, x8, x23, x22
+  405100:	aa2803f8 	mvn	x24, x8
+  405104:	cb080148 	sub	x8, x10, x8
+  405108:	f9400124 	ldr	x4, [x9]
+  40510c:	b50000c4 	cbnz	x4, 405124 <fold+0x5c>
+  405110:	f1000508 	subs	x8, x8, #0x1
+  405114:	d1000718 	sub	x24, x24, #0x1
+  405118:	91006129 	add	x9, x9, #0x18
+  40511c:	54ffff61 	b.ne	405108 <fold+0x40>  // b.any
+  405120:	14000014 	b	405170 <fold+0xa8>
+  405124:	f85f8122 	ldur	x2, [x9, #-8]
+  405128:	eb04027f 	cmp	x19, x4
+  40512c:	540000c2 	b.cs	405144 <fold+0x7c>  // b.hs, b.nlast
+  405130:	11000668 	add	w8, w19, #0x1
+  405134:	f8337a9f 	str	xzr, [x20, x19, lsl #3]
+  405138:	92403113 	and	x19, x8, #0x1fff
+  40513c:	eb04027f 	cmp	x19, x4
+  405140:	54ffff83 	b.cc	405130 <fold+0x68>  // b.lo, b.ul, b.last
+  405144:	aa1403e0 	mov	x0, x20
+  405148:	aa1403e1 	mov	x1, x20
+  40514c:	aa1303e3 	mov	x3, x19
+  405150:	97ffffb4 	bl	405020 <step>
+  405154:	b4000060 	cbz	x0, 405160 <fold+0x98>
+  405158:	f8337a80 	str	x0, [x20, x19, lsl #3]
+  40515c:	91000673 	add	x19, x19, #0x1
+  405160:	cb1803e8 	neg	x8, x24
+  405164:	eb15011f 	cmp	x8, x21
+  405168:	9a95810a 	csel	x10, x8, x21, hi	// hi = pmore
+  40516c:	54fffc83 	b.cc	4050fc <fold+0x34>  // b.lo, b.ul, b.last
+  405170:	b40000d3 	cbz	x19, 405188 <fold+0xc0>
+  405174:	d1002288 	sub	x8, x20, #0x8
+  405178:	f8737909 	ldr	x9, [x8, x19, lsl #3]
+  40517c:	b5000069 	cbnz	x9, 405188 <fold+0xc0>
+  405180:	d1000673 	sub	x19, x19, #0x1
+  405184:	b5ffffb3 	cbnz	x19, 405178 <fold+0xb0>
+  405188:	aa1303e0 	mov	x0, x19
+  40518c:	a9434ff4 	ldp	x20, x19, [sp, #48]
+  405190:	a94257f6 	ldp	x22, x21, [sp, #32]
+  405194:	a9415ff8 	ldp	x24, x23, [sp, #16]
+  405198:	a8c47bfd 	ldp	x29, x30, [sp], #64
+  40519c:	d65f03c0 	ret
+
+Disassembly of section .fini:

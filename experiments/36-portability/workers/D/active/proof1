@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/home/justin/src/github.com/justincormack/darlington/experiments/36-portability/workers/D/active/../../../pilot/loop.py", line 6, in <module>
+    from triton import ARCH, MODE, TritonContext, Instruction, MemoryAccess, SOLVER_STATE
+ModuleNotFoundError: No module named 'triton'

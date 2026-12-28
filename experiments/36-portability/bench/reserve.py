@@ -88,7 +88,7 @@ def times(group):
     os.sched_setaffinity(0,{6})
     records={r['tag']:r for r in map(json.loads,(out/(group+'.jsonl')).read_text().splitlines()) if r['arch']==X}
     rng=random.Random(3607)
-    rows=csv.writer(sys.stdout)
+    rows=csv.writer(sys.stdout,lineterminator='\n')
     rows.writerow('seed pad tag hash sibling_ticks dense sparse short carry error kernel'.split())
     for seed in range(360701,360710):
         for pad in rng.sample([0,32],2):

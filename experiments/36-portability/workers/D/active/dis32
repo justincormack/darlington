@@ -1,0 +1,59 @@
+
+build/x86_64/bench32:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004059a0 <fold>:
+  4059a0:	53                   	push   %rbx
+  4059a1:	41 54                	push   %r12
+  4059a3:	41 55                	push   %r13
+  4059a5:	41 56                	push   %r14
+  4059a7:	48 83 ec 08          	sub    $0x8,%rsp
+  4059ab:	48 89 fb             	mov    %rdi,%rbx
+  4059ae:	49 89 f4             	mov    %rsi,%r12
+  4059b1:	49 89 d5             	mov    %rdx,%r13
+  4059b4:	49 89 ce             	mov    %rcx,%r14
+  4059b7:	4d 85 f6             	test   %r14,%r14
+  4059ba:	74 45                	je     405a01 <fold+0x61>
+  4059bc:	4d 8b 45 08          	mov    0x8(%r13),%r8
+  4059c0:	4d 85 c0             	test   %r8,%r8
+  4059c3:	74 33                	je     4059f8 <fold+0x58>
+  4059c5:	4d 39 c4             	cmp    %r8,%r12
+  4059c8:	73 10                	jae    4059da <fold+0x3a>
+  4059ca:	4a c7 04 e3 00 00 00 	movq   $0x0,(%rbx,%r12,8)
+  4059d1:	00
+  4059d2:	49 ff c4             	inc    %r12
+  4059d5:	4d 39 c4             	cmp    %r8,%r12
+  4059d8:	72 f0                	jb     4059ca <fold+0x2a>
+  4059da:	48 89 df             	mov    %rbx,%rdi
+  4059dd:	48 89 de             	mov    %rbx,%rsi
+  4059e0:	49 8b 55 00          	mov    0x0(%r13),%rdx
+  4059e4:	4c 89 e1             	mov    %r12,%rcx
+  4059e7:	e8 34 ff ff ff       	call   405920 <step>
+  4059ec:	48 85 c0             	test   %rax,%rax
+  4059ef:	74 07                	je     4059f8 <fold+0x58>
+  4059f1:	4a 89 04 e3          	mov    %rax,(%rbx,%r12,8)
+  4059f5:	49 ff c4             	inc    %r12
+  4059f8:	49 83 c5 18          	add    $0x18,%r13
+  4059fc:	49 ff ce             	dec    %r14
+  4059ff:	75 bb                	jne    4059bc <fold+0x1c>
+  405a01:	4c 89 e0             	mov    %r12,%rax
+  405a04:	48 85 c0             	test   %rax,%rax
+  405a07:	74 0d                	je     405a16 <fold+0x76>
+  405a09:	48 83 7c c3 f8 00    	cmpq   $0x0,-0x8(%rbx,%rax,8)
+  405a0f:	75 05                	jne    405a16 <fold+0x76>
+  405a11:	48 ff c8             	dec    %rax
+  405a14:	75 f3                	jne    405a09 <fold+0x69>
+  405a16:	48 83 c4 08          	add    $0x8,%rsp
+  405a1a:	41 5e                	pop    %r14
+  405a1c:	41 5d                	pop    %r13
+  405a1e:	41 5c                	pop    %r12
+  405a20:	5b                   	pop    %rbx
+  405a21:	c3                   	ret
+
+Disassembly of section .fini:
