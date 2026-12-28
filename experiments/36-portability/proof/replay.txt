@@ -1,0 +1,19 @@
+Mon Dec 28 13:05:25 UTC 2026
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+338bb873a9b7ff1efd8b53e3f55be61a8719a038e5bbc31fd05f6b7e9b810a0c  Model.lean
+6f493531c41a33f80ed45a02c605b1b4789b563f239decdddb84137ceac2872b  recheck.sh
+86ac3f122e3450ad23aa1c3ab394aa78b4d30c6176b8413a75efbbbb8a4fc5f6  ../contract.md
+'ExactSum.trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.address_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.Result.parts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.Result.eq_worker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.compareWords_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.batch_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.initial_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.errors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExactSum.binary_alias' depends on axioms: [propext, Classical.choice, Quot.sound]
+Lean elapsed 0.56 s, user 0.88 s, system 0.13 s, max RSS 583656 KiB

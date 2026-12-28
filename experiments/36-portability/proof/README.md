@@ -1,0 +1,21 @@
+# 36.3 · Shared Lean evidence
+
+Run `experiments/36-portability/proof/recheck.sh` from the repository root. [Model.lean](Model.lean) uses stock Lean and Std. The [replay](replay.txt) binds the model, [contract](../contract.md) and script by SHA-256 and records the toolchain, timing and axiom dependencies. Lean checks the proof terms with warnings treated as errors. The printed dependencies are the standard `propext`, `Classical.choice` and `Quot.sound`.
+
+## What the proof gives a worker checker
+
+Write B = 2⁶⁴. At index i, `Inv` states that the low i output words plus Bⁱ times the carry equal the two entry prefixes added together, with the shorter operand zero-extended. The carry is at most one and every output index from i onwards still has its entry contents. `entry`, `advance`, `trace` and `finish` cover arbitrary natural lengths with m ≤ n at exit. This includes n = 0 and carry through the unmatched tail. `progress` decreases n − i. `Result.parts` identifies the exact remainder and quotient. `Result.eq_worker` gives equality with the worker used by the fold, using uniqueness of the limb encoding and agreement on the suffix.
+
+To use `address_trace`, supply the initial carry zero, lengths, region separation and the `Store` rule for each i < n with incoming carry ≤ 1. The rule uses the heap **before** the store. Read a + 8i and, only for i < m, b + 8i. Add their unsigned values and the carry to get t, treating the absent limb as zero. The new word at d + 8i is t mod B, the new carry is ⌊t/B⌋, and the rest of word memory is unchanged. The theorem proves that those reads agree with the entry heap even when d = a. It yields the full worker result and a frame outside the destination. `no_wrap` handles the last byte, index increment and offset given p + 8n ≤ B and i < n.
+
+## Caller
+
+- `compareWords_correct` and `canonical` cover leading zeros and arbitrary lengths. Trimming preserves value and its length is ≤ k exactly when the value is below Bᵏ.
+- `batch_correct` folds fixed-width additions from arbitrary initial scratch. If the final sum fits, nonnegativity ensures that every intermediate fits. `fits` proves each discarded carry is zero. `sufficient` and `eligible` discharge this premise for 4,097 words. `initial_batch` also covers one extra initial operand of at most 4,096 words when the total operand count is below B.
+- `run_correct` checks all return paths against `Spec`. The model checks count and output capacity before enumerating descriptors, then metadata and scratch before folding. The specification quantifies over descriptor indices. Scratch and destination effects are prefix patches. Invalid metadata or scratch yields two empty patches. Otherwise only the low 4,097 scratch words may change. Success commits the minimal live prefix and preserves the old suffix for any old destination. `errors` proves an empty destination patch on all errors. `binary_alias` applies the final patch to operand zero's entry memory, including the overflow case. Structural recursion and finite folds give total model functions.
+
+## Boundary and cost
+
+This is shared evidence for mathematical semantics and algorithmic invariants. The memory model uses whole aligned words at natural byte addresses under the contract's accessibility, separation, backing and alignment assumptions. It abstracts from bytes and private machine state. Equality of final memory alone cannot rule out transient stores or extra reads. The patches specify intended writes. A machine check still has to establish access traces, decoding, cutpoint coverage, register and carry mapping, progress to exit, ABI, stack and resource bounds against linked code. The mapping from any external check to `Store` needs separate review. No machine execution or client implementation is imported into Lean.
+
+One feasibility session on 28 December 2026, approximately 13:00–13:06 UTC including reading, authoring, unsuccessful elaborations, self-review and replay. Charge about six agent-minutes once to common preparation. The retained replay took 0.56 s elapsed, 0.88 s user and 0.13 s system. Total development CPU was unmetered. No architecture-specific application or independent review is counted here.
