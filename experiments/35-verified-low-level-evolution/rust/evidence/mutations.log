@@ -1,0 +1,59 @@
+carry
+warning: unused variable: `b2`
+  --> pilot.rs:10:14
+   |
+10 |     let (s2, b2) = p2.overflowing_add((a1 | b1) as u64);
+   |              ^^ help: if this is intentional, prefix it with an underscore: `_b2`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+warning: unused variable: `b2`
+  --> pilot.rs:10:14
+   |
+10 |     let (s2, b2) = p2.overflowing_add((a1 | b1) as u64);
+   |              ^^ help: if this is intentional, prefix it with an underscore: `_b2`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+cf4f3657beb054ad8253b2029abd9fae53e8ae38e1158d822a775924f792d46c  pilot.rs
+f9554a8ed974645854ce3a5df3d38f6b49f458d24ae8977ccfb5a3376b4981b8  base.mir
+20e4515e4caaf81ab03910d08fc6f3863049df232b9db6cdebf215acac425d6a  base.o
+a2c32818428dcb1dec120ae421298ddc63413d92bd2efbb51abf55675d4a94e4  Extracted.lean
+Proof rejected: Proof.lean:30:2: error: Tactic `rfl` failed: The left-hand side
+(0, 4)
+'admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+store
+be8a6c00fd5abb3b65f68bbe8d094eb38c121ed5bcf92f76f11cef069dca0568  pilot.rs
+9422f9b917adff15bbefff5b869f97add09ea5cbd5bd5336902cd6cc312828a3  base.mir
+109eb53520e5fcaed2fe039ae787231f922017d49171b5d8598b42f8d380d64e  base.o
+6ffd603c46509107b50fc815735260ce7800b55ca74f5396379316437482dfad  Extracted.lean
+Proof rejected: Proof.lean:73:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+(0, 1)
+'admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+length
+warning: unused variable: `s`
+  --> pilot.rs:16:10
+   |
+16 | fn len35(s: &[u64; 4]) -> u64 {
+   |          ^ help: if this is intentional, prefix it with an underscore: `_s`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+2f1f72fe3d20ba11ac03f3554ab171252754fd68098c515eceb2525db2d8582b  pilot.rs
+56a1ee1468f750dc34b0700dedea688ad99573563ac42bdfa32bf7e55c1e9f1a  base.mir
+ada7a488c88f4d29babcbbe760924810d8569acbcb63fde659dbd9282307989c  base.o
+85c50089ffc016d345b6f15409c5eda3f66a2e5671ac7fa212f6a5daae192a82  Extracted.lean
+Proof rejected: Proof.lean:35:30: error: Tactic `unfold` failed to unfold `ne64` in
+(4, 0)
+'admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'disagree' depends on axioms: [propext, Classical.choice, Quot.sound]
+5.22user 1.94system 0:05.00elapsed 143%CPU (0avgtext+0avgdata 562700maxresident)k
+0inputs+0outputs (0major+290766minor)pagefaults 0swaps

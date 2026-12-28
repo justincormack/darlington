@@ -1,0 +1,38 @@
+Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+Python 3.13.5
+pilot.rs: OK
+build.sh: OK
+build 0.13s wall 0.04s user 0.09s system
+Matched pilot/rust-build for both variants
+extract 0.01s wall 0.01s user 0.00s system
+bbaf757fad913679d9d213536f4418ac6660f9be747601227b6042a37d835b4e  ../pilot/Model.lean
+4eb44d6fc1f322ee1007aa1847de04a47b65b8bdcfc17330bc9f65778be9e570  RustOps.lean
+5a845f500c82b19343176420d1072ea030222abf15e2dc6aca07c22721d48743  extract.py
+e9d7b2a3d45ae0f66436b70c642591a6e90e927d3fb79698261f25d973ee2b91  Extracted.lean
+dc84464a2ed6268da936da1eba526c80250aed7b69e353eff97a79dbb8b05d67  Proof.lean
+'Pilot.adc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilot.add_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilot.normalize_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Pilot.copy_exact' depends on axioms: [propext]
+'Pilot.run_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Model 0.42s wall 0.53s user 0.11s system
+RustOps 0.19s wall 0.09s user 0.11s system
+Extracted 0.24s wall 0.15s user 0.11s system
+'Rust35.base_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.edited_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.base_len' depends on axioms: [propext]
+'Rust35.edited_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.base_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.edited_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.base_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.edited_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof 0.43s wall 0.78s user 0.11s system
+'Rust35.base_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.edited_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.base_len' depends on axioms: [propext]
+'Rust35.edited_len' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.base_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.edited_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.base_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Rust35.edited_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+Proof 0.45s wall 0.84s user 0.11s system
