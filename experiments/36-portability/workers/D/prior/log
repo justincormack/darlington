@@ -1,0 +1,16 @@
+1798464480.925000597
+Forecast a direct transfer of the unsigned capacity guard and increasing-index loop. Keep length in the original argument register, move to the return register at success on Arm. Main risks are reversing unsigned comparisons, touching empty regions, or copying capacity instead of length. Expect no changes to frozen step maps and no proof beyond step.
+x86_64 trial 1798464498.042754065
+x86_64 trial status 0 proof 1798464498.973074320
+x86_64 proof status 0 1798464499.200055341
+x86_64 dis0 status 0
+x86_64 dis32 status 0
+aarch64 trial 1798464499.209727491
+aarch64 trial status 0 proof 1798464504.118267449
+aarch64 proof status 0 1798464504.339705402
+aarch64 dis0 status 0
+aarch64 dis32 status 0
+CPU 3, one attempt on both targets, no failures. Frozen base step and original maps, dual seed and active fold unchanged. Level 3 passed 4,867,914 checks per placement on each ISA. No runtime samples. Bench0 step passed all 8 paths on each ISA (AMD64 0.1421 s and Arm64 0.1397 s).
+Reviewed dis0, dis32, port.dis0 and port.dis32. AMD64 publish 37 bytes, Arm64 52. Unsigned JB or B.CC when cap<len returns 0xfffffffffffffffd before any data access. Empty success uses JE or CBZ before either pointer is used. Otherwise i in RAX or X4 starts at zero, with out[0..i) equal to scratch[0..i). At i<len<=cap<=4097 load scratch[i], store out[i] and increment. Scaled offsets <=32768. Addresses are valid by the aligned disjoint nonwrapping ranges hypothesis. Nothing writes scratch or the output suffix. len-i decreases to zero. RAX then equals len on AMD64 and Arm copies X3 to X0. Only caller-saved registers change, no calls or local frames.
+The adapter must validate before folding. Earlier errors bypass publish. Accumulation writes disjoint scratch, so all input reads see initial data, including the first operand even if it shares the destination. Only after all reads does publish check final capacity and copy on success. Late overflow also leaves all inputs and output untouched.
+Proof gaps: step alone is machine checked on bench0. Seed, fold, publish, ABI, integration, validation, bounds, aliasing and sequencing rely on tests, manual reasoning and caller assumptions.
