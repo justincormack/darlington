@@ -1,0 +1,8 @@
+Forecast: split at m as in the provided Arm source. Process four consecutive common words per iteration to allow AMD64 adc chains and amortize the setb/bt and branch; handle 0..3 remaining words singly and then add just the carry. Expect 25-50% lower dense cost, faster carry/sparse, slight risk of short overhead. Preconditions are the contract's aligned, accessible nonwrapping allocations with m <= n <= 4097, a[n], b[m] readable, d[n] writable disjoint or exactly a, input sharing per contract, null allowed when empty. Reads precede the corresponding writes. Every increment ends at most at n so the 13-bit mask preserves indices. No reliance on a zero high word or carry termination.
+
+Decision: decline. CPU 3, 190 reps. Both builds passed 2473631 runtime checks at each pad. Percent change of candidate time against local baseline:
+pad    dense    sparse   short    carry
+ 0    -29.17    -23.30   -9.54    -27.87
+32    -20.39     -8.54  +38.49    -14.09
+Short pad 32 increased from 3374245 to 4673084 ns, exceeding the permitted 5%. Baseline short pad 0 was unusually slow compared with the supplied profile, and candidate short exceeds the supplied short totals at both pads.
+Code inspection: LLVM emitted three adc instructions after the initial word per four-limb group and saved rbx for the scalar remainder via push/pop. Pilot proof unsupported. The attempted map in x86.json failed at push rbx (+0x89) in proof.log. Also the AL carry at +0x6c does not ensure RAX equals k. No machine proof claimed.

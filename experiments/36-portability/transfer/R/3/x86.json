@@ -1,0 +1,5 @@
+{
+  "0x6c": {"map":{"rax":"k", "r9":"i"}, "facts":["i<=m"]},
+  "0x90": {"map":{"rax":"k", "r9":"i"}, "facts":["i<m"]},
+  "0xd8": {"map":{"rax":"k", "r9":"i", "rdx":"_"}, "facts":["i>=m"], "rank":1}
+}

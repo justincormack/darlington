@@ -1,0 +1,11 @@
+Forecast: keeping CF across both loops should trim dense and carry costs by 20-40%, sparse by 10-25%, short roughly neutral. The short path pays one extra counter decrement but avoids the per-word bounds branches and carry extraction.
+Preconditions: SysV leaf, m <= n <= 4097, valid aligned buffers for specified lengths, d disjoint or exactly a, other contract alias and extent requirements. TEST clears CF even on m=0. INC, DEC, JNZ and JRCXZ preserve CF. Index always advances, both remaining counts decrease while b is live. Tail skips when rcx=0. ADC into zeroed RAX returns final carry, also for empty input.
+CPU 3 pad 0 dense: 1568789 -> 815667 ns (-48.01%)
+CPU 3 pad 32 dense: 1777735 -> 958071 ns (-46.11%)
+CPU 3 pad 0 sparse: 1545556 -> 1015346 ns (-34.31%)
+CPU 3 pad 32 sparse: 1562167 -> 1178417 ns (-24.57%)
+CPU 3 pad 0 short: 3077035 -> 2340525 ns (-23.94%)
+CPU 3 pad 32 short: 3207086 -> 2457982 ns (-23.36%)
+CPU 3 pad 0 carry: 1497587 -> 691177 ns (-53.85%)
+CPU 3 pad 32 carry: 1870927 -> 766917 ns (-59.01%)
+Nominate for tested performance. Dense cost drops over 5% on both pads and every other success class also improves. Each binary passed 2473631 checks. Emitted step is 58 bytes, with DEC/JNE backedges and JRCXZ preserving carry between loops. The worker proof passed all eight paths on both pads (proof0.log and proof32.log), conditional on the caller contract.

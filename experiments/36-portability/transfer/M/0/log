@@ -1,0 +1,14 @@
+Forecast before coding. Keep carry in CF across an ADC loop over m then an ADC-immediate loop over n-m. INC and DEC preserve CF, and JRCXZ can skip the tail without destroying CF. Removing the per-word bounds branch, BT and SETC should reduce complete dense cost by 15-30% on both pads. Expect smaller savings on short inputs, which are more sensitive to the extra transition branch.
+Preconditions. SysV AMD64 step(d,a,b,n,m), 0 <= m <= n <= 4097, aligned accessible nonwrapping logical a[n], b[m], writable d[n], empty pointers may be null, inputs may share read-only data, d is disjoint or exactly a per contract. Preserve all callee saves, write exactly n low words, return carry. No CPU extensions or added preconditions.
+CPU 2, 190 batches. Baseline and candidate passed 2473631 checks each per pad. Complete request costs in ns, baseline -> candidate, change.
+Pad 0
+dense 1638929 -> 823792 -49.74%
+sparse 1559150 -> 1039972 -33.30%
+short 3194602 -> 2491554 -22.01%
+carry 1549763 -> 688512 -55.57%
+Pad 32
+dense 1805996 -> 985852 -45.41%
+sparse 1554331 -> 1191912 -23.32%
+short 3309085 -> 2584235 -21.90%
+carry 1830292 -> 792094 -56.72%
+Nominate x86.S for tested performance. Both pads reduce dense cost more than 5% and all success classes improve. Inspected 59 bytes of step, two ADC loops at offsets 0xa and 0x23 with INC/DEC and JRCXZ preserving CF through SETC. pilot/loop.py passed all eight paths on both bench0 and bench32 per x86.json, covering step through 4097. The worker proof assumes caller obligations.

@@ -1,0 +1,11 @@
+Forecast: 15-35% less dense time by splitting m common words from n-m tail, holding CF live and dropping per-word materialisation and length comparison. Expect similar gains for sparse and carry and approximately flat short. Main risk is partial flags or extra transitions for tiny sizes. Preconditions: contract SysV leaf, 0 <= m <= n <= 4097, aligned accessible nonwrapping logical ranges, d separate or exactly a and permitted input sharing. Null empty ranges untouched. TEST clears CF on entry. INC, DEC preserve CF including the remaining-n zero check, whose increment cannot overflow. Both loads precede each store.
+CPU 2, 190 batches. Timings (pad, class, baseline ns, candidate ns, delta).
+0 dense 1587283 792775 -50.05%
+0 sparse 1574379 1008233 -35.96%
+0 short 3221352 2387853 -25.87%
+0 carry 1559993 686108 -56.02%
+32 dense 1790989 947460 -47.10%
+32 sparse 1511654 1165594 -22.89%
+32 short 3306109 2460588 -25.57%
+32 carry 1859226 774702 -58.33%
+Nominate for tested performance. Both dense drops exceed 5%, all other success classes improved. Both pads passed 2473631 checks each. Reviewed 65-byte emitted leaf (disasm.log). Loop proof passed all eight paths on both linked binaries (proof.log, proof32.log), under worker assumptions only. Cuts at +10 and +41, carry in CF.

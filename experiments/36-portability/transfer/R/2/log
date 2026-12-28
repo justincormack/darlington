@@ -1,0 +1,19 @@
+Forecast before candidate. Splitting the overlap and tail should save 15–30% on dense requests by removing the second width test and allowing straight-line carry chains. Expect similar gains for sparse and carry inputs. Short requests may stay flat or slow a little because of extra loop setup.
+Preconditions. Unsigned 0 <= m <= n <= 4097 fits u32 with room for the last increment. Word inputs a[0..n], b[0..m] readable, d[0..n] writable, aligned and nonwrapping. d is separate or exactly a as in contract. Read operands before each store. Empty ranges need no valid pointer. Carry is boolean throughout. Tail has no b limb and only adds 0 or 1. No canonical-length assumption.
+CPU 3, 190 batches, pad 0
+dense 2082878 -> 1623339 ns (-22.06%)
+sparse 1904479 -> 1678571 ns (-11.86%)
+short 3322189 -> 2962253 ns (-10.83%)
+carry 1984788 -> 1305081 ns (-34.25%)
+error 2004855 -> 1945945 ns (-2.94%)
+kernel 1714428 -> 1111944 ns (-35.14%)
+CPU 3, 190 batches, pad 32
+dense 2082408 -> 1592442 ns (-23.53%)
+sparse 1888930 -> 1685344 ns (-10.78%)
+short 3360009 -> 2927028 ns (-12.89%)
+carry 2002450 -> 1305041 ns (-34.83%)
+error 1993163 -> 1575271 ns (-20.97%)
+kernel 1690313 -> 1145186 ns (-32.25%)
+Decision. Nominate step.rs for tested performance only. Both pads passed 2,473,631 checks, dense cost fell over 5% and every success class improved on both.
+Disassembly. Rust unrolled each range in pairs with an odd cleanup or prologue. Inner loops start at +0x30 and +0xc0. The overlap uses two adds with merged flags then adc for the second word. Tail uses add then adc with zero. Code grew from 61 to 233 bytes. No calls.
+Proof unsupported. The loop map attempt stops on push rbx at +0x16 (proof.log). The pilot lacks private stack saves. The sketch also cannot fully model the rounded-down even overlap bound in r10, carry in al with stale high bits, and the even number of remaining tail words. No machine proof claimed.

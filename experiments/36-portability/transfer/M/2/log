@@ -1,0 +1,15 @@
+Preconditions as in contract.md, including 0 <= m <= n <= 4097, d disjoint or d=a, logical accesses only, nullable empty inputs, SysV x86_64. Forecast 20-40% lower dense costs and no regressions above 5% in other successful request classes. Split the shared and zero-extended suffix loops, using ADC throughout. TEST on entry clears CF. INC and DEC preserve CF, so do MOV and JRCXZ on the zero-trip path. Keep rcx=n-i, r8=m-i in shared prefix, r9=i for indexing, eax=0 before SETC. Tail uses ADC immediate zero. Expect fewer branches, no per-limb SETC/BT carry round trip. Loop proof depends on JRCXZ support.
+CPU 1, 190 reps, baseline.log then candidate.log. Costs in ns.
+0 dense 1584376 796071 -49.75%
+0 sparse 1554572 1027599 -33.90%
+0 short 3151764 2388233 -24.23%
+0 carry 1529686 713799 -53.34%
+0 error 1570102 742142 -52.73%
+0 kernel 1457784 594950 -59.19%
+32 dense 1799645 982355 -45.41%
+32 sparse 1530759 1175101 -23.23%
+32 short 3254302 2512843 -22.78%
+32 carry 1860567 773098 -58.45%
+32 error 1710289 959543 -43.90%
+32 kernel 1441143 658948 -54.28%
+Nominate x86.S for tested performance. Both pads cut dense >5% and all success classes improved. Both passed 2473631 checks each. Inspected emitted 59-byte step in asm.log. Pilot loop proof passed on both linked images, 8 paths per image with x86.json including n through 4097, see proof0.log and proof32.log. Proof covers worker only, subject to contract caller obligations.

@@ -1,0 +1,15 @@
+{"arch": "x86_64", "sources": ["5d0d7a0f26d6d551b224e5c2c392ddf00b107a6ac59771e566381484b675f096"], "objects": ["0ee19d4b9ba2bdb6b459a3a6c3f9b4bca9a510e3572812309ba9c665a567b318"], "costs": [["rustc", 0.06629, 0.03809], ["x86_64-linux-gnu-gcc", 0.31587, 0.28646], ["x86_64-linux-gnu-gcc", 0.00786, 0.0073], ["x86_64-linux-gnu-gcc", 0.01559, 0.01466], ["x86_64-linux-gnu-gcc", 0.01576, 0.00733], ["x86_64-linux-gnu-gcc", 0.01589, 0.01521]], "links": [{"hash": "b1b220b3b2fb3e4eb97467e26952698a29d39757d60eb2f74be0539a8f514383", "symbols": {"accumulate": [4213872, 433], "add36": [4214320, 368], "step": [4214784, 225]}}, {"hash": "868ab586b1818f7c2a9bd9a836c6096d2885ddc146d22cebe78ebf976d30898a", "symbols": {"accumulate": [4213872, 433], "add36": [4214320, 368], "step": [4214816, 225]}}]}
+0 PASS level=0 checks=2473631
+dense 1602651
+sparse 1813120
+short 4378701
+carry 1566324
+error 1487269
+kernel 1325741
+32 PASS level=0 checks=2473631
+dense 1650009
+sparse 1732592
+short 4673084
+carry 1699481
+error 1507556
+kernel 1321041

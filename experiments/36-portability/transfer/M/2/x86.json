@@ -1,0 +1,4 @@
+{
+  "0xa": {"map": {"r9":"i", "rax":"0", "cf":"bit", "rcx":"n-i", "r8":"m-i"}, "facts":["i<m"]},
+  "0x23": {"map": {"r9":"i", "rax":"0", "cf":"bit", "rcx":"n-i", "r8":"0"}, "facts":["i>=m","i<n"]}
+}

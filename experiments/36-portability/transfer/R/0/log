@@ -1,0 +1,12 @@
+Forecast before candidate: 30-55% reduction in dense cost at both pads from grouping four common-prefix limbs into a straight carry chain. Expect sparse and carry to improve via separate loops avoiding the per-limb b-bound test, short roughly flat (risk from extra branches).
+Preconditions: shared step contract including m<=n<=4097, readable a[0..n), b[0..m), writable d[0..n) disjoint or equal to a, aligned with valid backing, empty regions may be null. Group limit m rounded down to a multiple of four. Increasing indices read each operand before writing the corresponding output.
+pad 0 dense 2083780 -> 1155836 -44.53%
+pad 0 sparse 1891856 -> 1233419 -34.80%
+pad 0 short 3916836 -> 2978875 -23.95%
+pad 0 carry 1988834 -> 1057685 -46.82%
+pad 32 dense 2073111 -> 1147611 -44.64%
+pad 32 sparse 1898979 -> 1235663 -34.93%
+pad 32 short 3998178 -> 2928682 -26.75%
+pad 32 carry 1976422 -> 1048537 -46.95%
+Nominate for tested performance on CPU 1. Both pads passed 2473631 checks each at level 0. Dense cost dropped over 44% and all other success classes improved. Totals above are ns over 190 batches.
+Inspection: 367-byte leaf, saves r14 and rbx (16 bytes), first limb uses add/setb pairs, subsequent three grouped limbs use adc. Two-way unrolled remainders. Proof unsupported. Pilot rejected entry push r14; x86.json is an attempted cut map only. Exact rounded bound and byte carry also need more expressive invariants. No machine proof claimed.

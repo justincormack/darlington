@@ -1,0 +1,22 @@
+Forecast before candidate. Splitting at m removes width tests from the dense loop. Use ordinary increasing indices without the Arm mask to allow LLVM unrolling and consecutive adc operations. Expect dense and carry costs down 20-45%, sparse down, short near flat with some extra setup risk. Unrolling could complicate proof. Baseline pad 32 slower than profile, so compare against profile as well.
+Preconditions. SysV x86_64, 0 <= m <= n <= 4097. Aligned valid nonwrapping 8-byte ranges a[0..n], b[0..m] readable and d[0..n] writable in their respective allocations. Empty ranges may be null. Inputs can share read-only data. d disjoint or d == a with no overlap with b. No races or conflicting references. i+1 <= 4097 in both loops, carry one bit, read before in-place write.
+CPU 3, 190 reps. Run 1
+dense 0 2073882 1595779 -23.05%
+dense 32 2559980 1600407 -37.48%
+short 0 3351824 2973273 -11.29%
+short 32 5001331 2952264 -40.97%
+carry 0 2003081 1305201 -34.84%
+carry 32 2663610 1310711 -50.79%
+sparse 0 1909138 1689081 -11.53%
+sparse 32 2399103 1677600 -30.07%
+CPU 3, 190 reps. Run 2
+dense 0 2080154 1621045 -22.07%
+dense 32 2074904 1614633 -22.18%
+short 0 3351343 2991578 -10.73%
+short 32 3356152 2955271 -11.94%
+carry 0 1991659 1337101 -32.86%
+carry 32 1983575 1312525 -33.83%
+sparse 0 1903317 1737801 -8.70%
+sparse 32 1910080 1690644 -11.49%
+Nominate for tested performance. Both pads PASS 2473631 checks each. Repeated both timings to check anomalously slow pad 32 baseline. Even on repeat, both dense drops exceed 20% and every success class improves. Costs also improve vs provided profile.
+Code review. Scalar leaf 233 bytes. LLVM paired both loops, with add/setb/or on first overlap word and adc on second. Tail uses add/adc. Single rbx spill restored, no helper. Machine proof unsupported. Pilot rejects push rbx at +0x16, see proof.log. x86.json records tentative loop cuts only. Would additionally need spilled register tracking, low al carry, r10 = m & ~1, i+1 < m for pair body, n-i even for paired tail. Arm lemma alone cannot certify the emitted binary.

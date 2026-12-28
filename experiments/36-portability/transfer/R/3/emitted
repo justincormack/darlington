@@ -1,0 +1,77 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	49 83 f8 04          	cmp    r8,0x4
+  405004:	72 79                	jb     40507f <step+0x7f>
+  405006:	45 31 d2             	xor    r10d,r10d
+  405009:	31 c0                	xor    eax,eax
+  40500b:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+  405010:	4e 8b 0c d2          	mov    r9,QWORD PTR [rdx+r10*8]
+  405014:	4e 03 0c d6          	add    r9,QWORD PTR [rsi+r10*8]
+  405018:	41 0f 92 c3          	setb   r11b
+  40501c:	0f b6 c0             	movzx  eax,al
+  40501f:	4c 01 c8             	add    rax,r9
+  405022:	41 0f 92 c1          	setb   r9b
+  405026:	45 08 d9             	or     r9b,r11b
+  405029:	4a 89 04 d7          	mov    QWORD PTR [rdi+r10*8],rax
+  40502d:	4a 8b 44 d2 08       	mov    rax,QWORD PTR [rdx+r10*8+0x8]
+  405032:	41 80 c1 ff          	add    r9b,0xff
+  405036:	4a 13 44 d6 08       	adc    rax,QWORD PTR [rsi+r10*8+0x8]
+  40503b:	4a 89 44 d7 08       	mov    QWORD PTR [rdi+r10*8+0x8],rax
+  405040:	4a 8b 44 d2 10       	mov    rax,QWORD PTR [rdx+r10*8+0x10]
+  405045:	4a 13 44 d6 10       	adc    rax,QWORD PTR [rsi+r10*8+0x10]
+  40504a:	4a 89 44 d7 10       	mov    QWORD PTR [rdi+r10*8+0x10],rax
+  40504f:	4e 8b 5c d2 18       	mov    r11,QWORD PTR [rdx+r10*8+0x18]
+  405054:	4e 13 5c d6 18       	adc    r11,QWORD PTR [rsi+r10*8+0x18]
+  405059:	45 8d 4a 04          	lea    r9d,[r10+0x4]
+  40505d:	0f 92 c0             	setb   al
+  405060:	4e 89 5c d7 18       	mov    QWORD PTR [rdi+r10*8+0x18],r11
+  405065:	41 81 e1 ff 1f 00 00 	and    r9d,0x1fff
+  40506c:	4d 8d 59 03          	lea    r11,[r9+0x3]
+  405070:	4d 89 ca             	mov    r10,r9
+  405073:	4d 39 c3             	cmp    r11,r8
+  405076:	72 98                	jb     405010 <step+0x10>
+  405078:	4d 39 c1             	cmp    r9,r8
+  40507b:	73 5b                	jae    4050d8 <step+0xd8>
+  40507d:	eb 0a                	jmp    405089 <step+0x89>
+  40507f:	31 c0                	xor    eax,eax
+  405081:	45 31 c9             	xor    r9d,r9d
+  405084:	4d 39 c1             	cmp    r9,r8
+  405087:	73 4f                	jae    4050d8 <step+0xd8>
+  405089:	53                   	push   rbx
+  40508a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+  405090:	4e 8b 14 ca          	mov    r10,QWORD PTR [rdx+r9*8]
+  405094:	4e 03 14 ce          	add    r10,QWORD PTR [rsi+r9*8]
+  405098:	41 0f 92 c3          	setb   r11b
+  40509c:	0f b6 d8             	movzx  ebx,al
+  40509f:	4c 01 d3             	add    rbx,r10
+  4050a2:	0f 92 c0             	setb   al
+  4050a5:	44 08 d8             	or     al,r11b
+  4050a8:	4a 89 1c cf          	mov    QWORD PTR [rdi+r9*8],rbx
+  4050ac:	41 ff c1             	inc    r9d
+  4050af:	41 81 e1 ff 1f 00 00 	and    r9d,0x1fff
+  4050b6:	4d 39 c1             	cmp    r9,r8
+  4050b9:	72 d5                	jb     405090 <step+0x90>
+  4050bb:	5b                   	pop    rbx
+  4050bc:	eb 1a                	jmp    4050d8 <step+0xd8>
+  4050be:	66 90                	xchg   ax,ax
+  4050c0:	0f b6 d0             	movzx  edx,al
+  4050c3:	4a 03 14 ce          	add    rdx,QWORD PTR [rsi+r9*8]
+  4050c7:	0f 92 c0             	setb   al
+  4050ca:	4a 89 14 cf          	mov    QWORD PTR [rdi+r9*8],rdx
+  4050ce:	41 ff c1             	inc    r9d
+  4050d1:	41 81 e1 ff 1f 00 00 	and    r9d,0x1fff
+  4050d8:	49 39 c9             	cmp    r9,rcx
+  4050db:	72 e3                	jb     4050c0 <step+0xc0>
+  4050dd:	0f b6 c0             	movzx  eax,al
+  4050e0:	c3                   	ret
+
+Disassembly of section .fini:

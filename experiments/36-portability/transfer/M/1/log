@@ -1,0 +1,14 @@
+Forecast: separating the common and tail limbs, holding CF from ADC to ADC through INC, DEC and JRCXZ (corresponding to the ARM ADCS and flag-preserving updates) should reduce dense time by 20-40% and also help long tails. Short inputs could be sensitive to the extra counter checks but expected within 5%.
+Preconditions: SysV AMD64, valid aligned nonwrapping storage per contract, a[n], b[m] readable, d[n] writable and disjoint or d=a, 0<=m<=n<=4097. No access through empty pointers. Carry starts clear, preserved by counter updates. Prefix loop uses n-i and m-i, then only n-i left, so JRCXZ guards empty tail.
+CPU 2, 190 batches, ns
+pad 0 dense 1582454 -> 789318 (-50.12%)
+pad 0 sparse 1566053 -> 984008 (-37.17%)
+pad 0 short 3202718 -> 2353549 (-26.51%)
+pad 0 carry 1511262 -> 666371 (-55.91%)
+pad 32 dense 1786201 -> 947681 (-46.94%)
+pad 32 sparse 1559832 -> 1168459 (-25.09%)
+pad 32 short 3290510 -> 2492375 (-24.26%)
+pad 32 carry 1853645 -> 770494 (-58.43%)
+Nominate x86.S for tested performance. Both pads pass 2473631 checks each. Reviewed disassembly, 58 bytes with cuts at 10 and 35, no carry clobber.
+proof.log pilot worker proof passed 8 paths. Caller obligations separate.
+proof32.log pilot worker proof passed 8 paths. Caller obligations separate.

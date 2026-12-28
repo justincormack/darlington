@@ -1,0 +1,11 @@
+CPU 2, AMD64, transfer R/1. Baseline in baseline, baseline.asm. Pre-run forecast: split the common and extension ranges as in origin.rs, process pairs of common limbs so AMD64 can chain two ADCs before restoring flags, halving the BT/MOVZX/SETB frequency. Expect 15-35% lower dense costs for both pads, modest improvement for sparse and carry, short near baseline but at risk from extra length branches.
+Requires 0 <= m <= n <= 4097, readable aligned a[0..n], b[0..m], writable aligned d[0..n], valid nonwrapping allocations, empty ranges may be null. d disjoint from inputs or exactly a with no other overlap, read-only sharing between inputs permitted, no conflicting references or races. Pair guard ensures i+1 < m before second accesses. Mask after each advance cannot change an index <= 4097.
+dense pad0 2115458 -> 1921620 ns (-9.16%), pad32 2152918 -> 1904790 ns (-11.53%)
+sparse pad0 1918153 -> 1694982 ns (-11.63%), pad32 1978035 -> 1698669 ns (-14.12%)
+short pad0 3479147 -> 3524392 ns (+1.30%), pad32 3566159 -> 3506559 ns (-1.67%)
+carry pad0 2000156 -> 1872680 ns (-6.37%), pad32 2033037 -> 1857812 ns (-8.62%)
+error pad0 2044498 -> 1822448 ns (-10.86%), pad32 2086245 -> 1814813 ns (-13.01%)
+kernel pad0 1712435 -> 1488621 ns (-13.07%), pad32 1726590 -> 1483641 ns (-14.07%)
+Nominate for tested performance. CPU 2, 190 batches each, both binaries pass level 0 at both pads with 2473631 checks. Dense improves >5% at both pads, worst success-class regression +1.30% (short pad0).
+Emitted code is 197 bytes vs 61. Paired loop does add/setb, add/setb/or for low then add byte/adc/setb for high, not the predicted ADC chain. No calls. Private push/pop saves RBX. Extension loop adds the carry alone, masking the incremented index as planned.
+Proof unsupported. x86.json attempted cuts before pair comparison and tail comparison. pilot/loop.py rejects push rbx at entry (see proof), before checking invariants. In addition, R9B alone holds carry at these cuts, so the whole-register map is provisional. No proof claimed.
