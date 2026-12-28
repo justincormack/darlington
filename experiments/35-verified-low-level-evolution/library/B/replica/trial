@@ -1,0 +1,11 @@
+runcheck() {
+    label="$1"
+    shift
+    echo "$(date +%s.%N) $*" >> log
+    "$@" > "$label.raw" 2>&1
+    echo "$(date +%s.%N) $label status $?" >> log
+    tail -n 15 "$label.raw"
+}
+runcheck train python3 ../../bench/run.py --train --cpu 3 alias.S
+runcheck alias python3 ../../aliases.py build/0
+runcheck check ../../../../../.lake/e35env/bin/python ../../check.py build/0/bench0

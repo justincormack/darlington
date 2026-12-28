@@ -1,0 +1,11 @@
+1798460309.699864416
+Forecast before editing
+Copy madd.S intact through vmadd. Its arithmetic and ABI evidence should carry over, subject to rechecking the new linked binary. Timings may shift with placement. The new add_into needs distinct evidence on cap priority (including high-bit cap), no stores on errors or zero, prior operand reads when out=p, and untouched suffix and second operand. Use a leaf with unsigned guard first, add/adc into scratch registers, setne/cmov for length, then compare capacity before any prefix store. Expect five terminal paths per alias class, cheap bitvector checks and seconds to recheck the binary. Investigate unsupported flag/branch handling or missing linked export if any failures.
+1798460309.714340025 python3 ../../bench/run.py --train --cpu 3 alias.S
+1798460309.893534313 train status 0
+1798460309.895211744 python3 ../../aliases.py build/0
+1798460309.987593834 alias status 0
+1798460309.989161921 ../../../../../.lake/e35env/bin/python ../../check.py build/0/bench0
+1798460310.940165970 check status 0
+CPU 3 throughout via taskset. First attempt passed all three commands. Training 2.902/2.897 ns per call (placements 0/32, existing benchmark, not add_into timing). Separate alias test reported 35245 31360 passed. Rechecked old entries and client successfully. add_into checker time 0.3653 s with five paths per alias class, as predicted. No checker changes or workarounds needed. All four input limbs read before writing, and the two error returns and zero-length path bypass both stores.
+1798460318.908425751
