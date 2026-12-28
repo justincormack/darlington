@@ -2,136 +2,188 @@
 
 **Can agents develop and continually improve machine-level implementations effectively if the semantic structure of the program is maintained separately in Lean?**
 
-[Doppio](https://leanprover.github.io/doppio/) is a particularly relevant example: agents developed an x86-64 Lean proof checker directly in assembly, relating the executable to a separate Lean algorithmic model and that model to con-leche's reference checker. Their workload-directed improvements included a zero-row shortcut in multiword multiplication; the [corresponding Lean lemmas](https://github.com/leanprover/doppio/blob/release-20261224/ConLecheX86/F2/Prove/Nat/MulZero.lean) establish that a zero row and a sequence of zero rows leave the product unchanged. Their guarantee is about acceptance under stated assumptions, not unrestricted equivalence or termination. We want to test the economics of a similar development workflow, not reproduce Doppio or its benchmark.
+For [Doppio](https://leanprover.github.io/doppio/), agents developed an x86-64 Lean proof checker directly in assembly, relating the executable to a separate Lean algorithmic model and that model to con-leche's reference checker. Their workload-directed improvements included a zero-row shortcut in multiword multiplication. The [corresponding Lean lemmas](https://github.com/leanprover/doppio/blob/release-20261224/ConLecheX86/F2/Prove/Nat/MulZero.lean) establish that a zero row and a sequence of zero rows leave the product unchanged. Their central guarantee relates acceptance to reference acceptance under stated assumptions. Our arithmetic API requires a result or specified error and a return on every admissible call. We want to measure the cost of maintaining that functional contract as implementations change.
 
-[Experiment 21](experiments/21-verified-development/report.md) examined cumulative verification costs; [Experiment 27](experiments/27-representation-optimisation/report.md) compared optimisation in Rust, LLVM IR and assembly; [Experiments 29–32](experiments/29-portable-verification/report.md) explored reusable proof infrastructure and the cost of establishing correspondence. [Experiment 33](experiments/33-predictable-lowering/report.md) found that a flat representation could reduce middle-end effort but was not necessarily cheaper to maintain or verify. [Experiment 34](experiments/34-applicability/report.md) distinguished discovering a useful optimisation from establishing and checking its applicability.
+[Experiment 21](experiments/21-verified-development/report.md) examined cumulative verification costs. [Experiment 27](experiments/27-representation-optimisation/report.md) compared optimisation in Rust, LLVM IR and assembly. [Experiments 29–32](experiments/29-portable-verification/report.md) explored reusable proof infrastructure and the cost of establishing correspondence. [Experiment 33](experiments/33-predictable-lowering/report.md) found that a flat representation could reduce middle-end effort but was not necessarily cheaper to maintain or verify. [Experiment 34](experiments/34-applicability/report.md) distinguished discovering a useful optimisation from establishing and checking its applicability.
 
-The new question is whether a sufficiently useful external semantic model can substitute for abstractions in the implementation language over an evolving, multi-function codebase. Assembly is not assumed to be superior, nor is a formal proof of a detached algorithm assumed to establish correctness of an executable.
+Two questions need separate comparisons. Can an assembly implementation with external Lean abstractions compete with Rust over a sequence of deliveries? How much of the cost of maintaining the assembly implementation actually depends on retaining those abstractions? Both languages may benefit from them.
 
-## 35.1 — Hypotheses and outcomes
+## Primary outcomes
 
-1. Agents can maintain an explicitly optimised assembly implementation with separate machine-checked semantic abstractions at competitive total cost.
-2. Stable intermediate models, representation invariants and routine contracts localise proof repair across substantial changes, and their construction costs amortise over successive tasks.
-3. The freedom to change layouts, algorithms and instructions together may yield better performance or more predictable code generation than conventional source and its compiler, but may also incur greater proof and implementation costs.
-4. Language-level types or enforced low-level contracts may reduce invalid attempts and repair effort relative to external proofs alone. This is a follow-up question, not a reason to build a language before testing the first two routes.
+- **Cost at fixed delivery.** Measure cumulative work to complete the same sequence of mandatory changes at the same stated assurance. Include initial construction, independent review and repairs. Also show marginal cost with the infrastructure available.
+- **Benefit at fixed budget.** At common cumulative deadlines, measure the best eligible end-to-end performance delivered on each workload. Keep tested and verified results separate. Report missing functionality and outstanding obligations at each deadline.
+- **Proof locality and predictability.** Measure where repairs propagate, how well agents predict them and whether repeated savings recover the initial cost of intermediate models, representation invariants and routine contracts.
 
-Primary outcomes: cumulative cost to complete the same sequence of accepted changes; performance of the best accepted version at equal cumulative budget; and the cost and locality of maintaining the correctness evidence. Report both development cost including initial infrastructure and marginal cost with that infrastructure available.
+Run six independently reportable stages. Publish the inputs, attempts, results, conclusion and decision to proceed or revise after each. Freeze budgets for shared setup, each pilot route, review and the total study before starting. Freeze the scored protocol after the pilot, including any reductions in scope. If feasibility fails, retain that result.
 
-## 35.2 — A small multiword arithmetic library
+## 35.1 — Establish the verification routes
 
-Use a deliberately bounded but nontrivial unsigned multiple-precision arithmetic library. Start with an external mathematical specification over natural numbers and a native common harness. Implement comparison, normalisation, addition, subtraction (explicit underflow policy), and multiplication. Include at least one composed operation or client using multiple routines. The library should have a coherent representation, not be an unrelated collection of assembly kernels.
+Use **two implementation languages and three verification routes**. Keep the public mathematical contract, native harness, target features and allowed input domain common. Use a conventional optimised Rust build as the performance control.
 
-For feasibility, start with caller-owned buffers and explicit lengths/capacities, e.g. a few to a few dozen 64-bit limbs. Avoid a general allocator, OS modelling and full arbitrary-precision package. Allow logical length to vary and permit larger inputs up to the documented capacity. Specify exact overflow/insufficient-capacity behaviour, canonical zero, alias permissions, which input/output and scratch memory may be touched, and what happens on errors. Start with nonoverlapping inputs and output if that simplifies the proof; a later task may relax this restriction. Internally, representation and scratch layout are implementation choices, not part of the public mathematical contract.
+| Route | Implementation | Verification boundary |
+| --- | --- | --- |
+| A1 | Rust | Prove the actual source operations against the contract via a checked or explicitly trusted translation into Lean. |
+| A2 | The same Rust build as A1 | Establish the contract from the linked x86-64 instructions generated by the compiler. |
+| B | Agent-written x86-64 assembly | Establish the contract from the linked x86-64 instructions using the same machine semantics and proof resources as A2. |
 
-Use the same externally visible API, capacity and error policy for both routes, with a shared adapter if needed; count adapter and conversion work in the end-to-end benchmark. Keep arithmetic semantics and resource requirements fixed except for explicitly announced changes. A fixed small capacity must not be used as justification for enumerating the input space or replacing the actual machine proof with tests.
+**A1 and A2** share one frozen Rust source tree, compiler invocation and executable per version. Charge authoring and compilation once. Measure the additional work and differences in coverage when the proof starts at machine instructions. Two independent proofs against a common contract do not establish compiler correctness. If an alternative compiler setting makes a proof easier, retain the original attempt and rerun both routes on the changed build as a separate comparison.
 
-Include ordinary dense operands, short/long and unequal lengths, carry and borrow chains, zero and small values, powers of two and sparse words, and compositions in which intermediate lengths and encodings matter. Include valid boundary cases and invalid requests covered by the API. Use reproducible seeded generators, independent mathematical oracles and an independently prepared test corpus. Freeze distinct development and held-out workload distributions before scored work. Do not prescribe the zero-row optimisation or other winning strategies to workers.
+**A2 and B** compare compiler-generated and deliberately authored instructions at the same proof boundary. Use the same instruction model, decoder, calling convention, memory model, theorem statements and permitted automation. Record how instruction regularity, code shape or unsupported operations affect proof work. **A1 and B** compare complete development workflows. Differences bundle language, tooling and proof strategy.
 
-## 35.3 — Two primary environments
+Investigate [Aeneas and Charon](https://github.com/AeneasVerif/aeneas) or another practical source path for A1. Pin the Rust frontend, translation, Lean backend and build configuration. Check the actual proof input against the timed source, including features and conditional compilation. Record unsupported language constructs, intrinsics, unsafe code, foreign calls and wrappers. Preserve an ordinary optimised control if a restricted proof subset changes the implementation. State precisely what is trusted through extraction, compilation and linking.
 
-### A. Rust with Lean specification and verification
+For A2 and B, evaluate [Doppio's proof architecture](https://github.com/leanprover/doppio/blob/release-20261224/PROOFS.md), its use of Kraken and its connection from routine proofs to decoded executable bytes. Pin and exercise the smallest usable subset or an existing equivalent. Avoid constructing a full processor semantics or porting the proof checker. Allow both languages intermediate Lean models, local automation and proof refactoring. Charge macros, template generation and changes to compiler configuration separately from direct implementation work.
 
-Use ordinary Rust, explicit source-level optimisations, library functions/intrinsics and the standard compiler. Agents may write and retain intermediate Lean models, invariants and checked transformation lemmas; do not artificially deny them abstractions available to B. Use a fixed conventional optimised build as a control, and allow explicit compiler choices if they are tracked and charged.
+**Decision.** Record dependency pins, successful smoke checks, unsupported features and the trusted components of each route. Separate obtaining, compiling and adapting tools from proving the first routine. Carry all three routes into the pilot, recording any concrete blocker against its route.
 
-Investigate an existing practical path to proving the relevant Rust operations against the common mathematical contract. At minimum, try to check the actual source semantics, rather than simply proving properties of a hand-written model. Where necessary restrict the source subset for the pilot and record the restrictions. A Rust model plus differential tests is a weaker assurance level, not proof of implementation equivalence. Do not assume rustc or LLVM are verified.
+## 35.2 — Prove a composed call and an edit
 
-### B. Assembly with separate checked semantic structure
+Start with a common Lean specification over natural numbers and a native harness. Use variable-length unsigned integers in caller-owned buffers with explicit lengths, capacities and scratch space. Choose a small maximum of a few to a few dozen 64-bit limbs. Permit every value within the declared domain. Keep internal layout and algorithm choices private to each implementation.
 
-Use x86-64 assembly for the arithmetic implementation, with Lean for semantic model, representation predicates, routine contracts, and the proof relating machine operations to those contracts. Use existing machine-verification infrastructure if feasible: investigate [Doppio's proof architecture](https://github.com/leanprover/doppio/blob/release-20261224/PROOFS.md), its Kraken instruction model and its approach to instruction decoding and local routine proofs. Pin the versions and record assumptions. Existing equivalent infrastructure is acceptable; do not rebuild a full processor semantics or port the proof checker.
+Freeze the external limb order, canonical zero, accepted encodings, capacity and overflow policy, error priority, alias permissions and the exact readable and writable regions on success and failure. Distinguish invalid requests the API must reject from calls outside its memory preconditions. Begin with disjoint inputs, output and scratch. Include storage limits and the cost of any adapters or conversions. Check native results against an independent mathematical oracle, with protected boundaries, canaries and ABI checks. Exercise empty and unequal lengths, carry chains, a final carry exactly fitting or exceeding capacity, and errors with prefilled output.
 
-The intended layers are:
+Allow up to **90 minutes of aggregate agent work per verification route** as the initial pilot cap, with separate bounded shared setup and review. Log the shared Rust implementation time and show it in each standalone workflow cost without charging it twice to the campaign. Attempt the following in A1, A2 and B.
 
-- External natural-number specification and observable API contract.
-- Implementation-independent properties and representation abstractions where useful.
-- Algorithmic Lean model (possibly multiple levels, with explicit state and memory effects).
-- Assembly, with contracts for entry, return, memory, register clobbering and inter-routine calls.
-- Assembled and linked executable, including checked correspondence to the actual instruction bytes where feasible.
+1. Prove variable-length addition including carry propagation, bounds, return and specified errors. Prove a second routine, preferably normalisation of a provisional sum.
+2. Verify an actual caller composing the two. For example, the addition kernel writes a provisional length and the callee trims a possible high zero. Prove that the first postcondition establishes the next precondition, that scratch and live values survive the call, and that the public result and error behaviour follow. Exercise a real call boundary in the linked pilot. Inspect the optimised Rust output. If a separate non-inlined pilot build is necessary, use it for both A1 and A2 and retain the ordinary build as a control.
+3. For A2 and B, connect the proof to the exact linked caller and callee bytes exercised by the harness. Check decoding, resolved calls, branches, entry and return, any referenced constants and the extent of covered code. Record the loader, address, CPU, ABI and environment assumptions. Hashes identify the artefact. The correspondence argument must establish what its bytes execute.
+4. Make a semantics-preserving implementation edit that changes emitted instructions. Repeat the proof, link, correspondence checks and native evaluation. Identify what survived. A source edit that compiles away is a useful control only.
 
-Agents can change or refactor intermediate models and contracts as they learn. They need not imitate the reference algorithm. They may use existing automation, introduce local proof tools, or generate selected assembly from macros or small explicit templates; charge that work and distinguish these changes from direct assembly. The primary arm should not silently become a full optimising compiler.
+### Assurance record
 
-### C. Typed low-level representation (conditional extension)
+Retain four evidence components for every routine and the composed entry point, on both sides of the edit. Use T for native tests, M for a checked mathematical or algorithmic model, S for a checked connection from implementation semantics to the contract, and B for checked correspondence to executed bytes. Use separate columns for route and evidence so the assembly route does not automatically receive byte-level credit.
 
-Only start C if the pilot/core study identifies a useful recurring cost that embedded types or checked construction might remove. Use a small typed representation of machine-level routines, possibly embedded in Lean, with explicit operations and a thin deterministic lowering. Examples include checked register roles, bounds, ownership/aliasing, layout and calling conventions. Prefer reusing B's machine semantics, contracts, proofs and code generation conventions.
+For each obligation record **proved**, **mechanically checked under named assumptions**, **independently tested**, **trusted** or **unresolved**, with supporting artefacts and scope. Record multiple forms of evidence where applicable.
 
-Do not design a general-purpose language. First compare B and C on matched routines and edits (and where possible identical machine bytes), with the same theorem, proof resources and benchmark. Measure which failures are prevented during construction, which proof obligations remain, and the setup/maintenance cost of the representation. Test one nontrivial optimisation that the chosen abstractions might make awkward. Only then consider the entire evolution sequence.
-
-## 35.4 — Pilot and assurance gate
-
-Before the main run, establish a shared minimal harness and prove the correctness of at least one complete routine in each route, preferably variable-length addition with carry propagation and bounds. Include return, output and memory effects, not just a verified arithmetic identity. Try linking a verified routine into the native harness with checked correspondence and exercise at least one proof-preserving implementation edit. Check proof dependencies and audit representative failure cases (e.g. wrong carry, off-by-one store, omitted normalisation, ABI corruption).
-
-Report assurance independently of language:
-
-| Level | Evidence |
+| Obligation | What the reviewer checks |
 | --- | --- |
-| T | Native testing against independent oracle and resource/ABI checks |
-| M | Machine-checked theorem about mathematical or algorithmic model |
-| S | Checked proof connecting actual implementation source/instruction semantics to its contract |
-| B | Checked connection from the exact executed machine bytes to the proved implementation, with explicit linking/ABI/environment assumptions |
+| Arithmetic | Result equals the specified natural-number operation. |
+| Representation | Inputs satisfy the declared domain and successful outputs decode correctly and are canonical. |
+| Memory safety | Bounds, address arithmetic, permitted reads and writes, aliasing and scratch limits hold. |
+| Frame | Untouched memory and caller state are preserved, including on failure. |
+| Termination | Every admissible call returns, including requests requiring an error. |
+| Errors | Status, capacity, overflow and underflow policies and output effects agree with the API. |
+| Calling convention | Entry assumptions, register preservation, stack discipline and inter-routine obligations hold. |
+| Executable correspondence | Decoded bytes, addresses, control flow and linked dependencies match the proved code. |
 
-These are distinct components of the assurance record, not interchangeable labels; list which are established for each routine and the whole composed API. Record termination/totality on valid calls separately from partial correctness, memory safety and frame properties. Disallow gaps such as unproved bridge assumptions, sorry, unreviewed axioms, silently weakened preconditions, or tests substituted for proof. Document all trusted components, tool assumptions, and any gaps; bind evidence to commit and executable or routine bytes. If only routine bytes are covered, say so. Negative controls should actually fail the relevant check.
+An independent reviewer checks the statements against the frozen API, the dependency closure and axioms, the executed build identity and every assumed bridge. Reject proof holes, unreviewed axioms, silent precondition changes and unproved obligations presented as established. Distinguish partial correctness from totality. Identify any unverified adapter or harness explicitly.
 
-Set an explicit pilot and total budget before starting. As a suggested starting bound, allow up to 90 minutes of agent work per primary route for the pilot, plus shared setup recorded separately; revise the scope before the main study if necessary. Prefer reducing the supported capacity/operation set over weakening the theorem unnoticed. Reuse existing Darlington infrastructure where it helps, but account for it as inherited infrastructure.
+Inject a dropped carry, off-by-one store, omitted normalisation, clobbered preserved register, wrong call target and changed linked instruction. Predict which check should fail and verify that it does. Include a harmless rebuild control. A stale hash rejection alone does not test the semantic check. Repeat relevant mutations with refreshed identities. Repair a false acceptance outside the frozen evaluation and retain the original failure.
 
-If comparable implementation-level assurance is not feasible for A and B within the pilot budget, maintain separate comparisons: common tested development and performance outcomes; proof costs and verified coverage at each achieved assurance level. If B cannot establish a meaningful machine-level correspondence, report the feasibility result and stop or revise the study rather than claiming to evaluate a Doppio-style verified workflow. Do not count a more strongly verified route as a failure merely because it undertakes extra obligations.
+### Decision to proceed
 
-## 35.5 — Sequential development and improvement
+A verified assembly trajectory requires B to pass the composed contract, linked-byte check and changed implementation. If it cannot, report feasibility and stop or register a narrower pilot. Reduce capacity or operation scope before weakening a claim. Preserve a real call boundary.
 
-Prepare a frozen task sequence before starting the scored rounds. The following is the intended sequence; adapt it to the pilot, preserving a workload-only change, an operation addition, a representation change, and a changed caller requirement. Each worker sees only the current task, existing artifacts and allowed measurements. Hold future task packets and scoring workloads outside worker access until appropriate. Give both arms the same external specifications, acceptance tests, profiling capabilities, target and budgets. Where feasible start multiple independent paired runs from equivalent starter states and counterbalance ordering. Do not share worker discoveries across arms during the experiment.
+Attempt A2 even if A1 cannot establish the source proof. Carry it through matched edits in 35.3 if feasible. Continue it across the full library only if coverage and cost warrant it. If A1 or A2 falls short, publish the missing obligations. With B established, the model comparison can still proceed. Compare development and performance at the common tested boundary and report stronger proof results separately wherever the assurance differs. Reserve claims about competitive verified delivery for matched obligations.
 
-| Round | Task and purpose |
+## 35.3 — Isolate the value of retained semantic structure
+
+First report the three route comparisons from the pilot for the same pre- and post-edit obligations. Then run a **mandatory matched proof-maintenance study** within B. This is the primary test of the value of separating semantic structure from implementation.
+
+Fork the same verified assembly checkpoint. Give fresh independent maintainers identical machine code, target edits, external theorem, instruction semantics, decoder, basic proof tooling, mathematical lemma library and budgets. Vary only the retained application-specific evidence. Prepare each packet with its actual dependency closure. Ensure lower-information packets cannot import the withheld layers indirectly through compiled proofs or tactics.
+
+| Packet | Retained application evidence |
 | --- | --- |
-| 1 | Establish the baseline library and composed client with checked contracts. Charge the construction of worker-specific models and proofs here. |
-| 2 | Profile and improve a representative workload. Workers choose strategies. |
-| 3 | Reveal a substantially different workload regime, requiring re-evaluation rather than automatically retaining the previous optimisation. Measure retained performance on the old regime too. |
-| 4 | Add a new useful operation (e.g. multiply-add or shift) involving existing arithmetic and representation invariants. |
-| 5 | Investigate an alternative internal representation or storage policy (e.g. lazy length, small-value path or a different limb encoding). Keep external semantics fixed; explore and measure before choosing whether to retain it. |
-| 6 | Improve a composed client across routine boundaries, e.g. avoiding repeated normalisation, copying or temporary materialisation. Preserve the public contracts or establish explicit internal contracts. |
-| 7 | Change an interface/caller requirement, e.g. support exact input/output aliasing for addition while leaving forbidden partial overlaps unchanged, with defined capacity behaviour. Check which previous refinements and proofs remain valid. |
+| B1 | External specification, mathematical lemmas and public encoding only. Establish the implementation argument directly. |
+| B2 | B1 plus internal representation invariants, routine contracts and their checked supporting lemmas. |
+| B3 | B2 plus an executable algorithmic Lean model, its refinement to the external specification and its connection to the implementation. |
 
-For optimisation tasks, use a common time/effort cap, and allow a correctly justified no-change outcome. For mandatory features, score acceptance by a common deadline; an unresolved proof or failed test is not a delivered verified feature. Keep the last valid version and separately retain failed or unverified candidates for analysis. Do not let an early failed round disappear: report its effect on the sequence; if continuing from a repaired checkpoint, charge the repair and mark the intervention. Retain alternative implementations if useful, but do not require an elaborate artifact database.
+Keep the common public interface and required theorem available to every packet. If a B2 proof depends on the B3 model, expose only a separately justified model-independent result or charge the work of reconstructing it. Never replace an inaccessible proof with an axiom. Maintain an evaluator-only copy of the original full proof for comparison.
 
-Pilot one end-to-end edit across the proof boundary before committing to the full sequence. A minimum useful scored study is one paired trajectory through the baseline and at least four distinct changes (including workload shift, new functionality and a changed representation or caller contract), with independent replication of important rounds. Prefer two or three full paired trajectories if resources allow. Use the same model versions, reasoning budgets, tools and time limits; log actual tokens, wall time and interventions. Separate elapsed time from aggregate work if parallelism is used.
+1. Measure recovery of the starting theorem separately. If the pilot did not produce the full B3 model, construct and check it against the frozen checkpoint before distributing packets. Charge construction of each additional retained layer from the pilot logs or a separately timed construction. Report inseparable costs jointly.
+2. Supply the same target bytes to each packet for at least two successive edits. Include an instruction-local change and one changing internal state or the boundary between routines. Keep the public contract fixed. Each maintainer can carry forward their own work, introduce abstractions and refactor them. Log when the strategies converge.
+3. After the fixed edits, give each branch the same bounded open optimisation task and training observations. Allow different implementations and require the same proof scope. Compare both the strategies attempted and the best accepted result.
 
-## 35.6 — Proof locality and the value of separating representations
+Use the same independent acceptance checks throughout. Report cumulative cost from initial construction and marginal cost for a maintainer inheriting each packet. Distinguish recovery of missing evidence from repair caused by an edit. [Experiment 21](experiments/21-verified-development/report.md) found that a saving during integration could disappear after charging preparation.
 
-For every accepted or attempted change, identify which semantic claims survive, which become stale, which must be generalised and which require new arguments. Track the actual checked artifacts, not just a count of edited lines.
+**Decision.** Identify which layer, if any, recovered its cost over observed deliveries. Report incomplete histories and unresolved comparisons. Select the starting evidence for the wider study explicitly. Keep the matched results separate from later comparisons in which workers choose their own abstractions.
 
-Distinguish:
+## 35.4 — Establish the library and principal benchmark
 
-- External specification and client-visible contract.
-- Mathematical lemmas.
-- Representation invariant and encoding/decoding relation.
-- Algorithmic state transition and local invariants.
-- Inter-routine safety, frame and resource contracts.
-- Instruction-level correspondence and executable-byte checks.
+Implement comparison, normalisation, addition, subtraction with an explicit underflow policy, and multiplication over one coherent representation per implementation. Provide a common conventional release baseline. Charge any pilot work carried into the library once. Preserve the costs of discovering, implementing and verifying alternative layouts.
 
-Record the dependency paths through these layers and classify changes as unchanged/rechecked, modified/reproved, replaced, or no longer applicable. Measure proof repair time and evidence reuse (including dependencies reused without source changes), number and nature of caller obligations affected, and time for checking separately from establishing applicability/correspondence. A large automatic replay is not necessarily expensive; a one-line invariant change may be.
+Use **polynomial evaluation with nonnegative integer coefficients** as the principal application. Given coefficients in descending degree order and a nonnegative argument `x`, start at zero and apply `acc := acc * x + coefficient` for each coefficient. Specify the empty polynomial, zero argument, zero coefficients, leading zeros, maximum degree, input sizes and exact capacity behaviour before timing. Use an independent natural-number oracle that evaluates the coefficient sum by powers. Define how it determines any required intermediate-capacity errors separately.
 
-For a representative profitable edit, if budget permits, fork B from the same verified checkpoint. Compare retaining the established intermediate model/contracts with deriving a direct proof against the external contract using the same semantics and existing mathematical lemma library. Give matched workers the same target implementation first (proof maintenance isolated), and then optionally the same open optimisation task. Charge new proof work, inherited model construction and shared infrastructure separately. This tests whether the separate model itself helps, rather than attributing everything about B to that model. A direct route may introduce useful abstractions if needed; record them rather than forbidding normal proof engineering.
+Freeze a common observable contract for the whole evaluation. In particular decide whether capacity limits apply to each mathematical Horner step or only to the final result. Keep those semantics independent of whether a worker materialises a temporary product. Count conversion, normalisation, temporary storage, fallback, dispatch and adapter costs in the end-to-end result. Require checked composition of routine preconditions, state transitions, memory effects and errors. Permit a different evaluation algorithm if it preserves that public contract. Retain routine timings as diagnostics and test operations outside the client separately.
 
-Where the proof structure is obstructing change, allow refactoring it explicitly. Record the price of the refactor and whether it pays back in later tasks. Do not use theorem counts or proof LOC alone as evidence of amortisation.
+Construct reproducible distributions varying degree, argument size, coefficient size and density, unequal lengths, carry and borrow chains, powers of two, and intermediate growth. Include zeros, near-capacity successes and specified failures. Separate successful throughput from error-path costs. Freeze the common mix and class weights, old and shifted regimes, development inputs, independent held-out seeds and boundary tests before scored work. Ensure successful workloads exercise the intended length ranges without predominantly exiting early. Keep winning strategies and future workloads out of worker packets.
 
-## 35.7 — Measurement
+**Decision.** Establish a checked baseline for each reported assurance boundary. Show the end-to-end cost distribution across routines, conversion and scratch handling. Identify any substantial verified coverage gaps before the evolution rounds. Count this baseline as the first delivery in 35.5.
 
-- **Delivery:** pass/fail and strongest established assurance per task, including test failures, semantic counterexamples, proof and correspondence failures, unsupported instructions and resource violations. Independently review theorems and their preconditions against the same API contract.
-- **Effort:** common and route-specific setup, implementation, understanding/profiling/search, model and proof development, proof repair, tool construction, assistance, generation/assembly/linking and proof checking. If allocation is ambiguous, report bounds instead of inventing precision. Report both wall time and aggregate agent time/tokens (and monetary cost if known).
-- **Exploration:** attempted distinct strategies and local refinements, invalid and abandoned candidates, accepted improvements per unit effort. Log best tested versus best verified versions separately; compare feasible performance frontiers at matched budgets and matched assurance.
-- **Performance:** end-to-end elapsed time or cycles, instructions, code size, scratch and allocation costs, and workload-specific performance. Use the same host/target features, harness and input streams; control affinity and frequency where practical, randomise measurement order, repeat and report dispersion. Include adapters, dispatch, allocation, normalisation and fallbacks where applicable; show isolated routine timings as diagnostics only. Track the preceding workload, new workload and held-out workload at each delivered checkpoint.
-- **Generation:** clean and incremental compile/assemble/link time and proof checking time, kept separate; identify expensive dependencies or analyses. This is not primarily a compile-speed experiment.
-- **Durability:** retained gains after changes, total time at fixed delivery, delivered functionality and performance at fixed budget, and the observed costs of keeping alternative implementations and their evidence current.
+## 35.5 — Evolve the implementations
 
-Freeze a material improvement margin based on pilot noise before scored performance comparisons. Include all failed runs and account for differences in proof strength and maturity of toolchains. A comparison of A and B bundles language, tooling and proof strategy; it does not by itself isolate the causal effect of types, assembly or verification. Use the matched proof-locality fork and optional C to narrow those questions. Do not generalise from a few kernels to arbitrary applications.
+Freeze a chronological task sequence before releasing the scored baseline in 35.4. Reveal one packet at a time. Give both implementations the same public specifications, training measurements, profiling capabilities, host, target features and budgets. Hold back future tasks, other workers' discoveries and scoring workloads. Use equivalent starter states and the same model versions, reasoning budgets, tools and time limits. Counterbalance execution order. Prefer two or three independent paired histories. At minimum complete one paired history and independently replicate the most consequential proof repair and performance result selected by a predeclared rule.
 
-## 35.8 — Deliverables and decisions
+| Round | Change | Expected evidence to examine |
+| --- | --- | --- |
+| 1 | Deliver the library and client from 35.4. | Record initial contracts, model dependencies and checked coverage. |
+| 2 | Profile and improve the training regime. Workers choose strategies. | Does a shortcut reuse the general case? Do local instruction changes preserve algorithmic proofs? |
+| 3 | Reveal the contrasting workload. Measure the old implementation before editing, then allow adaptation. | All correctness evidence should survive a workload-only change. Measure gains and regressions on both regimes. |
+| 4 | Add a useful operation such as multiply-add. | Which arithmetic lemmas and internal contracts compose? |
+| 5 | Change a representation assumption while keeping external semantics fixed. | Test survival of mathematical proofs when layout, length tracking or limb encoding changes. |
+| 6 | Improve the composed client across routine boundaries. | Which normalisation, scratch or copying obligations move to the caller? |
+| 7 | Change a caller requirement, for example permit exact input/output aliasing for addition while keeping partial overlap forbidden. | Which frame, error and alias arguments need repair? Do arithmetic proofs survive? |
 
-Put the study in `experiments/35-verified-low-level-evolution/` with a report, reproducible harness, pinned dependencies, source and proof artifacts, build/verification commands, task and workload manifests, per-round checkpoints, measured results and attempt/effort records. Preserve enough provenance to identify exactly what was tested and proved. Update the README when results are available. Report feasibility/pilot results even if the full experiment is blocked.
+After baseline review, apply a predeclared rule to select at least one **mandatory change that invalidates a real design assumption** in the delivered code. For example, require a path where the output occupies an input buffer and the original must remain intact on a capacity error. Apply the same public requirement to both implementations. If one already supports it, give credit for that. Require a concrete alternate representation in round 5 and evaluate it before allowing a decision to keep the earlier design. Keep predictions and illustrative strategies out of task prompts.
 
-The report should answer:
+If calibration requires a shorter study, preserve the baseline and at least four distinct changes covering workload shift, a new operation, a representation change and a changed caller contract. Combine profiling with the workload round and client optimisation with the operation round if necessary. Record a justified no-change outcome on optimisation rounds. A missed mandatory feature or unresolved proof at the required boundary leaves that delivery incomplete. Retain the last valid version for already supported tasks. Record any assisted continuation, charge the repair and report the unassisted trajectory separately.
 
-1. At comparable assurance, is the assembly-plus-Lean workflow competitive with the Rust route in cumulative cost and achieved performance? What can be concluded when the assurance differs?
-2. Does a separate semantic model pay for itself, and in which kinds of change? Where does the proof repair propagate?
-3. Which optimisations benefit from explicit control, and which require enough extra work to negate that benefit?
-4. Do external contracts convey useful abstractions to agents, or is a persistent typed implementation representation needed? Which concrete pain points would justify C?
-5. What is the smallest useful next experiment: more independent evolution trajectories, a typed low-level arm, or a second machine target reusing the semantic proof layers?
+### Predict and measure proof locality
 
-A potential Arm64 port is a later extension to test the portability of those layers, once the core experiment has delivered meaningful machine correspondence on x86-64. The goal is not to show that every program should be written in assembly, but to measure whether separate verified representations make low-level implementations a sustainable artifact of agent-driven development and improvement.
+Before editing, save a timestamped prediction of which claims will survive, require replay, need generalisation or be replaced, and which callers are affected. Record uncertainty and anticipated expensive steps. Freeze the forecast before implementation begins. Compare with actual checked dependencies after every attempted change, including abandoned approaches.
+
+For example, a register substitution should preserve the algorithmic model. Unrolling a carry loop can require a new transition argument while preserving the mathematical and representation lemmas. A change in limb encoding may invalidate both the representation relation and all consumers. Treat these as predictions to test.
+
+Trace the external contract, arithmetic lemmas, representation relation, algorithmic transitions and loop invariants, routine and caller obligations, instruction correspondence and linked-byte checks. Distinguish unchanged claims reused without checking, unchanged claims automatically rechecked, modified or reproved claims, replacements and retirements. Report unexpected invalidations, predicted repairs that proved unnecessary, and time to understand, repair, review and recheck each affected layer. Separate a necessary byte recheck from a semantic proof rewrite. Track the price of refactoring and any later saving.
+
+### Does verification change optimisation search?
+
+At one preselected optimisation checkpoint, optionally a second if budgeted, fork each feasible workflow from its own identical accepted state. Use fresh matched sessions, equal total budgets and the same training data, test harness, theorem and final acceptance criteria. Keep this comparison local to the checkpoint.
+
+| Strategy | Process |
+| --- | --- |
+| Verify continuously | Establish the proof and correspondence of each retained improvement before using it as the next accepted base. |
+| Explore first | Test alternatives and select which to verify. Charge all exploration and reserve time for the final proof within the same cap. |
+
+Record time to first tested improvement, time to its verification, best tested and verified performance at common deadlines, abandoned strategies, proof failures and performance lost when verification cannot be completed. Ask workers to record why they pursued or avoided a strategy as the decision is made. Distinguish reported deterrence from demonstrated infeasibility. Include cases where an invariant suggested an improvement. This extends [Experiment 22](experiments/22-verified-optimisation-search/report.md) without duplicating the whole trajectory.
+
+**Decision.** Identify where implementation freedom yielded durable gains, where proof work prevented delivery, and whether proof locality was predictable enough to guide the next change. Use the failure records to decide whether 35.6 is justified.
+
+## 35.6 — Trial a typed mechanism only against a measured cost
+
+From the pilot onwards, classify failures, near misses and expensive repairs in all routes. For each, record the violated obligation, when it was introduced and detected, frequency across independent tasks, repair and review cost, and whether a proposed mechanism could have prevented it.
+
+| Observed issue | Candidate remedy |
+| --- | --- |
+| Incorrect register use or clobber | Checked register roles and clobber sets |
+| Out-of-bounds access | Checked buffer views |
+| Invalid aliasing | Ownership or separation contracts |
+| Carry lost across instructions | Explicit carry state |
+| Inconsistent representation | Refined representation predicates |
+| Incorrect call composition | Checked calling conventions and routine effects |
+| Expensive algorithmic argument | Improved mathematical abstractions or proof automation |
+
+Start **C**, a typed low-level representation, only when a recurring, materially costly problem appears in at least two independent changes and a specific construction check plausibly prevents it. Set the cost threshold during calibration. Count repetitions of one underlying defect separately. Compare with the simplest improvement to external checking first. If the problem is mathematical or no category qualifies, report the decision and stop here.
+
+Prototype one mechanism using a small embedding, preferably in Lean, with explicit operations and thin deterministic lowering. Reuse B's semantics, proofs, contracts and code conventions. Compare B and C on matched routines and edits, with the same theorem, proof resources and benchmark, and identical machine bytes where possible. Replay observed failures, then test a fresh edit and one nontrivial optimisation the mechanism might obstruct. Measure errors prevented during construction, errors only detected earlier, remaining proof work, rejected valid designs and total setup and maintenance cost. Decide whether the evidence warrants a wider trial before considering another full history.
+
+## Measurement and acceptance across stages
+
+- **Delivery.** Independently audit the theorem, preconditions, executed build and assurance matrix at each checkpoint. Report counterexamples, unsupported instructions, failed proofs, resource violations and unresolved cells. Keep all failed attempts. A correctness failure disqualifies that version at the relevant boundary.
+- **Effort.** Keep shared setup, inherited infrastructure, route-specific construction, profiling, search, implementation, modelling, proof, review, repair and assistance separate. Record elapsed time, aggregate agent work including parallel sessions, tokens and prices when available, and machine CPU and wall time. Bound ambiguous costs and mark missing data. Record both cold and incremental compiling, assembling, linking and proof checking.
+- **Performance.** Freeze the materiality margin, regression limits and repetition rules from pilot noise. Use randomised paired runs, affinity and sibling controls, warm-ups, dispersion, identical-executable controls and placement checks for surprising results. Measure end-to-end time, instructions where available, code size, scratch and allocation costs. Report workload classes separately. Freeze nominations before independent confirmation. Evaluate preceding and current workloads at each delivery without exposing held-out scores to workers.
+- **Interpretation.** Plot cost against completed deliveries and performance against cumulative budget at each assurance boundary. Retain distinct strategies and intermediate checkpoints. Separate selection, testing, proof and native execution costs. Report the horizon actually observed, including cases with no payback. Assembly, tooling and proof strategy can interact. Keep conclusions specific to the measured changes.
+
+## Deliverables and decisions
+
+Under `experiments/35-verified-low-level-evolution/` retain the staged reports, harness, dependency pins, proof and source artefacts, build and verification commands, theorem and assumption audits, task packets, workload manifests, mutation outcomes, forecasts, checkpoints, identities of measured executables, raw observations and effort records. Update the README when results are available.
+
+The final report should answer five questions.
+
+1. At the strongest comparable assurance, how do Rust and assembly compare in cumulative cost, feature delivery and achieved performance? What changed when the proof boundary moved for the same Rust executable?
+2. Which retained contracts or models recovered their construction costs? How far did repair propagate and how accurately did maintainers predict it?
+3. Which improvements required explicit control? How did continuous verification affect exploration and the gap between tested and verified performance?
+4. Which recurring costs could a typed mechanism plausibly reduce? What happened on matched bytes and fresh edits if C ran?
+5. What is the smallest useful follow-up, given the remaining uncertainty? Consider independent evolution histories, targeted support for a specific proof obligation or a second machine target reusing the semantic layers.
+
+Defer an Arm64 port until the core study has demonstrated meaningful x86-64 correspondence. The goal is to establish when separately verified representations make low-level implementations sustainable through change.
