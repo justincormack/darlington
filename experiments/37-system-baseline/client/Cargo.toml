@@ -1,0 +1,7 @@
+[package]
+name="client37"
+version="0.1.0"
+edition="2024"
+[dependencies]
+redb={path="redb"}
+libc="=0.2.191"

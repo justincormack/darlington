@@ -1,0 +1,89 @@
+## point
+# Total Lost Samples: 0
+# Samples: 1K of event 'cycles:u'
+ 36.51% client37 client37 [.] <redb::tree_store::btree::Btree<u64, &[u8]>>::get
+ 18.79% client37 client37 [.] <redb::tree_store::btree_base::BranchAccessor<redb::tree_store::page_store::base::PageImpl>>::child_for_key::<u64>
+ 13.59% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::read
+ 7.94% client37 client37 [.] <redb::tree_store::page_store::page_manager::TransactionalMemory>::get_page
+ 5.14% client37 client37 [.] client37::main
+ 4.32% client37 client37 [.] <redb::tree_store::page_store::page_manager::PageResolver>::get_page
+ 2.48% client37 client37 [.] <redb::tree_store::btree_base::BranchAccessor<redb::tree_store::page_store::base::PageImpl>>::key
+ 2.22% client37 client37 [.] <u64 as redb::types::Key>::compare
+ 1.84% client37 client37 [.] <redb::tree_store::btree_base::LeafAccessor>::key_unchecked
+## range
+# Total Lost Samples: 0
+# Samples: 702 of event 'cycles:u'
+ 23.93% client37 client37 [.] client37::main
+ 17.66% client37 client37 [.] <redb::tree_store::btree_cursor_range::BtreeCursorRange<u64, &[u8]>>::next_from_inner
+ 16.67% client37 client37 [.] core::ptr::drop_glue::<redb::tree_store::btree_base::EitherPage>
+ 16.52% client37 client37 [.] <redb::table::Range<u64, &[u8]> as core::iter::traits::iterator::Iterator>::next
+ 3.56% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::read
+ 2.85% client37 client37 [.] <redb::tree_store::btree_cursor::Cursor<u64, &[u8]>>::ensure_has_entry
+ 1.99% client37 client37 [.] <redb::tree_store::btree_cursor::Cursor<u64, &[u8]>>::seek_to
+ 1.85% client37 client37 [.] <u64 as redb::types::Key>::compare
+ 1.71% client37 client37 [.] <redb::tree_store::btree_cursor_range::BtreeCursorRange<u64, &[u8]>>::entry_within_open_bound
+ 1.42% client37 client37 [.] <redb::tree_store::page_store::page_manager::TransactionalMemory>::get_page
+## churn
+# Total Lost Samples: 0
+# Samples: 2K of event 'cycles:u'
+ 12.68% client37 client37 [.] <redb::tree_store::btree_mutator::MutateHelper<u64, &[u8]>>::insert_helper
+ 9.89% client37 libc.so.6 [.] __memmove_avx512_unaligned_erms
+ 6.73% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::read
+ 5.79% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::write
+ 4.15% client37 libc.so.6 [.] __memset_avx512_unaligned_erms
+ 3.45% client37 client37 [.] <redb::tree_store::page_store::page_manager::PageAllocator>::uncommitted
+ 3.04% client37 client37 [.] <redb::tree_store::btree_mutator::MutateHelper<u64, &[u8]>>::delete_helper
+ 3.00% client37 client37 [.] <redb::tree_store::page_store::cached_file::WritablePage as core::ops::drop::Drop>::drop
+ 2.75% client37 client37 [.] <redb::tree_store::btree_base::BranchAccessor<redb::tree_store::page_store::base::PageImpl>>::child_for_key::<u64>
+ 2.50% client37 client37 [.] <redb::tree_store::page_store::lru_cache::LRUCache<core::option::Option<alloc::sync::Arc<[u8]>>>>::insert
+ 2.18% client37 client37 [.] <redb::tree_store::btree_mutator::MutateHelper<u64, &[u8]>>::insert
+ 2.13% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::invalidate_cache
+ 1.89% client37 libc.so.6 [.] _int_malloc
+ 1.85% client37 client37 [.] <redb::tree_store::btree_base::RawLeafBuilder>::append
+ 1.44% client37 client37 [.] <redb::tree_store::page_store::base::PageMut>::memory_mut
+ 1.23% client37 client37 [.] <redb::tree_store::page_store::page_manager::TransactionalMemory>::get_page
+ 1.11% client37 client37 [.] <redb::tree_store::btree_base::LeafAccessor>::new
+## control
+# Total Lost Samples: 0
+# Samples: 56 of event 'cycles:u'
+ 5.36% client37 client37 [.] <alloc::raw_vec::RawVecInner>::finish_grow
+ 5.36% client37 client37 [.] core::slice::memchr::memchr_aligned
+ 5.36% client37 ld-linux-x86-64.so.2 [.] do_lookup_x
+ 5.36% client37 libc.so.6 [.] __memmove_avx512_unaligned_erms
+ 3.57% client37 client37 [.] <redb::tree_store::page_store::page_manager::PageAllocator>::uncommitted
+ 3.57% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::read
+ 3.57% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::flush
+ 3.57% client37 ld-linux-x86-64.so.2 [.] _dl_relocate_object_no_relro
+ 3.57% client37 ld-linux-x86-64.so.2 [.] strcmp
+ 3.57% client37 [unknown] [k] 0xffffffff86b06175
+ 3.57% client37 [unknown] [k] 0xffffffff86c00005
+ 1.79% client37 client37 [.] <alloc::raw_vec::RawVecInner<_>>::reserve::do_reserve_and_handle::<alloc::alloc::Global>
+ 1.79% client37 client37 [.] alloc::io::read::default_read_to_end::small_probe_read::<std::fs::File>
+ 1.79% client37 client37 [.] __rustc::__rust_realloc
+ 1.79% client37 client37 [.] <redb::tree_store::page_store::bitmap::BtreeBitmap>::find_first_unset
+ 1.79% client37 client37 [.] <redb::tree_store::page_store::lru_cache::LRUCache<core::option::Option<alloc::sync::Arc<[u8]>>>>::clear
+ 1.79% client37 client37 [.] <redb::tree_store::btree::BtreeMut<&str, redb::tree_store::table_tree_base::InternalTableDefinition>>::insert
+ 1.79% client37 client37 [.] <redb::transaction_tracker::TransactionTracker>::defer_close_if_write_transaction_live
+ 1.79% client37 client37 [.] <redb::tree_store::page_store::cached_file::CheckedBackend>::read
+ 1.79% client37 client37 [.] <redb::tree_store::page_store::cached_file::CheckedBackend>::write
+ 1.79% client37 client37 [.] <redb::tree_store::page_store::page_manager::TransactionalMemory>::used_two_phase_commit
+ 1.79% client37 client37 [.] <redb::tree_store::page_store::cached_file::PagedCachedFile>::invalidate_cache
+ 1.79% client37 client37 [.] <redb::tree_store::btree_mutator::MutateHelper<redb::transactions::AllocatorStateKey, &[u8]>>::insert
+ 1.79% client37 client37 [.] <redb::tree_store::btree_mutator::MutateHelper<&str, redb::tree_store::table_tree_base::InternalTableDefinition>>::insert_helper
+ 1.79% client37 client37 [.] <redb::tree_store::btree_mutator::MutateHelper<u64, &[u8]>>::insert_helper
+ 1.79% client37 client37 [.] <redb::tree_store::btree_base::LeafAccessor>::value_start
+ 1.79% client37 client37 [.] <redb::tree_store::btree_base::LeafAccessor>::entry_ranges
+ 1.79% client37 client37 [.] <redb::tree_store::btree_cursor::RangeMut<redb::transactions::TransactionIdWithPagination, redb::transactions::PageList>>::flush_end
+ 1.79% client37 client37 [.] redb::tree_store::page_store::xxh3::hash128_large_avx512
+ 1.79% client37 libc.so.6 [.] __GI_____strtoull_l_internal
+ 1.79% client37 libc.so.6 [.] __cxa_finalize
+ 1.79% client37 libc.so.6 [.] __memcmp_evex_movbe
+ 1.79% client37 libc.so.6 [.] _int_free_chunk
+ 1.79% client37 libc.so.6 [.] _int_malloc
+ 1.79% client37 libc.so.6 [.] _int_realloc
+ 1.79% client37 libc.so.6 [.] cfree@GLIBC_2.2.5
+ 1.79% client37 libc.so.6 [.] malloc
+ 1.79% client37 libc.so.6 [.] realloc
+ 1.79% client37 libc.so.6 [.] unlink_chunk.isra.0
+ 1.79% client37 [unknown] [k] 0xffffffff86c01280
+ 1.79% client37 [unknown] [k] 0xffffffff86c01298
