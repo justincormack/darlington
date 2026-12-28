@@ -1,0 +1,307 @@
+diff --git a/redb/src/tree_store/btree_base.rs b/redb/src/tree_store/btree_base.rs
+index 1526e0e..dd1082a 100644
+--- a/redb/src/tree_store/btree_base.rs
++++ b/redb/src/tree_store/btree_base.rs
+@@ -496,6 +496,38 @@ impl<'a: 'b, 'b> EntryAccessor<'a> {
+     }
+ }
+ 
++// A fixed-width key has a direct address. Keep the number of probes independent
++// of their outcomes so random lookups can use conditional moves. The last
++// comparison also determines whether a leaf contains the key.
++#[inline]
++fn fixed_key_position<K: Key>(
++    page: &[u8],
++    start: usize,
++    width: usize,
++    count: usize,
++    query: &[u8],
++) -> (usize, bool) {
++    if count == 0 {
++        return (0, false);
++    }
++    let compare = |index: usize| {
++        let offset = start + index * width;
++        K::compare(query, &page[offset..offset + width])
++    };
++    // Narrow to the last key <= query, or key 0 if the query precedes it.
++    // For odd sizes the left window overlaps the right by one key.
++    let mut base = 0;
++    let mut size = count;
++    while size > 1 {
++        let half = size / 2;
++        let mid = base + half;
++        base = core::hint::select_unpredictable(compare(mid).is_lt(), base, mid);
++        size -= half;
++    }
++    let cmp = compare(base);
++    (base + usize::from(cmp.is_gt()), cmp.is_eq())
++}
++
+ // Provides a simple zero-copy way to access a leaf page
+ pub(crate) struct LeafAccessor<'a> {
+     page: &'a [u8],
+@@ -505,6 +537,7 @@ pub(crate) struct LeafAccessor<'a> {
+ }
+ 
+ impl<'a> LeafAccessor<'a> {
++    #[inline]
+     pub(crate) fn new(
+         page: &'a [u8],
+         fixed_key_size: Option<usize>,
+@@ -532,7 +565,17 @@ impl<'a> LeafAccessor<'a> {
+         }
+     }
+ 
++    #[inline]
+     pub(crate) fn position<K: Key>(&self, query: &[u8]) -> (usize, bool) {
++        if let Some(width) = self.fixed_key_size {
++            return fixed_key_position::<K>(
++                self.page,
++                self.key_section_start(),
++                width,
++                self.num_pairs,
++                query,
++            );
++        }
+         // inclusive
+         let mut min_entry = 0;
+         // inclusive. Start past end, since it might be positioned beyond the end of the leaf
+@@ -561,6 +604,7 @@ impl<'a> LeafAccessor<'a> {
+         if found { Some(entry) } else { None }
+     }
+ 
++    #[inline]
+     fn key_section_start(&self) -> usize {
+         let mut offset = 4;
+         if self.fixed_key_size.is_none() {
+@@ -573,6 +617,7 @@ impl<'a> LeafAccessor<'a> {
+         offset
+     }
+ 
++    #[inline]
+     fn key_start(&self, n: usize) -> Option<usize> {
+         if n == 0 {
+             Some(self.key_section_start())
+@@ -581,6 +626,7 @@ impl<'a> LeafAccessor<'a> {
+         }
+     }
+ 
++    #[inline]
+     fn key_end(&self, n: usize) -> Option<usize> {
+         if n >= self.num_pairs() {
+             None
+@@ -599,6 +645,7 @@ impl<'a> LeafAccessor<'a> {
+         }
+     }
+ 
++    #[inline]
+     fn value_start(&self, n: usize) -> Option<usize> {
+         if n == 0 {
+             self.key_end(self.num_pairs() - 1)
+@@ -607,6 +654,7 @@ impl<'a> LeafAccessor<'a> {
+         }
+     }
+ 
++    #[inline]
+     fn value_end(&self, n: usize) -> Option<usize> {
+         if n >= self.num_pairs() {
+             None
+@@ -640,6 +688,7 @@ impl<'a> LeafAccessor<'a> {
+         self.value_start(n)
+     }
+ 
++    #[inline]
+     pub(super) fn value_range(&self, n: usize) -> Option<(usize, usize)> {
+         Some((self.value_start(n)?, self.value_end(n)?))
+     }
+@@ -683,6 +732,7 @@ impl<'a> LeafAccessor<'a> {
+         Some(EntryAccessor::new(key, value))
+     }
+ 
++    #[inline]
+     pub(crate) fn entry_ranges(&self, n: usize) -> Option<(Range<usize>, Range<usize>)> {
+         let key = self.key_start(n)?..self.key_end(n)?;
+         let value = self.value_start(n)?..self.value_end(n)?;
+@@ -1889,7 +1939,18 @@ impl<'b, T: Page> BranchAccessor<'b, T> {
+         self.key_end(self.num_keys() - 1).unwrap()
+     }
+ 
++    #[inline]
+     pub(super) fn child_for_key<K: Key>(&self, query: &[u8]) -> (usize, PageNumber) {
++        if let Some(width) = self.fixed_key_size {
++            let (child, _) = fixed_key_position::<K>(
++                self.page.memory(),
++                self.key_section_start(),
++                width,
++                self.num_keys,
++                query,
++            );
++            return (child, self.child_page(child).unwrap());
++        }
+         let mut min_child = 0; // inclusive
+         let mut max_child = self.num_keys(); // inclusive
+         while min_child < max_child {
+@@ -2327,6 +2388,28 @@ mod tests {
+ 
+     const MAX_PAIRS: usize = u16::MAX as usize;
+ 
++    #[test]
++    fn fixed_key_positions_match_binary_search() {
++        let keys: Vec<i16> = (-65..65).map(|i| i * 2).collect();
++        let mut page = vec![0; 3];
++        for key in &keys {
++            page.extend_from_slice(&key.to_le_bytes());
++        }
++        for count in 0..=keys.len() {
++            for query in -131i16..=129 {
++                let expected = match keys[..count].binary_search(&query) {
++                    Ok(index) => (index, true),
++                    Err(index) => (index, false),
++                };
++                assert_eq!(
++                    fixed_key_position::<i16>(&page, 3, 2, count, &query.to_le_bytes()),
++                    expected
++                );
++            }
++        }
++        assert_eq!(fixed_key_position::<()>(&[], 0, 0, 1, &[]), (0, true));
++    }
++
+     fn make_allocator() -> PageAllocator {
+         make_allocator_with_page_size(PAGE_SIZE)
+     }
+diff --git a/redb/src/tree_store/btree_cursor.rs b/redb/src/tree_store/btree_cursor.rs
+index 1e5d81f..8852c32 100644
+--- a/redb/src/tree_store/btree_cursor.rs
++++ b/redb/src/tree_store/btree_cursor.rs
+@@ -176,6 +176,8 @@ where
+     }
+ }
+ 
++// Keep the tree descent out of the loop that steps through the current leaf.
++#[inline(never)]
+ fn move_to_adjacent_leaf<K: Key + 'static, V: Value + 'static, F>(
+     path: &mut Vec<Branch>,
+     direction: Direction,
+@@ -203,6 +205,7 @@ where
+     Ok(None)
+ }
+ 
++#[inline]
+ fn prepare_leaf<K: Key + 'static, V: Value + 'static, F>(
+     leaf: &mut Option<Leaf>,
+     path: &mut Vec<Branch>,
+@@ -227,6 +230,7 @@ where
+     Ok(false)
+ }
+ 
++#[inline]
+ fn entry<K: Key + 'static, V: Value + 'static>(leaf: &Leaf, position: usize) -> EntryGuard<K, V> {
+     let (key, value) = LeafAccessor::new(leaf.page.memory(), K::fixed_width(), V::fixed_width())
+         .entry_ranges(position)
+@@ -533,6 +537,7 @@ impl<K: Key + 'static, V: Value + 'static> Cursor<K, V> {
+         self.latch_errors(result)
+     }
+ 
++    #[inline]
+     fn ensure_has_entry(&mut self, direction: Direction) -> Result<bool> {
+         self.check_not_errored()?;
+         let result = {
+@@ -575,6 +580,7 @@ impl<K: Key + 'static, V: Value + 'static> Cursor<K, V> {
+         Ok(())
+     }
+ 
++    #[inline]
+     pub(super) fn next(&mut self) -> Result<Option<EntryGuard<K, V>>> {
+         if !self.ensure_has_entry(Direction::Next)? {
+             return Ok(None);
+@@ -586,6 +592,7 @@ impl<K: Key + 'static, V: Value + 'static> Cursor<K, V> {
+         Ok(Some(entry(leaf, position)))
+     }
+ 
++    #[inline]
+     pub(super) fn prev(&mut self) -> Result<Option<EntryGuard<K, V>>> {
+         if !self.ensure_has_entry(Direction::Previous)? {
+             return Ok(None);
+diff --git a/redb/src/tree_store/btree_cursor_range.rs b/redb/src/tree_store/btree_cursor_range.rs
+index c4973a6..6a16dd1 100644
+--- a/redb/src/tree_store/btree_cursor_range.rs
++++ b/redb/src/tree_store/btree_cursor_range.rs
+@@ -111,6 +111,8 @@ impl<K: Key + 'static, V: Value + 'static> BtreeCursorRange<K, V> {
+         self.back = Slot::Exhausted;
+     }
+ 
++    // Each end seeks only once, independently of the number of rows returned.
++    #[inline(never)]
+     fn initialize_side(&mut self, side: Side) -> Result {
+         assert!(matches!(self.slot(side), Slot::Uninitialized));
+         let root = self.root.expect("range cursor must have a root");
+@@ -182,6 +184,7 @@ impl<K: Key + 'static, V: Value + 'static> BtreeCursorRange<K, V> {
+         }
+     }
+ 
++    #[inline]
+     fn advance_cursor(&mut self, side: Side) -> Result<Option<EntryGuard<K, V>>> {
+         match side {
+             Side::Front => self.active_cursor_mut(side).next(),
+@@ -189,6 +192,7 @@ impl<K: Key + 'static, V: Value + 'static> BtreeCursorRange<K, V> {
+         }
+     }
+ 
++    #[inline]
+     fn entry_within_open_bound(&self, entry: &EntryGuard<K, V>, side: Side) -> bool {
+         let key = entry.key_bytes();
+         match side {
+@@ -205,6 +209,7 @@ impl<K: Key + 'static, V: Value + 'static> BtreeCursorRange<K, V> {
+         }
+     }
+ 
++    #[inline]
+     fn next_from(&mut self, side: Side) -> Option<Result<EntryGuard<K, V>>> {
+         if self.errored {
+             return Some(Err(StorageError::PreviousIo));
+@@ -216,6 +221,8 @@ impl<K: Key + 'static, V: Value + 'static> BtreeCursorRange<K, V> {
+         result
+     }
+ 
++    // Specialize the per-entry path for the direction of iteration.
++    #[inline(always)]
+     fn next_from_inner(&mut self, side: Side) -> Option<Result<EntryGuard<K, V>>> {
+         match self.prepare(side) {
+             Ok(true) => {}
+@@ -252,12 +259,14 @@ impl<K: Key + 'static, V: Value + 'static> BtreeCursorRange<K, V> {
+ impl<K: Key + 'static, V: Value + 'static> Iterator for BtreeCursorRange<K, V> {
+     type Item = Result<EntryGuard<K, V>>;
+ 
++    #[inline]
+     fn next(&mut self) -> Option<Self::Item> {
+         self.next_from(Side::Front)
+     }
+ }
+ 
+ impl<K: Key + 'static, V: Value + 'static> DoubleEndedIterator for BtreeCursorRange<K, V> {
++    #[inline]
+     fn next_back(&mut self) -> Option<Self::Item> {
+         self.next_from(Side::Back)
+     }
+diff --git a/redb/src/types.rs b/redb/src/types.rs
+index 23110db..4730898 100644
+--- a/redb/src/types.rs
++++ b/redb/src/types.rs
+@@ -949,6 +949,7 @@ macro_rules! le_value {
+                 Some(core::mem::size_of::<$t>())
+             }
+ 
++            #[inline]
+             fn from_bytes<'a>(data: &'a [u8]) -> $t
+             where
+                 Self: 'a,
+@@ -978,6 +979,7 @@ macro_rules! le_impl {
+         le_value!($t);
+ 
+         impl Key for $t {
++            #[inline]
+             fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
+                 Self::from_bytes(data1).cmp(&Self::from_bytes(data2))
+             }

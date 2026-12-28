@@ -1,0 +1,79 @@
+diff --git a/redb/src/tree_store/btree_base.rs b/redb/src/tree_store/btree_base.rs
+index 1526e0e..601f9bd 100644
+--- a/redb/src/tree_store/btree_base.rs
++++ b/redb/src/tree_store/btree_base.rs
+@@ -496,6 +496,28 @@ impl<'a: 'b, 'b> EntryAccessor<'a> {
+     }
+ }
+ 
++// Fixed-width keys form a packed array in both kinds of node. Search the
++// count + 1 possible insertion positions, always keeping ceil(size / 2)
++// candidates so the trip count is independent of the query. When size is
++// odd the two possible subranges overlap by one position.
++#[inline]
++fn fixed_lower_bound<K: Key>(keys: &[u8], width: usize, count: usize, query: &[u8]) -> usize {
++    let mut base = 0;
++    let mut size = count + 1;
++    while size > 1 {
++        let half = size / 2;
++        let right = base + half;
++        let offset = (right - 1) * width;
++        let key = &keys[offset..offset + width];
++        // Equal separators route to the left child.
++        if K::compare(query, key).is_gt() {
++            base = right;
++        }
++        size -= half;
++    }
++    base
++}
++
+ // Provides a simple zero-copy way to access a leaf page
+ pub(crate) struct LeafAccessor<'a> {
+     page: &'a [u8],
+@@ -533,6 +555,13 @@ impl<'a> LeafAccessor<'a> {
+     }
+ 
+     pub(crate) fn position<K: Key>(&self, query: &[u8]) -> (usize, bool) {
++        if let Some(width) = self.fixed_key_size {
++            let keys = &self.page[self.key_section_start()..];
++            let index = fixed_lower_bound::<K>(keys, width, self.num_pairs, query);
++            let found = index < self.num_pairs
++                && K::compare(query, &keys[index * width..(index + 1) * width]).is_eq();
++            return (index, found);
++        }
+         // inclusive
+         let mut min_entry = 0;
+         // inclusive. Start past end, since it might be positioned beyond the end of the leaf
+@@ -1890,6 +1919,11 @@ impl<'b, T: Page> BranchAccessor<'b, T> {
+     }
+ 
+     pub(super) fn child_for_key<K: Key>(&self, query: &[u8]) -> (usize, PageNumber) {
++        if let Some(width) = self.fixed_key_size {
++            let keys = &self.page.memory()[self.key_section_start()..];
++            let index = fixed_lower_bound::<K>(keys, width, self.num_keys, query);
++            return (index, self.child_page(index).unwrap());
++        }
+         let mut min_child = 0; // inclusive
+         let mut max_child = self.num_keys(); // inclusive
+         while min_child < max_child {
+diff --git a/redb/src/types.rs b/redb/src/types.rs
+index 23110db..4730898 100644
+--- a/redb/src/types.rs
++++ b/redb/src/types.rs
+@@ -949,6 +949,7 @@ macro_rules! le_value {
+                 Some(core::mem::size_of::<$t>())
+             }
+ 
++            #[inline]
+             fn from_bytes<'a>(data: &'a [u8]) -> $t
+             where
+                 Self: 'a,
+@@ -978,6 +979,7 @@ macro_rules! le_impl {
+         le_value!($t);
+ 
+         impl Key for $t {
++            #[inline]
+             fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
+                 Self::from_bytes(data1).cmp(&Self::from_bytes(data2))
+             }

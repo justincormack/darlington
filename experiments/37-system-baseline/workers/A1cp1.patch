@@ -1,0 +1,80 @@
+diff --git a/redb/src/tree_store/btree_base.rs b/redb/src/tree_store/btree_base.rs
+index 1526e0e..4346f93 100644
+--- a/redb/src/tree_store/btree_base.rs
++++ b/redb/src/tree_store/btree_base.rs
+@@ -496,6 +496,38 @@ impl<'a: 'b, 'b> EntryAccessor<'a> {
+     }
+ }
+ 
++// A fixed-width key has a direct address. Keep the number of probes independent
++// of their outcomes so random lookups can use conditional moves. The last
++// comparison also determines whether a leaf contains the key.
++#[inline]
++fn fixed_key_position<K: Key>(
++    page: &[u8],
++    start: usize,
++    width: usize,
++    count: usize,
++    query: &[u8],
++) -> (usize, bool) {
++    if count == 0 {
++        return (0, false);
++    }
++    let compare = |index: usize| {
++        let offset = start + index * width;
++        K::compare(query, &page[offset..offset + width])
++    };
++    // Narrow to the last key <= query, or key 0 if the query precedes it.
++    // For odd sizes the left window overlaps the right by one key.
++    let mut base = 0;
++    let mut size = count;
++    while size > 1 {
++        let half = size / 2;
++        let mid = base + half;
++        base = core::hint::select_unpredictable(compare(mid).is_lt(), base, mid);
++        size -= half;
++    }
++    let cmp = compare(base);
++    (base + usize::from(cmp.is_gt()), cmp.is_eq())
++}
++
+ // Provides a simple zero-copy way to access a leaf page
+ pub(crate) struct LeafAccessor<'a> {
+     page: &'a [u8],
+@@ -532,7 +564,17 @@ impl<'a> LeafAccessor<'a> {
+         }
+     }
+ 
++    #[inline]
+     pub(crate) fn position<K: Key>(&self, query: &[u8]) -> (usize, bool) {
++        if let Some(width) = self.fixed_key_size {
++            return fixed_key_position::<K>(
++                self.page,
++                self.key_section_start(),
++                width,
++                self.num_pairs,
++                query,
++            );
++        }
+         // inclusive
+         let mut min_entry = 0;
+         // inclusive. Start past end, since it might be positioned beyond the end of the leaf
+@@ -1889,7 +1931,18 @@ impl<'b, T: Page> BranchAccessor<'b, T> {
+         self.key_end(self.num_keys() - 1).unwrap()
+     }
+ 
++    #[inline]
+     pub(super) fn child_for_key<K: Key>(&self, query: &[u8]) -> (usize, PageNumber) {
++        if let Some(width) = self.fixed_key_size {
++            let (child, _) = fixed_key_position::<K>(
++                self.page.memory(),
++                self.key_section_start(),
++                width,
++                self.num_keys,
++                query,
++            );
++            return (child, self.child_page(child).unwrap());
++        }
+         let mut min_child = 0; // inclusive
+         let mut max_child = self.num_keys(); // inclusive
+         while min_child < max_child {

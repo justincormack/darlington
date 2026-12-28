@@ -1,0 +1,89 @@
+diff --git a/redb/src/tree_store/btree_base.rs b/redb/src/tree_store/btree_base.rs
+index 1526e0e..a6af698 100644
+--- a/redb/src/tree_store/btree_base.rs
++++ b/redb/src/tree_store/btree_base.rs
+@@ -496,6 +496,41 @@ impl<'a: 'b, 'b> EntryAccessor<'a> {
+     }
+ }
+ 
++// Search a sorted section of unique fixed-width keys. Keep the number of
++// probes independent of the query so the hot loop can use conditional moves.
++// As in the variable-width path, return the insertion index and an exact hit.
++#[inline]
++fn fixed_key_position<K: Key>(
++    keys: &[u8],
++    width: usize,
++    count: usize,
++    query: &[u8],
++) -> (usize, bool) {
++    if count == 0 {
++        return (0, false);
++    }
++    let key = |index: usize| {
++        let start = index * width;
++        &keys[start..start + width]
++    };
++    // Track the last key <= query, or 0 if the query precedes every key.
++    // With odd sizes the smaller half retains one extra candidate.
++    let mut base = 0;
++    let mut size = count;
++    while size > 1 {
++        let half = size / 2;
++        let mid = base + half;
++        base = if K::compare(query, key(mid)).is_lt() {
++            base
++        } else {
++            mid
++        };
++        size -= half;
++    }
++    let cmp = K::compare(query, key(base));
++    (base + usize::from(cmp.is_gt()), cmp.is_eq())
++}
++
+ // Provides a simple zero-copy way to access a leaf page
+ pub(crate) struct LeafAccessor<'a> {
+     page: &'a [u8],
+@@ -533,6 +568,14 @@ impl<'a> LeafAccessor<'a> {
+     }
+ 
+     pub(crate) fn position<K: Key>(&self, query: &[u8]) -> (usize, bool) {
++        if let Some(width) = self.fixed_key_size {
++            return fixed_key_position::<K>(
++                &self.page[self.key_section_start()..],
++                width,
++                self.num_pairs(),
++                query,
++            );
++        }
+         // inclusive
+         let mut min_entry = 0;
+         // inclusive. Start past end, since it might be positioned beyond the end of the leaf
+@@ -1890,6 +1933,15 @@ impl<'b, T: Page> BranchAccessor<'b, T> {
+     }
+ 
+     pub(super) fn child_for_key<K: Key>(&self, query: &[u8]) -> (usize, PageNumber) {
++        if let Some(width) = self.fixed_key_size {
++            let (index, _) = fixed_key_position::<K>(
++                &self.page.memory()[self.key_section_start()..],
++                width,
++                self.num_keys(),
++                query,
++            );
++            return (index, self.child_page(index).unwrap());
++        }
+         let mut min_child = 0; // inclusive
+         let mut max_child = self.num_keys(); // inclusive
+         while min_child < max_child {
+diff --git a/redb/src/types.rs b/redb/src/types.rs
+index 23110db..2ca2710 100644
+--- a/redb/src/types.rs
++++ b/redb/src/types.rs
+@@ -978,6 +978,7 @@ macro_rules! le_impl {
+         le_value!($t);
+ 
+         impl Key for $t {
++            #[inline]
+             fn compare(data1: &[u8], data2: &[u8]) -> Ordering {
+                 Self::from_bytes(data1).cmp(&Self::from_bytes(data2))
+             }
