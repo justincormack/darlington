@@ -1,0 +1,3 @@
+# Matched recovery and edit
+
+13:06 UTC. One fresh session per condition on AMD64, 120 s for recovery then 120 s for one register and offset change. Both get the same executable, checker, contract and descriptive invariant. Given also receives a copy of the two live equations and offset. First and second checked submission timestamps end each timed interval. No cross-session feedback. Separate programme and map costs. The inherited map was originally encoded together with the other three maps during pilot development, so use the time for a separate fresh reconstruction as an estimate for its standalone production. A mapping needs revalidation on each new linked body. Attempting a second architecture depends on time.
