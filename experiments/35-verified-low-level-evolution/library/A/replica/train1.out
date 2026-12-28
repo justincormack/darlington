@@ -1,0 +1,6 @@
+0 alias.rs 2.893 ns/call 100.0% of first
+32 alias.rs 2.899 ns/call 100.0% of first
+
+real	0m0.206s
+user	0m0.150s
+sys	0m0.051s

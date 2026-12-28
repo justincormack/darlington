@@ -1,0 +1,8 @@
+1798460256.981215328 Forecast
+Existing functions and modular arithmetic reasoning survive unchanged. Relinking can change layout, so rerun proofs and training. New obligations include legal aliasing in Rust and exact writes for both layouts, error priority, zero and overflow. Use raw pointers, copy both operands before any write, wrapping_add and canonical length, then guard each output prefix. Investigate compiler codegen for vectorization, unexpected calls, speculative or oversized writes and proof path count. Expect a few extra paths per alias class and seconds to tens of seconds of checking, with no new nonlinear operations.
+1798460256.986587715 Training attempt 1
+1798460257.194601627 Train exit 0
+1798460262.372749557 Alias test exit 0
+1798460263.486416516 Checker exit 0
+1798460276.790091905 Conclusions
+One attempt, no failures. Training on CPU 1 returned 2.896 and 2.914 ns/call at offsets 0 and 32 for the benchmark client. Separate alias tests passed (35245 31360). Symbolic check passed including original routines and client. New routine took 0.3518 s of checker time for five paths in each alias class. Total checker command about 1.1 s. Disassembly confirms scalar stackless leaf, reads before stores and no stores for errors or empty sums. Raw outputs in train1.out, aliases1.out, check1.out and add_into1.out. Machine-code checks apply to this bench0 link, Rust pointer validity and permitted aliasing still require the documented caller contract.

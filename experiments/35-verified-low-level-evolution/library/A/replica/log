@@ -1,0 +1,11 @@
+1798460253.433867194
+Forecast before editing
+Existing source, signatures, arithmetic arguments and prior tests remain relevant for the seven unchanged exports. Relinking could affect code placement, so rerun the benchmark and checker. The new boundary needs fresh evidence for both pointer cases, preservation and zero stores on errors. Use raw pointers without Rust references, read both operands into copies before writing, split their wrapping u128 sum, branch on cap first and then high and low words, guard each prefix write. Check that LLVM emits a scalar leaf and the checker supports the resulting branches and stores. Expect a few extra seconds of symbolic checking, with most cost still due to existing arithmetic.
+1798460263.785276320
+train1 exit 0
+1798460263.993753628
+aliases1 exit 0
+1798460268.500057745
+check1 exit 0
+1798460269.586666104
+First attempt accepted. CPU 2 training took 0.206 s and measured 2.893 and 2.899 ns/call for the original client. The separately linked alias tests passed (35245 31360) in 0.098 s. Benchmark-link symbolic checking took 1.083 s wall time including 0.3444 s reported for add_into across both alias classes. All existing entries and client also passed. The compiled add_into is a stackless scalar leaf with all loads before stores, both error exits and zero sum skipping stores. The raw-pointer source avoids overlapping Rust references. Outputs saved in train1.out, aliases1.out, check1.out and disasm1.out.

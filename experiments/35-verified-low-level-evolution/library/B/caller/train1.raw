@@ -1,0 +1,6 @@
+0 alias.S 2.941 ns/call 100.0% of first
+32 alias.S 2.919 ns/call 100.0% of first
+
+real	0m0.181s
+user	0m0.133s
+sys	0m0.041s

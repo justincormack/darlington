@@ -1,0 +1,10 @@
+1798460247.108981697
+Forecast before editing. Retaining the seven original entries verbatim should preserve arithmetic, stack and ABI arguments, though link addresses and timing may change. The existing vadd add/adc argument transfers to the new register pair. Fresh obligations include invalid capacity precedence, detecting zero after wraparound, avoiding even transient buffer stores on errors, preserving unused words, and ensuring the checker models both pointer relations. Plan a leaf with an unsigned cap guard, load all limbs before writes, branch on high then low, and bound-check prior to each success path. Expect straightforward symbolic paths (six per alias class) with no new multiplications, seconds of extra proof cost at most. Investigate instruction support and separate-link coverage via the prescribed runs.
+1798460262.278502942
+train1 status 0
+1798460262.462691418
+aliases1 status 0
+1798460262.561851563
+check1 status 0
+1798460263.547453564
+One attempt. train1.raw took 0.181 s on CPU 3, returning 2.941 and 2.919 ns/call for the existing client at offsets 0 and 32. Those numbers do not measure add_into. aliases1.raw took 0.097 s, reported 35245 31360 passed on the separate link. check1.raw took 0.983 s wall and reported 0.3522 s for add_into on bench0 with six paths in each alias class, as forecast. All entries passed. No checker adaptations needed. Reading before writing permits a single implementation for both classes. Flags from adc determine high word nonzero even when low is zero. Zero wraparound, either error and suffix preservation require no extra memory traffic. Keep the pointer and memory preconditions in alias.S at any caller boundary.
