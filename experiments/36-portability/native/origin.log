@@ -1,0 +1,8 @@
+build/early/Abase/aarch64/bench0 bd4fe68e5c7df781164c9ffcc20c2409753c63aafda186608ee637ffa735498a PASS level=0 checks=2473631
+build/early/Abase/aarch64/bench32 eec20a122cf71c54df534353daa5bdcf0e2273586bb23128d5be1f3e8a0cbbed PASS level=0 checks=2473631
+build/early/Dbase/aarch64/bench0 e0d2dfd5c64417f3ce28068108526605d64a270ee3f4276782b0ceb600a8a9d9 PASS level=0 checks=2473631
+build/early/Dbase/aarch64/bench32 ca5abe258d5d112adab42c7b53cd07c2de9e5e648297ec0d02ba571264baeefe PASS level=0 checks=2473631
+build/early/ref/aarch64/bench0 92ef7ea88d3b8dedf22e78c35e2345a4829384174ee45be15e7f8a9c5de8b900 PASS level=0 checks=2473631
+build/early/ref/aarch64/bench32 8d8adddf07c30e38967fefa2cb192839cd1e7d7948d317d25a8f382a17b41207 PASS level=0 checks=2473631
+build/origin/Mbase/aarch64/bench0 7e470c88145e761aff3d9a7b872b6eefb84986ce80afbee9ba8235356964931d PASS level=0 checks=2473631
+build/origin/Mbase/aarch64/bench32 40b2a7b7e259a15c278f7f98ce1b628f832110a74dc85009b7792c778418283d PASS level=0 checks=2473631

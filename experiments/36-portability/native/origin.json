@@ -1,0 +1,387 @@
+{
+  "arch": "aarch64",
+  "sources": [
+    "1aa1d9c0b53131072502111d5dec2950476798af7fb7baec4941406e3c90becb"
+  ],
+  "objects": [
+    "15d577b477fb0697350fdd0ee310f9dbcac6972d56cc10a4d950ae95b52fd8a0"
+  ],
+  "costs": [
+    [
+      "aarch64-linux-gnu-gcc",
+      0.01658,
+      0.01137
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      0.31521,
+      0.30504
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      0.01608,
+      0.01171
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      0.01604,
+      0.01528
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      0.016,
+      0.01138
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      0.01602,
+      0.01433
+    ]
+  ],
+  "links": [
+    {
+      "hash": "7e470c88145e761aff3d9a7b872b6eefb84986ce80afbee9ba8235356964931d",
+      "symbols": {
+        "accumulate": [
+          4211332,
+          452
+        ],
+        "add36": [
+          4211784,
+          400
+        ],
+        "step": [
+          4212224,
+          68
+        ]
+      },
+      "oracle": "PASS level=0 checks=2473631",
+      "testSeconds": 1.02583,
+      "proof": {
+        "map": "pilot/arm-d.json",
+        "leaf": "e5031faae6031faabf0003eb80010054277865f8e8031faabf0004eb42000054487865f8df0400f1e70008bae6379f9a077825f8a5040091f4ffff17e00306aac0035fd6",
+        "paths": [
+          {
+            "origin": null,
+            "branches": "",
+            "steps": [
+              0,
+              4
+            ],
+            "words": 0,
+            "ms": 2,
+            "end": 8
+          },
+          {
+            "origin": 8,
+            "branches": "1",
+            "steps": [
+              8,
+              12,
+              60,
+              64
+            ],
+            "words": 0,
+            "ms": 2,
+            "end": "return"
+          },
+          {
+            "origin": 8,
+            "branches": "01",
+            "steps": [
+              8,
+              12,
+              16,
+              20,
+              24,
+              28,
+              36,
+              40,
+              44,
+              48,
+              52,
+              56
+            ],
+            "words": 1,
+            "ms": 17,
+            "end": 8
+          },
+          {
+            "origin": 8,
+            "branches": "00",
+            "steps": [
+              8,
+              12,
+              16,
+              20,
+              24,
+              28,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              56
+            ],
+            "words": 1,
+            "ms": 33,
+            "end": 8
+          }
+        ],
+        "seconds": 0.09758
+      },
+      "revised": [
+        {
+          "origin": null,
+          "branches": "",
+          "steps": [
+            0,
+            4
+          ],
+          "words": 0,
+          "ms": 2,
+          "feasible": true,
+          "feasibility_ms": 4,
+          "end": 8
+        },
+        {
+          "origin": 8,
+          "branches": "1",
+          "steps": [
+            8,
+            12,
+            60,
+            64
+          ],
+          "words": 0,
+          "ms": 2,
+          "feasible": true,
+          "feasibility_ms": 5,
+          "end": "return"
+        },
+        {
+          "origin": 8,
+          "branches": "01",
+          "steps": [
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56
+          ],
+          "words": 1,
+          "ms": 18,
+          "feasible": true,
+          "feasibility_ms": 6,
+          "end": 8
+        },
+        {
+          "origin": 8,
+          "branches": "00",
+          "steps": [
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56
+          ],
+          "words": 1,
+          "ms": 34,
+          "feasible": true,
+          "feasibility_ms": 6,
+          "end": 8
+        }
+      ]
+    },
+    {
+      "hash": "40b2a7b7e259a15c278f7f98ce1b628f832110a74dc85009b7792c778418283d",
+      "symbols": {
+        "accumulate": [
+          4211332,
+          452
+        ],
+        "add36": [
+          4211784,
+          400
+        ],
+        "step": [
+          4212256,
+          68
+        ]
+      },
+      "oracle": "PASS level=0 checks=2473631",
+      "testSeconds": 1.05343,
+      "proof": {
+        "map": "pilot/arm-d.json",
+        "leaf": "e5031faae6031faabf0003eb80010054277865f8e8031faabf0004eb42000054487865f8df0400f1e70008bae6379f9a077825f8a5040091f4ffff17e00306aac0035fd6",
+        "paths": [
+          {
+            "origin": null,
+            "branches": "",
+            "steps": [
+              0,
+              4
+            ],
+            "words": 0,
+            "ms": 2,
+            "end": 8
+          },
+          {
+            "origin": 8,
+            "branches": "1",
+            "steps": [
+              8,
+              12,
+              60,
+              64
+            ],
+            "words": 0,
+            "ms": 2,
+            "end": "return"
+          },
+          {
+            "origin": 8,
+            "branches": "01",
+            "steps": [
+              8,
+              12,
+              16,
+              20,
+              24,
+              28,
+              36,
+              40,
+              44,
+              48,
+              52,
+              56
+            ],
+            "words": 1,
+            "ms": 18,
+            "end": 8
+          },
+          {
+            "origin": 8,
+            "branches": "00",
+            "steps": [
+              8,
+              12,
+              16,
+              20,
+              24,
+              28,
+              32,
+              36,
+              40,
+              44,
+              48,
+              52,
+              56
+            ],
+            "words": 1,
+            "ms": 34,
+            "end": 8
+          }
+        ],
+        "seconds": 0.09255
+      },
+      "revised": [
+        {
+          "origin": null,
+          "branches": "",
+          "steps": [
+            0,
+            4
+          ],
+          "words": 0,
+          "ms": 2,
+          "feasible": true,
+          "feasibility_ms": 4,
+          "end": 8
+        },
+        {
+          "origin": 8,
+          "branches": "1",
+          "steps": [
+            8,
+            12,
+            60,
+            64
+          ],
+          "words": 0,
+          "ms": 2,
+          "feasible": true,
+          "feasibility_ms": 5,
+          "end": "return"
+        },
+        {
+          "origin": 8,
+          "branches": "01",
+          "steps": [
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56
+          ],
+          "words": 1,
+          "ms": 18,
+          "feasible": true,
+          "feasibility_ms": 6,
+          "end": 8
+        },
+        {
+          "origin": 8,
+          "branches": "00",
+          "steps": [
+            8,
+            12,
+            16,
+            20,
+            24,
+            28,
+            32,
+            36,
+            40,
+            44,
+            48,
+            52,
+            56
+          ],
+          "words": 1,
+          "ms": 34,
+          "feasible": true,
+          "feasibility_ms": 6,
+          "end": 8
+        }
+      ]
+    }
+  ],
+  "tag": "Mbase",
+  "files": [
+    "pilot/arm.S"
+  ]
+}

@@ -110,9 +110,29 @@ def joint(amd,arm,name):
                     both=list(map(max,u,v))
                     w.writerow([g,task,x,y,*[f'{q:.5f}' for q in [*u,*v,*both,max(u),max(v),max(both)]]])
 
+def origins():
+    source=json.loads((here/'origin.json').read_text())
+    rows={}
+    with (here/'origin.csv').open() as f:
+        for r in csv.DictReader(f):
+            t,p,b=r['tag'],int(r['pad']),int(r['seed'])-360700
+            link=source['links'][p//32] if t=='Mbase' else links['early',t,p]
+            assert r['hash']==link['hash']
+            rows['origin',b,p,t]=[int(r[k]) for k in classes]
+    assert len(rows)==72
+    with (here/'origin.tsv').open('w') as f:
+        w=csv.writer(f,delimiter='\t',lineterminator='\n')
+        w.writerow(['tag','baseline','pad','class','median_ratio','MAD'])
+        for t,base in [('Abase','ref'),('Dbase','Mbase')]:
+            for pad,block in zip([0,32],pairs(rows,'origin',t,base)):
+                for k,v in zip(classes,zip(*block)):
+                    m=median(v)
+                    w.writerow([t,base,pad,k,f'{m:.5f}',f'{median(abs(i-m) for i in v):.5f}'])
+
 if __name__=='__main__':
     preflight()
     if 'preflight' not in sys.argv:
+        origins()
         amd=x86()
         for mode,dest in [('reserve','joint.tsv'),('repeat','joint-repeat.tsv')]:
             rows=read(mode)
