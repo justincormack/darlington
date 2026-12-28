@@ -1,0 +1,27 @@
+
+real	0m11.877s
+user	0m1.106s
+sys	0m0.536s
+✔ [3/24] Built Kraken.Attribute (360ms)
+✔ [5/24] Built Kraken.ForLean (389ms)
+✔ [7/24] Built Kraken.ToBytes (372ms)
+✔ [9/24] Built Kraken.Mem (322ms)
+✔ [11/24] Built Kraken.BitVec (327ms)
+✔ [13/24] Built Kraken.Layout (1.2s)
+✔ [15/24] Built Kraken.Effects (203ms)
+✔ [17/24] Built Kraken.X64.Syntax (2.4s)
+✔ [19/24] Built Kraken.X64.SIMD (372ms)
+✔ [21/24] Built Kraken.X64.Sha256 (295ms)
+✔ [23/24] Built Kraken.X64.Semantics (1.0s)
+Build completed successfully (24 jobs).
+
+real	0m6.744s
+user	0m11.457s
+sys	0m1.673s
+
+real	0m0.371s
+user	0m0.454s
+sys	0m0.062s
+228bca372bfc3e6ba46b4f99b70c3e2e95e0810e01b47595086b20338ead95f6  Doppio/Bytes/Decode.lean
+911795ed19dda724e52af3d79f5acc98045628102f3e092d4821ab3243049439  kraken/f354d1e3/Kraken/X64/Semantics.lean
+18fb7abfd18633e8664428c362d7689d72d2ae27425982889727b0dd0ee99acf  kraken/f354d1e3/Kraken/X64/Syntax.lean

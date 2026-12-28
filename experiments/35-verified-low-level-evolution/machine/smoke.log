@@ -1,0 +1,28 @@
+
+real	0m0.037s
+user	0m0.030s
+sys	0m0.007s
+16 native cases passed
+sample dc527ff7c946e1f3f71dca9acbb14122b755eafa6521c2a1b5daf521d8cfb2b7
+caller35 [0x4011d6,0x4011de) 8 bytes
+  0x4011d6 53 push   %rbx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.push (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rbx) (Width.W64))))))
+  0x4011d7 e802000000 call   4011de <add35> | call -> 0x4011de Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.call (RelRegOrMem.rel (ConstExpr.int64 2))))
+  0x4011dc 5b pop    %rbx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.pop (RegOrMem.reg (Reg.low (Reg64.rbx) (Width.W64)))))
+  0x4011dd c3 ret | ret Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.ret))
+add35 [0x4011de,0x4011eb) 13 bytes
+  0x4011de 4889f8 mov    %rdi,%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rdi) (Width.W64))))))
+  0x4011e1 31d2 xor    %edx,%edx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.xor (RegOrMem.reg (Reg.low (Reg64.rdx) (Width.W32))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rdx) (Width.W32))))))
+  0x4011e3 4801f0 add    %rsi,%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.add (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rsi) (Width.W64))))))
+  0x4011e6 4883d200 adc    $0x0,%rdx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.adc (RegOrMem.reg (Reg.low (Reg64.rdx) (Width.W64))) (Operand.imm (ConstExpr.int64 0))))
+  0x4011ea c3 ret | ret Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.ret))
+covered 9 instructions, 21 bytes
+
+real	0m1.062s
+user	0m0.634s
+sys	0m0.486s
+'probe_decode35' depends on axioms: [propext, Classical.choice]
+16 Kraken traces passed
+
+real	0m0.638s
+user	0m0.490s
+sys	0m0.194s

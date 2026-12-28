@@ -1,0 +1,84 @@
+rust-base ca55c85c54ab9693ca08a62c7446bf969b4138d5438a40072fa78f8d75809a84
+_RNvCsdhgRZHIEmdr_5pilot5add35 [0x4011d0,0x401200) 48 bytes
+  0x4011d0 488b4630 mov    0x30(%rsi),%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsi)), idx := none, disp := ConstExpr.int64 48 }))))
+  0x4011d4 48034618 add    0x18(%rsi),%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.add (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsi)), idx := none, disp := ConstExpr.int64 24 }))))
+  0x4011d8 488b4e38 mov    0x38(%rsi),%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsi)), idx := none, disp := ConstExpr.int64 56 }))))
+  0x4011dc 48134e20 adc    0x20(%rsi),%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.adc (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsi)), idx := none, disp := ConstExpr.int64 32 }))))
+  0x4011e0 488b5640 mov    0x40(%rsi),%rdx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rdx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsi)), idx := none, disp := ConstExpr.int64 64 }))))
+  0x4011e4 48135628 adc    0x28(%rsi),%rdx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.adc (RegOrMem.reg (Reg.low (Reg64.rdx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsi)), idx := none, disp := ConstExpr.int64 40 }))))
+  0x4011e8 400f92c6 setb   %sil | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.setcc (CondCode.c) (RegOrMem.reg (Reg.low (Reg64.rsi) (Width.W8)))))
+  0x4011ec 400fb6f6 movzbl %sil,%esi | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.movzx (RegOrMem.reg (Reg.low (Reg64.rsi) (Width.W32))) (RegOrMem.reg (Reg.low (Reg64.rsi) (Width.W8)))))
+  0x4011f0 488907 mov    %rax,(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 0 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))))))
+  0x4011f3 48894f08 mov    %rcx,0x8(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 8 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))))))
+  0x4011f7 48895710 mov    %rdx,0x10(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 16 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rdx) (Width.W64))))))
+  0x4011fb 48897718 mov    %rsi,0x18(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 24 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rsi) (Width.W64))))))
+  0x4011ff c3 ret | ret Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.ret))
+_RNvCsdhgRZHIEmdr_5pilot5len35 [0x401200,0x40122f) 47 bytes
+  0x401200 b804000000 mov    $0x4,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.imm (ConstExpr.int64 4))))
+  0x401205 48837f1800 cmpq   $0x0,0x18(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 24 }) (Operand.imm (ConstExpr.int64 0))))
+  0x40120a 7401 je     40120d <_RNvCsdhgRZHIEmdr_5pilot5len35+0xd> | jcc -> 0x40120d Doppio.Bytes.Decoded.jcc (CondCode.z) 1
+  0x40120c c3 ret | ret Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.ret))
+  0x40120d b803000000 mov    $0x3,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.imm (ConstExpr.int64 3))))
+  0x401212 48837f1000 cmpq   $0x0,0x10(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 16 }) (Operand.imm (ConstExpr.int64 0))))
+  0x401217 75f3 jne    40120c <_RNvCsdhgRZHIEmdr_5pilot5len35+0xc> | jcc -> 0x40120c Doppio.Bytes.Decoded.jcc (CondCode.nz) (-13)
+  0x401219 b802000000 mov    $0x2,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.imm (ConstExpr.int64 2))))
+  0x40121e 48837f0800 cmpq   $0x0,0x8(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 8 }) (Operand.imm (ConstExpr.int64 0))))
+  0x401223 75e7 jne    40120c <_RNvCsdhgRZHIEmdr_5pilot5len35+0xc> | jcc -> 0x40120c Doppio.Bytes.Decoded.jcc (CondCode.nz) (-25)
+  0x401225 31c0 xor    %eax,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.xor (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))))))
+  0x401227 48833f00 cmpq   $0x0,(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 0 }) (Operand.imm (ConstExpr.int64 0))))
+  0x40122b 0f95c0 setne  %al | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.setcc (CondCode.nz) (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W8)))))
+  0x40122e c3 ret | ret Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.ret))
+sum35 [0x401230,0x4012c8) 152 bytes
+  0x401230 4157 push   %r15 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.push (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.r15) (Width.W64))))))
+  0x401232 4156 push   %r14 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.push (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.r14) (Width.W64))))))
+  0x401234 53 push   %rbx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.push (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rbx) (Width.W64))))))
+  0x401235 4883ec20 sub    $0x20,%rsp | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.sub (RegOrMem.reg (Reg.low (Reg64.rsp) (Width.W64))) (Operand.imm (ConstExpr.int64 32))))
+  0x401239 48833f04 cmpq   $0x4,(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 0 }) (Operand.imm (ConstExpr.int64 4))))
+  0x40123d 0f93c0 setae  %al | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.setcc (CondCode.nc) (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W8)))))
+  0x401240 48837f0804 cmpq   $0x4,0x8(%rdi) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 8 }) (Operand.imm (ConstExpr.int64 4))))
+  0x401245 0f93c1 setae  %cl | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.setcc (CondCode.nc) (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W8)))))
+  0x401248 08c1 or     %al,%cl | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.or (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W8))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W8))))))
+  0x40124a 4c8b7f10 mov    0x10(%rdi),%r15 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.r15) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rdi)), idx := none, disp := ConstExpr.int64 16 }))))
+  0x40124e 4983ff05 cmp    $0x5,%r15 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.reg (Reg.low (Reg64.r15) (Width.W64))) (Operand.imm (ConstExpr.int64 5))))
+  0x401252 0f93c0 setae  %al | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.setcc (CondCode.nc) (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W8)))))
+  0x401255 08c8 or     %cl,%al | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W8) (Operation.or (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W8))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W8))))))
+  0x401257 b9ff000000 mov    $0xff,%ecx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W32))) (Operand.imm (ConstExpr.int64 255))))
+  0x40125c 755d jne    4012bb <sum35+0x8b> | jcc -> 0x4012bb Doppio.Bytes.Decoded.jcc (CondCode.nz) 93
+  0x40125e 4889fb mov    %rdi,%rbx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rbx) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rdi) (Width.W64))))))
+  0x401261 4989e6 mov    %rsp,%r14 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.r14) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rsp) (Width.W64))))))
+  0x401264 4c89f7 mov    %r14,%rdi | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rdi) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.r14) (Width.W64))))))
+  0x401267 4889de mov    %rbx,%rsi | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rsi) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rbx) (Width.W64))))))
+  0x40126a e861ffffff call   4011d0 <_RNvCsdhgRZHIEmdr_5pilot5add35> | call -> 0x4011d0 Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.call (RelRegOrMem.rel (ConstExpr.int64 (-159)))))
+  0x40126f 4c89f7 mov    %r14,%rdi | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rdi) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.r14) (Width.W64))))))
+  0x401272 e889ffffff call   401200 <_RNvCsdhgRZHIEmdr_5pilot5len35> | call -> 0x401200 Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.call (RelRegOrMem.rel (ConstExpr.int64 (-119)))))
+  0x401277 b9fe000000 mov    $0xfe,%ecx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W32))) (Operand.imm (ConstExpr.int64 254))))
+  0x40127c 4c39f8 cmp    %r15,%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.cmp (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.r15) (Width.W64))))))
+  0x40127f 773a ja     4012bb <sum35+0x8b> | jcc -> 0x4012bb Doppio.Bytes.Decoded.jcc (CondCode.a) 58
+  0x401281 4885c0 test   %rax,%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.test (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))))))
+  0x401284 7432 je     4012b8 <sum35+0x88> | jcc -> 0x4012b8 Doppio.Bytes.Decoded.jcc (CondCode.z) 50
+  0x401286 488b0c24 mov    (%rsp),%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsp)), idx := none, disp := ConstExpr.int64 0 }))))
+  0x40128a 48894b48 mov    %rcx,0x48(%rbx) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rbx)), idx := none, disp := ConstExpr.int64 72 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))))))
+  0x40128e 83f801 cmp    $0x1,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.cmp (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.imm (ConstExpr.int64 1))))
+  0x401291 7425 je     4012b8 <sum35+0x88> | jcc -> 0x4012b8 Doppio.Bytes.Decoded.jcc (CondCode.z) 37
+  0x401293 488b4c2408 mov    0x8(%rsp),%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsp)), idx := none, disp := ConstExpr.int64 8 }))))
+  0x401298 48894b50 mov    %rcx,0x50(%rbx) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rbx)), idx := none, disp := ConstExpr.int64 80 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))))))
+  0x40129c 83f803 cmp    $0x3,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.cmp (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.imm (ConstExpr.int64 3))))
+  0x40129f 7217 jb     4012b8 <sum35+0x88> | jcc -> 0x4012b8 Doppio.Bytes.Decoded.jcc (CondCode.c) 23
+  0x4012a1 488b4c2410 mov    0x10(%rsp),%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsp)), idx := none, disp := ConstExpr.int64 16 }))))
+  0x4012a6 48894b58 mov    %rcx,0x58(%rbx) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rbx)), idx := none, disp := ConstExpr.int64 88 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))))))
+  0x4012aa 83f803 cmp    $0x3,%eax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W32) (Operation.cmp (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W32))) (Operand.imm (ConstExpr.int64 3))))
+  0x4012ad 7409 je     4012b8 <sum35+0x88> | jcc -> 0x4012b8 Doppio.Bytes.Decoded.jcc (CondCode.z) 9
+  0x4012af 488b4c2418 mov    0x18(%rsp),%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rsp)), idx := none, disp := ConstExpr.int64 24 }))))
+  0x4012b4 48894b60 mov    %rcx,0x60(%rbx) | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.mem { base := some (RegOrRip.reg (Reg64.rbx)), idx := none, disp := ConstExpr.int64 96 }) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))))))
+  0x4012b8 4889c1 mov    %rax,%rcx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))))))
+  0x4012bb 4889c8 mov    %rcx,%rax | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.mov (RegOrMem.reg (Reg.low (Reg64.rax) (Width.W64))) (Operand.regOrMem (RegOrMem.reg (Reg.low (Reg64.rcx) (Width.W64))))))
+  0x4012be 4883c420 add    $0x20,%rsp | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.add (RegOrMem.reg (Reg.low (Reg64.rsp) (Width.W64))) (Operand.imm (ConstExpr.int64 32))))
+  0x4012c2 5b pop    %rbx | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.pop (RegOrMem.reg (Reg.low (Reg64.rbx) (Width.W64)))))
+  0x4012c3 415e pop    %r14 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.pop (RegOrMem.reg (Reg.low (Reg64.r14) (Width.W64)))))
+  0x4012c5 415f pop    %r15 | next Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.pop (RegOrMem.reg (Reg.low (Reg64.r15) (Width.W64)))))
+  0x4012c7 c3 ret | ret Doppio.Bytes.Decoded.instr (Instr.regular (Width.W64) (Width.W64) (Operation.ret))
+covered 75 instructions, 247 bytes
+
+real	0m1.318s
+user	0m0.964s
+sys	0m0.534s
