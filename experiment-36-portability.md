@@ -1,167 +1,211 @@
 # Experiment 36 — The economics of portability
 
-**Is it better to retain a portable, explicitly optimised implementation, or to maintain separate machine-specific implementations connected by a shared verified specification?**
+**How much extra work does a second architecture cost, and how much of that cost can shared semantics and verification save when implementations differ?**
 
-[Experiment 35](experiments/35-verified-low-level-evolution/report.md) found that assembly was competitive to maintain through a bounded arithmetic-library evolution sequence. The two arms had comparable complete-client performance. Much of the unexpectedly expensive verification work was addressed by changing the verifier's representation rather than the implementation language. A complete retained refinement accelerated initial theorem recovery but did not clearly pay back its construction or reduce later repair costs relative to local helper contracts.
+[Experiment 35](experiments/35-verified-low-level-evolution/report.md) found that assembly was competitive to maintain through one bounded arithmetic-library history on AMD64. Complete-client performance was similar to Rust. Changing how the verifier expressed carry recovered six of seven unresolved alternatives on unchanged machine code. A complete retained refinement accelerated recovery of the starting theorem but showed no recurring saving over local helper contracts across two edits.
 
-This only tested one architecture and a small, fixed-width library. Portability may be a much stronger reason to retain a low-level language than convenience of writing or maintaining individual routines. Conversely, agents may make independent native implementations cheap enough that sharing the implementation is less important than sharing its semantics and correctness arguments.
+Portability could change that balance. A compiler may adapt a shared implementation cheaply, yet a single source edit can invalidate two machine proofs. Conversely, independent native implementations may reuse enough mathematical reasoning and optimisation knowledge to make the additional work affordable. [Doppio](https://leanprover.github.io/doppio/) motivates the separation between a Lean model and native code. Use the arithmetic library to test it at a tractable scale.
 
-[Doppio](https://leanprover.github.io/doppio/) is a useful example of shared Lean models and explicit native implementations. Its proposed Arm64 port raises the same question about portability of the proof layers. We want to investigate this empirically, not reproduce the checker.
+Distinguish four kinds of portability.
 
-## 36.1 — Questions and hypotheses
+| Kind | Observation |
+|---|---|
+| Semantic | The same mathematical, memory, error and resource contract applies on both targets. |
+| Implementation | An unchanged worker lowers on both machines. Record any target wrappers, overrides or duplicated algorithms. |
+| Performance | Useful decisions survive lowering or can be recovered with measured local effort. |
+| Evidence | Proofs, invariants, mappings and performance discoveries survive under explicit assumptions. |
 
-Distinguish four kinds of portability:
+The competing hypotheses are that a conventional compiler buys cheap routine adaptation, that machine-oriented IR retains the useful decisions with little additional optimisation, or that separate native code can compete by sharing correctness arguments and discoveries. A hybrid with local overrides may be cheapest. Compare both the assigned representation and what maintainers actually retained.
 
-- **Semantic portability:** one mathematical specification and stable interface, including memory, error and resource obligations.
-- **Implementation portability:** the same optimised source or IR can be lowered to both machines without rewriting it.
-- **Performance portability:** useful implementation decisions survive lowering, or can be refined for each machine at low cost.
-- **Evidence portability:** mathematical proofs, algorithmic models, invariants, transformation evidence and selected performance discoveries can be reused without silently reusing machine-specific assumptions.
+## 36.1 — Feasibility and registration
 
-The competing hypotheses:
+Use little-endian Linux on AMD64 (x86-64, SysV) and Arm64 (AArch64, AAPCS64). Pin hosts, CPU models, ABI, target triples, features, compiler and linker settings, instruction tools, solver and Lean versions. Start with conservative features on each target. Record tuning and feature dispatch as separate refinements.
 
-1. A shared machine-oriented representation captures most useful optimisation decisions, with thin target-dependent lowering sufficient to produce good code on both machines.
-2. Independently written assembly with shared Lean properties can be as economical as a portable implementation once initial porting, verification and repeated maintenance are all counted. It may allow architecture-specific opportunities without complicating a common representation.
-3. Much of the useful optimisation knowledge and correctness evidence transfers even if the machine implementation does not. Shared mathematical and representation properties might be more valuable than sharing the exact algorithm or executable source.
-4. Some portability benefits of conventional source and its compiler come from cheap routine target adaptation rather than expensive optimisation discovery. A portable IR with explicit operations might capture that benefit with less hidden work.
+Before starting, register pilot and total ceilings, including setup, review, replication and unsuccessful attempts. Suggested starting allocation is up to three aggregate agent-hours for feasibility and eight more for the scored study. Adjust for actual access before committing to the budgets. Before scoring, freeze the API, inherited evidence, verifier versions, task order, per-task caps, acceptance criteria, workload classes and weights, training and independent reserve seeds, performance margins, replication rule and priority if time runs short. Calibrate timing margins with repeated identical-executable controls on each host. Use separate pilot and scored sessions. Match model, reasoning settings, aggregate budgets and access to profiling, compiler output and proof tools across arms. Use fresh maintainers for matched comparisons and keep the evaluator independent. Keep future tasks, other arms' solutions and holdout results out of worker packets.
 
-Primary outcomes: cost to deliver the same behaviour on both targets at comparable assurance; best accepted per-target performance and resource use at equal cumulative effort; and recurring maintenance cost after both ports exist. Separate fixed infrastructure cost, initial porting cost and marginal cost over successive changes. Do not treat portability as a binary feature, compare absolute timing across unlike machines, or assume that more reuse is necessarily better.
+**Native hardware gate.** Verify native access independently for each host. Cross-assembly, disassembly, symbolic execution and emulation can support porting and correctness. Record emulated tests separately from native tests. If one machine is unavailable, proceed with feasible proofs and porting work, report native measurements on the available machine and leave two-target performance, tuning and economic conclusions requiring both measurements pending. Never time QEMU as a proxy for native performance.
 
-## 36.2 — Test computation and targets
+**Verification matrix.** Run this independently of the hardware gate. Start with Rust and assembly. Use the same representative contract in both cells of each row.
 
-Reuse the [Experiment 35 library, proof layers and harness](experiments/35-verified-low-level-evolution/library/baseline.md) as the initial matched case. Its two-word modular operations, multiply-add, polynomial client, error policy and exact-alias caller are a cheap porting control.
+| Computation | AMD64 | Arm64 |
+|---|---|---|
+| Fixed two-word modular operations | Reproduce the established check | Measure adding an ISA and ABI at fixed scope |
+| Variable-trip exact addition | Measure adding induction and a tail on the established ISA | Measure what transfers when both challenges apply |
 
-Then introduce a real variable-trip carry loop and a composed client. Use unsigned little-endian 64-bit limbs in caller-owned buffers, with logical length distinct from capacity, a specified canonical zero, exact arithmetic and explicit capacity/error semantics (the existing two-word library remains modular; do not confuse these contracts). Include comparison, variable-length addition, normalisation and at least one client that uses multiple operations, allocates from provided scratch, or reuses an output. Include subtraction or multiply-add if the pilot permits. Prefer a small genuine library over disconnected kernels or implementing a full bignum package.
+Keep separate clocks for machine support, implementing the computation, writing reusable arguments and applying them to each linked build. The bottom-right cell inherits earlier work. Record those dependencies and avoid treating the four cells as independent samples.
 
-Addition must cover variable trip counts, pointer progress, carry propagation, unequal lengths and a tail, rather than enumerating fixed limb counts. Specify which memory may be read/written, exact-alias and disjoint cases, store-free errors, frame conditions, and termination on all valid calls. If prechecking a capacity failure or using scratch requires work, count it in the complete request. Document excluded partial overlaps. Freeze a common ABI-facing harness and mathematical oracle. Internal encodings, scratch layouts, loop forms and scheduling are choices of each implementation.
+Retain the [Experiment 35 assurance matrix](experiments/35-verified-low-level-evolution/pilot/assurance.md). Record native tests, checked mathematical model, checked implementation semantics and exact linked-byte correspondence separately for each routine and composed entry on each target. State what was proved, checked under assumptions, tested, trusted or left open. Audit the theorem, assumptions, solver queries, loaded code, direct targets and dependencies independently. Identify trusted decoders, parsers, ISA and ABI models, loader and manual bridges. A solver-backed check and a Lean kernel proof have different trust boundaries.
 
-Choose common, accessible 64-bit little-endian Linux targets:
+## 36.2 — Fixed-width porting control
 
-- AMD64 (x86-64, SysV).
-- Arm64 (AArch64, AAPCS64).
+Reuse the [final Experiment 35 implementations](experiments/35-verified-low-level-evolution/library/evolution.md), including multiply-add, the polynomial client and the exact-alias caller. Preserve the [modular arithmetic API](experiments/35-verified-low-level-evolution/library/api.md) and [caller contract](experiments/35-verified-low-level-evolution/library/alias.md). Factor the public data and error contracts out of the AMD64 register conventions. Supply an equivalent ABI-facing harness for each target. Account for adapters, structure returns, stack use and any generated helpers.
 
-Pin toolchains, ABI, CPU models, compiler target triples and available ISA features. Start with a conservative supported feature set on each target; explicitly selected features and tuned versions are a separate refinement. Use common data distributions: dense random limbs, small values, zero/sparse words, adversarial carry chains, short and long operands, mixed lengths, and composed requests. Freeze held-out distributions and task packets before the scored work.
+First reproduce the AMD64 Rust and assembly checks. Carry one complete addition entry with carry, capacity errors and conditional stores through the Arm64 machine check. Then attempt the rest of the fixed library, including the real call from the adapter to the polynomial worker. Report exactly which entries and callees were covered. Count inherited work separately from the new port. Use existing instruction semantics and decoders where feasible. Establish their coverage on the actual instructions before investing in extensions.
 
-**Native hardware gate.** Obtain native access to both architectures before scoring performance. Cross-assembly, disassembly, symbolic checks and emulation are useful for correctness and porting feasibility; emulated timing is not evidence of native performance. If only one physical target is available, complete the correctness/porting study and mark the other performance outcomes pending, rather than use QEMU as a performance proxy.
+On both targets inject a lost carry, wrong branch or call target, out-of-bounds store and clobbered preserved register. Predict which check should fail. Refresh identities, verify that the semantic checks catch the mutations and include a harmless rebuild. Keep unsupported instructions and false acceptances visible. Do not build a processor semantics from scratch.
 
-Report speedups or ratios against a frozen baseline on each machine and workload separately. Do not infer a language effect from unequal CPUs. Use interleaved repeated trials, multiple controlled code placements where practical (Experiment 35 saw material placement effects), fixed affinity and disclosed cache/feature/frequency assumptions. Measure complete requests as well as isolated routines, code size, memory use, allocation and dispatch costs.
+**Decision.** Publish the cost and assurance of the bounded port. Use it as a calibration control. Its inherited implementations and small state space make it unsuitable for estimating the cost of a fresh library.
 
-## 36.3 — Comparison environments
+## 36.3 — Principal case and loop correspondence
 
-| Arm | Retained implementation | Code generation |
-| --- | --- | --- |
-| A | Rust with explicit source-level choices and shared Lean specification | Conventional rustc/LLVM |
-| B | Explicit portable LLVM IR | Minimal realisation pipeline plus backend; full optimisation as diagnostic/control |
-| C | Cranelift IR (CLIF) | Cranelift with measured optimisation settings and native instruction selection/allocation |
-| D | Independent AMD64 and Arm64 assembly with a shared Lean specification, properties and useful intermediate models | Assembly/linking, no required central optimising compiler |
+### Accumulate a sequence of unsigned integers
 
-A and D are the primary practical comparison. B and C test whether a portable machine-oriented representation provides an attractive middle ground. Pilot them before committing to the full evolution sequence. Use a matched conventional compiler as a control on each target, not as the mandated optimisation oracle.
+Build a small library with comparison, normalisation and exact variable-length addition. The principal client sums a sequence of unsigned integers into a caller-owned destination. It must process a runtime number of operands and limbs. Exercise unequal lengths, a common prefix, an unmatched tail, carry propagation through the tail and a possible final word. Keep the two-word control's modular arithmetic separate.
 
-LLVM's [IR](https://llvm.org/docs/LangRef.html) has explicit arithmetic/overflow, vector and memory semantics. [Cranelift IR](https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/ir.md) and its [instruction builder](https://docs.rs/cranelift-codegen/latest/cranelift_codegen/ir/trait.InstBuilder.html) expose machine-oriented operations including carry-aware addition, and Cranelift supports both target architectures. Inspect actual lowering rather than assume the desired instructions result. [QBE](https://c9x.me/compile/) and portable C with compiler builtins are optional small diagnostic controls if they can answer a specific lowering question without multiplying the full study.
+Freeze a single specification and independent natural-number oracle for all arms before pilot implementation. Use these rules for the starting contract.
 
-In B/C, permit thin wrappers for target data layout, ABI, feature selection and object generation. Keep the portable worker identical when possible. Charge any architecture-dependent intrinsics, duplicated code, specialisations and lowering scripts. Do not call a representation portable merely because it can embed two different assembly implementations. Report which code is genuinely shared and which is selected or regenerated per target. Do not build a new general-purpose language or allocator.
+- Values are arrays of little-endian 64-bit limbs with explicit logical lengths and capacities. Permit leading zero limbs. The empty sequence sums to zero. Success returns the minimal length, zero for zero, writes exactly the live prefix and preserves the output suffix.
+- The exact final result determines output capacity failure. An internal temporary cannot impose a stricter limit. Specify malformed metadata, insufficient scratch and insufficient output statuses and their priority. Distinguish rejected requests from calls outside the memory preconditions. Every admissible call must return.
+- Require a single published scratch allowance as a function of public input sizes. Define which metadata and buffers are readable at each validation step. Rejected metadata and scratch requests leave all caller buffers untouched. After validation, private use of the supplied scratch is permitted even on output overflow. No error permits any store to the destination or inputs. Count scratch provisioning, prepasses, copies and final commit in the complete request.
+- Start with disjoint client buffers. For the addition routine cover disjoint output and exact alias with the first operand, using entry values and sufficient backing storage. Exclude partial overlaps. Reserve a later change to the client's alias permissions. Specify descriptor separation, empty-buffer access, alignment, maximum representable lengths, byte-count and pointer arithmetic, nonwrapping mapped regions and stack bounds on both machines.
 
-All arms may retain and improve verified models, facts and contracts; none is required to maintain an entire duplicate algorithmic implementation if a smaller proof interface works. D may retain both implementations independently, use shared macro/template code when helpful, or explicitly derive one from the other. Log these choices. Permit target-aware refinements in all arms under the same effort budget, including narrow target-specific overrides. Measure the unmodified portable version first; retain it as a control.
+Test empty and singleton sequences, all-zero and noncanonical inputs, short and long operands, mixed lengths, sparse and dense words, carry chains, near-capacity successes, late overflow, invalid suffixes and prefilled output. Include guarded boundaries, ABI probes and sentinel checks. Separate successes and errors in timing. Use common logical requests and compare full status, length and memory effects against the oracle on both targets.
 
-### A small lowering diagnostic
+Potential decisions include reusing scratch, delaying normalisation, exploiting known lengths, specialising equal-length operands, avoiding work on zero limbs and changing carry scheduling. Protect the freedom to discover other strategies. Keep examples and future workload shifts out of implementation packets.
 
-Before the full comparison, take explicit semantic operations needed by the library: carry-in/carry-out addition, wide multiplication or high-half multiplication, leading-zero/length operations, and a short loop with memory loads and stores. Compare direct assembly, LLVM IR, CLIF and optionally C/Rust primitives on both architectures. Inspect generated code and rule out incidental wrapper work or abstraction overhead as in Experiments 28 and 33.
+### Verification gate
 
-Record where the backend directly maps an operation, needs local normalisation, needs broader optimisation, spills, materialises flags or carry unnecessarily, or cannot express the desired semantics efficiently. Different instruction sets have different flag and addressing semantics. Do not require identical instruction counts across architectures. If a portable operation has no efficient equivalent, record that as an informative limit, not a reason to hide a target-specific implementation.
+Separate five layers of evidence.
 
-## 36.4 — Shared proofs and machine correspondence
+1. Public semantics and interface contract.
+2. Reusable arithmetic, encoding, bounds, prefix, suffix and alias facts.
+3. Algorithmic and representation invariants.
+4. Mapping of abstract states to registers, flags, pointers, scratch and memory at loop boundaries.
+5. Instruction semantics, ABI, control flow, linked bytes and environment.
 
-The mathematical library should be common across all arms and both targets wherever the claims are actually architecture-independent. Separate:
+Use induction or a checked loop summary over the full declared length domain. Establish entry, preservation, progress and termination, tail transitions, final carry and exit. Connect the consumed prefix, outstanding carry, unread input and permitted writes to actual instructions and addresses. Check the zero-trip case, alias safety and the caller's use of the result. For the accumulator also establish the outer invariant over operands and the final capacity and commit policy. State any remaining gap between a verified worker and its client. Fixed unrolling and sampled lengths cannot discharge a variable-trip obligation.
 
-1. Public mathematical semantics and interface contract.
-2. Reusable properties (carry and borrow identities, encoding, prefix and suffix properties, bounds, alias conditions).
-3. Algorithmic and representation invariants, including a variable-trip loop invariant.
-4. Mapping from those abstract states to the concrete registers, flags, addresses, scratch and memory of an implementation.
-5. Instruction semantics, ABI, control flow, linked byte correspondence and environmental assumptions.
+**Require checked variable-trip addition on both architectures for the main verified portability comparison.** Establish feasibility on pilot loops, then apply the gate again to the exact linked instructions of each scored version. Match the obligations on both targets. A verified Rust versus assembly result requires both arms to pass on both targets. Require checked composition for whole-client claims. If the gate fails, publish the matrix and continue the tested comparison where feasible. Report stronger partial results separately. Do not change the contract to make the two machines appear equivalent.
 
-Do not force both assembly implementations to use identical algorithmic models or loop invariants. It may be economical to share a coarse contract and mathematical facts but retain separate intermediate models. Record at each milestone what is reused unchanged, instantiated, adapted, proved anew or manually reviewed. Count construction, migration, repair, verification service calls and rechecking separately.
+### Matched study of state mappings
 
-**Verification pilot.** First carry forward a bounded routine from Experiment 35 on x86 and establish the analogous complete routine check on Arm64. Investigate existing ISA semantics/decoders, symbolic execution or proof tooling; pin and document their actual coverage and trust. Do not assume an available x86 verifier extends to Arm64, nor build a processor semantics from scratch. Use genuine instructions, addresses, calls/returns and memory/frame contracts as appropriate. Bind claims to the exact executed bytes where feasible. Test deliberately wrong carry, wrong branch/target, out-of-bounds access and ABI clobber on both targets; check that the relevant evidence rejects them.
+Freeze one loop, the abstract invariant, machine semantics, tools and exact theorem. Give fresh maintainers either the invariant alone or the invariant plus a concrete register, flag and address mapping. Both must check the correspondence. Exclude withheld mappings from generated files and tactics. Charge the mapping's construction and review. Measure starting recovery separately from repair after a frozen instruction-changing edit such as unrolling or pointer reassignment.
 
-Then establish a variable-trip carry-loop proof on at least AMD64 and attempt the corresponding Arm64 proof. Use induction or a checked loop invariant/summary relating each machine iteration and final tail to the mathematical contract. A bounded unroll or testing a few lengths is not evidence of an unbounded loop theorem. Clearly state the actual range, termination, arithmetic, memory and ABI obligations established, and how the invariant is connected to machine code. Record the cost of adding the second machine model and verifier independent of the cost of porting the computation.
+Run first on AMD64. Where feasible repeat on Arm64 and distinguish transfer of the abstract invariant from transfer of a source-machine mapping. Keep these trials separate from the porting ledger. Outside this comparison, allow different invariants and algorithms. At each milestone record which layers were reused unchanged, instantiated, adapted, reconstructed or manually reviewed.
 
-Maintain the assurance matrix of Experiment 35: native oracle tests, checked mathematical model, checked source or instruction semantics, and correspondence to the actual bytes, with explicit trust in any solver, parser, ABI/loader model or reviewed formula bridge. Distinguish a solver-backed check from a wholly Lean-kernel-checked translation proof. Compare outcomes at the strongest common assurance boundary and report stronger evidence separately. If one machine/toolchain lacks support, do not silently weaken its contract or count portability of the proof as established. A native-tested port is still a useful partial result.
+## 36.4 — Four-way lowering and initial port
 
-### Small matched correspondence study
+| Arm | Retained implementation and generation | Question |
+|---|---|---|
+| A | Rust with explicit source choices, conventional rustc/LLVM | How much adaptation does the ordinary compiler provide? |
+| B | Explicit portable LLVM IR, minimal realisation passes and optimising backend, full optimisation as control | Do explicit decisions survive a reduced pipeline on both machines? |
+| C | Cranelift IR (CLIF), pinned optimisation settings and native backend | Does a more direct lowering route preserve those decisions economically? |
+| D | Separate AMD64 and Arm64 assembly, assembler and linker | How much work can shared proofs and discoveries save when native implementations differ? |
 
-Integrate the suggested follow-up from Experiment 35, but keep it a separate matched sub-study so its costs are not mistaken for architecture effects.
+All four arms share the mathematical contract, appropriate Lean evidence and the same acceptance service per target. Attempt the lowering diagnostic, the initial port of the principal computation and the first matched maintenance change in each arm. Record failures at their caps. Prioritise full histories for A and D. Before scoring, register the rule for extending B or C, requiring comparable assurance, competitive performance on both targets and enough remaining budget to finish the same changes. If native measurements are missing, leave performance-based promotion undecided. Omit additional language controls in this study.
 
-For the real carry loop, freeze an implementation and an arithmetic/loop invariant. Compare fresh maintainers receiving (i) that invariant and the machine semantics/checker and (ii) the same plus a concrete register/flag/address-to-model mapping. Both must independently establish the same correspondence. Charge the mapping's construction. After an equivalent implementation change (e.g. unrolling or register/pointer reassignment), test how easily each updates its evidence. Where feasible repeat this on the other architecture or transfer the abstract invariant with its source-machine mapping and measure what can be reused. Do not give credit for a mapping that is asserted but not checked.
+**Lowering diagnostic.** Inspect carry-in/out addition, wide or high-half multiplication, length operations and a short memory loop on both machines. Use the actual [LLVM IR](https://llvm.org/docs/LangRef.html), [CLIF](https://github.com/bytecodealliance/wasmtime/blob/main/cranelift/docs/ir.md) and [builder](https://docs.rs/cranelift-codegen/latest/cranelift_codegen/ir/trait.InstBuilder.html) versions under test. Compare isolated and in-context output. Record wrapper work, local simplification, flag or carry materialisation, spills, addressing, broader optimisation and residual gaps as in [Experiment 33](experiments/33-predictable-lowering/report.md). Do not require identical instruction counts across ISAs. Separate the cost of authoring IR and lowering tools from recurring backend work.
 
-This addresses whether the right unit of portability is an invariant, a small state-correspondence description, a reusable verified lowering or a complete algorithmic model.
+**First implementation.** Start scored work on AMD64 with independent maintainers, a common API, the same training opportunities and a frozen conventional release baseline per machine. Keep diagnostic solutions and verifier pilot implementations out of scored packets. Record what each author inherited. Freeze the first accepted version and any first refinement before the Arm64 task. Authors may know the two targets, but only AMD64 performance is scored at this checkpoint.
 
-## 36.5 — Stage one: initial development and porting
+**First port.** Release each arm's own AMD64 code, proof artefacts, explanations and relevant measurements. For A–C lower the unchanged worker first, isolating data layout, ABI and object wrappers. Retain failures and time to the first working version. For D allow translation or rewriting from the same semantic contract. Freeze the first accepted port before an equal, separate refinement budget. Compare first and tuned versions against each target's own baseline. Account for rechecking even when the source did not change.
 
-Start all routes on AMD64. Reuse the existing baseline and upstream proof artifacts as common inherited evidence, recording their original cost if known and distinguishing reuse from new work. Give arms the same contract and representative workload. Establish a tested and checked baseline, then a first explicit optimisation/refinement if worthwhile. Freeze those versions, the held-out workloads and the per-route starting evidence before opening the second-target task.
+Permit narrow target-specific overrides in all arms and shared macros or templates in D. Charge intrinsics, duplicated code, dispatch, generation and feature detection. Report what is actually shared, selected or regenerated and which decisions survive. Preserve the unchanged portable control. Avoid building a general-purpose language or allocator.
 
-Then introduce Arm64. Workers can read their own AMD64 implementation, proof artifacts, explanations and relevant measurements, but not other arms' solutions. All know the common API; the first optimisation task should not target an undisclosed CPU. For portable arms, first lower the unchanged worker to the new target and measure it (including any required ABI/layout changes). For D, allow the agent to translate or rewrite the AMD64 implementation against the shared specification. Preserve the first accepted port before subsequent tuning. Give all arms a matched refinement budget for the new target.
+## 36.5 — Measure the incremental cost of two targets
 
-Measure porting effort, verification effort, first-port performance, benefit from further target-specific refinement, and the fraction of useful implementation decisions retained. Attribute unchanged shared source versus functionality reimplemented, regenerated or separately tuned. Compare both initial and refined performance against native conventional baselines on each target. Record target-specific code and proof dependencies rather than count LOC as the main outcome. A portable version may have no visible code edits but still require nontrivial machine-code checks.
+After both ports exist, fork selected mandatory changes **within each arm**. Start both sessions from the same accepted checkpoint, including the same inherited AMD64 implementation and common proofs. The single-target maintainer has no Arm64 delivery obligation. Supply the second target's existing artefacts to the dual-target maintainer. Record any inherited specialisations already present in shared source. This estimates the cost of continuing support once the ports exist.
 
-If practical, replicate an important port in the reverse direction (Arm64 to AMD64) or counterbalance direction across paired runs. At minimum repeat an independent port or matched change, so the outcome is not solely a consequence of the original ISA. Distinguish an implementation language effect from existing compiler/verifier maturity and worker experience.
+| Independent session | Required delivery |
+|---|---|
+| Single target | Implement, test, verify and review the change on AMD64 |
+| Dual target | Deliver the same change and assurance on AMD64 and Arm64, including coordination and regression checks |
 
-## 36.6 — Stage two: continuing development on both targets
+Match the edit, AMD64 inputs, assurance requirements, reviewer rules, available tools, agent model and reasoning settings. Use equal aggregate effort ceilings per session. Track elapsed time separately if work overlaps. Freeze both submissions before sharing results. Continue only the dual-target history. The single-target control is research overhead outside that history.
 
-Once both ports are available, test recurring costs, not just the attractive one-off porting case. Freeze a sequence of development and improvement tasks inspired by the following, tailoring it to the pilot before scoring. Reveal one packet at a time; reserve independent workloads and final tests.
+For each completed pair compute the **portability premium** as dual-target cost minus single-target cost. When single-target cost is above zero, also divide the signed difference by that cost. Break down implementation, proof construction and repair, tests, replay, tuning, review and coordination. Report both inclusive cost and marginal cost with tools available. If either session misses the cap, show functionality and assurance at the deadline and any defensible bound. Never substitute the cap for an observed completion time.
 
-| Round | Change | Main question |
-| --- | --- | --- |
-| 1 | Add an operation or extend valid input lengths | Can new functionality be delivered on both architectures cheaply? |
-| 2 | Find an algorithmic or data representation improvement on one target under a changed workload | Does the improvement transfer as a shared implementation, or as semantic knowledge? |
-| 3 | Refine a hot routine on one architecture, e.g. carry scheduling, unrolling, wide multiplication or vector usage where relevant | Can the portable representation express the refinement without harming the other target? Is independent assembly easier? |
-| 4 | Change the internal representation or boundary between routines | Do shared types/contracts help or constrain either implementation? Which verification layers change? |
-| 5 | Change a caller's memory/alias/capacity requirement | Does evidence remain local? What prevents the two implementations from diverging? |
+At minimum fork the first functional change for every viable arm and the post-divergence caller change for A and D. Repeat the latter pair independently from the same checkpoints. Counterbalance assignment order. If practical, repeat a port in the reverse direction to assess dependence on the starting architecture. Distinguish repeated timings from independently authored ports.
 
-Make the first two mandatory delivery tasks and the performance-focused rounds exploratory: retaining the previous code is valid if no substantial improvement is found, and declining to port an optimisation may be the correct decision. Include a genuinely nontrivial representation or interface change, rather than merely a private round-trip conversion as in Experiment 35. If both branches have different internal models, require the same external contracts. Include a workload where a legal optimisation is not profitable and/or an explicit precondition stops holding. Test both target-specific and shared versions after each step, including old workloads.
+## 36.6 — Divergence and subsequent maintenance
 
-Permit portable arms to retain target-specific overrides if useful; that is a legitimate hybrid strategy, not a failure. Measure their extra complexity and maintenance. Similarly, permit D to generalise useful repeated native code into a small shared template; measure its cost rather than requiring duplication. Keep enough provenance to see which strategy was actually chosen and its consequence.
+Release one packet at a time. Freeze the exact edits and hidden tests after calibration. Functional, representation and caller changes require delivery. Optimisation rounds permit retaining the previous version with a measured reason.
 
-Independent agents, common model and reasoning settings, comparable budgets and equivalent access to profiling, compiler output and proof tools. Use fresh sessions for selected port/repair replications, avoiding cross-arm contamination. Track total time and aggregate agent effort separately if work overlaps. Label missing proof, failed delivery and abandoned optimisation distinctly. No unverified or slower candidate gets credit for future speculative repairs.
+| Round | Status | Packet and observation |
+|---|---|---|
+| 1 | Mandatory, matched | Add a public operation, for example summing a batch into a nonzero initial value. Keep the existing caller. Measure first recurring portability cost. |
+| 2 | Exploratory | Change the length and sparsity distribution. Seek a useful algorithmic change on one target, assess its applicability and measure transfer on both. |
+| 3 | Mandatory | Change the persistent representation or the contract between routines. For example, carry an active length and a separate upper bound across additions, with final normalisation at commit. Require a real producer and consumer. |
+| 4 | Exploratory | Give each target its own tuning opportunity on the same public workload. Permit different schedules, unroll factors, fast paths or algorithms. Freeze both outcomes and the preceding pair of versions. |
+| 5 | Mandatory, matched | Require the accumulator destination to be allowed to coincide with the first operand, preserving the original inputs on late failure. Preserve disjoint behaviour. Apply the identical requirement on both targets. |
 
-## 36.7 — Cross-architecture transfer of optimisation knowledge
+The representation change must affect a live boundary or persistent state, with an observable change in the obligations or generated implementation. If the calibration example already holds, select a different change by a rule fixed before release. Avoid a private conversion immediately followed by its inverse.
 
-Use one or two opportunities discovered during the pilot or independent target-specific exploration, not only a hand-selected winning optimisation. Include at least one semantic strategy likely to transfer (e.g. a sparse-limb shortcut or avoiding repeated normalisation) and a local machine strategy that might not (e.g. an instruction schedule or unroll/flag choice). Confirm legality and measure benefit independently on the destination before scoring. Do not assume source-target success implies destination success.
+**Deliberate divergence.** Encourage independent local choices in round 4. Preserve any shared implementation with conditional paths as well as separate native versions. If tuning yields no material divergence, run a separately costed maintenance trial on two correct, genuinely different variants satisfying the round 3 contract. Label this a controlled stress test and keep slower variants out of the performance history. If no such pair exists, mark divergence untested.
 
-On a frozen destination implementation, give fresh maintainers matched tasks under the following evidence conditions, holding their base destination code, available verifier and effort caps fixed:
+Apply round 5 after the split. Where feasible give fresh maintainers the same change from the pre-split checkpoint as a control for the cost of divergence. Check for omissions on either target, differences in error priority and write effects, invalidated assumptions, duplicated repairs and target-specific regressions. Compare the proportion of proof layers still shared and the cost of preserving overrides or reuniting implementations. A single source file with two specialisations can incur the same coordination work as two files.
 
-- No prior optimisation discovery (ordinary baseline, API and destination profile).
-- Source-target optimised code/diff and ordinary context.
-- Same plus a concise explanation of the intervention, its applicability and workload measurements.
-- Same plus reusable checked semantic property or proof of the transformation where available.
+Retest earlier workloads and both shared and specialised paths after every change. Include a shift where a legal shortcut can lose its benefit and a caller change that invalidates an earlier precondition. Independently check exported behaviour and cross-target agreement against the oracle. Record incomplete mandatory deliveries, abandoned optimisations and unresolved proofs separately. A previous version remains eligible only for tasks it still satisfies.
 
-Record the incremental cost of producing each artifact. A proof about source-machine instructions is not a proof of the destination implementation. Where available, add a small comparison with an explicit portable IR implementation as the transferable artifact (or use the measured B/C port as a descriptive comparison; do not equate different inputs to a matched evidence test).
+## 36.7 — What transfers without the implementation?
 
-Test the ability to adapt, reject, or refine the idea rather than merely copy the change. Compare destination performance, verified success, time, invalid candidates and recovery of preconditions, including cases where rejecting the proposed idea is optimal. Use held-out workloads and ideally one fresh related routine or caller, not solely the example on which the knowledge was generated. Report which information actually transfers and the cost of collecting and maintaining it.
+Choose one semantic opportunity and one machine-local opportunity by a preregistered rule from pilot or separate exploration. Examples include avoiding repeated normalisation and a particular flag schedule. Include negative or uncertain transfers. An evaluator checks legality, applicable preconditions and destination benefit independently, keeping those results hidden from maintainers. Use separate training and confirmation inputs. Avoid selecting only destination winners.
 
-## 36.8 — Cost, scope and decision criteria
+On a frozen destination implementation give fresh sessions the same API, baseline, destination profile, checker, task and budget. Vary only the material from the originating machine.
 
-Before running, register fixed pilot and total budgets, common per-task caps, required delivery/assurance, target hosts and material performance margins based on measurement variation. Suggested first pass: a bounded pilot at a few agent-hours total, a full study capped at a further working day of aggregate agent effort (adjust to tool and hardware access before scoring), with at least one paired trajectory per viable arm and independent replications of the most consequential comparisons. The study is modular: prioritise matched A/D and the shared Lean/assembly proof boundary, then B/C lowering and porting, then repeated evolution and evidence transfer where feasible. Prefer shrinking the number of secondary cases to abandoning the core cross-target comparison. Report failures/partial stages honestly rather than spend the whole budget building tooling.
+| Packet | Additional material | Contrast |
+|---|---|---|
+| 0 | None | Independent discovery |
+| 1 | Optimised code or diff with ordinary build context | Direct implementation reuse |
+| 2 | Explanation, applicability conditions, semantic properties and workload observations, without implementation or proof | Reconstruction from knowledge alone |
+| 3 | Exactly the code from 1 and the explanation from 2 | Value of combining code and explanation |
+| 4 | Packet 3 plus a reusable checked property or transformation proof | Incremental value of checked evidence |
 
-Report marginal and cumulative costs for shared infrastructure, per-target machine support, baseline construction, porting, refinement, proof establishment and repair, repeated code generation/linking, verification replay and coordination of multiple artifacts. Track the actual amount of agent work and tool waiting separately as far as available. Measure accepted functionality on both targets at fixed budget and cost at fixed delivery, plus per-target performance Pareto frontiers at comparable assurance. Averages over two architectures must not conceal a large regression on one. Explicitly track joint deployment size if relevant, but do not sum code for two architectures as a single executable cost.
+Keep packet 2 free of hidden implementation details in generated code, proof dependencies and scripts. Omit packet 4 where no appropriate proof exists. A theorem about the originating instructions cannot discharge destination correspondence. Charge the original discovery separately from the incremental cost of preparing, checking, transferring and maintaining each packet. Use the B/C ports as descriptive comparisons unless inputs are genuinely matched.
 
-A useful rough cost model is:
+Classify the observed transfer as the same strategy working directly, the insight working after a change of strategy, or the opportunity being inapplicable or unprofitable. Score the maintainer's decision independently of its implementation. Credit a justified rejection when the evaluator confirms a violated precondition or no material destination gain under the registered rule. A timeout, unproved attempt or unexplained refusal is not evidence of correct rejection. Leave ambiguous outcomes unresolved. Record verified success, recovered preconditions, invalid candidates, effort, destination performance and any regression. Include a fresh related caller where feasible.
 
-    total cost = shared setup
-               + per-target setup and port
-               + sum over changes (shared work + per-target adaptation + revalidation)
+## 36.8 — Verifier evolution, economics and decisions
 
-Use observed components and uncertainty to estimate when shared representation or independent implementations might amortise, not to extrapolate a universal crossover point from two small trajectories. Count proof and performance maintenance separately; a portable source edit can invalidate both native correspondence proofs. Compare the incremental cost of adding one target and then the marginal cost of maintaining two. Include inherited infrastructure and the counterfactual cost of constructing it, where known.
+### Freeze the first comparison
 
-Questions to answer:
+Freeze the common verifier, rules, timeouts and allowed proof interfaces per target after the pilot. Permit routine-specific proofs and mappings under that interface, charging them to each delivery. Keep shared verifier changes in a separate version. Preserve failed obligations, counterexamples, timeouts and the original scores. If a false acceptance is found, invalidate affected claims and audit the dependency closure before reporting.
 
-1. Is two-architecture assembly with shared Lean contracts competitive with a portable implementation for ongoing development, at comparable assurance and performance?
-2. How much of the algorithmic proof and representation knowledge actually transfers? Which machine-state evidence is expensive to rebuild?
-3. Can LLVM IR or CLIF preserve explicit optimisation choices without a heavy discovery pipeline? Where do the portable operations stop being sufficient?
-4. Is a shared implementation, independent native code, or a hybrid with local per-target overrides the most economical observed strategy?
-5. Is an abstract invariant, state mapping, semantic transformation or optimised source the useful portable artifact? Does retained evidence improve transfer enough to justify retaining it?
-6. What work is explained by current infrastructure/toolchain maturity, rather than an inherent property of the representation? What would justify investing in a typed low-level language or verified thin lowerer?
+Classify each repair by the narrowest layer that changed.
 
-## 36.9 — Deliverables
+| Repair | Test for reuse |
+|---|---|
+| Mathematical lemma | Replay on both architectures and across arms |
+| Algorithmic invariant | Apply to other implementations of the algorithm |
+| State correspondence rule | Try other register allocations, loop shapes and targets |
+| Instruction or ABI semantics | Try independent implementations on the same ISA |
+| Concrete register or control-flow mapping | Try a changed lowering or layout of the same implementation |
 
-Put the work in `experiments/36-portability/`. Preserve a preregistration, pilot, target/toolchain manifests, shared specifications, native implementations and source/IR versions, proof/assurance matrices, workload/benchmark scripts, port and evolution checkpoints, evidence packs, independent evaluations and the per-task effort ledger. Record exact source, IR, object and executable identities; proof replay must identify the target and artifacts covered. Include failed ports and unsupported instructions, not just successful variants. Store the report and update the README when the study is complete.
+Then allow a separately budgeted intervention. Charge diagnosis, construction, review and replay. Recheck **all** prior successes, failures and mutations on unchanged binaries. Freeze the repaired verifier before revealing fresh, independently produced implementations or edits excluded from repair development. Report recovered cases, regressions, false acceptances and fresh coverage separately. [Experiment 32](experiments/32-vector-semantics/report.md) showed how different these results can be. Publish the revised comparison alongside the original. Never backdate a repair.
 
-The goal is not to prove that assembly should replace portable languages. It is to determine whether portability needs to be a property of the implementation language, or whether agents and shared machine-checked semantics can provide it more economically at the level of the development environment.
+### Four primary measurements
+
+1. Cost of the first accepted AMD64 delivery at each assurance level.
+2. Incremental cost of adding Arm64, separating machine infrastructure, first port and subsequent refinement.
+3. Recurring cost of maintaining both targets and the matched premium over a single target.
+4. Best accepted per-target performance and resource use at common cumulative budgets, with missing functionality and proof obligations visible.
+
+At each checkpoint use the same deployable pair of versions for both scores. Within each target, workload and placement divide complete-request time by the frozen conventional baseline's time on identical inputs. Lower is better. Report paired ratios, variability and all individual workloads. For each workload take the median paired ratio at each placement, the worst of those medians on each target, then the maximum across targets. A maximum of 1.12 means the worst measured case took 12% longer than its local baseline. Report the worst shortfall across required workloads alongside the per-target cost and performance frontiers. Leave the joint measure pending if a target is missing. Avoid comparing absolute times across machines or combining the best measurements of incompatible versions.
+
+Freeze nominations on training data before independent confirmation. Use warmups, shuffled paired trials, fixed affinity and multiple controlled placements where feasible. Document cache, sibling, frequency and feature conditions. Require a material gain to survive the registered placement and regression rules. Measure complete requests including conversion, allocation and dispatch. Report isolated routine timings, code size, peak scratch and error-path costs separately. Report separate deployed sizes per architecture.
+
+### Cost ledger and scope
+
+For each observed trajectory compute
+
+    cumulative cost = common preparation
+                    + first-target setup and implementation
+                    + second-target setup and port
+                    + sum of shared edits, target-specific edits and revalidation
+
+Count common work once. Show the cost from scratch where known and the marginal cost with inherited machinery. Separate verifier engineering from using the verifier. Break out proof and performance maintenance, repeated code generation, assembly, linking, review and coordination. Record agent effort, elapsed time, tool waits and CPU separately, avoiding double counting. Include replication, matched controls and evidence preparation in the campaign ledger. Keep them separate from what a single maintained product would cost. Use the observed horizon and uncertainty to discuss amortisation. A single paired history cannot establish a universal crossover.
+
+Protect the verification matrix, paired A/D history, matched controls and independent review first. Preserve the four-way diagnostic, initial port and first change where feasible. Reduce optional extensions, additional tuning and transfer cases before cutting the core comparison. If a gate fails, report the remaining feasible questions and unfilled cells.
+
+### Deliverables and questions
+
+Under `experiments/36-portability/` retain the registration, host and tool manifests, specifications, harness, independent evaluations, assurance matrices, source, IR, proofs, mappings, port and evolution checkpoints, evidence packets, failed attempts, verifier versions and effort ledger. Bind every check and timing to exact source, object and executable identities and target settings. Retain raw observations and reproduction commands. Update the README with the results.
+
+The report should answer the following questions.
+
+1. At matched assurance and performance, what did the second target cost initially and on subsequent changes?
+2. Which costs came from tooling maturity, which from sharing or duplicating code and which from coordinating divergent implementations?
+3. Where did explicit LLVM IR or CLIF retain useful decisions with a reduced pipeline? What required local overrides?
+4. Did a shared implementation, independent native code or a hybrid deliver the best observed two-target economics?
+5. Which invariants, mappings, explanations and checked properties transferred, including when code was withheld or rejecting the idea was correct?
+6. Which verifier improvements carried to fresh implementations? What specific recurring cost, if any, warrants a typed language or verified thin lowerer?
