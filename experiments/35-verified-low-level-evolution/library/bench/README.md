@@ -44,7 +44,7 @@ median absolute deviation. Equal weights average both times per block before
 forming the ratio. A faster or slower verdict needs both placement medians
 strictly below 0.95 or both above 1.05. Other comparisons tie.
 
-Diagnostics repeat 64 batches. Capacity zero includes successful zeros and
+Diagnostics repeat 64 batches. All baseline timed cap-zero requests returned 254 (zeros appear in the untimed edge cases) and
 capacity three always fails. Standalone routine costs are non-additive.
 User-mode perf estimates subtract a one-batch process from a 2049-batch process
 on the first seed per regime, averaging both placements. JSON stores instruction
