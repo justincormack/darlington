@@ -1,0 +1,3 @@
+# Frozen pilot controls
+
+Apply changes independently to the exact linked B base, with a fresh digest each time. Expect semantic counterexamples for dropped carry, shortened normalisation, first-store displacement to the second slot, and a write to RBX. Expect a wrong-target rejection for the second call redirected to addition and an error-status failure if 255 becomes 253. Also retain an unchanged relink. Check full frame including sentinel output, exact return, preserved registers and stack. Unchanged builds must pass. Native testing excludes unsafe executed mutants. Exercise valid empty, maximal carry, unequal, leading zero and seeded operands plus bad metadata on the originals and edits. Record observed failures separately from anticipated ones.

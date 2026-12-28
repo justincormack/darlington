@@ -1,0 +1,421 @@
+// WARNING: This output format is intended for human consumers only
+// and is subject to change without notice. Knock yourself out.
+// HINT: See also -Z dump-mir for MIR at specific points during compilation.
+fn add35(_1: &[u64; 13]) -> [u64; 4] {
+    debug f => _1;
+    let mut _0: [u64; 4];
+    let _2: u64;
+    let _3: bool;
+    let mut _4: (u64, bool);
+    let mut _5: u64;
+    let mut _6: u64;
+    let mut _9: (u64, bool);
+    let mut _10: u64;
+    let mut _11: u64;
+    let mut _14: (u64, bool);
+    let mut _15: u64;
+    let mut _18: (u64, bool);
+    let mut _19: u64;
+    let mut _20: u64;
+    let mut _23: (u64, bool);
+    let mut _24: u64;
+    let mut _25: bool;
+    let mut _26: u64;
+    let mut _27: bool;
+    scope 1 {
+        debug s0 => _2;
+        debug c0 => _3;
+        let _7: u64;
+        let _8: bool;
+        scope 2 {
+            debug p1 => _7;
+            debug a1 => _8;
+            let _12: u64;
+            let _13: bool;
+            scope 3 {
+                debug s1 => _12;
+                debug b1 => _13;
+                let _16: u64;
+                let _17: bool;
+                scope 4 {
+                    debug p2 => _16;
+                    debug a2 => _17;
+                    let _21: u64;
+                    let _22: bool;
+                    scope 5 {
+                        debug s2 => _21;
+                        debug b2 => _22;
+                    }
+                    scope 14 (inlined core::num::<impl u64>::overflowing_add) {
+                        scope 15 {
+                        }
+                    }
+                }
+                scope 12 (inlined core::num::<impl u64>::overflowing_add) {
+                    scope 13 {
+                    }
+                }
+            }
+            scope 10 (inlined core::num::<impl u64>::overflowing_add) {
+                scope 11 {
+                }
+            }
+        }
+        scope 8 (inlined core::num::<impl u64>::overflowing_add) {
+            scope 9 {
+            }
+        }
+    }
+    scope 6 (inlined core::num::<impl u64>::overflowing_add) {
+        scope 7 {
+        }
+    }
+
+    bb0: {
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy (*_1)[3 of 4];
+        StorageLive(_6);
+        _6 = copy (*_1)[6 of 7];
+        _4 = AddWithOverflow(copy _5, copy _6);
+        StorageDead(_6);
+        StorageDead(_5);
+        StorageLive(_2);
+        _2 = copy (_4.0: u64);
+        StorageLive(_3);
+        _3 = copy (_4.1: bool);
+        StorageDead(_4);
+        StorageLive(_9);
+        StorageLive(_10);
+        _10 = copy (*_1)[4 of 5];
+        StorageLive(_11);
+        _11 = copy (*_1)[7 of 8];
+        _9 = AddWithOverflow(copy _10, copy _11);
+        StorageDead(_11);
+        StorageDead(_10);
+        StorageLive(_7);
+        _7 = copy (_9.0: u64);
+        StorageLive(_8);
+        _8 = copy (_9.1: bool);
+        StorageDead(_9);
+        StorageLive(_14);
+        StorageLive(_15);
+        _15 = copy _3 as u64 (IntToInt);
+        _14 = AddWithOverflow(copy _7, copy _15);
+        StorageDead(_15);
+        StorageLive(_12);
+        _12 = copy (_14.0: u64);
+        StorageLive(_13);
+        _13 = copy (_14.1: bool);
+        StorageDead(_14);
+        StorageLive(_18);
+        StorageLive(_19);
+        _19 = copy (*_1)[5 of 6];
+        StorageLive(_20);
+        _20 = copy (*_1)[8 of 9];
+        _18 = AddWithOverflow(copy _19, copy _20);
+        StorageDead(_20);
+        StorageDead(_19);
+        StorageLive(_16);
+        _16 = copy (_18.0: u64);
+        StorageLive(_17);
+        _17 = copy (_18.1: bool);
+        StorageDead(_18);
+        StorageLive(_23);
+        StorageLive(_24);
+        StorageLive(_25);
+        _25 = BitOr(copy _8, copy _13);
+        _24 = move _25 as u64 (IntToInt);
+        StorageDead(_25);
+        _23 = AddWithOverflow(copy _16, copy _24);
+        StorageDead(_24);
+        StorageLive(_21);
+        _21 = copy (_23.0: u64);
+        StorageLive(_22);
+        _22 = copy (_23.1: bool);
+        StorageDead(_23);
+        StorageLive(_26);
+        StorageLive(_27);
+        _27 = BitOr(copy _17, copy _22);
+        _26 = move _27 as u64 (IntToInt);
+        StorageDead(_27);
+        _0 = [copy _2, copy _12, copy _21, move _26];
+        StorageDead(_26);
+        StorageDead(_22);
+        StorageDead(_21);
+        StorageDead(_17);
+        StorageDead(_16);
+        StorageDead(_13);
+        StorageDead(_12);
+        StorageDead(_8);
+        StorageDead(_7);
+        StorageDead(_3);
+        StorageDead(_2);
+        return;
+    }
+}
+
+const add35::{constant#0}: usize = const 13_usize;
+
+const add35::{constant#1}: usize = const 4_usize;
+
+fn len35(_1: &[u64; 4]) -> u64 {
+    debug s => _1;
+    let mut _0: u64;
+    let mut _2: u64;
+    let mut _3: u64;
+    let mut _4: u64;
+    let mut _5: bool;
+    let mut _6: u64;
+
+    bb0: {
+        StorageLive(_2);
+        _2 = copy (*_1)[3 of 4];
+        switchInt(copy _2) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_2);
+        _0 = const 4_u64;
+        goto -> bb9;
+    }
+
+    bb2: {
+        StorageDead(_2);
+        StorageLive(_3);
+        _3 = copy (*_1)[2 of 3];
+        switchInt(copy _3) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageDead(_3);
+        _0 = const 3_u64;
+        goto -> bb8;
+    }
+
+    bb4: {
+        StorageDead(_3);
+        StorageLive(_4);
+        _4 = copy (*_1)[1 of 2];
+        switchInt(copy _4) -> [0: bb6, otherwise: bb5];
+    }
+
+    bb5: {
+        StorageDead(_4);
+        _0 = const 2_u64;
+        goto -> bb7;
+    }
+
+    bb6: {
+        StorageDead(_4);
+        StorageLive(_5);
+        StorageLive(_6);
+        _6 = copy (*_1)[0 of 1];
+        _5 = Ne(move _6, const 0_u64);
+        StorageDead(_6);
+        _0 = move _5 as u64 (IntToInt);
+        StorageDead(_5);
+        goto -> bb7;
+    }
+
+    bb7: {
+        goto -> bb8;
+    }
+
+    bb8: {
+        goto -> bb9;
+    }
+
+    bb9: {
+        return;
+    }
+}
+
+const len35::{constant#0}: usize = const 4_usize;
+
+fn sum35(_1: &mut [u64; 13]) -> u64 {
+    debug f => _1;
+    let mut _0: u64;
+    let mut _2: bool;
+    let mut _3: u64;
+    let mut _4: bool;
+    let mut _5: u64;
+    let mut _6: bool;
+    let mut _7: u64;
+    let _8: [u64; 4];
+    let mut _9: &[u64; 13];
+    let _10: &[u64; 4];
+    let mut _11: bool;
+    let mut _12: u64;
+    let mut _13: bool;
+    let mut _14: u64;
+    let mut _15: bool;
+    let mut _16: u64;
+    let mut _17: bool;
+    let mut _18: u64;
+    let mut _19: bool;
+    let mut _20: u64;
+    scope 1 {
+        debug s => _8;
+        scope 2 {
+            debug n => _0;
+        }
+    }
+
+    bb0: {
+        StorageLive(_2);
+        StorageLive(_3);
+        _3 = copy (*_1)[0 of 1];
+        _2 = Gt(move _3, const 3_u64);
+        switchInt(move _2) -> [0: bb2, otherwise: bb1];
+    }
+
+    bb1: {
+        StorageDead(_3);
+        goto -> bb6;
+    }
+
+    bb2: {
+        StorageDead(_3);
+        StorageLive(_4);
+        StorageLive(_5);
+        _5 = copy (*_1)[1 of 2];
+        _4 = Gt(move _5, const 3_u64);
+        switchInt(move _4) -> [0: bb4, otherwise: bb3];
+    }
+
+    bb3: {
+        StorageDead(_5);
+        goto -> bb6;
+    }
+
+    bb4: {
+        StorageDead(_5);
+        StorageLive(_6);
+        StorageLive(_7);
+        _7 = copy (*_1)[2 of 3];
+        _6 = Gt(move _7, const 4_u64);
+        switchInt(move _6) -> [0: bb7, otherwise: bb5];
+    }
+
+    bb5: {
+        StorageDead(_7);
+        goto -> bb6;
+    }
+
+    bb6: {
+        _0 = const 255_u64;
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_2);
+        goto -> bb20;
+    }
+
+    bb7: {
+        StorageDead(_7);
+        StorageDead(_6);
+        StorageDead(_4);
+        StorageDead(_2);
+        StorageLive(_8);
+        StorageLive(_9);
+        _9 = &(*_1);
+        _8 = add35(move _9) -> [return: bb8, unwind unreachable];
+    }
+
+    bb8: {
+        StorageDead(_9);
+        StorageLive(_10);
+        _10 = &_8;
+        _0 = len35(move _10) -> [return: bb9, unwind unreachable];
+    }
+
+    bb9: {
+        StorageDead(_10);
+        StorageLive(_11);
+        StorageLive(_12);
+        _12 = copy (*_1)[2 of 3];
+        _11 = Gt(copy _0, move _12);
+        switchInt(move _11) -> [0: bb11, otherwise: bb10];
+    }
+
+    bb10: {
+        StorageDead(_12);
+        _0 = const 254_u64;
+        StorageDead(_11);
+        StorageDead(_8);
+        goto -> bb20;
+    }
+
+    bb11: {
+        StorageDead(_12);
+        StorageDead(_11);
+        StorageLive(_13);
+        _13 = Gt(copy _0, const 0_u64);
+        switchInt(move _13) -> [0: bb13, otherwise: bb12];
+    }
+
+    bb12: {
+        StorageLive(_14);
+        _14 = copy _8[0 of 1];
+        (*_1)[9 of 10] = move _14;
+        StorageDead(_14);
+        goto -> bb13;
+    }
+
+    bb13: {
+        StorageDead(_13);
+        StorageLive(_15);
+        _15 = Gt(copy _0, const 1_u64);
+        switchInt(move _15) -> [0: bb15, otherwise: bb14];
+    }
+
+    bb14: {
+        StorageLive(_16);
+        _16 = copy _8[1 of 2];
+        (*_1)[10 of 11] = move _16;
+        StorageDead(_16);
+        goto -> bb15;
+    }
+
+    bb15: {
+        StorageDead(_15);
+        StorageLive(_17);
+        _17 = Gt(copy _0, const 2_u64);
+        switchInt(move _17) -> [0: bb17, otherwise: bb16];
+    }
+
+    bb16: {
+        StorageLive(_18);
+        _18 = copy _8[2 of 3];
+        (*_1)[11 of 12] = move _18;
+        StorageDead(_18);
+        goto -> bb17;
+    }
+
+    bb17: {
+        StorageDead(_17);
+        StorageLive(_19);
+        _19 = Gt(copy _0, const 3_u64);
+        switchInt(move _19) -> [0: bb19, otherwise: bb18];
+    }
+
+    bb18: {
+        StorageLive(_20);
+        _20 = copy _8[3 of 4];
+        (*_1)[12 of 13] = move _20;
+        StorageDead(_20);
+        goto -> bb19;
+    }
+
+    bb19: {
+        StorageDead(_19);
+        StorageDead(_8);
+        goto -> bb20;
+    }
+
+    bb20: {
+        return;
+    }
+}
+
+const sum35::{constant#0}: usize = const 13_usize;
