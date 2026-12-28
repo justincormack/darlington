@@ -1,0 +1,3 @@
+After R0, the next theorem introduces step with rawNorm unchanged. I expect to rewrite step rawNorm to rawRun and apply ok0, checking definitional equality first. A changed carry implementation may require pointwise comparison with adc or arithmetic via adc_exact. A changed copy loop may need extensionality and a split on i.val < n.
+
+After R1 I expect width to replace rawNorm with a scan or arithmetic length computation. Prove width = rawNorm pointwise via splitting digit-zero tests and simp or omega, then rewrite and reuse ok1. If equality holds only for carry-bounded quads, use the bit/rawAdd bound locally and unfold step.

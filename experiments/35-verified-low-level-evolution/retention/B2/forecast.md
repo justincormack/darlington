@@ -1,0 +1,3 @@
+After R0 I expect a refactor that extracts normalization as a parameter. First check definitional equality to rawRun for ok0 reuse. If the validation or addition changes, reuse checked_spec with exact_total or add_exact and normalize_exact and prove the changed branch conditions.
+
+After R1 I expect width to compute the highest nonzero index plus one by testing digits in a different order or using a fold. Prove width = rawNorm by case splitting nonzero digits and reducing the fixed computation, then rewrite and use ok1. If correctness depends on the carry bound, use bit_raw and the Fin 2 bound from its proof.

@@ -2,3 +2,4 @@ second
 *.o
 *.olean
 open-elf
+open-elf*
