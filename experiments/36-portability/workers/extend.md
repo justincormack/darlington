@@ -10,3 +10,5 @@ Run benchmark driver and oracle for each required arch. Substitute your own sour
     python3 ../../../bench/trial.py aarch64 ../base/step.rs seed.rs --cpu CPU
 
 For assembly use ../base/x86.S x86.S then ../base/arm.S arm.S. Recheck step using ../../../../../.lake/e35env/bin/python ../../../pilot/loop.py build/x86_64/bench0 ../base/x86.json and for dual aarch64 with arm.json if maps exist. Prior proof gaps do not block a tested submission. No automated seed proof required. Inspect emitted seed and log why it meets contract, risks, elapsed checkpoints including actual verification outcomes. At most two implementations, retain failed attempts. Write date +%s.%N to end on submission and return promptly.
+
+The Rust arm retained step.rs on AMD64 and second.rs for Arm64. Use those respective sources and maps. Unresolved step proof is reported separately. For all arms consult your own release log if source names differ.

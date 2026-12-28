@@ -1,0 +1,6 @@
+1798463640.823878577
+Predict direct transfer of proof map and loop structure with x5=i, x3=n-i, x4=m-i, C=carry. ADDS of zeros clears carry, ADCS chains it, non-flagging ADD, SUB and CBZ/CBNZ leave C unchanged. XZR replaces zeroed rax. Risks are semantics/checker support of scaled address and ADDS with XZR. Same aligned, nonwrapping, disjoint data except shared read-only inputs or d=a disjoint from b. Empty pointers may be null. 0<=m<=n<=4097. No stack access, preserve LR.
+1798463640.829846035
+1798463643.024765972
+1798463649.571873667
+Epochs above are design, trial start, proof start, proof logged. AArch64 CPU 2, both placements PASS level 0 with 2473631 checks each. No emulated performance measurements. bench0 loop.py PASS, 8 paths in 0.137 s, 76-byte step. The two-loop algorithm and both invariant facts transferred unchanged, as did the decreasing n-i and load-before-store arguments for d=a. Updated offset and register names, dropped zero-register mapping via XZR, used CBZ directly for tail length. Separate assembly required for the new ISA. No failed attempts.

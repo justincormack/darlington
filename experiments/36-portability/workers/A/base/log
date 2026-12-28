@@ -1,0 +1,6 @@
+1798463587.370035676
+Plan separate common and tail loops over unsigned indices. Use u128 widen then extract carry. Shared loop stops at either length to discourage unrolling. Expect portable GPR lowering, but LLVM may unroll, split counts or retain narrow carry not representable by checker. Require aligned, nonwrapping valid ranges, d disjoint or identical a, no aliasing references, b disjoint from d. Empty pointers may be null.
+1798463617.843791737
+First implementation (first.rs, build1, trial1) passed both functional tests, checker (check1) refused push r14 on entry. LLVM unrolled and used callee-saved registers. Second strategy portable carrying_add and overflowing_add with 13-bit masked loop counter (identity up to 4097) to prevent unrolling. Expect portable shift-free scalar loops but possible narrow carry or flags or unrolling despite mask. Same memory conditions.
+1798463629.523249173
+Second passed both test runs, but carrying_add generated extra temporaries requiring push rbx; check2 refused at entry. Both unsupported, submit faster first (step.rs = first.rs, build, x86.json = first.json tentative cut only). No proof. First dense 1422695/1411925, kernel 1249765/1016695, second dense 1997976/1970495, kernel 1457257/1646426. Each layout 2473631 checks passed. Start and end are UTC epoch seconds in start and end.

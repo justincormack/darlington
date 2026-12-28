@@ -1,0 +1,6 @@
+1798463656.683158163
+Expect unchanged u128 Rust to compile, retain limb semantics and use add/adc. Arm has more caller-saved GPRs and may avoid x86 register spills. LLVM may still unroll and require unsupported loop facts.
+1798463668.110814234
+Control passes both layouts. CINC alias outside reviewed subset. Try earlier second.rs unchanged as permitted extra attempt: expect direct CSET for carry plus masked index.
+1798463682.510097940
+Arm release second.rs (preexisting Rust variant), build/aarch64/bench0, arm.json. Unchanged step.rs control in port.control with port.control.json. Both transferred unchanged and passed 2473631 checks per layout, 2 layouts per implementation. No stack accesses on Arm in either. Control rejected on CINC, second proved with x8 index x9 carry, 6 paths, 0.116s (port.check2). Same aligned nonwrapping valid memory and alias conditions as baseline. No emulated timing.

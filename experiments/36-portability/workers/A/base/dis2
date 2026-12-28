@@ -1,0 +1,48 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	53                   	push   %rbx
+  405001:	4d 85 c0             	test   %r8,%r8
+  405004:	74 36                	je     40503c <step+0x3c>
+  405006:	31 c0                	xor    %eax,%eax
+  405008:	45 31 c9             	xor    %r9d,%r9d
+  40500b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  405010:	4c 8b 14 c2          	mov    (%rdx,%rax,8),%r10
+  405014:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405018:	41 0f 92 c3          	setb   %r11b
+  40501c:	41 0f b6 d9          	movzbl %r9b,%ebx
+  405020:	4c 01 d3             	add    %r10,%rbx
+  405023:	41 0f 92 c1          	setb   %r9b
+  405027:	45 08 d9             	or     %r11b,%r9b
+  40502a:	48 89 1c c7          	mov    %rbx,(%rdi,%rax,8)
+  40502e:	ff c0                	inc    %eax
+  405030:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  405035:	4c 39 c0             	cmp    %r8,%rax
+  405038:	72 d6                	jb     405010 <step+0x10>
+  40503a:	eb 2b                	jmp    405067 <step+0x67>
+  40503c:	45 31 c9             	xor    %r9d,%r9d
+  40503f:	31 c0                	xor    %eax,%eax
+  405041:	eb 24                	jmp    405067 <step+0x67>
+  405043:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  40504a:	84 00 00 00 00 00
+  405050:	41 0f b6 d1          	movzbl %r9b,%edx
+  405054:	48 03 14 c6          	add    (%rsi,%rax,8),%rdx
+  405058:	41 0f 92 c1          	setb   %r9b
+  40505c:	48 89 14 c7          	mov    %rdx,(%rdi,%rax,8)
+  405060:	ff c0                	inc    %eax
+  405062:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  405067:	48 39 c8             	cmp    %rcx,%rax
+  40506a:	72 e4                	jb     405050 <step+0x50>
+  40506c:	41 0f b6 c1          	movzbl %r9b,%eax
+  405070:	5b                   	pop    %rbx
+  405071:	c3                   	ret
+
+Disassembly of section .fini:

@@ -3,3 +3,7 @@ target/
 __pycache__/
 *.olean
 *.o
+build[0-9]*/
+bench0
+bench32
+*.bc

@@ -1,0 +1,6 @@
+1798463596.870064630
+SysV step strategy: keep CF throughout both loops, INC for shared offset, DEC for m-i and n-i counters. RAX zero throughout, final ADC materializes carry. JRCXZ can skip tail without affecting CF if supported, but use INC/DEC zero test instead for predictable verifier support. Expected easy transfer of invariant to other ISA with explicit carry-instruction support and branches preserving carry. Risk: verifier model of DEC flag preservation and zero-length transitions. Disjoint buffers or d==a with b disjoint, aligned, valid, nonwrapping regions with n writable d and n,m readable inputs. Both reads before store and increasing index prevent rereading overwritten limbs. No accesses via empty operands.
+1798463596.873711425
+1798463603.281710291
+1798463610.346735953
+Times above: design, trial start, proof start, proof logged. Single implementation. CPU 2 reps 190, both placements PASS level 0 checks=2473631. Raw dense/sparse/short/carry/error/kernel times in trial1: 922732/1038615/2420394/969979/849647/886555 and 957727/1171410/2552798/776843/965631/664636. 71 bytes per dis1. loop.py PASS bench0, 8 paths, 0.1421 s (proof1). Each back edge decreases n-i, bounded by 4097. No failures. Verification covers the leaf for the caller conditions above, with normal SysV stack and code disjoint from data, not validation or adapter logic.
