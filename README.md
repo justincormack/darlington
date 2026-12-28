@@ -233,7 +233,9 @@ The initial experiments provide little evidence for a mandatory optimisation dat
 
 ## Research programme
 
-The next experiments should address three connected streams:
+After Experiment 36, the next priority is application scale. See [Software improvement at scale](research-programme-scale.md) for the longitudinal research programme and provisional stages 37–43. [Experiment 37 — Establish and improve a substantial system](experiment-37-system-baseline.md) is the first proposed study; later stages will be revised as results arrive.
+
+The earlier three research streams remain relevant; the scale-focused programme will investigate them principally within a shared, evolving application:
 
 | Stream | Question | Experimental approach |
 | --- | --- | --- |
