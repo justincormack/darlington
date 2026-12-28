@@ -1,0 +1,14 @@
+1798460063.506103902 First read 1798460053.199. Freeze starting design: add vmadd using unchanged mul_pair followed by add/adc on w. Expect same client throughput as base. Old symbols and arithmetic unchanged. Need new proof of p offsets, ABI, multiply and carry composition in vmadd. Then compare a shared assembler macro across vmadd and both Horner stages with delayed cross term from two.S. Predict more instructions and uncertain latency gain. Recheck each changed machine path. Avoid out-of-line calls as stages consume register intermediates, adapter expects leaf and no memory spill is needed.
+1798460079.952277393 First version uses shared inlined macro with unchanged scheduling in poly, so machine correspondence of previous symbols should survive.
+1798460079.966518066
+1798460080.288294363 train1 exit 0
+1798460080.927503451 check1 exit 0
+1798460081.244432773 shift1 exit 0
+1798460081.874896922 shiftcheck1 exit 0
+1798460095.751598280 First version madd_first.S passed both native runs and all eight symbolic checks including vmadd. Costs train 0.322s + check 0.639s, shift 0.317s + check 0.630s. Second forecast: move high cross term to end of shared macro so independent additions can execute earlier. Recheck final carry and R11 use across both invocations and vmadd. Preserves input/output pairs and no callee-save changes.
+1798460095.762969703
+1798460096.295728599 train2 exit 0
+1798460097.556845964 check2 exit 0
+1798460098.149142848 shift2 exit 0
+1798460099.355198999 shiftcheck2 exit 0
+1798460109.217027811 Second version passed both native runs and all checks. Costs train 0.533s + check 1.261s, shifted 0.592s + check 1.206s. Confirmed vmadd call sites in linked native binary. Retain first version as madd.S, byte identical to madd_first.S. Sharing by macro keeps poly instructions and avoids marshaling a temporary triple. Delayed term is slower at both original placements (3.067/2.982 vs 2.979/2.930 ns), mixed on shifted (2.564/2.556 vs 2.558/2.562), and roughly doubles total checker time. Client timings alone do not measure isolated vmadd latency. Raw files madd.{train,check,shift,shiftcheck}{1,2}.

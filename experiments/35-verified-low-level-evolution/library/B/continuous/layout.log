@@ -1,0 +1,7 @@
+1798460131.400974046 Forecast: from madd.S reverse t from ABI (RAX low, RDX high) into private (RAX high, RDX low) using R10, then convert back at second madd_pair entry. A pair of explicit inverse permutations isolates layout effects, likely slower or neutral from six additional register moves. Leaf caller-saved scratch. Existing arithmetic, carry proofs and adapter apply if inverse mapping restores t and x is preserved. Need prove intermediate and final register mapping and recheck linked client and all workers. Inspect linked code for elimination.
+1798460145.731329842
+1798460146.066961817 train exit 0
+1798460146.723236149 check exit 0
+1798460147.041934304 shifted exit 0
+1798460147.688258430 shifted check exit 0
+1798460154.283124310 Layout passed native and all eight symbolic checks on both distributions. Original train/check 0.336/0.656s, shifted train/check 0.319/0.646s. Both linked bench0 disassemblies identical. No elimination: 0x4020cb to 0x4020d1 swaps limbs, immediately before 0x4020d4 RAX=hi and RDX=lo. 0x4020d4 to 0x4020da restores low first, with no writes to x. Default remains madd.S. Original layout.S 2.911/2.939 vs 2.915/2.957 ns, shifted 2.636/2.664 vs 2.581/2.566. No placement clears 5% gain and shifted mix regresses. Raw results in layout.train, layout.check, layout.dis, layout.shift, layout.shiftcheck and layout.shiftdis.
