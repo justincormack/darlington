@@ -1,5 +1,7 @@
 # Reproducing the scored observations
 
+For the subsequent [native Arm64 confirmation](../native/README.md), first reproduce the original observations below.
+
 Use a disposable checkout on the registered host. Scripts below regenerate tracked results. Preserve the originals before comparing runs. Run from the experiment directory with the [35 Python environment](../../35-verified-low-level-evolution/tools.md), both Rust standard libraries, LLVM 19, the native and Arm64 GCC toolchains, QEMU user mode with cross sysroot and the project's Lean pin. [Versions](../fixed/raw/tools.txt) and [IR tools](../ir/diagnostic/results/versions.txt) identify these dependencies.
 
 ```bash

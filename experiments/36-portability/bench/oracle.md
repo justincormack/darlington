@@ -32,7 +32,7 @@ Run `SEED REPS` with positive REPS on native hardware. Each line gives a class n
 | error | 16 | Alternating late destination overflow and early insufficient scratch, destination capacity one |
 | kernel | 64 | Disjoint `step`, first width 64–256 and second width from zero to the first width |
 
-The first five classes call `accumulate` on eight descriptors per request at every level. They include validation, scratch preparation, arithmetic, final checks and any commit. The destination and scratch are caller-provided static storage reused across calls. Setup, input generation, checking and printing are outside the interval. Each batch consumes all return values in a volatile sink. The isolated leaf and mixed error class should be reported separately from complete successes. Later seeded and alias entry points are checked for correctness only. The benchmark supplies no native Arm64 timing evidence.
+The first five classes call `accumulate` on eight descriptors per request at every level. They include validation, scratch preparation, arithmetic, final checks and any commit. The destination and scratch are caller-provided static storage reused across calls. Setup, input generation, checking and printing are outside the interval. Each batch consumes all return values in a volatile sink. The isolated leaf and mixed error class should be reported separately from complete successes. Later seeded and alias entry points are checked for correctness only. For the subsequent native Arm64 timing run see the [two-host comparison](../native/README.md).
 
 ## Pilot replay
 

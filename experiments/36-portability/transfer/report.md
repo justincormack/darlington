@@ -13,6 +13,8 @@ Two Arm64 workers with frozen machine checks supplied the ideas. Neither was cho
 | Both | 46.42 | 0.622 | 0.967 | 40.62 | 0.543 | 0.780 |
 | Both plus fact | 43.78 | 0.782 | 0.894 | 43.14 | 0.539 | 0.791 |
 
+The [native follow-up](../native/origin.tsv) measured both Arm64 origin strategies after these sessions. Relative to their own language pilots, the split Rust source took 0.911–0.918 times the dense request time and live-flag assembly took 0.443–0.448. Both met the performance rule on the source machine. Only the assembly strategy did so in the independent destination control.
+
 ## Separate regions in Rust
 
 The [Arm worker](R/origin.rs) loops up to m and then n. The [bound](R/Fact.lean) makes reduction modulo 8192 an identity, allowing a masking idiom that discouraged unrolling and helped Arm correspondence. On AMD64 this exact source missed the dense threshold and regressed on short inputs. The second checker could prove that code. The [explanation](R/idea.md) survived better than the exact implementation.

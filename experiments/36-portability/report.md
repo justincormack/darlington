@@ -4,7 +4,7 @@
 
 **The strongest evidence for sharing came from verification.** Separate native implementations used the same mathematical argument. One change to the checker and its mappings recovered every initially unresolved release leaf. It also worked on two fresh, specifically targeted bodies. It still could not establish correspondence for the later Rust intrinsic loop.
 
-**Native Arm64 performance is pending.** AMD64 assembly had the best final worst-class time on this host. Arm64 builds, disassembly, tests under QEMU and symbolic checks support conclusions about porting and assurance. There is no joint speed score, two-host tuning result or winner at matched two-host performance. Neither principal client has a complete machine proof.
+**Assembly led the [native two-host comparison](native/README.md).** At the final checkpoint the worst ratio to the local release Rust reference was 0.615 for assembly and 1.044 for Rust. Assembly cost about 38 more author-seconds across the history. The joint maximum came from AMD64 short requests for assembly and Arm64 sparse requests for Rust. Neither principal client has a complete machine proof.
 
 [Plan](../../experiment-36-portability.md) · [Registration](registration.md) · [Scoring](scored.md) · [Reproduction and data](results/README.md) · [Independent review](review.md)
 
@@ -14,12 +14,12 @@ The [principal contract](contract.md) is exact unsigned addition with explicit m
 
 | Calibration | AMD64 | Arm64 |
 |---|---|---|
-| Inherited two-word modular library | Rust and assembly, 9/9 linked entries each, native tests | Same coverage, including adapter call, emulated tests |
+| Inherited two-word modular library | Rust and assembly, 9/9 linked entries each, native tests | Same coverage, including adapter call, native and emulated tests |
 | Exact runtime-length pilot | Rust and assembly, 6 and 4 segment paths | Rust and assembly, 6 and 4 segment paths |
 | Scored initial exact addition, first checker | LLVM and assembly | Rust, CLIF and assembly |
 | Same releases, second checker | All four | All four |
 | Final exact addition, both checkers | Assembly | Rust and assembly |
-| Final public client | Oracle and review | Emulated oracle and review |
+| Final public client | Oracle and review | Native and emulated oracle, review |
 
 The [fixed port](fixed/report.md) kept Rust source and the C adapter, rewrote eight assembly leaves and added Arm ABI and instruction handling. All four links passed 10,000 requests apiece. Twenty faulty rebuilds failed and four harmless variants passed. This bounded case cost about 491 agent-seconds including setup and review, with inherited AMD64 machinery. It exercises multiplication and a real call but cannot predict the cost of induction.
 
@@ -42,7 +42,7 @@ Authors first saw the [AMD64 packet](workers/baseline.md), then their own [port 
 
 All three portable workers lowered unchanged on the first port. Proof coverage drove the A and C overrides. The unchanged Arm bodies were 152 and 132 bytes respectively. A's timestamped first control passed testing about 17 s into the port and C's about 36 s in. The remaining roughly 14 and 21 seconds included the alternative, recheck and notes. The other logs do not isolate every stage. These are independent short sessions, with first-target learning carried forward. D's quick initial translation gives little reason to assume every assembly edit will be cheap.
 
-The [lowering pilot](ir/README.md) separates reduced LLVM 19 passes from a full O3 control and compares CLIF 0.139.1 settings. Reduced LLVM retained one word per trip on AMD64, full LLVM and Rust paired words. Expressing carry as a bit elicited ADC even with reduced passes. CLIF speed folded the index scale on both ISAs. Its AMD64 frame and Arm64 narrow extension complicated correspondence. LLVM IR preserved a single source here. CLIF's speed and size-oriented settings produced identical diagnostic objects. Rust used LLVM 23, so language and backend version effects cannot be separated. Without native Arm measurements the rule for extending B or C remains undecided.
+The [lowering pilot](ir/README.md) separates reduced LLVM 19 passes from a full O3 control and compares CLIF 0.139.1 settings. Reduced LLVM retained one word per trip on AMD64, full LLVM and Rust paired words. Expressing carry as a bit elicited ADC even with reduced passes. CLIF speed folded the index scale on both ISAs. Its AMD64 frame and Arm64 narrow extension complicated correspondence. LLVM IR preserved a single source here. CLIF's speed and size-oriented settings produced identical diagnostic objects. Rust used LLVM 23, so language and backend version effects cannot be separated. The original release lacked native Arm measurements. The subsequent [two-host results](native/joint.tsv) favour LLVM as a candidate for a new history. Its joint ratio at the first edit was .896 against CLIF’s 1.129. Both remain first-edit comparisons.
 
 ## 36.5–6 · Recurring cost and divergence
 
@@ -100,6 +100,17 @@ Three observations matter for the choice of policy.
 * D's six-word schedule cut dense time by 5.9% and 26.3% versus its active predecessor. The first placement is close to the margin. [Repeat](results/repeatLate.tsv) and [quiet repeat](results/quiet.tsv) support the ordering. Both training rejections were missed opportunities on the primary reserve. D's four-word shift and A's eight-word tuning alternatives met their target and regression rules there. Their checker refusals remain open and their results were never substituted into the histories.
 * The initial seeded C regression on sparse requests reached 13% versus reference. Both the change in the common adapter and worker choice matter. A single source-port result predicts neither the class ranking nor the cost of subsequent API changes.
 
+### Native confirmation on both machines
+
+The [Arm64 follow-up](native/README.md) replayed all 44 original Arm link records on a native EC2 guest and timed the frozen pairs after the maintenance sessions. The guest used the cross sysroot loader and libc. No relinking was required. The previous cost measurements still describe the original workflow, including emulated checks. The [joint table](native/joint.tsv) takes the maximum across both machines after normalising to each machine’s own baseline.
+
+| Final history | Author seconds | AMD64 worst | Arm64 worst | Joint worst |
+|---|---:|---:|---:|---:|
+| Rust with local overrides | 406.47 | .757 | 1.044 | 1.044 |
+| Separate assembly | 444.88 | .615 | .591 | .615 |
+
+In a separate Arm tuning round the [four-word assembly loop](native/quad.S) reduced final dense time by 21% at both placements. The AMD64 short workload still set the joint maximum. Restoring the portable Rust step would have helped final dense requests by 23% and brought the joint maximum to .785. It missed the earlier caller’s short-request guard, so this remains an exploratory result. The original proof-driven decision deserves review when the caller changes. The follow-up adds about 354 seconds of shared evaluation through host cleanup, separately from author costs.
+
 ### Cost ledger and limitations
 
 Totals for the actual trajectories were 406.47 s A, 125.48 B, 160.13 C and 444.88 D over their respective horizons. These include failed attempts and tuning. For any one history with a shared service cost P, the corresponding total is P plus that history’s seconds. Counting the entire feasibility campaign once as P would add up to about 3,600 s to each standalone estimate, including research controls. It is an upper scenario for observed preparation, not a replacement cost for inherited infrastructure. For A and D respectively the initial AMD64 delivery cost 62.14 and 39.91 s, first port 31.27 and 26.68, mandatory dual edits 160.94 and 193.28, and exploratory rounds 152.13 and 185.02. The nominal full-history difference is about 38 s. It is smaller than the separate verifier intervention and highly dependent on this edit sequence.
@@ -119,4 +130,4 @@ The [second verifier](repair/report.md) adds restricted private saves and restor
 
 **Two false acceptances changed the trust assessment.** A segment override escaped the pilot before its freeze and was blocked before scoring. The scored review found a second case. Both automated versions could accept a load overwriting preserved D8. The [new operand restriction](bench/operands.py) allows only reviewed integer state on Arm64. It rejected that mutation and [reproduced](results/operands.log) all 44 Arm64 reserve link verdicts plus both Arm pilots. Manual operand review had excluded that form in every delivery. Keep the original results conditional on the reviewed subset. The 20 negative controls passing did not establish checker soundness.
 
-**Decision.** Keep the common semantics, small worker interfaces, exact linked checks and reusable machine rules. Preserve portable controls alongside any local overrides. A general typed IR or verified thin lowerer has no demonstrated payback here. The concrete next verification target is composition across calls with changing live lengths, scratch, stack and late failure. A focused check should derive register effects from operand forms, account for partial registers and cover grouped tails. The next performance step is to run the frozen pairs on native Arm64 before choosing a two-target implementation or extending the LLVM and CLIF histories.
+**Decision.** Keep the common semantics, small worker interfaces, exact linked checks and reusable machine rules. Preserve portable controls alongside any local overrides. A general typed IR or verified thin lowerer has no demonstrated payback here. The concrete next verification target is composition across calls with changing live lengths, scratch, stack and late failure. A focused check should derive register effects from operand forms, account for partial registers and cover grouped tails. At a budget of 450 author-seconds, choose assembly for the measured worst-case objective on this workload. A fresh LLVM history would test whether one shared implementation can sustain its early two-host performance after the representation and caller changes.

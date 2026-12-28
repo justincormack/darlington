@@ -1,6 +1,6 @@
 # 36.2 · Fixed two-word control
 
-**Both ports passed all nine linked entry checks**, including the call from the C adapter to the polynomial worker. The checks cover both allowed destination layouts for addition. The same 10,000 requests per build passed on native AMD64 and emulated Arm64. Arm64 performance and native testing remain open.
+**Both ports passed all nine linked entry checks**, including the call from the C adapter to the polynomial worker. The checks cover both allowed destination layouts for addition. The same 10,000 requests per build passed on native AMD64 and emulated Arm64. The [native follow-up](../native/check.log) reproduced both Arm64 response hashes on hardware. The fixed control was not timed.
 
 [Contract and ABI](contract.md) · [Tools](raw/tools.txt) · [Build identities](raw/build.txt) · [Tests](raw/tests.txt) · [Decoded slices](raw/decode.txt) · [Machine evidence](raw/checks.jsonl) · [Faults](raw/faults.jsonl)
 
