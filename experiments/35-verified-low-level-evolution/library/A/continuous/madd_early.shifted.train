@@ -1,0 +1,6 @@
+0 ../base.rs 2.727 ns/call 100.0% of first
+0 madd_shared.rs 2.715 ns/call 99.6% of first
+0 madd_early.rs 2.641 ns/call 97.8% of first
+32 ../base.rs 2.697 ns/call 100.0% of first
+32 madd_shared.rs 2.725 ns/call 101.1% of first
+32 madd_early.rs 2.658 ns/call 98.3% of first

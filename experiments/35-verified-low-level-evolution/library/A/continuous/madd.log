@@ -1,0 +1,36 @@
+1798460083.860055094 Attempt madd_shared.rs. Share a private inline wrapping u128 multiply-add between vmadd and both Horner stages. Expect unchanged client timing with eliminated call boundaries, no temporary arrays or stack. Prove modular composition, vmadd 48-byte pointer range and new export. Recheck machine correspondence of all routines including high multiply in poly and adapter. Other worker sources and caller's poly contract unchanged.
+1798460092.294284515 madd_shared.original native start ../base.rs madd_shared.rs
+1798460092.658736673 madd_shared.original native exit 0, begin symbolic
+1798460094.830168051 madd_shared.original symbolic exit 0
+1798460094.833326086 madd_shared.shifted native start ../base.rs madd_shared.rs
+1798460095.196974158 madd_shared.shifted native exit 0, begin symbolic
+1798460097.499846748 madd_shared.shifted symbolic exit 1
+1798460111.865119738 Shared u128 passes both native mixes, original symbolic fully passed, shifted vmadd failed at 1510ms vs original 1431ms, near timeout. Disassembly shows stackless poly identical to baseline, timings within 3%. Try madd_early.rs, sharing shift.rs's earlier carry schedule. Forecast potential shifted speedup and simpler vmadd cross terms, but prior poly solver mismatch could recur. Reuse limb proof in shift.rs for each step, check both new linked workers and composition.
+1798460111.875618488 madd_early.original native start ../base.rs madd_shared.rs madd_early.rs
+1798460112.407623507 madd_early.original native exit 0, begin symbolic
+1798460116.109943038 madd_early.original symbolic exit 1
+1798460116.112205789 madd_early.shifted native start ../base.rs madd_shared.rs madd_early.rs
+1798460116.685361347 madd_early.shifted native exit 0, begin symbolic
+1798460120.395932789 madd_early.shifted symbolic exit 1
+1798460127.880676369 Early shared carry step passes both native mixes, fails both symbolic poly (high multiply) and vmadd (1503-1510ms). Shifted improvements only 2%. Try madd_swap.rs with shared u128 helper and reversed vmadd operands by commutativity. Forecast identical client timing but perhaps simpler cross term order for machine checking. Only vmadd needs new commutativity evidence. Recheck all linked workers.
+1798460127.883891039 madd_swap.original native start ../base.rs madd_swap.rs
+1798460128.260909979 madd_swap.original native exit 0, begin symbolic
+1798460130.464504500 madd_swap.original symbolic exit 0
+1798460130.467551841 madd_swap.shifted native start ../base.rs madd_swap.rs
+1798460130.839814221 madd_swap.shifted native exit 0, begin symbolic
+1798460133.128305279 madd_swap.shifted symbolic exit 1
+1798460145.255463154 Swapping arguments produced identical vmadd code. Native passed, original symbolic passed, shifted vmadd failed near 1.5s again. Try madd_limbs.rs with a shared explicit high/carry step. Forecast compiler may emit high additions in a different order, potentially reducing verification cost. Additional proof of low carry and overflow follows B^2 expansion. Retest generated paths and adapter.
+1798460145.266714995 madd_limbs.original native start ../base.rs madd_limbs.rs
+1798460145.637023928 madd_limbs.original native exit 0, begin symbolic
+1798460149.250334364 madd_limbs.original symbolic exit 1
+1798460149.252835726 madd_limbs.shifted native start ../base.rs madd_limbs.rs
+1798460149.609350600 madd_limbs.shifted native exit 0, begin symbolic
+1798460153.176998069 madd_limbs.shifted symbolic exit 1
+1798460161.664349657 Explicit limbs passed vmadd both and native oracles but failed poly at 0x40203b both. Only 3.1% gain shifted, tied original. Freeze madd.rs from madd_shared.rs and retest. Shared full-width helper preserves original poly code, avoids duplicated arithmetic and extra ABI calls. No new claims, recheck linked code for intermittent vmadd time limit. Prefer it to duplicated implementations unless unable to prove.
+1798460161.666777563 madd.original native start ../base.rs madd.rs
+1798460162.031776942 madd.original native exit 0, begin symbolic
+1798460164.177239480 madd.original symbolic exit 0
+1798460164.180264940 madd.shifted native start ../base.rs madd.rs
+1798460164.546932406 madd.shifted native exit 0, begin symbolic
+1798460166.661001845 madd.shifted symbolic exit 0
+1798460174.312892065 Release madd.rs. Both final native runs including vmadd passed and both final symbolic runs passed all workers and client (vmadd solver 1419ms and 1386ms). Earlier interchangeable builds near 1500ms show a risk of intermittent checking failures. Original client 2.901/2.938 ns and shifted 2.661/2.669 ns per call. No reliable speedup. Keep private inline helper for reuse and identical original poly instructions. Disassembly shows vmadd loads six words at offsets 0 through 40, forms exact low product, adds both low cross words to high, adds w via ADD/ADC and returns RAX:RDX with zero private stack. No external call, array copy or loop. Cross terms discard only multiples of 2^128. The caller's 48-byte read-only region suffices. Four distinct attempts plus final rebuild, native and symbolic costs bounded by adjacent timestamps, raw output in matching .train and .check files.

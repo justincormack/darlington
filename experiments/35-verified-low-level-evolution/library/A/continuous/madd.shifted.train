@@ -1,0 +1,4 @@
+0 ../base.rs 2.656 ns/call 100.0% of first
+0 madd.rs 2.661 ns/call 100.2% of first
+32 ../base.rs 2.659 ns/call 100.0% of first
+32 madd.rs 2.669 ns/call 100.3% of first

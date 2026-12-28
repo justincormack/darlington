@@ -1,0 +1,4 @@
+0 ../base.rs 2.644 ns/call 100.0% of first
+0 madd_limbs.rs 2.562 ns/call 96.9% of first
+32 ../base.rs 2.643 ns/call 100.0% of first
+32 madd_limbs.rs 2.560 ns/call 96.9% of first

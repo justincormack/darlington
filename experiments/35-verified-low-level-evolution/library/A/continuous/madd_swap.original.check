@@ -1,0 +1,8 @@
+build/1/bench0 vlen {'': 2} 0.0158
+build/1/bench0 vcmp {'': 135} 0.1463
+build/1/bench0 vadd {'': 29} 0.0378
+build/1/bench0 vsub {'': 90} 0.1008
+build/1/bench0 vmul {'': 2} 0.0126
+build/1/bench0 poly {'': 31} 0.2105
+build/1/bench0 client {'1': 3, '011': 5, '0101': 5, '0100': 5, '001': 5, '000': 2} 0.0819
+build/1/bench0 vmadd {'': 1454} 1.5169

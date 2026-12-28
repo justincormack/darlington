@@ -1,0 +1,8 @@
+build/1/bench0 vlen {'': 2} 0.0152
+build/1/bench0 vcmp {'': 137} 0.1477
+build/1/bench0 vadd {'': 29} 0.0377
+build/1/bench0 vsub {'': 89} 0.0998
+build/1/bench0 vmul {'': 2} 0.0114
+build/1/bench0 poly {'': 31} 0.2069
+build/1/bench0 client {'1': 5, '011': 8, '0101': 8, '0100': 8, '001': 7, '000': 4} 0.12
+build/1/bench0 vmadd ValueError((2, 1510, '{}')) 1.583
