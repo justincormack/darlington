@@ -1,0 +1,45 @@
+; step(d, a, b, n, m). Caller guarantees 0 <= m <= n <= 4097.
+; d may equal a. Read each input limb before overwriting that position.
+function %step(i64, i64, i64, i64, i64) -> i64 system_v {
+block0(v0: i64, v1: i64, v2: i64, v3: i64, v4: i64):
+    v5 = iconst.i64 0
+    v6 = iconst.i64 1
+    v7 = iconst.i64 3
+    brif v4, block1(v5, v5), block2(v5, v5)
+
+; Paired prefix. v8 is the next word, v9 the carry.
+block1(v8: i64, v9: i64):
+    v10 = ishl v8, v7
+    v11 = iadd v1, v10
+    v12 = iadd v2, v10
+    v13 = iadd v0, v10
+    v14 = load.i64 v11
+    v15 = load.i64 v12
+    v16 = ireduce.i8 v9
+    v17, v18 = uadd_overflow_cin v14, v15, v16
+    store v17, v13
+    v19 = uextend.i64 v18
+    v20 = iadd v8, v6
+    v21 = icmp ult v20, v4
+    brif v21, block1(v20, v19), block2(v20, v19)
+
+block2(v22: i64, v23: i64):
+    v24 = icmp ult v22, v3
+    brif v24, block3(v22, v23), block4(v23)
+
+; Beyond m, only a and carry remain.
+block3(v25: i64, v26: i64):
+    v27 = ishl v25, v7
+    v28 = iadd v1, v27
+    v29 = iadd v0, v27
+    v30 = load.i64 v28
+    v31, v32 = uadd_overflow v30, v26
+    store v31, v29
+    v33 = uextend.i64 v32
+    v34 = iadd v25, v6
+    v35 = icmp ult v34, v3
+    brif v35, block3(v34, v33), block4(v33)
+
+block4(v36: i64):
+    return v36
+}

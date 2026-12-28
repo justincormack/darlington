@@ -1,0 +1,5 @@
+1798463682.877998790
+Two index loops, first for common prefix and second for zero-extended tail. Widen to i128 and extract high limb into i64, inhibit unrolling for predictable cuts. Expect portable lowering to add/adc and adds/adc, no vector or target intrinsics. Risks: backend register allocation, partial carry registers, unsupported instructions and loop reshaping. Assume contract aligned valid nonwrapping regions, m<=n<=4097, empty allows null, d disjoint or exactly a, read before store. No noalias.
+1798463703.469009779
+1798463709.047835323
+Epoch stamps above mark strategy, trial launch and verifier launch respectively. Trial on CPU 2 reps 190 PASS for both links, 2473631 checks each. Times in trial1.raw (dense 1209953 / 1175509, kernel 917693 / 902735). Disassembly dump1.raw 105 bytes no stack use except ret. Machine checker bench0 PASS, 8 paths across two cuts, 0.1293s, proof1.raw. Original design retained, no failed attempts. Alias case follows from ascending stores after corresponding loads, no rereads of overwritten words.

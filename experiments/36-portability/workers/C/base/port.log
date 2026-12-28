@@ -1,0 +1,6 @@
+1798463740.697125913
+Expect unchanged CLIF, same paired/tail split and index/carry proof parameters. AAPCS64 lowering should use ADC or ADCS and conditional set. Possible proof blockers include frame and link register saves, narrow carry handling, or changed allocation.
+1798463770.122776881
+Control source unchanged, both layouts passed 2473631 checks. Frameless code, ADCS/CSET as expected. Proof failed at offset 40 (unsupported UXTB, narrow carry extension). Saved initial arm.json as port.arm1.json. One proof-oriented retry uses explicit i128 widening addition, isplit to get full-word carry, no narrowing to i8. Same memory and alias assumptions as baseline.
+1798463790.711698868
+Arm release step-arm.clif, arm.json. Both links PASS 2473631 checks each and frozen proof succeeds on 8 paths each. Logs port.trial2.out, port.dis2.out, port.proof2.out and port.proof2.32.out. Split loops, access order, bounds, word index and full-word carry invariants transferred. Replaced carry instructions with widening because the checker lacked UXTB. ADDS/ADC pairs in 148-byte frameless code. Cuts at 36/108, x10 = i, x0 = k. Control step.clif retained (132 bytes on Arm). No emulation timing.

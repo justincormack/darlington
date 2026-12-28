@@ -1,0 +1,45 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	55                   	push   %rbp
+  405001:	48 89 e5             	mov    %rsp,%rbp
+  405004:	4d 33 d2             	xor    %r10,%r10
+  405007:	4d 85 c0             	test   %r8,%r8
+  40500a:	0f 84 08 00 00 00    	je     405018 <step+0x18>
+  405010:	4c 89 d0             	mov    %r10,%rax
+  405013:	e9 08 00 00 00       	jmp    405020 <step+0x20>
+  405018:	4c 89 d0             	mov    %r10,%rax
+  40501b:	e9 28 00 00 00       	jmp    405048 <step+0x48>
+  405020:	4e 8b 0c d6          	mov    (%rsi,%r10,8),%r9
+  405024:	4e 8b 1c d2          	mov    (%rdx,%r10,8),%r11
+  405028:	f6 d8                	neg    %al
+  40502a:	4d 13 cb             	adc    %r11,%r9
+  40502d:	0f 92 c0             	setb   %al
+  405030:	4e 89 0c d7          	mov    %r9,(%rdi,%r10,8)
+  405034:	49 81 c2 01 00 00 00 	add    $0x1,%r10
+  40503b:	48 0f b6 c0          	movzbq %al,%rax
+  40503f:	4d 3b d0             	cmp    %r8,%r10
+  405042:	0f 82 d8 ff ff ff    	jb     405020 <step+0x20>
+  405048:	4c 3b d1             	cmp    %rcx,%r10
+  40504b:	0f 83 22 00 00 00    	jae    405073 <step+0x73>
+  405051:	4a 8b 14 d6          	mov    (%rsi,%r10,8),%rdx
+  405055:	48 03 d0             	add    %rax,%rdx
+  405058:	0f 92 c0             	setb   %al
+  40505b:	4a 89 14 d7          	mov    %rdx,(%rdi,%r10,8)
+  40505f:	49 81 c2 01 00 00 00 	add    $0x1,%r10
+  405066:	48 0f b6 c0          	movzbq %al,%rax
+  40506a:	4c 3b d1             	cmp    %rcx,%r10
+  40506d:	0f 82 de ff ff ff    	jb     405051 <step+0x51>
+  405073:	48 89 ec             	mov    %rbp,%rsp
+  405076:	5d                   	pop    %rbp
+  405077:	c3                   	ret
+
+Disassembly of section .fini:

@@ -1,0 +1,40 @@
+
+build/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa0003e8 	mov	x8, x0
+  404604:	aa1f03e0 	mov	x0, xzr
+  404608:	b40001a4 	cbz	x4, 40463c <step+0x3c>
+  40460c:	aa0103e9 	mov	x9, x1
+  404610:	aa0803ea 	mov	x10, x8
+  404614:	aa0403eb 	mov	x11, x4
+  404618:	f840852c 	ldr	x12, [x9], #8
+  40461c:	f840844d 	ldr	x13, [x2], #8
+  404620:	ab0d018c 	adds	x12, x12, x13
+  404624:	1a9f37ed 	cset	w13, cs	// cs = hs, nlast
+  404628:	ab00018c 	adds	x12, x12, x0
+  40462c:	9a8d35a0 	cinc	x0, x13, cs	// cs = hs, nlast
+  404630:	f100056b 	subs	x11, x11, #0x1
+  404634:	f800854c 	str	x12, [x10], #8
+  404638:	54ffff01 	b.ne	404618 <step+0x18>  // b.any
+  40463c:	eb040069 	subs	x9, x3, x4
+  404640:	54000140 	b.eq	404668 <step+0x68>  // b.none
+  404644:	d37df08a 	lsl	x10, x4, #3
+  404648:	8b0a0108 	add	x8, x8, x10
+  40464c:	8b0a002a 	add	x10, x1, x10
+  404650:	f840854b 	ldr	x11, [x10], #8
+  404654:	ab00016b 	adds	x11, x11, x0
+  404658:	1a9f37e0 	cset	w0, cs	// cs = hs, nlast
+  40465c:	f1000529 	subs	x9, x9, #0x1
+  404660:	f800850b 	str	x11, [x8], #8
+  404664:	54ffff61 	b.ne	404650 <step+0x50>  // b.any
+  404668:	d65f03c0 	ret
+
+Disassembly of section .fini:

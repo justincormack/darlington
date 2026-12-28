@@ -1,0 +1,50 @@
+
+build/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa0203e5 	mov	x5, x2
+  404604:	aa0003e9 	mov	x9, x0
+  404608:	d280000a 	mov	x10, #0x0                   	// #0
+  40460c:	b4000064 	cbz	x4, 404618 <step+0x18>
+  404610:	aa0a03e0 	mov	x0, x10
+  404614:	14000004 	b	404624 <step+0x24>
+  404618:	aa0a03e0 	mov	x0, x10
+  40461c:	aa0903e2 	mov	x2, x9
+  404620:	14000011 	b	404664 <step+0x64>
+  404624:	f86a7822 	ldr	x2, [x1, x10, lsl #3]
+  404628:	f86a78a6 	ldr	x6, [x5, x10, lsl #3]
+  40462c:	d2800007 	mov	x7, #0x0                   	// #0
+  404630:	d2800008 	mov	x8, #0x0                   	// #0
+  404634:	ab060046 	adds	x6, x2, x6
+  404638:	9a0800e2 	adc	x2, x7, x8
+  40463c:	d2800007 	mov	x7, #0x0                   	// #0
+  404640:	ab0000c6 	adds	x6, x6, x0
+  404644:	9a070040 	adc	x0, x2, x7
+  404648:	aa0903e2 	mov	x2, x9
+  40464c:	f82a7846 	str	x6, [x2, x10, lsl #3]
+  404650:	9100054a 	add	x10, x10, #0x1
+  404654:	eb04015f 	cmp	x10, x4
+  404658:	54000062 	b.cs	404664 <step+0x64>  // b.hs, b.nlast
+  40465c:	aa0203e9 	mov	x9, x2
+  404660:	17fffff1 	b	404624 <step+0x24>
+  404664:	eb03015f 	cmp	x10, x3
+  404668:	54000142 	b.cs	404690 <step+0x90>  // b.hs, b.nlast
+  40466c:	f86a7824 	ldr	x4, [x1, x10, lsl #3]
+  404670:	d2800005 	mov	x5, #0x0                   	// #0
+  404674:	d2800006 	mov	x6, #0x0                   	// #0
+  404678:	ab000084 	adds	x4, x4, x0
+  40467c:	9a0600a0 	adc	x0, x5, x6
+  404680:	f82a7844 	str	x4, [x2, x10, lsl #3]
+  404684:	9100054a 	add	x10, x10, #0x1
+  404688:	eb03015f 	cmp	x10, x3
+  40468c:	54ffff03 	b.cc	40466c <step+0x6c>  // b.lo, b.ul, b.last
+  404690:	d65f03c0 	ret
+
+Disassembly of section .fini:
