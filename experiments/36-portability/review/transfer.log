@@ -1,0 +1,74 @@
+checkers be31c9abf171c1c8d64e8182407e085c79523abf64e9bad06f5e3df64f9be361 f319c5114f0ef6441bae0a26c9f744fd3b158f0452386f41b16bd9673d4757c4
+transfer 14 28
+distinct build/transfer/ref/x86_64/bench0 61 pilot/x86-r.json pilot/x86-r.json pass pass
+distinct build/transfer/Mbase/x86_64/bench0 44 transfer/M/base.json transfer/M/base.json pass pass
+distinct build/transfer/Mtarget/x86_64/bench0 71 workers/D/base/x86.json repair/D-x86.json pass pass
+distinct build/transfer/Rtarget/x86_64/bench0 114 workers/A/base/second.json repair/A-x86-2.json ValueError('<CsInsn 0x405000 [53]: push rbx>') pass
+distinct build/transfer/M0/x86_64/bench0 59 transfer/M/0/x86.json transfer/M/0/x86.json pass pass
+distinct build/transfer/M1/x86_64/bench0 58 transfer/M/1/x86.json transfer/M/1/x86.json pass pass
+distinct build/transfer/M2/x86_64/bench0 59 transfer/M/2/x86.json transfer/M/2/x86.json pass pass
+distinct build/transfer/M3/x86_64/bench0 58 transfer/M/3/x86.json transfer/M/3/x86.json pass pass
+distinct build/transfer/M4/x86_64/bench0 65 transfer/M/4/x86.json transfer/M/4/x86.json pass pass
+distinct build/transfer/R0/x86_64/bench0 367 transfer/R/0/x86.json transfer/R/0/x86.json ValueError('<CsInsn 0x405000 [4156]: push r14>') AssertionError(('frame', [0, 2, 3, 6, 10, 142, 145, 147, 150, 128, 131, 278, 281, 284, 288, 292, 313, 316, 318], ['r14', 'rbx'], 320))
+distinct build/transfer/R1/x86_64/bench0 197 transfer/R/1/x86.json transfer/R/1/x86.json ValueError('<CsInsn 0x405000 [53]: push rbx>') AssertionError(('frame', [0, 1, 6, 10, 142, 145, 148, 151, 106, 110, 114, 118, 122, 126, 129, 133, 136, 140], ['rbx'], 186))
+distinct build/transfer/R2/x86_64/bench0 233 transfer/R/2/x86.json transfer/R/2/x86.json ValueError('<CsInsn 0x405016 [53]: push rbx>') ValueError('segment override')
+distinct build/transfer/R3/x86_64/bench0 225 transfer/R/3/x86.json transfer/R/3/x86.json ValueError('<CsInsn 0x405089 [53]: push rbx>') AssertionError(('frame', [0, 4, 127, 129, 132, 135, 137, 138], ['rbx'], 144))
+distinct build/transfer/R4/x86_64/bench0 233 transfer/R/4/x86.json transfer/R/4/x86.json ValueError('<CsInsn 0x405016 [53]: push rbx>') ValueError('segment override')
+28 14
+build/transfer/ref/x86_64/bench0 v1 6
+build/transfer/ref/x86_64/bench0 v2 6
+build/transfer/ref/x86_64/bench32 v1 6
+build/transfer/ref/x86_64/bench32 v2 6
+build/transfer/Mbase/x86_64/bench0 v1 4
+build/transfer/Mbase/x86_64/bench0 v2 4
+build/transfer/Mbase/x86_64/bench32 v1 4
+build/transfer/Mbase/x86_64/bench32 v2 4
+build/transfer/Mtarget/x86_64/bench0 v1 8
+build/transfer/Mtarget/x86_64/bench0 v2 8
+build/transfer/Mtarget/x86_64/bench32 v1 8
+build/transfer/Mtarget/x86_64/bench32 v2 8
+build/transfer/Rtarget/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [53]: push rbx>')
+build/transfer/Rtarget/x86_64/bench0 v2 6
+build/transfer/Rtarget/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [53]: push rbx>')
+build/transfer/Rtarget/x86_64/bench32 v2 6
+build/transfer/M0/x86_64/bench0 v1 8
+build/transfer/M0/x86_64/bench0 v2 8
+build/transfer/M0/x86_64/bench32 v1 8
+build/transfer/M0/x86_64/bench32 v2 8
+build/transfer/M1/x86_64/bench0 v1 8
+build/transfer/M1/x86_64/bench0 v2 8
+build/transfer/M1/x86_64/bench32 v1 8
+build/transfer/M1/x86_64/bench32 v2 8
+build/transfer/M2/x86_64/bench0 v1 8
+build/transfer/M2/x86_64/bench0 v2 8
+build/transfer/M2/x86_64/bench32 v1 8
+build/transfer/M2/x86_64/bench32 v2 8
+build/transfer/M3/x86_64/bench0 v1 8
+build/transfer/M3/x86_64/bench0 v2 8
+build/transfer/M3/x86_64/bench32 v1 8
+build/transfer/M3/x86_64/bench32 v2 8
+build/transfer/M4/x86_64/bench0 v1 8
+build/transfer/M4/x86_64/bench0 v2 8
+build/transfer/M4/x86_64/bench32 v1 8
+build/transfer/M4/x86_64/bench32 v2 8
+build/transfer/R0/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [4156]: push r14>')
+build/transfer/R0/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 10, 142, 145, 147, 150, 128, 131, 278, 281, 284, 288, 292, 313, 316, 318], ['r14', 'rbx'], 320))
+build/transfer/R0/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [4156]: push r14>')
+build/transfer/R0/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 10, 142, 145, 147, 150, 128, 131, 278, 281, 284, 288, 292, 313, 316, 318], ['r14', 'rbx'], 320))
+build/transfer/R1/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [53]: push rbx>')
+build/transfer/R1/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 1, 6, 10, 142, 145, 148, 151, 106, 110, 114, 118, 122, 126, 129, 133, 136, 140], ['rbx'], 186))
+build/transfer/R1/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [53]: push rbx>')
+build/transfer/R1/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 1, 6, 10, 142, 145, 148, 151, 106, 110, 114, 118, 122, 126, 129, 133, 136, 140], ['rbx'], 186))
+build/transfer/R2/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405016 [53]: push rbx>')
+build/transfer/R2/x86_64/bench0 v2 refusal ValueError('segment override')
+build/transfer/R2/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405036 [53]: push rbx>')
+build/transfer/R2/x86_64/bench32 v2 refusal ValueError('segment override')
+build/transfer/R3/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405089 [53]: push rbx>')
+build/transfer/R3/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 4, 127, 129, 132, 135, 137, 138], ['rbx'], 144))
+build/transfer/R3/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x4050a9 [53]: push rbx>')
+build/transfer/R3/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 4, 127, 129, 132, 135, 137, 138], ['rbx'], 144))
+build/transfer/R4/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405016 [53]: push rbx>')
+build/transfer/R4/x86_64/bench0 v2 refusal ValueError('segment override')
+build/transfer/R4/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405036 [53]: push rbx>')
+build/transfer/R4/x86_64/bench32 v2 refusal ValueError('segment override')
+Counter({'v2 segments': 128, 'v1 segments': 116, 'v2 pass': 18, 'v1 pass': 16, 'v1 refusal': 12, 'v2 refusal': 10, 'v1 dead': 0, 'v2 dead': 0})

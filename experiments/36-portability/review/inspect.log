@@ -1,0 +1,15 @@
+build/early/Abase/x86_64/bench0 infeasible 158 000
+build/early/Abase/x86_64/bench32 infeasible 158 000
+build/early/Asingle/x86_64/bench0 infeasible 158 000
+build/early/Asingle/x86_64/bench32 infeasible 158 000
+build/early/Adual/x86_64/bench0 infeasible 158 000
+build/early/Adual/x86_64/bench32 infeasible 158 000
+early Counter({'v2 paths': 426, 'v1 paths': 208, 'v1 all': 52, 'v2 all': 52, 'v2 accepted': 52, 'v1 accepted': 28, 'rank': 6, 'infeasible': 6})
+build/late/AdualLocal/x86_64/bench0 infeasible 158 000
+build/late/AdualLocal/x86_64/bench32 infeasible 158 000
+build/late/Aprior/x86_64/bench0 infeasible 158 000
+build/late/Aprior/x86_64/bench32 infeasible 158 000
+late Counter({'v2 paths': 370, 'v1 paths': 302, 'v1 all': 56, 'v2 all': 56, 'rank': 44, 'v2 accepted': 40, 'v1 accepted': 34, 'infeasible': 4})
+fresh Counter({'v2 paths': 40, 'v1 paths': 12, 'v1 all': 6, 'v2 all': 6, 'v2 accepted': 6, 'v1 accepted': 2})
+transfer Counter({'v2 paths': 128, 'v1 paths': 116, 'v1 all': 28, 'v2 all': 28, 'v2 accepted': 18, 'v1 accepted': 16})
+distinct worker byte strings 31

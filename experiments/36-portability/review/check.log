@@ -1,0 +1,254 @@
+checkers be31c9abf171c1c8d64e8182407e085c79523abf64e9bad06f5e3df64f9be361 f319c5114f0ef6441bae0a26c9f744fd3b158f0452386f41b16bd9673d4757c4
+early 26 52
+distinct build/early/Aretry/x86_64/bench0 114 workers/A/base/second.json repair/A-x86-2.json ValueError('<CsInsn 0x405000 [53]: push rbx>') pass
+distinct build/early/Abase/x86_64/bench0 275 workers/A/base/x86.json repair/A-x86.json ValueError('<CsInsn 0x405000 [4156]: push r14>') pass
+distinct build/early/Bbase/x86_64/bench0 105 workers/B/base/x86.json repair/B-x86.json pass pass
+distinct build/early/Cbase/x86_64/bench0 120 workers/C/base/x86.json repair/C-x86.json ValueError('<CsInsn 0x405000 [55]: push rbp>') pass
+distinct build/early/Dbase/x86_64/bench0 71 workers/D/base/x86.json repair/D-x86.json pass pass
+distinct build/early/ref/x86_64/bench0 61 pilot/x86-r.json pilot/x86-r.json pass pass
+distinct build/early/Acommon/aarch64/bench0 152 workers/A/base/port.control.json repair/A-arm-1.json ValueError('<CsInsn 0x404634 [ce358e9a]: cinc x14, x14, hs>') pass
+distinct build/early/Abase/aarch64/bench0 116 workers/A/base/arm.json repair/A-arm.json pass pass
+distinct build/early/Bretry/aarch64/bench0 108 workers/B/base/port2/arm.json repair/B-arm-2.json ValueError('<CsInsn 0x40462c [a0359f1a]: csinc w0, w13, wzr, lo>') pass
+distinct build/early/Bbase/aarch64/bench0 108 workers/B/base/arm.json repair/B-arm.json ValueError('<CsInsn 0x40462c [a0358d9a]: cinc x0, x13, hs>') pass
+distinct build/early/Ccommon/aarch64/bench0 132 workers/C/base/port.arm1.json repair/C-arm-1.json ValueError('<CsInsn 0x404628 [001c0053]: uxtb w0, w0>') pass
+distinct build/early/Cbase/aarch64/bench0 148 workers/C/base/arm.json repair/C-arm.json pass pass
+distinct build/early/Dbase/aarch64/bench0 76 workers/D/base/arm.json repair/D-arm.json pass pass
+distinct build/early/ref/aarch64/bench0 88 pilot/arm-r.json pilot/arm-r.json pass pass
+late 28 56
+distinct build/late/Aactive/x86_64/bench0 299 workers/A/shift/x86.json workers/A/shift/x86.json ValueError('<CsInsn 0x405900 [4156]: push r14>') AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+distinct build/late/Atune/x86_64/bench0 508 workers/A/tune/x86.json workers/A/tune/x86.json ValueError('segment override') ValueError('segment override')
+distinct build/late/Dshift/x86_64/bench0 206 workers/D/shift/x86.json workers/D/shift/x86.json ValueError('segment override') ValueError('segment override')
+distinct build/late/Dtune/x86_64/bench0 217 workers/D/tune/x86.json workers/D/tune/x86.json pass pass
+fresh 3 6
+distinct build/fresh/fresh/x86_64/bench0 48 fresh/x86.json fresh/x86.json ValueError('<CsInsn 0x405000 [53]: push rbx>') pass
+distinct build/fresh/fresh/aarch64/bench0 76 fresh/arm.json fresh/arm.json ValueError('<CsInsn 0x404644 [c034869a]: cinc x0, x6, hs>') pass
+114 20
+build/early/Aretry/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [53]: push rbx>')
+build/early/Aretry/x86_64/bench0 v2 6
+build/early/Aretry/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [53]: push rbx>')
+build/early/Aretry/x86_64/bench32 v2 6
+build/early/Abase/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [4156]: push r14>')
+build/early/Abase/x86_64/bench0 v2 13
+build/early/Abase/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [4156]: push r14>')
+build/early/Abase/x86_64/bench32 v2 13
+build/early/Asingle/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [4156]: push r14>')
+build/early/Asingle/x86_64/bench0 v2 13
+build/early/Asingle/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [4156]: push r14>')
+build/early/Asingle/x86_64/bench32 v2 13
+build/early/Adual/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [4156]: push r14>')
+build/early/Adual/x86_64/bench0 v2 13
+build/early/Adual/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [4156]: push r14>')
+build/early/Adual/x86_64/bench32 v2 13
+build/early/Bbase/x86_64/bench0 v1 8
+build/early/Bbase/x86_64/bench0 v2 8
+build/early/Bbase/x86_64/bench32 v1 8
+build/early/Bbase/x86_64/bench32 v2 8
+build/early/Bsingle/x86_64/bench0 v1 8
+build/early/Bsingle/x86_64/bench0 v2 8
+build/early/Bsingle/x86_64/bench32 v1 8
+build/early/Bsingle/x86_64/bench32 v2 8
+build/early/Bdual/x86_64/bench0 v1 8
+build/early/Bdual/x86_64/bench0 v2 8
+build/early/Bdual/x86_64/bench32 v1 8
+build/early/Bdual/x86_64/bench32 v2 8
+build/early/Cbase/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [55]: push rbp>')
+build/early/Cbase/x86_64/bench0 v2 8
+build/early/Cbase/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [55]: push rbp>')
+build/early/Cbase/x86_64/bench32 v2 8
+build/early/Csingle/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [55]: push rbp>')
+build/early/Csingle/x86_64/bench0 v2 8
+build/early/Csingle/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [55]: push rbp>')
+build/early/Csingle/x86_64/bench32 v2 8
+build/early/Cdual/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [55]: push rbp>')
+build/early/Cdual/x86_64/bench0 v2 8
+build/early/Cdual/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [55]: push rbp>')
+build/early/Cdual/x86_64/bench32 v2 8
+build/early/Dbase/x86_64/bench0 v1 8
+build/early/Dbase/x86_64/bench0 v2 8
+build/early/Dbase/x86_64/bench32 v1 8
+build/early/Dbase/x86_64/bench32 v2 8
+build/early/Dsingle/x86_64/bench0 v1 8
+build/early/Dsingle/x86_64/bench0 v2 8
+build/early/Dsingle/x86_64/bench32 v1 8
+build/early/Dsingle/x86_64/bench32 v2 8
+build/early/Ddual/x86_64/bench0 v1 8
+build/early/Ddual/x86_64/bench0 v2 8
+build/early/Ddual/x86_64/bench32 v1 8
+build/early/Ddual/x86_64/bench32 v2 8
+build/early/ref/x86_64/bench0 v1 6
+build/early/ref/x86_64/bench0 v2 6
+build/early/ref/x86_64/bench32 v1 6
+build/early/ref/x86_64/bench32 v2 6
+build/early/Acommon/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x404634 [ce358e9a]: cinc x14, x14, hs>')
+build/early/Acommon/aarch64/bench0 v2 8
+build/early/Acommon/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x404654 [ce358e9a]: cinc x14, x14, hs>')
+build/early/Acommon/aarch64/bench32 v2 8
+build/early/Abase/aarch64/bench0 v1 6
+build/early/Abase/aarch64/bench0 v2 6
+build/early/Abase/aarch64/bench32 v1 6
+build/early/Abase/aarch64/bench32 v2 6
+build/early/Adual/aarch64/bench0 v1 6
+build/early/Adual/aarch64/bench0 v2 6
+build/early/Adual/aarch64/bench32 v1 6
+build/early/Adual/aarch64/bench32 v2 6
+build/early/Bretry/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x40462c [a0359f1a]: csinc w0, w13, wzr, lo>')
+build/early/Bretry/aarch64/bench0 v2 8
+build/early/Bretry/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x40464c [a0359f1a]: csinc w0, w13, wzr, lo>')
+build/early/Bretry/aarch64/bench32 v2 8
+build/early/Bbase/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x40462c [a0358d9a]: cinc x0, x13, hs>')
+build/early/Bbase/aarch64/bench0 v2 8
+build/early/Bbase/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x40464c [a0358d9a]: cinc x0, x13, hs>')
+build/early/Bbase/aarch64/bench32 v2 8
+build/early/Bdual/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x40502c [a0358d9a]: cinc x0, x13, hs>')
+build/early/Bdual/aarch64/bench0 v2 8
+build/early/Bdual/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x40504c [a0358d9a]: cinc x0, x13, hs>')
+build/early/Bdual/aarch64/bench32 v2 8
+build/early/Ccommon/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x404628 [001c0053]: uxtb w0, w0>')
+build/early/Ccommon/aarch64/bench0 v2 8
+build/early/Ccommon/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x404648 [001c0053]: uxtb w0, w0>')
+build/early/Ccommon/aarch64/bench32 v2 8
+build/early/Cbase/aarch64/bench0 v1 8
+build/early/Cbase/aarch64/bench0 v2 8
+build/early/Cbase/aarch64/bench32 v1 8
+build/early/Cbase/aarch64/bench32 v2 8
+build/early/Cdual/aarch64/bench0 v1 8
+build/early/Cdual/aarch64/bench0 v2 8
+build/early/Cdual/aarch64/bench32 v1 8
+build/early/Cdual/aarch64/bench32 v2 8
+build/early/Dbase/aarch64/bench0 v1 8
+build/early/Dbase/aarch64/bench0 v2 8
+build/early/Dbase/aarch64/bench32 v1 8
+build/early/Dbase/aarch64/bench32 v2 8
+build/early/Ddual/aarch64/bench0 v1 8
+build/early/Ddual/aarch64/bench0 v2 8
+build/early/Ddual/aarch64/bench32 v1 8
+build/early/Ddual/aarch64/bench32 v2 8
+build/early/ref/aarch64/bench0 v1 6
+build/early/ref/aarch64/bench0 v2 6
+build/early/ref/aarch64/bench32 v1 6
+build/early/ref/aarch64/bench32 v2 6
+build/late/AdualLocal/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [4156]: push r14>')
+build/late/AdualLocal/x86_64/bench0 v2 13
+build/late/AdualLocal/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [4156]: push r14>')
+build/late/AdualLocal/x86_64/bench32 v2 13
+build/late/Aactive/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [4156]: push r14>')
+build/late/Aactive/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Aactive/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [4156]: push r14>')
+build/late/Aactive/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Ashift/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405900 [4156]: push r14>')
+build/late/Ashift/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Ashift/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405920 [4156]: push r14>')
+build/late/Ashift/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Atune/x86_64/bench0 v1 refusal ValueError('segment override')
+build/late/Atune/x86_64/bench0 v2 refusal ValueError('segment override')
+build/late/Atune/x86_64/bench32 v1 refusal ValueError('segment override')
+build/late/Atune/x86_64/bench32 v2 refusal ValueError('segment override')
+build/late/Aprior/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x406100 [4156]: push r14>')
+build/late/Aprior/x86_64/bench0 v2 13
+build/late/Aprior/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x406120 [4156]: push r14>')
+build/late/Aprior/x86_64/bench32 v2 13
+build/late/Afinal/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x406100 [4156]: push r14>')
+build/late/Afinal/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Afinal/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x406120 [4156]: push r14>')
+build/late/Afinal/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Arepeat/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x406100 [4156]: push r14>')
+build/late/Arepeat/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Arepeat/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x406120 [4156]: push r14>')
+build/late/Arepeat/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Acontrol/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x406100 [4156]: push r14>')
+build/late/Acontrol/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Acontrol/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x406120 [4156]: push r14>')
+build/late/Acontrol/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Arepeat1/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x406100 [4156]: push r14>')
+build/late/Arepeat1/x86_64/bench0 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/Arepeat1/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x406120 [4156]: push r14>')
+build/late/Arepeat1/x86_64/bench32 v2 refusal AssertionError(('frame', [0, 2, 3, 6, 28, 30, 169, 172, 175, 177, 180, 183, 187, 217, 221, 223], ['r14', 'rbx'], 224))
+build/late/DdualLocal/x86_64/bench0 v1 8
+build/late/DdualLocal/x86_64/bench0 v2 8
+build/late/DdualLocal/x86_64/bench32 v1 8
+build/late/DdualLocal/x86_64/bench32 v2 8
+build/late/Dactive/x86_64/bench0 v1 8
+build/late/Dactive/x86_64/bench0 v2 8
+build/late/Dactive/x86_64/bench32 v1 8
+build/late/Dactive/x86_64/bench32 v2 8
+build/late/Dshift/x86_64/bench0 v1 refusal ValueError('segment override')
+build/late/Dshift/x86_64/bench0 v2 refusal ValueError('segment override')
+build/late/Dshift/x86_64/bench32 v1 refusal ValueError('segment override')
+build/late/Dshift/x86_64/bench32 v2 refusal ValueError('segment override')
+build/late/Dtune/x86_64/bench0 v1 13
+build/late/Dtune/x86_64/bench0 v2 13
+build/late/Dtune/x86_64/bench32 v1 13
+build/late/Dtune/x86_64/bench32 v2 13
+build/late/Dprior/x86_64/bench0 v1 8
+build/late/Dprior/x86_64/bench0 v2 8
+build/late/Dprior/x86_64/bench32 v1 8
+build/late/Dprior/x86_64/bench32 v2 8
+build/late/Dfinal/x86_64/bench0 v1 13
+build/late/Dfinal/x86_64/bench0 v2 13
+build/late/Dfinal/x86_64/bench32 v1 13
+build/late/Dfinal/x86_64/bench32 v2 13
+build/late/Drepeat/x86_64/bench0 v1 13
+build/late/Drepeat/x86_64/bench0 v2 13
+build/late/Drepeat/x86_64/bench32 v1 13
+build/late/Drepeat/x86_64/bench32 v2 13
+build/late/Dcontrol/x86_64/bench0 v1 13
+build/late/Dcontrol/x86_64/bench0 v2 13
+build/late/Dcontrol/x86_64/bench32 v1 13
+build/late/Dcontrol/x86_64/bench32 v2 13
+build/late/Drepeat1/x86_64/bench0 v1 13
+build/late/Drepeat1/x86_64/bench0 v2 13
+build/late/Drepeat1/x86_64/bench32 v1 13
+build/late/Drepeat1/x86_64/bench32 v2 13
+build/late/ref/x86_64/bench0 v1 6
+build/late/ref/x86_64/bench0 v2 6
+build/late/ref/x86_64/bench32 v1 6
+build/late/ref/x86_64/bench32 v2 6
+build/late/Aactive/aarch64/bench0 v1 6
+build/late/Aactive/aarch64/bench0 v2 6
+build/late/Aactive/aarch64/bench32 v1 6
+build/late/Aactive/aarch64/bench32 v2 6
+build/late/Aprior/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x405834 [ce358e9a]: cinc x14, x14, hs>')
+build/late/Aprior/aarch64/bench0 v2 8
+build/late/Aprior/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x405854 [ce358e9a]: cinc x14, x14, hs>')
+build/late/Aprior/aarch64/bench32 v2 8
+build/late/Afinal/aarch64/bench0 v1 6
+build/late/Afinal/aarch64/bench0 v2 6
+build/late/Afinal/aarch64/bench32 v1 6
+build/late/Afinal/aarch64/bench32 v2 6
+build/late/Arepeat/aarch64/bench0 v1 6
+build/late/Arepeat/aarch64/bench0 v2 6
+build/late/Arepeat/aarch64/bench32 v1 6
+build/late/Arepeat/aarch64/bench32 v2 6
+build/late/Dactive/aarch64/bench0 v1 8
+build/late/Dactive/aarch64/bench0 v2 8
+build/late/Dactive/aarch64/bench32 v1 8
+build/late/Dactive/aarch64/bench32 v2 8
+build/late/Dprior/aarch64/bench0 v1 8
+build/late/Dprior/aarch64/bench0 v2 8
+build/late/Dprior/aarch64/bench32 v1 8
+build/late/Dprior/aarch64/bench32 v2 8
+build/late/Dfinal/aarch64/bench0 v1 8
+build/late/Dfinal/aarch64/bench0 v2 8
+build/late/Dfinal/aarch64/bench32 v1 8
+build/late/Dfinal/aarch64/bench32 v2 8
+build/late/Drepeat/aarch64/bench0 v1 8
+build/late/Drepeat/aarch64/bench0 v2 8
+build/late/Drepeat/aarch64/bench32 v1 8
+build/late/Drepeat/aarch64/bench32 v2 8
+build/late/ref/aarch64/bench0 v1 6
+build/late/ref/aarch64/bench0 v2 6
+build/late/ref/aarch64/bench32 v1 6
+build/late/ref/aarch64/bench32 v2 6
+build/fresh/ref/x86_64/bench0 v1 6
+build/fresh/ref/x86_64/bench0 v2 6
+build/fresh/ref/x86_64/bench32 v1 6
+build/fresh/ref/x86_64/bench32 v2 6
+build/fresh/fresh/x86_64/bench0 v1 refusal ValueError('<CsInsn 0x405000 [53]: push rbx>')
+build/fresh/fresh/x86_64/bench0 v2 6
+build/fresh/fresh/x86_64/bench32 v1 refusal ValueError('<CsInsn 0x405020 [53]: push rbx>')
+build/fresh/fresh/x86_64/bench32 v2 6
+build/fresh/fresh/aarch64/bench0 v1 refusal ValueError('<CsInsn 0x404644 [c034869a]: cinc x0, x6, hs>')
+build/fresh/fresh/aarch64/bench0 v2 8
+build/fresh/fresh/aarch64/bench32 v1 refusal ValueError('<CsInsn 0x404664 [c034869a]: cinc x0, x6, hs>')
+build/fresh/fresh/aarch64/bench32 v2 8
+Counter({'v2 segments': 836, 'v1 segments': 522, 'v2 pass': 98, 'v1 pass': 64, 'v1 refusal': 50, 'v2 refusal': 16, 'v2 dead': 10, 'v1 dead': 0})

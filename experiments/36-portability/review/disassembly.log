@@ -1,0 +1,1884 @@
+
+ build/early/Aretry/x86_64/bench0 534d85c0743631c04531c90f1f4400004c8b14c24c0314c6410f92c3410fb6d94c01d3410f92c14508d948891cc7ffc025ff1f00004c39c072d6eb2b4531c931c0eb24666666662e0f1f840000000000410fb6d1480314c6410f92c1488914c7ffc025ff1f00004839c872e4410fb6c15bc3 {'16': {'frame': ['rbx'], 'map': {'rax': 'i', 'r9': 'k'}, 'facts': ['i<m']}, '103': {'frame': ['rbx'], 'map': {'rax': 'i', 'r9': 'k', 'rdx': '_'}, 'facts': ['i>=m']}}
+
+build/early/Aretry/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	53                   	push   %rbx
+  405001:	4d 85 c0             	test   %r8,%r8
+  405004:	74 36                	je     40503c <step+0x3c>
+  405006:	31 c0                	xor    %eax,%eax
+  405008:	45 31 c9             	xor    %r9d,%r9d
+  40500b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  405010:	4c 8b 14 c2          	mov    (%rdx,%rax,8),%r10
+  405014:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405018:	41 0f 92 c3          	setb   %r11b
+  40501c:	41 0f b6 d9          	movzbl %r9b,%ebx
+  405020:	4c 01 d3             	add    %r10,%rbx
+  405023:	41 0f 92 c1          	setb   %r9b
+  405027:	45 08 d9             	or     %r11b,%r9b
+  40502a:	48 89 1c c7          	mov    %rbx,(%rdi,%rax,8)
+  40502e:	ff c0                	inc    %eax
+  405030:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  405035:	4c 39 c0             	cmp    %r8,%rax
+  405038:	72 d6                	jb     405010 <step+0x10>
+  40503a:	eb 2b                	jmp    405067 <step+0x67>
+  40503c:	45 31 c9             	xor    %r9d,%r9d
+  40503f:	31 c0                	xor    %eax,%eax
+  405041:	eb 24                	jmp    405067 <step+0x67>
+  405043:	66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405050:	41 0f b6 d1          	movzbl %r9b,%edx
+  405054:	48 03 14 c6          	add    (%rsi,%rax,8),%rdx
+  405058:	41 0f 92 c1          	setb   %r9b
+  40505c:	48 89 14 c7          	mov    %rdx,(%rdi,%rax,8)
+  405060:	ff c0                	inc    %eax
+  405062:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  405067:	48 39 c8             	cmp    %rcx,%rax
+  40506a:	72 e4                	jb     405050 <step+0x50>
+  40506c:	41 0f b6 c1          	movzbl %r9b,%eax
+  405070:	5b                   	pop    %rbx
+  405071:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/early/Abase/x86_64/bench0 4156534939c84989c94d0f42c84d85c9740d4983f901750f31c04531d2eb644531d24531dbeb774c89cb4883e3fe4531db31c04531d24531f60f1f80000000004c0314c64983d6004c0314c24983d6004c8914c74531d24c0374c608410f92c24c0374c2084983d2004c8974c7084883c00241be000000004839c375c341f6c101741b31db4c0314c60f92c34c0314c24883d3004c8914c74531db4989da4c89d04939c8731289c84429c8498d5101a80175094839d175285b415ec331c04e0314ce0f92c04e8914cf4531db4989d14989c24839d174e1660f1f8400000000004e0314ce4983d3004e8914cf4531d24e035cce08410f92c24e895ccf084983c10241bb000000004c39c975d44c89d05b415ec3 {'64': {'frame': ['r14', 'rbx'], 'map': {'rax': 'i', 'r9': 'm', 'r10': 'k', 'r11': '0', 'r14': '0', 'rbx': 'm-even'}, 'facts': ['even', 'i+1<m']}, '158': {'frame': ['r14', 'rbx'], 'map': {'r9': 'm', 'r10': 'k', 'r11': '0'}, 'facts': ['i=m'], 'rank': 1}, '224': {'frame': ['r14', 'rbx'], 'map': {'r9': 'i', 'r10': 'k', 'r11': '0', 'rdx': '_'}, 'facts': ['i>=m', 'i+1<n', 'n-i even'], 'rank': 2}}
+
+build/early/Abase/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	41 56                	push   %r14
+  405002:	53                   	push   %rbx
+  405003:	49 39 c8             	cmp    %rcx,%r8
+  405006:	49 89 c9             	mov    %rcx,%r9
+  405009:	4d 0f 42 c8          	cmovb  %r8,%r9
+  40500d:	4d 85 c9             	test   %r9,%r9
+  405010:	74 0d                	je     40501f <step+0x1f>
+  405012:	49 83 f9 01          	cmp    $0x1,%r9
+  405016:	75 0f                	jne    405027 <step+0x27>
+  405018:	31 c0                	xor    %eax,%eax
+  40501a:	45 31 d2             	xor    %r10d,%r10d
+  40501d:	eb 64                	jmp    405083 <step+0x83>
+  40501f:	45 31 d2             	xor    %r10d,%r10d
+  405022:	45 31 db             	xor    %r11d,%r11d
+  405025:	eb 77                	jmp    40509e <step+0x9e>
+  405027:	4c 89 cb             	mov    %r9,%rbx
+  40502a:	48 83 e3 fe          	and    $0xfffffffffffffffe,%rbx
+  40502e:	45 31 db             	xor    %r11d,%r11d
+  405031:	31 c0                	xor    %eax,%eax
+  405033:	45 31 d2             	xor    %r10d,%r10d
+  405036:	45 31 f6             	xor    %r14d,%r14d
+  405039:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  405040:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405044:	49 83 d6 00          	adc    $0x0,%r14
+  405048:	4c 03 14 c2          	add    (%rdx,%rax,8),%r10
+  40504c:	49 83 d6 00          	adc    $0x0,%r14
+  405050:	4c 89 14 c7          	mov    %r10,(%rdi,%rax,8)
+  405054:	45 31 d2             	xor    %r10d,%r10d
+  405057:	4c 03 74 c6 08       	add    0x8(%rsi,%rax,8),%r14
+  40505c:	41 0f 92 c2          	setb   %r10b
+  405060:	4c 03 74 c2 08       	add    0x8(%rdx,%rax,8),%r14
+  405065:	49 83 d2 00          	adc    $0x0,%r10
+  405069:	4c 89 74 c7 08       	mov    %r14,0x8(%rdi,%rax,8)
+  40506e:	48 83 c0 02          	add    $0x2,%rax
+  405072:	41 be 00 00 00 00    	mov    $0x0,%r14d
+  405078:	48 39 c3             	cmp    %rax,%rbx
+  40507b:	75 c3                	jne    405040 <step+0x40>
+  40507d:	41 f6 c1 01          	test   $0x1,%r9b
+  405081:	74 1b                	je     40509e <step+0x9e>
+  405083:	31 db                	xor    %ebx,%ebx
+  405085:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405089:	0f 92 c3             	setb   %bl
+  40508c:	4c 03 14 c2          	add    (%rdx,%rax,8),%r10
+  405090:	48 83 d3 00          	adc    $0x0,%rbx
+  405094:	4c 89 14 c7          	mov    %r10,(%rdi,%rax,8)
+  405098:	45 31 db             	xor    %r11d,%r11d
+  40509b:	49 89 da             	mov    %rbx,%r10
+  40509e:	4c 89 d0             	mov    %r10,%rax
+  4050a1:	49 39 c8             	cmp    %rcx,%r8
+  4050a4:	73 12                	jae    4050b8 <step+0xb8>
+  4050a6:	89 c8                	mov    %ecx,%eax
+  4050a8:	44 29 c8             	sub    %r9d,%eax
+  4050ab:	49 8d 51 01          	lea    0x1(%r9),%rdx
+  4050af:	a8 01                	test   $0x1,%al
+  4050b1:	75 09                	jne    4050bc <step+0xbc>
+  4050b3:	48 39 d1             	cmp    %rdx,%rcx
+  4050b6:	75 28                	jne    4050e0 <step+0xe0>
+  4050b8:	5b                   	pop    %rbx
+  4050b9:	41 5e                	pop    %r14
+  4050bb:	c3                   	ret
+  4050bc:	31 c0                	xor    %eax,%eax
+  4050be:	4e 03 14 ce          	add    (%rsi,%r9,8),%r10
+  4050c2:	0f 92 c0             	setb   %al
+  4050c5:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  4050c9:	45 31 db             	xor    %r11d,%r11d
+  4050cc:	49 89 d1             	mov    %rdx,%r9
+  4050cf:	49 89 c2             	mov    %rax,%r10
+  4050d2:	48 39 d1             	cmp    %rdx,%rcx
+  4050d5:	74 e1                	je     4050b8 <step+0xb8>
+  4050d7:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+  4050e0:	4e 03 14 ce          	add    (%rsi,%r9,8),%r10
+  4050e4:	49 83 d3 00          	adc    $0x0,%r11
+  4050e8:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  4050ec:	45 31 d2             	xor    %r10d,%r10d
+  4050ef:	4e 03 5c ce 08       	add    0x8(%rsi,%r9,8),%r11
+  4050f4:	41 0f 92 c2          	setb   %r10b
+  4050f8:	4e 89 5c cf 08       	mov    %r11,0x8(%rdi,%r9,8)
+  4050fd:	49 83 c1 02          	add    $0x2,%r9
+  405101:	41 bb 00 00 00 00    	mov    $0x0,%r11d
+  405107:	4c 39 c9             	cmp    %r9,%rcx
+  40510a:	75 d4                	jne    4050e0 <step+0xe0>
+  40510c:	4c 89 d0             	mov    %r10,%rax
+  40510f:	5b                   	pop    %rbx
+  405110:	41 5e                	pop    %r14
+  405112:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/early/Bbase/x86_64/bench0 4d85c0743731c04531d2660f1f4400004c8b1cc64531c94c031cc2410f92c14d01d34983d1004c891cc748ffc04d89ca4939c075db4c39c17516eb084531c94c39c1750c4c89c8c30f1f84000000000031c04e030cc60f92c04e890cc749ffc04989c14c39c175e8c3 {'16': {'map': {'rax': 'i', 'r10': 'k'}, 'facts': ['i<m']}, '80': {'map': {'r8': 'i', 'r9': 'k'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Bbase/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	4d 85 c0             	test   %r8,%r8
+  405003:	74 37                	je     40503c <step+0x3c>
+  405005:	31 c0                	xor    %eax,%eax
+  405007:	45 31 d2             	xor    %r10d,%r10d
+  40500a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405010:	4c 8b 1c c6          	mov    (%rsi,%rax,8),%r11
+  405014:	45 31 c9             	xor    %r9d,%r9d
+  405017:	4c 03 1c c2          	add    (%rdx,%rax,8),%r11
+  40501b:	41 0f 92 c1          	setb   %r9b
+  40501f:	4d 01 d3             	add    %r10,%r11
+  405022:	49 83 d1 00          	adc    $0x0,%r9
+  405026:	4c 89 1c c7          	mov    %r11,(%rdi,%rax,8)
+  40502a:	48 ff c0             	inc    %rax
+  40502d:	4d 89 ca             	mov    %r9,%r10
+  405030:	49 39 c0             	cmp    %rax,%r8
+  405033:	75 db                	jne    405010 <step+0x10>
+  405035:	4c 39 c1             	cmp    %r8,%rcx
+  405038:	75 16                	jne    405050 <step+0x50>
+  40503a:	eb 08                	jmp    405044 <step+0x44>
+  40503c:	45 31 c9             	xor    %r9d,%r9d
+  40503f:	4c 39 c1             	cmp    %r8,%rcx
+  405042:	75 0c                	jne    405050 <step+0x50>
+  405044:	4c 89 c8             	mov    %r9,%rax
+  405047:	c3                   	ret
+  405048:	0f 1f 84 00 00 00 00 00 	nopl   0x0(%rax,%rax,1)
+  405050:	31 c0                	xor    %eax,%eax
+  405052:	4e 03 0c c6          	add    (%rsi,%r8,8),%r9
+  405056:	0f 92 c0             	setb   %al
+  405059:	4e 89 0c c7          	mov    %r9,(%rdi,%r8,8)
+  40505d:	49 ff c0             	inc    %r8
+  405060:	49 89 c1             	mov    %rax,%r9
+  405063:	4c 39 c1             	cmp    %r8,%rcx
+  405066:	75 e8                	jne    405050 <step+0x50>
+  405068:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/early/Cbase/x86_64/bench0 554889e54d33d24d85c00f84080000004c89d0e9080000004c89d0e9280000004e8b0cd64e8b1cd2f6d84d13cb0f92c04e890cd74981c201000000480fb6c04d3bd00f82d8ffffff4c3bd10f83220000004a8b14d64803d00f92c04a8914d74981c201000000480fb6c04c3bd10f82deffffff4889ec5dc3 {'32': {'frame': ['rbp'], 'map': {'rbp': 'frame', 'r10': 'i', 'rax': 'k'}, 'facts': ['i<m']}, '81': {'frame': ['rbp'], 'map': {'rbp': 'frame', 'r10': 'i', 'rax': 'k', 'rdx': '_'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Cbase/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	55                   	push   %rbp
+  405001:	48 89 e5             	mov    %rsp,%rbp
+  405004:	4d 33 d2             	xor    %r10,%r10
+  405007:	4d 85 c0             	test   %r8,%r8
+  40500a:	0f 84 08 00 00 00    	je     405018 <step+0x18>
+  405010:	4c 89 d0             	mov    %r10,%rax
+  405013:	e9 08 00 00 00       	jmp    405020 <step+0x20>
+  405018:	4c 89 d0             	mov    %r10,%rax
+  40501b:	e9 28 00 00 00       	jmp    405048 <step+0x48>
+  405020:	4e 8b 0c d6          	mov    (%rsi,%r10,8),%r9
+  405024:	4e 8b 1c d2          	mov    (%rdx,%r10,8),%r11
+  405028:	f6 d8                	neg    %al
+  40502a:	4d 13 cb             	adc    %r11,%r9
+  40502d:	0f 92 c0             	setb   %al
+  405030:	4e 89 0c d7          	mov    %r9,(%rdi,%r10,8)
+  405034:	49 81 c2 01 00 00 00 	add    $0x1,%r10
+  40503b:	48 0f b6 c0          	movzbq %al,%rax
+  40503f:	4d 3b d0             	cmp    %r8,%r10
+  405042:	0f 82 d8 ff ff ff    	jb     405020 <step+0x20>
+  405048:	4c 3b d1             	cmp    %rcx,%r10
+  40504b:	0f 83 22 00 00 00    	jae    405073 <step+0x73>
+  405051:	4a 8b 14 d6          	mov    (%rsi,%r10,8),%rdx
+  405055:	48 03 d0             	add    %rax,%rdx
+  405058:	0f 92 c0             	setb   %al
+  40505b:	4a 89 14 d7          	mov    %rdx,(%rdi,%r10,8)
+  40505f:	49 81 c2 01 00 00 00 	add    $0x1,%r10
+  405066:	48 0f b6 c0          	movzbq %al,%rax
+  40506a:	4c 3b d1             	cmp    %rcx,%r10
+  40506d:	0f 82 de ff ff ff    	jb     405051 <step+0x51>
+  405073:	48 89 ec             	mov    %rbp,%rsp
+  405076:	5d                   	pop    %rbp
+  405077:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/early/Dbase/x86_64/bench0 31c04531c94d85c0741d660f1f4400004e8b14ce4e1314ca4e8914cf49ffc148ffc949ffc875e948ffc148ffc97414904e8b14ce4911c24e8914cf49ffc148ffc975ed4811c0c3 {'16': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m']}, '48': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Dbase/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	45 31 c9             	xor    %r9d,%r9d
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 1d                	je     405027 <step+0x27>
+  40500a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405010:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405014:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  405018:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40501c:	49 ff c1             	inc    %r9
+  40501f:	48 ff c9             	dec    %rcx
+  405022:	49 ff c8             	dec    %r8
+  405025:	75 e9                	jne    405010 <step+0x10>
+  405027:	48 ff c1             	inc    %rcx
+  40502a:	48 ff c9             	dec    %rcx
+  40502d:	74 14                	je     405043 <step+0x43>
+  40502f:	90                   	nop
+  405030:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405034:	49 11 c2             	adc    %rax,%r10
+  405037:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40503b:	49 ff c1             	inc    %r9
+  40503e:	48 ff c9             	dec    %rcx
+  405041:	75 ed                	jne    405030 <step+0x30>
+  405043:	48 11 c0             	adc    %rax,%rax
+  405046:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/early/ref/x86_64/bench0 31c04885c974354531c9eb230f1f40004e8b14ca0fb6c00fbae0004e1314ce4e8914cf4d8d49010f92c04c39c9740a4d39c172dc4531d2ebdb0fb6c0c3 {'47': {'map': {'rax': 'k', 'r9': 'i'}, 'facts': ['i<n']}}
+
+build/early/ref/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	48 85 c9             	test   %rcx,%rcx
+  405005:	74 35                	je     40503c <step+0x3c>
+  405007:	45 31 c9             	xor    %r9d,%r9d
+  40500a:	eb 23                	jmp    40502f <step+0x2f>
+  40500c:	0f 1f 40 00          	nopl   0x0(%rax)
+  405010:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  405014:	0f b6 c0             	movzbl %al,%eax
+  405017:	0f ba e0 00          	bt     $0x0,%eax
+  40501b:	4e 13 14 ce          	adc    (%rsi,%r9,8),%r10
+  40501f:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405023:	4d 8d 49 01          	lea    0x1(%r9),%r9
+  405027:	0f 92 c0             	setb   %al
+  40502a:	4c 39 c9             	cmp    %r9,%rcx
+  40502d:	74 0a                	je     405039 <step+0x39>
+  40502f:	4d 39 c1             	cmp    %r8,%r9
+  405032:	72 dc                	jb     405010 <step+0x10>
+  405034:	45 31 d2             	xor    %r10d,%r10d
+  405037:	eb db                	jmp    405014 <step+0x14>
+  405039:	0f b6 c0             	movzbl %al,%eax
+  40503c:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/early/Acommon/aarch64/bench0 9f0003ebe80300aae0031faa8a30839a6a0200b4ee031faaeb0301aaec0308aaed030aaae9031faa6f8540f8508440f80f000fabce358e9aef0110abc0358e9aad0500f1ee031faa8f8500f8e1feff549f0003eba30000540f000014e9031faa9f0003eb820100544bf17dd36a000acb08010b8b2b000b8b6c8540f80c000cab2035899a4a0500f1e9031faa0c8500f841ffff54c0035fd6 {'40': {'map': {'x0': 'k', 'x2': 'b+i', 'x8': 'd', 'x9': '0', 'x10': 'm', 'x11': 'a+i', 'x12': 'd+i', 'x13': 'm-i', 'x14': '0'}, 'facts': ['i<m']}, '120': {'map': {'x0': 'k', 'x2': '_', 'x8': 'd+i', 'x9': '0', 'x10': 'n-i', 'x11': 'a+i'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Acommon/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	eb03009f 	cmp	x4, x3
+  404604:	aa0003e8 	mov	x8, x0
+  404608:	aa1f03e0 	mov	x0, xzr
+  40460c:	9a83308a 	csel	x10, x4, x3, cc	// cc = lo, ul, last
+  404610:	b400026a 	cbz	x10, 40465c <step+0x5c>
+  404614:	aa1f03ee 	mov	x14, xzr
+  404618:	aa0103eb 	mov	x11, x1
+  40461c:	aa0803ec 	mov	x12, x8
+  404620:	aa0a03ed 	mov	x13, x10
+  404624:	aa1f03e9 	mov	x9, xzr
+  404628:	f840856f 	ldr	x15, [x11], #8
+  40462c:	f8408450 	ldr	x16, [x2], #8
+  404630:	ab0f000f 	adds	x15, x0, x15
+  404634:	9a8e35ce 	cinc	x14, x14, cs	// cs = hs, nlast
+  404638:	ab1001ef 	adds	x15, x15, x16
+  40463c:	9a8e35c0 	cinc	x0, x14, cs	// cs = hs, nlast
+  404640:	f10005ad 	subs	x13, x13, #0x1
+  404644:	aa1f03ee 	mov	x14, xzr
+  404648:	f800858f 	str	x15, [x12], #8
+  40464c:	54fffee1 	b.ne	404628 <step+0x28>  // b.any
+  404650:	eb03009f 	cmp	x4, x3
+  404654:	540000a3 	b.cc	404668 <step+0x68>  // b.lo, b.ul, b.last
+  404658:	1400000f 	b	404694 <step+0x94>
+  40465c:	aa1f03e9 	mov	x9, xzr
+  404660:	eb03009f 	cmp	x4, x3
+  404664:	54000182 	b.cs	404694 <step+0x94>  // b.hs, b.nlast
+  404668:	d37df14b 	lsl	x11, x10, #3
+  40466c:	cb0a006a 	sub	x10, x3, x10
+  404670:	8b0b0108 	add	x8, x8, x11
+  404674:	8b0b002b 	add	x11, x1, x11
+  404678:	f840856c 	ldr	x12, [x11], #8
+  40467c:	ab0c000c 	adds	x12, x0, x12
+  404680:	9a893520 	cinc	x0, x9, cs	// cs = hs, nlast
+  404684:	f100054a 	subs	x10, x10, #0x1
+  404688:	aa1f03e9 	mov	x9, xzr
+  40468c:	f800850c 	str	x12, [x8], #8
+  404690:	54ffff41 	b.ne	404678 <step+0x78>  // b.any
+  404694:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/Abase/aarch64/bench0 e40100b4e8031faae9031f2a2a7868f84b7868f8290100123f050071090500116a010aba0a7828f828314092e9379f1a1f0104ebc3feff540b000014e9031f2ae8031faa080000142a7868f8290140920b050011490109ab097828f868314092e9379f1a1f0103eb03ffff54e003092ac0035fd6 {'12': {'map': {'x8': 'i', 'x9': 'k'}, 'facts': ['i<m']}, '100': {'map': {'x8': 'i', 'x9': 'k'}, 'facts': ['i>=m']}}
+
+build/early/Abase/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	b40001e4 	cbz	x4, 40463c <step+0x3c>
+  404604:	aa1f03e8 	mov	x8, xzr
+  404608:	2a1f03e9 	mov	w9, wzr
+  40460c:	f868782a 	ldr	x10, [x1, x8, lsl #3]
+  404610:	f868784b 	ldr	x11, [x2, x8, lsl #3]
+  404614:	12000129 	and	w9, w9, #0x1
+  404618:	7100053f 	cmp	w9, #0x1
+  40461c:	11000509 	add	w9, w8, #0x1
+  404620:	ba0a016a 	adcs	x10, x11, x10
+  404624:	f828780a 	str	x10, [x0, x8, lsl #3]
+  404628:	92403128 	and	x8, x9, #0x1fff
+  40462c:	1a9f37e9 	cset	w9, cs	// cs = hs, nlast
+  404630:	eb04011f 	cmp	x8, x4
+  404634:	54fffec3 	b.cc	40460c <step+0xc>  // b.lo, b.ul, b.last
+  404638:	1400000b 	b	404664 <step+0x64>
+  40463c:	2a1f03e9 	mov	w9, wzr
+  404640:	aa1f03e8 	mov	x8, xzr
+  404644:	14000008 	b	404664 <step+0x64>
+  404648:	f868782a 	ldr	x10, [x1, x8, lsl #3]
+  40464c:	92400129 	and	x9, x9, #0x1
+  404650:	1100050b 	add	w11, w8, #0x1
+  404654:	ab090149 	adds	x9, x10, x9
+  404658:	f8287809 	str	x9, [x0, x8, lsl #3]
+  40465c:	92403168 	and	x8, x11, #0x1fff
+  404660:	1a9f37e9 	cset	w9, cs	// cs = hs, nlast
+  404664:	eb03011f 	cmp	x8, x3
+  404668:	54ffff03 	b.cc	404648 <step+0x48>  // b.lo, b.ul, b.last
+  40466c:	2a0903e0 	mov	w0, w9
+  404670:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/Bretry/aarch64/bench0 e80300aae0031faaa40100b4e90301aaea0308aaeb0304aa2c8540f84d8440f88c010dabed379f1a8c0100aba0359f1a6b0500f14c8500f801ffff54690004eb400100548af07dd308010a8b2a000a8b4b8540f86b0100abe0379f1a290500f10b8500f861ffff54c0035fd6 {'24': {'map': {'x0': 'k', 'x2': 'b+i', 'x8': 'd', 'x9': 'a+i', 'x10': 'd+i', 'x11': 'm-i'}, 'facts': ['i<m']}, '80': {'map': {'x0': 'k', 'x2': '_', 'x8': 'd+i', 'x9': 'n-i', 'x10': 'a+i'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Bretry/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa0003e8 	mov	x8, x0
+  404604:	aa1f03e0 	mov	x0, xzr
+  404608:	b40001a4 	cbz	x4, 40463c <step+0x3c>
+  40460c:	aa0103e9 	mov	x9, x1
+  404610:	aa0803ea 	mov	x10, x8
+  404614:	aa0403eb 	mov	x11, x4
+  404618:	f840852c 	ldr	x12, [x9], #8
+  40461c:	f840844d 	ldr	x13, [x2], #8
+  404620:	ab0d018c 	adds	x12, x12, x13
+  404624:	1a9f37ed 	cset	w13, cs	// cs = hs, nlast
+  404628:	ab00018c 	adds	x12, x12, x0
+  40462c:	1a9f35a0 	csinc	w0, w13, wzr, cc	// cc = lo, ul, last
+  404630:	f100056b 	subs	x11, x11, #0x1
+  404634:	f800854c 	str	x12, [x10], #8
+  404638:	54ffff01 	b.ne	404618 <step+0x18>  // b.any
+  40463c:	eb040069 	subs	x9, x3, x4
+  404640:	54000140 	b.eq	404668 <step+0x68>  // b.none
+  404644:	d37df08a 	lsl	x10, x4, #3
+  404648:	8b0a0108 	add	x8, x8, x10
+  40464c:	8b0a002a 	add	x10, x1, x10
+  404650:	f840854b 	ldr	x11, [x10], #8
+  404654:	ab00016b 	adds	x11, x11, x0
+  404658:	1a9f37e0 	cset	w0, cs	// cs = hs, nlast
+  40465c:	f1000529 	subs	x9, x9, #0x1
+  404660:	f800850b 	str	x11, [x8], #8
+  404664:	54ffff61 	b.ne	404650 <step+0x50>  // b.any
+  404668:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/Bbase/aarch64/bench0 e80300aae0031faaa40100b4e90301aaea0308aaeb0304aa2c8540f84d8440f88c010dabed379f1a8c0100aba0358d9a6b0500f14c8500f801ffff54690004eb400100548af07dd308010a8b2a000a8b4b8540f86b0100abe0379f1a290500f10b8500f861ffff54c0035fd6 {'24': {'map': {'x0': 'k', 'x2': 'b+i', 'x8': 'd', 'x9': 'a+i', 'x10': 'd+i', 'x11': 'm-i'}, 'facts': ['i<m']}, '80': {'map': {'x0': 'k', 'x2': '_', 'x8': 'd+i', 'x9': 'n-i', 'x10': 'a+i'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Bbase/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa0003e8 	mov	x8, x0
+  404604:	aa1f03e0 	mov	x0, xzr
+  404608:	b40001a4 	cbz	x4, 40463c <step+0x3c>
+  40460c:	aa0103e9 	mov	x9, x1
+  404610:	aa0803ea 	mov	x10, x8
+  404614:	aa0403eb 	mov	x11, x4
+  404618:	f840852c 	ldr	x12, [x9], #8
+  40461c:	f840844d 	ldr	x13, [x2], #8
+  404620:	ab0d018c 	adds	x12, x12, x13
+  404624:	1a9f37ed 	cset	w13, cs	// cs = hs, nlast
+  404628:	ab00018c 	adds	x12, x12, x0
+  40462c:	9a8d35a0 	cinc	x0, x13, cs	// cs = hs, nlast
+  404630:	f100056b 	subs	x11, x11, #0x1
+  404634:	f800854c 	str	x12, [x10], #8
+  404638:	54ffff01 	b.ne	404618 <step+0x18>  // b.any
+  40463c:	eb040069 	subs	x9, x3, x4
+  404640:	54000140 	b.eq	404668 <step+0x68>  // b.none
+  404644:	d37df08a 	lsl	x10, x4, #3
+  404648:	8b0a0108 	add	x8, x8, x10
+  40464c:	8b0a002a 	add	x10, x1, x10
+  404650:	f840854b 	ldr	x11, [x10], #8
+  404654:	ab00016b 	adds	x11, x11, x0
+  404658:	1a9f37e0 	cset	w0, cs	// cs = hs, nlast
+  40465c:	f1000529 	subs	x9, x9, #0x1
+  404660:	f800850b 	str	x11, [x8], #8
+  404664:	54ffff61 	b.ne	404650 <step+0x50>  // b.any
+  404668:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/Ccommon/aarch64/bench0 e70300aa0a0080d2640000b4e0030aaa04000014e0030aaae50307aa0f00001425786af846786af8001c00531f040071a60006bae0379f9ae50307aaa6782af84a050091001c00535f0104eb62000054e70305aaf3ffff175f0103eb2201005422786af8420000abe0379f9aa2782af84a050091001c00535f0103eb23ffff54c0035fd6 {'32': {'map': {'x10': 'i', 'x0': 'k', 'x7': 'd'}, 'facts': ['i<m']}, '96': {'map': {'x10': 'i', 'x0': 'k', 'x5': 'd', 'x2': '_'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Ccommon/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa0003e7 	mov	x7, x0
+  404604:	d280000a 	mov	x10, #0x0                   	// #0
+  404608:	b4000064 	cbz	x4, 404614 <step+0x14>
+  40460c:	aa0a03e0 	mov	x0, x10
+  404610:	14000004 	b	404620 <step+0x20>
+  404614:	aa0a03e0 	mov	x0, x10
+  404618:	aa0703e5 	mov	x5, x7
+  40461c:	1400000f 	b	404658 <step+0x58>
+  404620:	f86a7825 	ldr	x5, [x1, x10, lsl #3]
+  404624:	f86a7846 	ldr	x6, [x2, x10, lsl #3]
+  404628:	53001c00 	uxtb	w0, w0
+  40462c:	7100041f 	cmp	w0, #0x1
+  404630:	ba0600a6 	adcs	x6, x5, x6
+  404634:	9a9f37e0 	cset	x0, cs	// cs = hs, nlast
+  404638:	aa0703e5 	mov	x5, x7
+  40463c:	f82a78a6 	str	x6, [x5, x10, lsl #3]
+  404640:	9100054a 	add	x10, x10, #0x1
+  404644:	53001c00 	uxtb	w0, w0
+  404648:	eb04015f 	cmp	x10, x4
+  40464c:	54000062 	b.cs	404658 <step+0x58>  // b.hs, b.nlast
+  404650:	aa0503e7 	mov	x7, x5
+  404654:	17fffff3 	b	404620 <step+0x20>
+  404658:	eb03015f 	cmp	x10, x3
+  40465c:	54000122 	b.cs	404680 <step+0x80>  // b.hs, b.nlast
+  404660:	f86a7822 	ldr	x2, [x1, x10, lsl #3]
+  404664:	ab000042 	adds	x2, x2, x0
+  404668:	9a9f37e0 	cset	x0, cs	// cs = hs, nlast
+  40466c:	f82a78a2 	str	x2, [x5, x10, lsl #3]
+  404670:	9100054a 	add	x10, x10, #0x1
+  404674:	53001c00 	uxtb	w0, w0
+  404678:	eb03015f 	cmp	x10, x3
+  40467c:	54ffff23 	b.cc	404660 <step+0x60>  // b.lo, b.ul, b.last
+  404680:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/Cbase/aarch64/bench0 e50302aae90300aa0a0080d2640000b4e0030aaa04000014e0030aaae20309aa1100001422786af8a6786af8070080d2080080d2460006abe200089a070080d2c60000ab4000079ae20309aa46782af84a0500915f0104eb62000054e90302aaf1ffff175f0103eb4201005424786af8050080d2060080d2840000aba000069a44782af84a0500915f0103eb03ffff54c0035fd6 {'36': {'map': {'x10': 'i', 'x0': 'k', 'x9': 'd', 'x5': 'b', 'x2': '_'}, 'facts': ['i<m']}, '108': {'map': {'x10': 'i', 'x0': 'k', 'x2': 'd', 'x4': '_'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Cbase/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa0203e5 	mov	x5, x2
+  404604:	aa0003e9 	mov	x9, x0
+  404608:	d280000a 	mov	x10, #0x0                   	// #0
+  40460c:	b4000064 	cbz	x4, 404618 <step+0x18>
+  404610:	aa0a03e0 	mov	x0, x10
+  404614:	14000004 	b	404624 <step+0x24>
+  404618:	aa0a03e0 	mov	x0, x10
+  40461c:	aa0903e2 	mov	x2, x9
+  404620:	14000011 	b	404664 <step+0x64>
+  404624:	f86a7822 	ldr	x2, [x1, x10, lsl #3]
+  404628:	f86a78a6 	ldr	x6, [x5, x10, lsl #3]
+  40462c:	d2800007 	mov	x7, #0x0                   	// #0
+  404630:	d2800008 	mov	x8, #0x0                   	// #0
+  404634:	ab060046 	adds	x6, x2, x6
+  404638:	9a0800e2 	adc	x2, x7, x8
+  40463c:	d2800007 	mov	x7, #0x0                   	// #0
+  404640:	ab0000c6 	adds	x6, x6, x0
+  404644:	9a070040 	adc	x0, x2, x7
+  404648:	aa0903e2 	mov	x2, x9
+  40464c:	f82a7846 	str	x6, [x2, x10, lsl #3]
+  404650:	9100054a 	add	x10, x10, #0x1
+  404654:	eb04015f 	cmp	x10, x4
+  404658:	54000062 	b.cs	404664 <step+0x64>  // b.hs, b.nlast
+  40465c:	aa0203e9 	mov	x9, x2
+  404660:	17fffff1 	b	404624 <step+0x24>
+  404664:	eb03015f 	cmp	x10, x3
+  404668:	54000142 	b.cs	404690 <step+0x90>  // b.hs, b.nlast
+  40466c:	f86a7824 	ldr	x4, [x1, x10, lsl #3]
+  404670:	d2800005 	mov	x5, #0x0                   	// #0
+  404674:	d2800006 	mov	x6, #0x0                   	// #0
+  404678:	ab000084 	adds	x4, x4, x0
+  40467c:	9a0600a0 	adc	x0, x5, x6
+  404680:	f82a7844 	str	x4, [x2, x10, lsl #3]
+  404684:	9100054a 	add	x10, x10, #0x1
+  404688:	eb03015f 	cmp	x10, x3
+  40468c:	54ffff03 	b.cc	40466c <step+0x6c>  // b.lo, b.ul, b.last
+  404690:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/Dbase/aarch64/bench0 e5031fab240100b4267865f8477865f8c60007ba067825f8a5040091630400d1840400d124ffffb5e30000b4267865f8c6001fba067825f8a5040091630400d163ffffb5e0031f9ac0035fd6 {'8': {'map': {'x5': 'i', 'x3': 'n-i', 'x4': 'm-i', 'c': 'bit'}, 'facts': ['i<m']}, '44': {'map': {'x5': 'i', 'x3': 'n-i', 'x4': '0', 'c': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/early/Dbase/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	ab1f03e5 	adds	x5, xzr, xzr
+  404604:	b4000124 	cbz	x4, 404628 <step+0x28>
+  404608:	f8657826 	ldr	x6, [x1, x5, lsl #3]
+  40460c:	f8657847 	ldr	x7, [x2, x5, lsl #3]
+  404610:	ba0700c6 	adcs	x6, x6, x7
+  404614:	f8257806 	str	x6, [x0, x5, lsl #3]
+  404618:	910004a5 	add	x5, x5, #0x1
+  40461c:	d1000463 	sub	x3, x3, #0x1
+  404620:	d1000484 	sub	x4, x4, #0x1
+  404624:	b5ffff24 	cbnz	x4, 404608 <step+0x8>
+  404628:	b40000e3 	cbz	x3, 404644 <step+0x44>
+  40462c:	f8657826 	ldr	x6, [x1, x5, lsl #3]
+  404630:	ba1f00c6 	adcs	x6, x6, xzr
+  404634:	f8257806 	str	x6, [x0, x5, lsl #3]
+  404638:	910004a5 	add	x5, x5, #0x1
+  40463c:	d1000463 	sub	x3, x3, #0x1
+  404640:	b5ffff63 	cbnz	x3, 40462c <step+0x2c>
+  404644:	9a1f03e0 	adc	x0, xzr, xzr
+  404648:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/early/ref/aarch64/bench0 630200b4e8031f2ae9031faa0c0000144a7869f82b7869f8080100122c0500911f0500716a010aba0a7829f8e9030caae8379f1a7f000cebc00000543f0104eb83feff54ea031faaf3ffff17e8031faae00308aac0035fd6 {'60': {'map': {'x9': 'i', 'x8': 'k'}, 'facts': ['i<n']}}
+
+build/early/ref/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	b4000263 	cbz	x3, 40464c <step+0x4c>
+  404604:	2a1f03e8 	mov	w8, wzr
+  404608:	aa1f03e9 	mov	x9, xzr
+  40460c:	1400000c 	b	40463c <step+0x3c>
+  404610:	f869784a 	ldr	x10, [x2, x9, lsl #3]
+  404614:	f869782b 	ldr	x11, [x1, x9, lsl #3]
+  404618:	12000108 	and	w8, w8, #0x1
+  40461c:	9100052c 	add	x12, x9, #0x1
+  404620:	7100051f 	cmp	w8, #0x1
+  404624:	ba0a016a 	adcs	x10, x11, x10
+  404628:	f829780a 	str	x10, [x0, x9, lsl #3]
+  40462c:	aa0c03e9 	mov	x9, x12
+  404630:	1a9f37e8 	cset	w8, cs	// cs = hs, nlast
+  404634:	eb0c007f 	cmp	x3, x12
+  404638:	540000c0 	b.eq	404650 <step+0x50>  // b.none
+  40463c:	eb04013f 	cmp	x9, x4
+  404640:	54fffe83 	b.cc	404610 <step+0x10>  // b.lo, b.ul, b.last
+  404644:	aa1f03ea 	mov	x10, xzr
+  404648:	17fffff3 	b	404614 <step+0x14>
+  40464c:	aa1f03e8 	mov	x8, xzr
+  404650:	aa0803e0 	mov	x0, x8
+  404654:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/late/Aactive/x86_64/bench0 4156534d85c074144589c14183e1034983f804730e4531d231c0eb6031c0e9860000004d89c34983e3fc4531d231c0904a8b1cd604ff4a131cd24a891cd74a8b44d6084a1344d2084a8944d7084a8b44d6104a1344d2104a8944d7104a8b5cd6184a135cd2180f92c04a895cd7184983c2044d39d375b94d85c9742d4e8d1cd74a8d14d24e8d14d631db660f1f4400004d8b34da04ff4c1334da0f92c04d8934db48ffc34939d975e74c89c24829ca73734189c94529c14183e103741c0f1f004e8b14c604ff4983d2000f92c04e8914c749ffc049ffc975e74883fafc7745904a8b14c604ff4883d2004a8914c74a8b44c6084883d0004a8944c7084a8b44c6104883d0004a8944c7104a8b54c6184883d2000f92c04a8954c7184983c0044c39c175bc0fb6c05b415ec3 {'48': {'map': {'r10': 'i'}, 'facts': ['i<m', 'even']}, '144': {'map': {'rdx': '_'}, 'facts': ['i<m']}, '192': {'map': {'rdx': '_', 'r8': 'i'}, 'facts': ['i>=m', 'i<n']}, '224': {'map': {'rdx': '_', 'r8': 'i'}, 'facts': ['i>=m', 'i<n', 'i+1<n']}}
+
+build/late/Aactive/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405900 <step>:
+  405900:	41 56                	push   %r14
+  405902:	53                   	push   %rbx
+  405903:	4d 85 c0             	test   %r8,%r8
+  405906:	74 14                	je     40591c <step+0x1c>
+  405908:	45 89 c1             	mov    %r8d,%r9d
+  40590b:	41 83 e1 03          	and    $0x3,%r9d
+  40590f:	49 83 f8 04          	cmp    $0x4,%r8
+  405913:	73 0e                	jae    405923 <step+0x23>
+  405915:	45 31 d2             	xor    %r10d,%r10d
+  405918:	31 c0                	xor    %eax,%eax
+  40591a:	eb 60                	jmp    40597c <step+0x7c>
+  40591c:	31 c0                	xor    %eax,%eax
+  40591e:	e9 86 00 00 00       	jmp    4059a9 <step+0xa9>
+  405923:	4d 89 c3             	mov    %r8,%r11
+  405926:	49 83 e3 fc          	and    $0xfffffffffffffffc,%r11
+  40592a:	45 31 d2             	xor    %r10d,%r10d
+  40592d:	31 c0                	xor    %eax,%eax
+  40592f:	90                   	nop
+  405930:	4a 8b 1c d6          	mov    (%rsi,%r10,8),%rbx
+  405934:	04 ff                	add    $0xff,%al
+  405936:	4a 13 1c d2          	adc    (%rdx,%r10,8),%rbx
+  40593a:	4a 89 1c d7          	mov    %rbx,(%rdi,%r10,8)
+  40593e:	4a 8b 44 d6 08       	mov    0x8(%rsi,%r10,8),%rax
+  405943:	4a 13 44 d2 08       	adc    0x8(%rdx,%r10,8),%rax
+  405948:	4a 89 44 d7 08       	mov    %rax,0x8(%rdi,%r10,8)
+  40594d:	4a 8b 44 d6 10       	mov    0x10(%rsi,%r10,8),%rax
+  405952:	4a 13 44 d2 10       	adc    0x10(%rdx,%r10,8),%rax
+  405957:	4a 89 44 d7 10       	mov    %rax,0x10(%rdi,%r10,8)
+  40595c:	4a 8b 5c d6 18       	mov    0x18(%rsi,%r10,8),%rbx
+  405961:	4a 13 5c d2 18       	adc    0x18(%rdx,%r10,8),%rbx
+  405966:	0f 92 c0             	setb   %al
+  405969:	4a 89 5c d7 18       	mov    %rbx,0x18(%rdi,%r10,8)
+  40596e:	49 83 c2 04          	add    $0x4,%r10
+  405972:	4d 39 d3             	cmp    %r10,%r11
+  405975:	75 b9                	jne    405930 <step+0x30>
+  405977:	4d 85 c9             	test   %r9,%r9
+  40597a:	74 2d                	je     4059a9 <step+0xa9>
+  40597c:	4e 8d 1c d7          	lea    (%rdi,%r10,8),%r11
+  405980:	4a 8d 14 d2          	lea    (%rdx,%r10,8),%rdx
+  405984:	4e 8d 14 d6          	lea    (%rsi,%r10,8),%r10
+  405988:	31 db                	xor    %ebx,%ebx
+  40598a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405990:	4d 8b 34 da          	mov    (%r10,%rbx,8),%r14
+  405994:	04 ff                	add    $0xff,%al
+  405996:	4c 13 34 da          	adc    (%rdx,%rbx,8),%r14
+  40599a:	0f 92 c0             	setb   %al
+  40599d:	4d 89 34 db          	mov    %r14,(%r11,%rbx,8)
+  4059a1:	48 ff c3             	inc    %rbx
+  4059a4:	49 39 d9             	cmp    %rbx,%r9
+  4059a7:	75 e7                	jne    405990 <step+0x90>
+  4059a9:	4c 89 c2             	mov    %r8,%rdx
+  4059ac:	48 29 ca             	sub    %rcx,%rdx
+  4059af:	73 73                	jae    405a24 <step+0x124>
+  4059b1:	41 89 c9             	mov    %ecx,%r9d
+  4059b4:	45 29 c1             	sub    %r8d,%r9d
+  4059b7:	41 83 e1 03          	and    $0x3,%r9d
+  4059bb:	74 1c                	je     4059d9 <step+0xd9>
+  4059bd:	0f 1f 00             	nopl   (%rax)
+  4059c0:	4e 8b 14 c6          	mov    (%rsi,%r8,8),%r10
+  4059c4:	04 ff                	add    $0xff,%al
+  4059c6:	49 83 d2 00          	adc    $0x0,%r10
+  4059ca:	0f 92 c0             	setb   %al
+  4059cd:	4e 89 14 c7          	mov    %r10,(%rdi,%r8,8)
+  4059d1:	49 ff c0             	inc    %r8
+  4059d4:	49 ff c9             	dec    %r9
+  4059d7:	75 e7                	jne    4059c0 <step+0xc0>
+  4059d9:	48 83 fa fc          	cmp    $0xfffffffffffffffc,%rdx
+  4059dd:	77 45                	ja     405a24 <step+0x124>
+  4059df:	90                   	nop
+  4059e0:	4a 8b 14 c6          	mov    (%rsi,%r8,8),%rdx
+  4059e4:	04 ff                	add    $0xff,%al
+  4059e6:	48 83 d2 00          	adc    $0x0,%rdx
+  4059ea:	4a 89 14 c7          	mov    %rdx,(%rdi,%r8,8)
+  4059ee:	4a 8b 44 c6 08       	mov    0x8(%rsi,%r8,8),%rax
+  4059f3:	48 83 d0 00          	adc    $0x0,%rax
+  4059f7:	4a 89 44 c7 08       	mov    %rax,0x8(%rdi,%r8,8)
+  4059fc:	4a 8b 44 c6 10       	mov    0x10(%rsi,%r8,8),%rax
+  405a01:	48 83 d0 00          	adc    $0x0,%rax
+  405a05:	4a 89 44 c7 10       	mov    %rax,0x10(%rdi,%r8,8)
+  405a0a:	4a 8b 54 c6 18       	mov    0x18(%rsi,%r8,8),%rdx
+  405a0f:	48 83 d2 00          	adc    $0x0,%rdx
+  405a13:	0f 92 c0             	setb   %al
+  405a16:	4a 89 54 c7 18       	mov    %rdx,0x18(%rdi,%r8,8)
+  405a1b:	49 83 c0 04          	add    $0x4,%r8
+  405a1f:	4c 39 c1             	cmp    %r8,%rcx
+  405a22:	75 bc                	jne    4059e0 <step+0xe0>
+  405a24:	0f b6 c0             	movzbl %al,%eax
+  405a27:	5b                   	pop    %rbx
+  405a28:	41 5e                	pop    %r14
+  405a2a:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/late/Atune/x86_64/bench0 4d89c24983e2f80f84b600000031c04531c966666666662e0f1f8400000000004c8b1cc64180c1ff4c131cc24c891cc74c8b4cc6084c134cc2084c894cc7084c8b4cc6104c134cc2104c894cc7104c8b4cc6184c134cc2184c894cc7184c8b4cc6204c134cc2204c894cc7204c8b4cc6284c134cc2284c894cc7284c8b4cc6304c134cc2304c894cc7304c8b5cc6384c135cc238410f92c14c895cc7384883c0084c39d00f8276ffffff4989c24d29c2721e4889c24829ca0f82ab000000e9340100004531c931c04989c24d29c273e24589c34129c34183e3037421530f1f00488b1cc64180c1ff48131cc2410f92c148891cc748ffc049ffcb75e45b4983fafc7757666666662e0f1f8400000000004c8b14c64180c1ff4c1314c24c8914c74c8b4cc6084c134cc2084c894cc7084c8b4cc6104c134cc2104c894cc7104c8b54c6184c1354c218410f92c14c8954c7184883c0044939c075b64c89c04889c24829ca0f838e0000004189c84129c04183e003742766662e0f1f8400000000004c8b14c64180c1ff4983d200410f92c14c8914c748ffc049ffc875e44883fafc775566666666662e0f1f840000000000488b14c64180c1ff4883d200488914c7488b54c6084883d200488954c708488b54c6104883d200488954c710488b54c6184883d200410f92c1488954c7184883c0044839c175b9410fb6c1c3 {'32': {'map': {'rax': 'i'}, 'facts': ['i<m', 'even', 'i+1<n']}, '224': {'map': {'rax': 'i'}, 'facts': ['i<m']}, '272': {'map': {'rax': 'i'}, 'facts': ['i<m', 'i+1<n']}, '384': {'map': {'rax': 'i', 'rdx': '_', 'r8': '_'}, 'facts': ['i>=m', 'i<n']}, '432': {'map': {'rax': 'i', 'rdx': '_', 'r8': '_'}, 'facts': ['i>=m', 'i<n', 'i+1<n']}}
+
+build/late/Atune/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405900 <step>:
+  405900:	4d 89 c2             	mov    %r8,%r10
+  405903:	49 83 e2 f8          	and    $0xfffffffffffffff8,%r10
+  405907:	0f 84 b6 00 00 00    	je     4059c3 <step+0xc3>
+  40590d:	31 c0                	xor    %eax,%eax
+  40590f:	45 31 c9             	xor    %r9d,%r9d
+  405912:	66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405920:	4c 8b 1c c6          	mov    (%rsi,%rax,8),%r11
+  405924:	41 80 c1 ff          	add    $0xff,%r9b
+  405928:	4c 13 1c c2          	adc    (%rdx,%rax,8),%r11
+  40592c:	4c 89 1c c7          	mov    %r11,(%rdi,%rax,8)
+  405930:	4c 8b 4c c6 08       	mov    0x8(%rsi,%rax,8),%r9
+  405935:	4c 13 4c c2 08       	adc    0x8(%rdx,%rax,8),%r9
+  40593a:	4c 89 4c c7 08       	mov    %r9,0x8(%rdi,%rax,8)
+  40593f:	4c 8b 4c c6 10       	mov    0x10(%rsi,%rax,8),%r9
+  405944:	4c 13 4c c2 10       	adc    0x10(%rdx,%rax,8),%r9
+  405949:	4c 89 4c c7 10       	mov    %r9,0x10(%rdi,%rax,8)
+  40594e:	4c 8b 4c c6 18       	mov    0x18(%rsi,%rax,8),%r9
+  405953:	4c 13 4c c2 18       	adc    0x18(%rdx,%rax,8),%r9
+  405958:	4c 89 4c c7 18       	mov    %r9,0x18(%rdi,%rax,8)
+  40595d:	4c 8b 4c c6 20       	mov    0x20(%rsi,%rax,8),%r9
+  405962:	4c 13 4c c2 20       	adc    0x20(%rdx,%rax,8),%r9
+  405967:	4c 89 4c c7 20       	mov    %r9,0x20(%rdi,%rax,8)
+  40596c:	4c 8b 4c c6 28       	mov    0x28(%rsi,%rax,8),%r9
+  405971:	4c 13 4c c2 28       	adc    0x28(%rdx,%rax,8),%r9
+  405976:	4c 89 4c c7 28       	mov    %r9,0x28(%rdi,%rax,8)
+  40597b:	4c 8b 4c c6 30       	mov    0x30(%rsi,%rax,8),%r9
+  405980:	4c 13 4c c2 30       	adc    0x30(%rdx,%rax,8),%r9
+  405985:	4c 89 4c c7 30       	mov    %r9,0x30(%rdi,%rax,8)
+  40598a:	4c 8b 5c c6 38       	mov    0x38(%rsi,%rax,8),%r11
+  40598f:	4c 13 5c c2 38       	adc    0x38(%rdx,%rax,8),%r11
+  405994:	41 0f 92 c1          	setb   %r9b
+  405998:	4c 89 5c c7 38       	mov    %r11,0x38(%rdi,%rax,8)
+  40599d:	48 83 c0 08          	add    $0x8,%rax
+  4059a1:	4c 39 d0             	cmp    %r10,%rax
+  4059a4:	0f 82 76 ff ff ff    	jb     405920 <step+0x20>
+  4059aa:	49 89 c2             	mov    %rax,%r10
+  4059ad:	4d 29 c2             	sub    %r8,%r10
+  4059b0:	72 1e                	jb     4059d0 <step+0xd0>
+  4059b2:	48 89 c2             	mov    %rax,%rdx
+  4059b5:	48 29 ca             	sub    %rcx,%rdx
+  4059b8:	0f 82 ab 00 00 00    	jb     405a69 <step+0x169>
+  4059be:	e9 34 01 00 00       	jmp    405af7 <step+0x1f7>
+  4059c3:	45 31 c9             	xor    %r9d,%r9d
+  4059c6:	31 c0                	xor    %eax,%eax
+  4059c8:	49 89 c2             	mov    %rax,%r10
+  4059cb:	4d 29 c2             	sub    %r8,%r10
+  4059ce:	73 e2                	jae    4059b2 <step+0xb2>
+  4059d0:	45 89 c3             	mov    %r8d,%r11d
+  4059d3:	41 29 c3             	sub    %eax,%r11d
+  4059d6:	41 83 e3 03          	and    $0x3,%r11d
+  4059da:	74 21                	je     4059fd <step+0xfd>
+  4059dc:	53                   	push   %rbx
+  4059dd:	0f 1f 00             	nopl   (%rax)
+  4059e0:	48 8b 1c c6          	mov    (%rsi,%rax,8),%rbx
+  4059e4:	41 80 c1 ff          	add    $0xff,%r9b
+  4059e8:	48 13 1c c2          	adc    (%rdx,%rax,8),%rbx
+  4059ec:	41 0f 92 c1          	setb   %r9b
+  4059f0:	48 89 1c c7          	mov    %rbx,(%rdi,%rax,8)
+  4059f4:	48 ff c0             	inc    %rax
+  4059f7:	49 ff cb             	dec    %r11
+  4059fa:	75 e4                	jne    4059e0 <step+0xe0>
+  4059fc:	5b                   	pop    %rbx
+  4059fd:	49 83 fa fc          	cmp    $0xfffffffffffffffc,%r10
+  405a01:	77 57                	ja     405a5a <step+0x15a>
+  405a03:	66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405a10:	4c 8b 14 c6          	mov    (%rsi,%rax,8),%r10
+  405a14:	41 80 c1 ff          	add    $0xff,%r9b
+  405a18:	4c 13 14 c2          	adc    (%rdx,%rax,8),%r10
+  405a1c:	4c 89 14 c7          	mov    %r10,(%rdi,%rax,8)
+  405a20:	4c 8b 4c c6 08       	mov    0x8(%rsi,%rax,8),%r9
+  405a25:	4c 13 4c c2 08       	adc    0x8(%rdx,%rax,8),%r9
+  405a2a:	4c 89 4c c7 08       	mov    %r9,0x8(%rdi,%rax,8)
+  405a2f:	4c 8b 4c c6 10       	mov    0x10(%rsi,%rax,8),%r9
+  405a34:	4c 13 4c c2 10       	adc    0x10(%rdx,%rax,8),%r9
+  405a39:	4c 89 4c c7 10       	mov    %r9,0x10(%rdi,%rax,8)
+  405a3e:	4c 8b 54 c6 18       	mov    0x18(%rsi,%rax,8),%r10
+  405a43:	4c 13 54 c2 18       	adc    0x18(%rdx,%rax,8),%r10
+  405a48:	41 0f 92 c1          	setb   %r9b
+  405a4c:	4c 89 54 c7 18       	mov    %r10,0x18(%rdi,%rax,8)
+  405a51:	48 83 c0 04          	add    $0x4,%rax
+  405a55:	49 39 c0             	cmp    %rax,%r8
+  405a58:	75 b6                	jne    405a10 <step+0x110>
+  405a5a:	4c 89 c0             	mov    %r8,%rax
+  405a5d:	48 89 c2             	mov    %rax,%rdx
+  405a60:	48 29 ca             	sub    %rcx,%rdx
+  405a63:	0f 83 8e 00 00 00    	jae    405af7 <step+0x1f7>
+  405a69:	41 89 c8             	mov    %ecx,%r8d
+  405a6c:	41 29 c0             	sub    %eax,%r8d
+  405a6f:	41 83 e0 03          	and    $0x3,%r8d
+  405a73:	74 27                	je     405a9c <step+0x19c>
+  405a75:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  405a80:	4c 8b 14 c6          	mov    (%rsi,%rax,8),%r10
+  405a84:	41 80 c1 ff          	add    $0xff,%r9b
+  405a88:	49 83 d2 00          	adc    $0x0,%r10
+  405a8c:	41 0f 92 c1          	setb   %r9b
+  405a90:	4c 89 14 c7          	mov    %r10,(%rdi,%rax,8)
+  405a94:	48 ff c0             	inc    %rax
+  405a97:	49 ff c8             	dec    %r8
+  405a9a:	75 e4                	jne    405a80 <step+0x180>
+  405a9c:	48 83 fa fc          	cmp    $0xfffffffffffffffc,%rdx
+  405aa0:	77 55                	ja     405af7 <step+0x1f7>
+  405aa2:	66 66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405ab0:	48 8b 14 c6          	mov    (%rsi,%rax,8),%rdx
+  405ab4:	41 80 c1 ff          	add    $0xff,%r9b
+  405ab8:	48 83 d2 00          	adc    $0x0,%rdx
+  405abc:	48 89 14 c7          	mov    %rdx,(%rdi,%rax,8)
+  405ac0:	48 8b 54 c6 08       	mov    0x8(%rsi,%rax,8),%rdx
+  405ac5:	48 83 d2 00          	adc    $0x0,%rdx
+  405ac9:	48 89 54 c7 08       	mov    %rdx,0x8(%rdi,%rax,8)
+  405ace:	48 8b 54 c6 10       	mov    0x10(%rsi,%rax,8),%rdx
+  405ad3:	48 83 d2 00          	adc    $0x0,%rdx
+  405ad7:	48 89 54 c7 10       	mov    %rdx,0x10(%rdi,%rax,8)
+  405adc:	48 8b 54 c6 18       	mov    0x18(%rsi,%rax,8),%rdx
+  405ae1:	48 83 d2 00          	adc    $0x0,%rdx
+  405ae5:	41 0f 92 c1          	setb   %r9b
+  405ae9:	48 89 54 c7 18       	mov    %rdx,0x18(%rdi,%rax,8)
+  405aee:	48 83 c0 04          	add    $0x4,%rax
+  405af2:	48 39 c1             	cmp    %rax,%rcx
+  405af5:	75 b9                	jne    405ab0 <step+0x1b0>
+  405af7:	41 0f b6 c1          	movzbl %r9b,%eax
+  405afb:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/late/Dshift/x86_64/bench0 31c04531c949f7c0f0ffffff75524d85c074174e8b14ce4e1314ca4e8914cf49ffc148ffc949ffc875e948ffc148ffc9742166662e0f1f8400000000000f1f004e8b14ce4911c24e8914cf49ffc148ffc975ed4811c0c3660f1f840000000000480fbae0004e8b14ce4e1314ca4e8914cf4e8b54ce084e1354ca084e8954cf084e8b54ce104e1354ca104e8954cf104e8b54ce184e1354ca184e8954cf180f92c04d8d4904488d49fc4983e8044983f80473ad480fbae000b80000000049ffc049ffc80f854affffffe95cffffff {'0x13': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m'], 'rank': 1}, '0x40': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n'], 'rank': 1}, '0xad': {'map': {'rax': 'k', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i'}, 'facts': ['i<=m']}}
+
+build/late/Dshift/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405900 <step>:
+  405900:	31 c0                	xor    %eax,%eax
+  405902:	45 31 c9             	xor    %r9d,%r9d
+  405905:	49 f7 c0 f0 ff ff ff 	test   $0xfffffffffffffff0,%r8
+  40590c:	75 52                	jne    405960 <step+0x60>
+  40590e:	4d 85 c0             	test   %r8,%r8
+  405911:	74 17                	je     40592a <step+0x2a>
+  405913:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405917:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  40591b:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40591f:	49 ff c1             	inc    %r9
+  405922:	48 ff c9             	dec    %rcx
+  405925:	49 ff c8             	dec    %r8
+  405928:	75 e9                	jne    405913 <step+0x13>
+  40592a:	48 ff c1             	inc    %rcx
+  40592d:	48 ff c9             	dec    %rcx
+  405930:	74 21                	je     405953 <step+0x53>
+  405932:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  40593d:	0f 1f 00             	nopl   (%rax)
+  405940:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405944:	49 11 c2             	adc    %rax,%r10
+  405947:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40594b:	49 ff c1             	inc    %r9
+  40594e:	48 ff c9             	dec    %rcx
+  405951:	75 ed                	jne    405940 <step+0x40>
+  405953:	48 11 c0             	adc    %rax,%rax
+  405956:	c3                   	ret
+  405957:	66 0f 1f 84 00 00 00 00 00 	nopw   0x0(%rax,%rax,1)
+  405960:	48 0f ba e0 00       	bt     $0x0,%rax
+  405965:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405969:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  40596d:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405971:	4e 8b 54 ce 08       	mov    0x8(%rsi,%r9,8),%r10
+  405976:	4e 13 54 ca 08       	adc    0x8(%rdx,%r9,8),%r10
+  40597b:	4e 89 54 cf 08       	mov    %r10,0x8(%rdi,%r9,8)
+  405980:	4e 8b 54 ce 10       	mov    0x10(%rsi,%r9,8),%r10
+  405985:	4e 13 54 ca 10       	adc    0x10(%rdx,%r9,8),%r10
+  40598a:	4e 89 54 cf 10       	mov    %r10,0x10(%rdi,%r9,8)
+  40598f:	4e 8b 54 ce 18       	mov    0x18(%rsi,%r9,8),%r10
+  405994:	4e 13 54 ca 18       	adc    0x18(%rdx,%r9,8),%r10
+  405999:	4e 89 54 cf 18       	mov    %r10,0x18(%rdi,%r9,8)
+  40599e:	0f 92 c0             	setb   %al
+  4059a1:	4d 8d 49 04          	lea    0x4(%r9),%r9
+  4059a5:	48 8d 49 fc          	lea    -0x4(%rcx),%rcx
+  4059a9:	49 83 e8 04          	sub    $0x4,%r8
+  4059ad:	49 83 f8 04          	cmp    $0x4,%r8
+  4059b1:	73 ad                	jae    405960 <step+0x60>
+  4059b3:	48 0f ba e0 00       	bt     $0x0,%rax
+  4059b8:	b8 00 00 00 00       	mov    $0x0,%eax
+  4059bd:	49 ff c0             	inc    %r8
+  4059c0:	49 ff c8             	dec    %r8
+  4059c3:	0f 85 4a ff ff ff    	jne    405913 <step+0x13>
+  4059c9:	e9 5c ff ff ff       	jmp    40592a <step+0x2a>
+
+Disassembly of section .fini:
+
+ build/late/Dtune/x86_64/bench0 31c04531c94983f8060f83a80000004d85c074174e8b14ce4e1314ca4e8914cf49ffc148ffc949ffc875e948ffc148ffc974134e8b14ce4911c24e8914cf49ffc148ffc975ed4811c0c3660f1f440000480fbae0004e8b14ce4e8b5cce084e1314ca4e135cca084e8914cf4e895ccf084e8b54ce104e8b5cce184e1354ca104e135cca184e8954cf104e895ccf184e8b54ce204e8b5cce284e1354ca204e135cca284e8954cf204e895ccf280f92c04d8d4906488d49fa4983e8067393480fbae000b8000000004d8d400749ffc80f8540ffffffe952ffffff {'0x14': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m'], 'rank': 1}, '0x33': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n'], 'rank': 1}, '0xb7': {'map': {'rax': 'k', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i'}, 'facts': ['i<=m']}}
+
+build/late/Dtune/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405900 <step>:
+  405900:	31 c0                	xor    %eax,%eax
+  405902:	45 31 c9             	xor    %r9d,%r9d
+  405905:	49 83 f8 06          	cmp    $0x6,%r8
+  405909:	0f 83 a8 00 00 00    	jae    4059b7 <step+0xb7>
+  40590f:	4d 85 c0             	test   %r8,%r8
+  405912:	74 17                	je     40592b <step+0x2b>
+  405914:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405918:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  40591c:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405920:	49 ff c1             	inc    %r9
+  405923:	48 ff c9             	dec    %rcx
+  405926:	49 ff c8             	dec    %r8
+  405929:	75 e9                	jne    405914 <step+0x14>
+  40592b:	48 ff c1             	inc    %rcx
+  40592e:	48 ff c9             	dec    %rcx
+  405931:	74 13                	je     405946 <step+0x46>
+  405933:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405937:	49 11 c2             	adc    %rax,%r10
+  40593a:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40593e:	49 ff c1             	inc    %r9
+  405941:	48 ff c9             	dec    %rcx
+  405944:	75 ed                	jne    405933 <step+0x33>
+  405946:	48 11 c0             	adc    %rax,%rax
+  405949:	c3                   	ret
+  40594a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405950:	48 0f ba e0 00       	bt     $0x0,%rax
+  405955:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405959:	4e 8b 5c ce 08       	mov    0x8(%rsi,%r9,8),%r11
+  40595e:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  405962:	4e 13 5c ca 08       	adc    0x8(%rdx,%r9,8),%r11
+  405967:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40596b:	4e 89 5c cf 08       	mov    %r11,0x8(%rdi,%r9,8)
+  405970:	4e 8b 54 ce 10       	mov    0x10(%rsi,%r9,8),%r10
+  405975:	4e 8b 5c ce 18       	mov    0x18(%rsi,%r9,8),%r11
+  40597a:	4e 13 54 ca 10       	adc    0x10(%rdx,%r9,8),%r10
+  40597f:	4e 13 5c ca 18       	adc    0x18(%rdx,%r9,8),%r11
+  405984:	4e 89 54 cf 10       	mov    %r10,0x10(%rdi,%r9,8)
+  405989:	4e 89 5c cf 18       	mov    %r11,0x18(%rdi,%r9,8)
+  40598e:	4e 8b 54 ce 20       	mov    0x20(%rsi,%r9,8),%r10
+  405993:	4e 8b 5c ce 28       	mov    0x28(%rsi,%r9,8),%r11
+  405998:	4e 13 54 ca 20       	adc    0x20(%rdx,%r9,8),%r10
+  40599d:	4e 13 5c ca 28       	adc    0x28(%rdx,%r9,8),%r11
+  4059a2:	4e 89 54 cf 20       	mov    %r10,0x20(%rdi,%r9,8)
+  4059a7:	4e 89 5c cf 28       	mov    %r11,0x28(%rdi,%r9,8)
+  4059ac:	0f 92 c0             	setb   %al
+  4059af:	4d 8d 49 06          	lea    0x6(%r9),%r9
+  4059b3:	48 8d 49 fa          	lea    -0x6(%rcx),%rcx
+  4059b7:	49 83 e8 06          	sub    $0x6,%r8
+  4059bb:	73 93                	jae    405950 <step+0x50>
+  4059bd:	48 0f ba e0 00       	bt     $0x0,%rax
+  4059c2:	b8 00 00 00 00       	mov    $0x0,%eax
+  4059c7:	4d 8d 40 07          	lea    0x7(%r8),%r8
+  4059cb:	49 ff c8             	dec    %r8
+  4059ce:	0f 85 40 ff ff ff    	jne    405914 <step+0x14>
+  4059d4:	e9 52 ff ff ff       	jmp    40592b <step+0x2b>
+
+Disassembly of section .fini:
+
+ build/fresh/fresh/x86_64/bench0 5331db31c04885c974244531c94c39c373044c8b0cda480fbae0004c130cde0f92c04c890cdf48ffc34839cb75dc5bc3 {'0xa': {'frame': ['rbx'], 'map': {'rbx': 'i', 'rax': 'k'}, 'facts': ['i<n']}}
+
+build/fresh/fresh/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	53                   	push   %rbx
+  405001:	31 db                	xor    %ebx,%ebx
+  405003:	31 c0                	xor    %eax,%eax
+  405005:	48 85 c9             	test   %rcx,%rcx
+  405008:	74 24                	je     40502e <step+0x2e>
+  40500a:	45 31 c9             	xor    %r9d,%r9d
+  40500d:	4c 39 c3             	cmp    %r8,%rbx
+  405010:	73 04                	jae    405016 <step+0x16>
+  405012:	4c 8b 0c da          	mov    (%rdx,%rbx,8),%r9
+  405016:	48 0f ba e0 00       	bt     $0x0,%rax
+  40501b:	4c 13 0c de          	adc    (%rsi,%rbx,8),%r9
+  40501f:	0f 92 c0             	setb   %al
+  405022:	4c 89 0c df          	mov    %r9,(%rdi,%rbx,8)
+  405026:	48 ff c3             	inc    %rbx
+  405029:	48 39 cb             	cmp    %rcx,%rbx
+  40502c:	75 dc                	jne    40500a <step+0xa>
+  40502e:	5b                   	pop    %rbx
+  40502f:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/fresh/fresh/aarch64/bench0 e6031faaff031fabe50304aae50000b4278440f8488440f8e70008ba078400f8a50400d165ffffb5630004cbc30000b4278440f8e7001fba078400f8630400d183ffffb5c034869ac0035fd6 {'0x10': {'map': {'x0': 'd+i', 'x1': 'a+i', 'x2': 'b+i', 'x5': 'm-i', 'x6': '0', 'c': 'bit'}, 'facts': ['i<m']}, '0x30': {'map': {'x0': 'd+i', 'x1': 'a+i', 'x2': '_', 'x3': 'n-i', 'x6': '0', 'c': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/fresh/fresh/aarch64/bench0:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000404600 <step>:
+  404600:	aa1f03e6 	mov	x6, xzr
+  404604:	ab1f03ff 	cmn	xzr, xzr
+  404608:	aa0403e5 	mov	x5, x4
+  40460c:	b40000e5 	cbz	x5, 404628 <step+0x28>
+  404610:	f8408427 	ldr	x7, [x1], #8
+  404614:	f8408448 	ldr	x8, [x2], #8
+  404618:	ba0800e7 	adcs	x7, x7, x8
+  40461c:	f8008407 	str	x7, [x0], #8
+  404620:	d10004a5 	sub	x5, x5, #0x1
+  404624:	b5ffff65 	cbnz	x5, 404610 <step+0x10>
+  404628:	cb040063 	sub	x3, x3, x4
+  40462c:	b40000c3 	cbz	x3, 404644 <step+0x44>
+  404630:	f8408427 	ldr	x7, [x1], #8
+  404634:	ba1f00e7 	adcs	x7, x7, xzr
+  404638:	f8008407 	str	x7, [x0], #8
+  40463c:	d1000463 	sub	x3, x3, #0x1
+  404640:	b5ffff83 	cbnz	x3, 404630 <step+0x30>
+  404644:	9a8634c0 	cinc	x0, x6, cs	// cs = hs, nlast
+  404648:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+ build/transfer/ref/x86_64/bench0 31c04885c974354531c9eb230f1f40004e8b14ca0fb6c00fbae0004e1314ce4e8914cf4d8d49010f92c04c39c9740a4d39c172dc4531d2ebdb0fb6c0c3 {'47': {'map': {'rax': 'k', 'r9': 'i'}, 'facts': ['i<n']}}
+
+build/transfer/ref/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	48 85 c9             	test   %rcx,%rcx
+  405005:	74 35                	je     40503c <step+0x3c>
+  405007:	45 31 c9             	xor    %r9d,%r9d
+  40500a:	eb 23                	jmp    40502f <step+0x2f>
+  40500c:	0f 1f 40 00          	nopl   0x0(%rax)
+  405010:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  405014:	0f b6 c0             	movzbl %al,%eax
+  405017:	0f ba e0 00          	bt     $0x0,%eax
+  40501b:	4e 13 14 ce          	adc    (%rsi,%r9,8),%r10
+  40501f:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405023:	4d 8d 49 01          	lea    0x1(%r9),%r9
+  405027:	0f 92 c0             	setb   %al
+  40502a:	4c 39 c9             	cmp    %r9,%rcx
+  40502d:	74 0a                	je     405039 <step+0x39>
+  40502f:	4d 39 c1             	cmp    %r8,%r9
+  405032:	72 dc                	jb     405010 <step+0x10>
+  405034:	45 31 d2             	xor    %r10d,%r10d
+  405037:	eb db                	jmp    405014 <step+0x14>
+  405039:	0f b6 c0             	movzbl %al,%eax
+  40503c:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/Mbase/x86_64/bench0 4531c931c04939c974214531d24d39c173044e8b14ca480fbae0004e1314ce0f92c04e8914cf49ffc1ebdac3 {'5': {'map': {'rax': 'k', 'r9': 'i'}}}
+
+build/transfer/Mbase/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	45 31 c9             	xor    %r9d,%r9d
+  405003:	31 c0                	xor    %eax,%eax
+  405005:	49 39 c9             	cmp    %rcx,%r9
+  405008:	74 21                	je     40502b <step+0x2b>
+  40500a:	45 31 d2             	xor    %r10d,%r10d
+  40500d:	4d 39 c1             	cmp    %r8,%r9
+  405010:	73 04                	jae    405016 <step+0x16>
+  405012:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  405016:	48 0f ba e0 00       	bt     $0x0,%rax
+  40501b:	4e 13 14 ce          	adc    (%rsi,%r9,8),%r10
+  40501f:	0f 92 c0             	setb   %al
+  405022:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405026:	49 ff c1             	inc    %r9
+  405029:	eb da                	jmp    405005 <step+0x5>
+  40502b:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/Mtarget/x86_64/bench0 31c04531c94d85c0741d660f1f4400004e8b14ce4e1314ca4e8914cf49ffc148ffc949ffc875e948ffc148ffc97414904e8b14ce4911c24e8914cf49ffc148ffc975ed4811c0c3 {'16': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m']}, '48': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/transfer/Mtarget/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	45 31 c9             	xor    %r9d,%r9d
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 1d                	je     405027 <step+0x27>
+  40500a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405010:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405014:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  405018:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40501c:	49 ff c1             	inc    %r9
+  40501f:	48 ff c9             	dec    %rcx
+  405022:	49 ff c8             	dec    %r8
+  405025:	75 e9                	jne    405010 <step+0x10>
+  405027:	48 ff c1             	inc    %rcx
+  40502a:	48 ff c9             	dec    %rcx
+  40502d:	74 14                	je     405043 <step+0x43>
+  40502f:	90                   	nop
+  405030:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405034:	49 11 c2             	adc    %rax,%r10
+  405037:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40503b:	49 ff c1             	inc    %r9
+  40503e:	48 ff c9             	dec    %rcx
+  405041:	75 ed                	jne    405030 <step+0x30>
+  405043:	48 11 c0             	adc    %rax,%rax
+  405046:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/Rtarget/x86_64/bench0 534d85c0743631c04531c90f1f4400004c8b14c24c0314c6410f92c3410fb6d94c01d3410f92c14508d948891cc7ffc025ff1f00004c39c072d6eb2b4531c931c0eb24666666662e0f1f840000000000410fb6d1480314c6410f92c1488914c7ffc025ff1f00004839c872e4410fb6c15bc3 {'16': {'frame': ['rbx'], 'map': {'rax': 'i', 'r9': 'k'}, 'facts': ['i<m']}, '103': {'frame': ['rbx'], 'map': {'rax': 'i', 'r9': 'k', 'rdx': '_'}, 'facts': ['i>=m']}}
+
+build/transfer/Rtarget/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	53                   	push   %rbx
+  405001:	4d 85 c0             	test   %r8,%r8
+  405004:	74 36                	je     40503c <step+0x3c>
+  405006:	31 c0                	xor    %eax,%eax
+  405008:	45 31 c9             	xor    %r9d,%r9d
+  40500b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  405010:	4c 8b 14 c2          	mov    (%rdx,%rax,8),%r10
+  405014:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405018:	41 0f 92 c3          	setb   %r11b
+  40501c:	41 0f b6 d9          	movzbl %r9b,%ebx
+  405020:	4c 01 d3             	add    %r10,%rbx
+  405023:	41 0f 92 c1          	setb   %r9b
+  405027:	45 08 d9             	or     %r11b,%r9b
+  40502a:	48 89 1c c7          	mov    %rbx,(%rdi,%rax,8)
+  40502e:	ff c0                	inc    %eax
+  405030:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  405035:	4c 39 c0             	cmp    %r8,%rax
+  405038:	72 d6                	jb     405010 <step+0x10>
+  40503a:	eb 2b                	jmp    405067 <step+0x67>
+  40503c:	45 31 c9             	xor    %r9d,%r9d
+  40503f:	31 c0                	xor    %eax,%eax
+  405041:	eb 24                	jmp    405067 <step+0x67>
+  405043:	66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405050:	41 0f b6 d1          	movzbl %r9b,%edx
+  405054:	48 03 14 c6          	add    (%rsi,%rax,8),%rdx
+  405058:	41 0f 92 c1          	setb   %r9b
+  40505c:	48 89 14 c7          	mov    %rdx,(%rdi,%rax,8)
+  405060:	ff c0                	inc    %eax
+  405062:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  405067:	48 39 c8             	cmp    %rcx,%rax
+  40506a:	72 e4                	jb     405050 <step+0x50>
+  40506c:	41 0f b6 c1          	movzbl %r9b,%eax
+  405070:	5b                   	pop    %rbx
+  405071:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/M0/x86_64/bench0 31c04531c94d85c074174e8b14ce4e1314ca4e8914cf49ffc148ffc949ffc875e9e3144e8b14ce4983d2004e8914cf49ffc148ffc975ec0f92c0c3 {'0xa': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m']}, '0x23': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/transfer/M0/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	45 31 c9             	xor    %r9d,%r9d
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 17                	je     405021 <step+0x21>
+  40500a:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  40500e:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  405012:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405016:	49 ff c1             	inc    %r9
+  405019:	48 ff c9             	dec    %rcx
+  40501c:	49 ff c8             	dec    %r8
+  40501f:	75 e9                	jne    40500a <step+0xa>
+  405021:	e3 14                	jrcxz  405037 <step+0x37>
+  405023:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405027:	49 83 d2 00          	adc    $0x0,%r10
+  40502b:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40502f:	49 ff c1             	inc    %r9
+  405032:	48 ff c9             	dec    %rcx
+  405035:	75 ec                	jne    405023 <step+0x23>
+  405037:	0f 92 c0             	setb   %al
+  40503a:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/M1/x86_64/bench0 31c04531c94d85c074174e8b14ca4e1314ce4e8914cf49ffc148ffc949ffc875e9e3134e8b14ce4911c24e8914cf49ffc148ffc975ed0f92c0c3 {'10': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m']}, '35': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '_', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/transfer/M1/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	45 31 c9             	xor    %r9d,%r9d
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 17                	je     405021 <step+0x21>
+  40500a:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  40500e:	4e 13 14 ce          	adc    (%rsi,%r9,8),%r10
+  405012:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405016:	49 ff c1             	inc    %r9
+  405019:	48 ff c9             	dec    %rcx
+  40501c:	49 ff c8             	dec    %r8
+  40501f:	75 e9                	jne    40500a <step+0xa>
+  405021:	e3 13                	jrcxz  405036 <step+0x36>
+  405023:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405027:	49 11 c2             	adc    %rax,%r10
+  40502a:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40502e:	49 ff c1             	inc    %r9
+  405031:	48 ff c9             	dec    %rcx
+  405034:	75 ed                	jne    405023 <step+0x23>
+  405036:	0f 92 c0             	setb   %al
+  405039:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/M2/x86_64/bench0 4531c931c04d85c074174e8b14ca4e1314ce4e8914cf49ffc148ffc949ffc875e9e3144e8b14ce4983d2004e8914cf49ffc148ffc975ec0f92c0c3 {'0xa': {'map': {'r9': 'i', 'rax': '0', 'cf': 'bit', 'rcx': 'n-i', 'r8': 'm-i'}, 'facts': ['i<m']}, '0x23': {'map': {'r9': 'i', 'rax': '0', 'cf': 'bit', 'rcx': 'n-i', 'r8': '0'}, 'facts': ['i>=m', 'i<n']}}
+
+build/transfer/M2/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	45 31 c9             	xor    %r9d,%r9d
+  405003:	31 c0                	xor    %eax,%eax
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 17                	je     405021 <step+0x21>
+  40500a:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  40500e:	4e 13 14 ce          	adc    (%rsi,%r9,8),%r10
+  405012:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405016:	49 ff c1             	inc    %r9
+  405019:	48 ff c9             	dec    %rcx
+  40501c:	49 ff c8             	dec    %r8
+  40501f:	75 e9                	jne    40500a <step+0xa>
+  405021:	e3 14                	jrcxz  405037 <step+0x37>
+  405023:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405027:	49 83 d2 00          	adc    $0x0,%r10
+  40502b:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40502f:	49 ff c1             	inc    %r9
+  405032:	48 ff c9             	dec    %rcx
+  405035:	75 ec                	jne    405023 <step+0x23>
+  405037:	0f 92 c0             	setb   %al
+  40503a:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/M3/x86_64/bench0 31c04531c94d85c074174e8b14ce4e1314ca4e8914cf49ffc148ffc949ffc875e9e3134e8b14ce4911c24e8914cf49ffc148ffc975ed4811c0c3 {'0xa': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m']}, '0x23': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/transfer/M3/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	31 c0                	xor    %eax,%eax
+  405002:	45 31 c9             	xor    %r9d,%r9d
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 17                	je     405021 <step+0x21>
+  40500a:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  40500e:	4e 13 14 ca          	adc    (%rdx,%r9,8),%r10
+  405012:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405016:	49 ff c1             	inc    %r9
+  405019:	48 ff c9             	dec    %rcx
+  40501c:	49 ff c8             	dec    %r8
+  40501f:	75 e9                	jne    40500a <step+0xa>
+  405021:	e3 13                	jrcxz  405036 <step+0x36>
+  405023:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  405027:	49 11 c2             	adc    %rax,%r10
+  40502a:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  40502e:	49 ff c1             	inc    %r9
+  405031:	48 ff c9             	dec    %rcx
+  405034:	75 ed                	jne    405023 <step+0x23>
+  405036:	48 11 c0             	adc    %rax,%rax
+  405039:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/M4/x86_64/bench0 4531c931c04d85c074174e8b14ca4e1314ce4e8914cf49ffc148ffc949ffc875e948ffc148ffc974144e8b14ce4983d2004e8914cf49ffc148ffc975ec0f92c0c3 {'0xa': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': 'm-i', 'cf': 'bit'}, 'facts': ['i<m']}, '0x29': {'map': {'rax': '0', 'r9': 'i', 'rcx': 'n-i', 'r8': '0', 'cf': 'bit'}, 'facts': ['i>=m', 'i<n']}}
+
+build/transfer/M4/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	45 31 c9             	xor    %r9d,%r9d
+  405003:	31 c0                	xor    %eax,%eax
+  405005:	4d 85 c0             	test   %r8,%r8
+  405008:	74 17                	je     405021 <step+0x21>
+  40500a:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  40500e:	4e 13 14 ce          	adc    (%rsi,%r9,8),%r10
+  405012:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405016:	49 ff c1             	inc    %r9
+  405019:	48 ff c9             	dec    %rcx
+  40501c:	49 ff c8             	dec    %r8
+  40501f:	75 e9                	jne    40500a <step+0xa>
+  405021:	48 ff c1             	inc    %rcx
+  405024:	48 ff c9             	dec    %rcx
+  405027:	74 14                	je     40503d <step+0x3d>
+  405029:	4e 8b 14 ce          	mov    (%rsi,%r9,8),%r10
+  40502d:	49 83 d2 00          	adc    $0x0,%r10
+  405031:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  405035:	49 ff c1             	inc    %r9
+  405038:	48 ff c9             	dec    %rcx
+  40503b:	75 ec                	jne    405029 <step+0x29>
+  40503d:	0f 92 c0             	setb   %al
+  405040:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/R0/x86_64/bench0 4156534d89c24983e2fc0f847e00000031c04531c966662e0f1f8400000000004c8b1cc24c031cc60f92c3450fb6c94d01d9410f92c34108db4c890cc74c8b4cc2084180c3ff4c134cc6084c894cc7084c8b4cc2104c134cc6104c894cc7104c8b5cc2184c135cc618410f92c14c895cc7184883c0044c39d072a54939c077184839c10f878d000000e9d90000004531c931c04939c076e84589c34129c34c8d500141f6c30174204c8b1cc24c031cc60f92c3450fb6f14d01de410f92c14108d94c8934c74c89d04d39d074410f1f004c8b14c24c0314c6410f92c3450fb6c94d01d1410f92c24508da4c890cc74c8b5cc2084180c2ff4c135cc608410f92c14c895cc7084883c0024939c075c24c89c04839c176514189c84129c0488d500141f6c0017413450fb6c14c0304c6410f92c14c8904c74889d04839d174296690410fb6d1480314c6488914c7488b54c6084883d200410f92c1488954c7084883c0024839c175d9410fb6c15b415ec3 {'0x20': {'map': {'rax': 'i', 'r9': 'k'}, 'facts': ['i<m', 'even', 'i+1<n']}, '0xd0': {'map': {'rax': 'i', 'r9': 'k'}, 'facts': ['i<m', 'i+1<n']}, '0x140': {'map': {'rax': 'i', 'r9': 'k', 'rdx': '_', 'r8': '_'}, 'facts': ['i>=m', 'i+1<n']}}
+
+build/transfer/R0/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	41 56                	push   %r14
+  405002:	53                   	push   %rbx
+  405003:	4d 89 c2             	mov    %r8,%r10
+  405006:	49 83 e2 fc          	and    $0xfffffffffffffffc,%r10
+  40500a:	0f 84 7e 00 00 00    	je     40508e <step+0x8e>
+  405010:	31 c0                	xor    %eax,%eax
+  405012:	45 31 c9             	xor    %r9d,%r9d
+  405015:	66 66 2e 0f 1f 84 00 00 00 00 00 	data16 cs nopw 0x0(%rax,%rax,1)
+  405020:	4c 8b 1c c2          	mov    (%rdx,%rax,8),%r11
+  405024:	4c 03 1c c6          	add    (%rsi,%rax,8),%r11
+  405028:	0f 92 c3             	setb   %bl
+  40502b:	45 0f b6 c9          	movzbl %r9b,%r9d
+  40502f:	4d 01 d9             	add    %r11,%r9
+  405032:	41 0f 92 c3          	setb   %r11b
+  405036:	41 08 db             	or     %bl,%r11b
+  405039:	4c 89 0c c7          	mov    %r9,(%rdi,%rax,8)
+  40503d:	4c 8b 4c c2 08       	mov    0x8(%rdx,%rax,8),%r9
+  405042:	41 80 c3 ff          	add    $0xff,%r11b
+  405046:	4c 13 4c c6 08       	adc    0x8(%rsi,%rax,8),%r9
+  40504b:	4c 89 4c c7 08       	mov    %r9,0x8(%rdi,%rax,8)
+  405050:	4c 8b 4c c2 10       	mov    0x10(%rdx,%rax,8),%r9
+  405055:	4c 13 4c c6 10       	adc    0x10(%rsi,%rax,8),%r9
+  40505a:	4c 89 4c c7 10       	mov    %r9,0x10(%rdi,%rax,8)
+  40505f:	4c 8b 5c c2 18       	mov    0x18(%rdx,%rax,8),%r11
+  405064:	4c 13 5c c6 18       	adc    0x18(%rsi,%rax,8),%r11
+  405069:	41 0f 92 c1          	setb   %r9b
+  40506d:	4c 89 5c c7 18       	mov    %r11,0x18(%rdi,%rax,8)
+  405072:	48 83 c0 04          	add    $0x4,%rax
+  405076:	4c 39 d0             	cmp    %r10,%rax
+  405079:	72 a5                	jb     405020 <step+0x20>
+  40507b:	49 39 c0             	cmp    %rax,%r8
+  40507e:	77 18                	ja     405098 <step+0x98>
+  405080:	48 39 c1             	cmp    %rax,%rcx
+  405083:	0f 87 8d 00 00 00    	ja     405116 <step+0x116>
+  405089:	e9 d9 00 00 00       	jmp    405167 <step+0x167>
+  40508e:	45 31 c9             	xor    %r9d,%r9d
+  405091:	31 c0                	xor    %eax,%eax
+  405093:	49 39 c0             	cmp    %rax,%r8
+  405096:	76 e8                	jbe    405080 <step+0x80>
+  405098:	45 89 c3             	mov    %r8d,%r11d
+  40509b:	41 29 c3             	sub    %eax,%r11d
+  40509e:	4c 8d 50 01          	lea    0x1(%rax),%r10
+  4050a2:	41 f6 c3 01          	test   $0x1,%r11b
+  4050a6:	74 20                	je     4050c8 <step+0xc8>
+  4050a8:	4c 8b 1c c2          	mov    (%rdx,%rax,8),%r11
+  4050ac:	4c 03 1c c6          	add    (%rsi,%rax,8),%r11
+  4050b0:	0f 92 c3             	setb   %bl
+  4050b3:	45 0f b6 f1          	movzbl %r9b,%r14d
+  4050b7:	4d 01 de             	add    %r11,%r14
+  4050ba:	41 0f 92 c1          	setb   %r9b
+  4050be:	41 08 d9             	or     %bl,%r9b
+  4050c1:	4c 89 34 c7          	mov    %r14,(%rdi,%rax,8)
+  4050c5:	4c 89 d0             	mov    %r10,%rax
+  4050c8:	4d 39 d0             	cmp    %r10,%r8
+  4050cb:	74 41                	je     40510e <step+0x10e>
+  4050cd:	0f 1f 00             	nopl   (%rax)
+  4050d0:	4c 8b 14 c2          	mov    (%rdx,%rax,8),%r10
+  4050d4:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  4050d8:	41 0f 92 c3          	setb   %r11b
+  4050dc:	45 0f b6 c9          	movzbl %r9b,%r9d
+  4050e0:	4d 01 d1             	add    %r10,%r9
+  4050e3:	41 0f 92 c2          	setb   %r10b
+  4050e7:	45 08 da             	or     %r11b,%r10b
+  4050ea:	4c 89 0c c7          	mov    %r9,(%rdi,%rax,8)
+  4050ee:	4c 8b 5c c2 08       	mov    0x8(%rdx,%rax,8),%r11
+  4050f3:	41 80 c2 ff          	add    $0xff,%r10b
+  4050f7:	4c 13 5c c6 08       	adc    0x8(%rsi,%rax,8),%r11
+  4050fc:	41 0f 92 c1          	setb   %r9b
+  405100:	4c 89 5c c7 08       	mov    %r11,0x8(%rdi,%rax,8)
+  405105:	48 83 c0 02          	add    $0x2,%rax
+  405109:	49 39 c0             	cmp    %rax,%r8
+  40510c:	75 c2                	jne    4050d0 <step+0xd0>
+  40510e:	4c 89 c0             	mov    %r8,%rax
+  405111:	48 39 c1             	cmp    %rax,%rcx
+  405114:	76 51                	jbe    405167 <step+0x167>
+  405116:	41 89 c8             	mov    %ecx,%r8d
+  405119:	41 29 c0             	sub    %eax,%r8d
+  40511c:	48 8d 50 01          	lea    0x1(%rax),%rdx
+  405120:	41 f6 c0 01          	test   $0x1,%r8b
+  405124:	74 13                	je     405139 <step+0x139>
+  405126:	45 0f b6 c1          	movzbl %r9b,%r8d
+  40512a:	4c 03 04 c6          	add    (%rsi,%rax,8),%r8
+  40512e:	41 0f 92 c1          	setb   %r9b
+  405132:	4c 89 04 c7          	mov    %r8,(%rdi,%rax,8)
+  405136:	48 89 d0             	mov    %rdx,%rax
+  405139:	48 39 d1             	cmp    %rdx,%rcx
+  40513c:	74 29                	je     405167 <step+0x167>
+  40513e:	66 90                	xchg   %ax,%ax
+  405140:	41 0f b6 d1          	movzbl %r9b,%edx
+  405144:	48 03 14 c6          	add    (%rsi,%rax,8),%rdx
+  405148:	48 89 14 c7          	mov    %rdx,(%rdi,%rax,8)
+  40514c:	48 8b 54 c6 08       	mov    0x8(%rsi,%rax,8),%rdx
+  405151:	48 83 d2 00          	adc    $0x0,%rdx
+  405155:	41 0f 92 c1          	setb   %r9b
+  405159:	48 89 54 c7 08       	mov    %rdx,0x8(%rdi,%rax,8)
+  40515e:	48 83 c0 02          	add    $0x2,%rax
+  405162:	48 39 c1             	cmp    %rax,%rcx
+  405165:	75 d9                	jne    405140 <step+0x140>
+  405167:	41 0f b6 c1          	movzbl %r9b,%eax
+  40516b:	5b                   	pop    %rbx
+  40516c:	41 5e                	pop    %r14
+  40516e:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/R1/x86_64/bench0 53b8010000004983f8020f827e0000004531d24531c9662e0f1f8400000000004e8b1cd24e031cd60f92c3450fb6c94d01d9410f92c34108db4e890cd7488b1cc24180c3ff48131cc6410f92c148891cc74183c2024181e2ff1f0000498d42014c39c072bb4d39c2732f41c1e2034a8b14124a031416410f92c0450fb6d94901d3410f92c14508c14e891c17eb2c4531c94531d24d39c272d14c89d0eb1c6690410fb6d183e201480314c6410f92c1488914c7ffc025ff1f00004839c872e1410fb6c15bc3 {'0x5c': {'map': {'r10': 'i', 'r9': 'k'}, 'facts': ['even', 'i<=m']}, '0xba': {'map': {'rax': 'i', 'r9': 'k', 'rdx': '_', 'r8': '_'}, 'facts': ['i>=m'], 'rank': 1}}
+
+build/transfer/R1/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	53                   	push   %rbx
+  405001:	b8 01 00 00 00       	mov    $0x1,%eax
+  405006:	49 83 f8 02          	cmp    $0x2,%r8
+  40500a:	0f 82 7e 00 00 00    	jb     40508e <step+0x8e>
+  405010:	45 31 d2             	xor    %r10d,%r10d
+  405013:	45 31 c9             	xor    %r9d,%r9d
+  405016:	66 2e 0f 1f 84 00 00 00 00 00 	cs nopw 0x0(%rax,%rax,1)
+  405020:	4e 8b 1c d2          	mov    (%rdx,%r10,8),%r11
+  405024:	4e 03 1c d6          	add    (%rsi,%r10,8),%r11
+  405028:	0f 92 c3             	setb   %bl
+  40502b:	45 0f b6 c9          	movzbl %r9b,%r9d
+  40502f:	4d 01 d9             	add    %r11,%r9
+  405032:	41 0f 92 c3          	setb   %r11b
+  405036:	41 08 db             	or     %bl,%r11b
+  405039:	4e 89 0c d7          	mov    %r9,(%rdi,%r10,8)
+  40503d:	48 8b 1c c2          	mov    (%rdx,%rax,8),%rbx
+  405041:	41 80 c3 ff          	add    $0xff,%r11b
+  405045:	48 13 1c c6          	adc    (%rsi,%rax,8),%rbx
+  405049:	41 0f 92 c1          	setb   %r9b
+  40504d:	48 89 1c c7          	mov    %rbx,(%rdi,%rax,8)
+  405051:	41 83 c2 02          	add    $0x2,%r10d
+  405055:	41 81 e2 ff 1f 00 00 	and    $0x1fff,%r10d
+  40505c:	49 8d 42 01          	lea    0x1(%r10),%rax
+  405060:	4c 39 c0             	cmp    %r8,%rax
+  405063:	72 bb                	jb     405020 <step+0x20>
+  405065:	4d 39 c2             	cmp    %r8,%r10
+  405068:	73 2f                	jae    405099 <step+0x99>
+  40506a:	41 c1 e2 03          	shl    $0x3,%r10d
+  40506e:	4a 8b 14 12          	mov    (%rdx,%r10,1),%rdx
+  405072:	4a 03 14 16          	add    (%rsi,%r10,1),%rdx
+  405076:	41 0f 92 c0          	setb   %r8b
+  40507a:	45 0f b6 d9          	movzbl %r9b,%r11d
+  40507e:	49 01 d3             	add    %rdx,%r11
+  405081:	41 0f 92 c1          	setb   %r9b
+  405085:	45 08 c1             	or     %r8b,%r9b
+  405088:	4e 89 1c 17          	mov    %r11,(%rdi,%r10,1)
+  40508c:	eb 2c                	jmp    4050ba <step+0xba>
+  40508e:	45 31 c9             	xor    %r9d,%r9d
+  405091:	45 31 d2             	xor    %r10d,%r10d
+  405094:	4d 39 c2             	cmp    %r8,%r10
+  405097:	72 d1                	jb     40506a <step+0x6a>
+  405099:	4c 89 d0             	mov    %r10,%rax
+  40509c:	eb 1c                	jmp    4050ba <step+0xba>
+  40509e:	66 90                	xchg   %ax,%ax
+  4050a0:	41 0f b6 d1          	movzbl %r9b,%edx
+  4050a4:	83 e2 01             	and    $0x1,%edx
+  4050a7:	48 03 14 c6          	add    (%rsi,%rax,8),%rdx
+  4050ab:	41 0f 92 c1          	setb   %r9b
+  4050af:	48 89 14 c7          	mov    %rdx,(%rdi,%rax,8)
+  4050b3:	ff c0                	inc    %eax
+  4050b5:	25 ff 1f 00 00       	and    $0x1fff,%eax
+  4050ba:	48 39 c8             	cmp    %rcx,%rax
+  4050bd:	72 e1                	jb     4050a0 <step+0xa0>
+  4050bf:	41 0f b6 c1          	movzbl %r9b,%eax
+  4050c3:	5b                   	pop    %rbx
+  4050c4:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/R2/x86_64/bench0 4585c0740d4183f801750b4531c931c0eb6031c0eb79534589c24183e2fe4531c931c0666666662e0f1f8400000000004e8b1cca4e031cce0f92c30fb6c04c01d8410f92c34108db4a8904cf4a8b5cca084180c3ff4a135cce080f92c04a895ccf084983c1024d39ca75c541f6c0015b741d4a8b14ca4a0314ce410f92c2440fb6d84901d30f92c04408d04e891ccf4139c873514489c24189c94429c14c8d4201f6c10174110fb6c848030cd60f92c048890cd74c89c24d39c174290f1f40000fb6c0480304d6488904d7488b4cd6084883d1000f92c048894cd7084883c2024939d175db0fb6c0c3 {'0x30': {'map': {'r9': 'i', 'rax': 'k'}, 'facts': ['even', 'i<m', 'i+1<n']}, '0xc0': {'map': {'rdx': 'i', 'r9': 'n', 'rcx': '_', 'r8': '_', 'rax': 'k'}, 'facts': ['i>=m', 'i+1<n']}}
+
+build/transfer/R2/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	45 85 c0             	test   %r8d,%r8d
+  405003:	74 0d                	je     405012 <step+0x12>
+  405005:	41 83 f8 01          	cmp    $0x1,%r8d
+  405009:	75 0b                	jne    405016 <step+0x16>
+  40500b:	45 31 c9             	xor    %r9d,%r9d
+  40500e:	31 c0                	xor    %eax,%eax
+  405010:	eb 60                	jmp    405072 <step+0x72>
+  405012:	31 c0                	xor    %eax,%eax
+  405014:	eb 79                	jmp    40508f <step+0x8f>
+  405016:	53                   	push   %rbx
+  405017:	45 89 c2             	mov    %r8d,%r10d
+  40501a:	41 83 e2 fe          	and    $0xfffffffe,%r10d
+  40501e:	45 31 c9             	xor    %r9d,%r9d
+  405021:	31 c0                	xor    %eax,%eax
+  405023:	66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405030:	4e 8b 1c ca          	mov    (%rdx,%r9,8),%r11
+  405034:	4e 03 1c ce          	add    (%rsi,%r9,8),%r11
+  405038:	0f 92 c3             	setb   %bl
+  40503b:	0f b6 c0             	movzbl %al,%eax
+  40503e:	4c 01 d8             	add    %r11,%rax
+  405041:	41 0f 92 c3          	setb   %r11b
+  405045:	41 08 db             	or     %bl,%r11b
+  405048:	4a 89 04 cf          	mov    %rax,(%rdi,%r9,8)
+  40504c:	4a 8b 5c ca 08       	mov    0x8(%rdx,%r9,8),%rbx
+  405051:	41 80 c3 ff          	add    $0xff,%r11b
+  405055:	4a 13 5c ce 08       	adc    0x8(%rsi,%r9,8),%rbx
+  40505a:	0f 92 c0             	setb   %al
+  40505d:	4a 89 5c cf 08       	mov    %rbx,0x8(%rdi,%r9,8)
+  405062:	49 83 c1 02          	add    $0x2,%r9
+  405066:	4d 39 ca             	cmp    %r9,%r10
+  405069:	75 c5                	jne    405030 <step+0x30>
+  40506b:	41 f6 c0 01          	test   $0x1,%r8b
+  40506f:	5b                   	pop    %rbx
+  405070:	74 1d                	je     40508f <step+0x8f>
+  405072:	4a 8b 14 ca          	mov    (%rdx,%r9,8),%rdx
+  405076:	4a 03 14 ce          	add    (%rsi,%r9,8),%rdx
+  40507a:	41 0f 92 c2          	setb   %r10b
+  40507e:	44 0f b6 d8          	movzbl %al,%r11d
+  405082:	49 01 d3             	add    %rdx,%r11
+  405085:	0f 92 c0             	setb   %al
+  405088:	44 08 d0             	or     %r10b,%al
+  40508b:	4e 89 1c cf          	mov    %r11,(%rdi,%r9,8)
+  40508f:	41 39 c8             	cmp    %ecx,%r8d
+  405092:	73 51                	jae    4050e5 <step+0xe5>
+  405094:	44 89 c2             	mov    %r8d,%edx
+  405097:	41 89 c9             	mov    %ecx,%r9d
+  40509a:	44 29 c1             	sub    %r8d,%ecx
+  40509d:	4c 8d 42 01          	lea    0x1(%rdx),%r8
+  4050a1:	f6 c1 01             	test   $0x1,%cl
+  4050a4:	74 11                	je     4050b7 <step+0xb7>
+  4050a6:	0f b6 c8             	movzbl %al,%ecx
+  4050a9:	48 03 0c d6          	add    (%rsi,%rdx,8),%rcx
+  4050ad:	0f 92 c0             	setb   %al
+  4050b0:	48 89 0c d7          	mov    %rcx,(%rdi,%rdx,8)
+  4050b4:	4c 89 c2             	mov    %r8,%rdx
+  4050b7:	4d 39 c1             	cmp    %r8,%r9
+  4050ba:	74 29                	je     4050e5 <step+0xe5>
+  4050bc:	0f 1f 40 00          	nopl   0x0(%rax)
+  4050c0:	0f b6 c0             	movzbl %al,%eax
+  4050c3:	48 03 04 d6          	add    (%rsi,%rdx,8),%rax
+  4050c7:	48 89 04 d7          	mov    %rax,(%rdi,%rdx,8)
+  4050cb:	48 8b 4c d6 08       	mov    0x8(%rsi,%rdx,8),%rcx
+  4050d0:	48 83 d1 00          	adc    $0x0,%rcx
+  4050d4:	0f 92 c0             	setb   %al
+  4050d7:	48 89 4c d7 08       	mov    %rcx,0x8(%rdi,%rdx,8)
+  4050dc:	48 83 c2 02          	add    $0x2,%rdx
+  4050e0:	49 39 d1             	cmp    %rdx,%r9
+  4050e3:	75 db                	jne    4050c0 <step+0xc0>
+  4050e5:	0f b6 c0             	movzbl %al,%eax
+  4050e8:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/R3/x86_64/bench0 4983f80472794531d231c00f1f4400004e8b0cd24e030cd6410f92c30fb6c04c01c8410f92c14508d94a8904d74a8b44d2084180c1ff4a1344d6084a8944d7084a8b44d2104a1344d6104a8944d7104e8b5cd2184e135cd618458d4a040f92c04e895cd7184181e1ff1f00004d8d59034d89ca4d39c372984d39c1735beb0a31c04531c94d39c1734f53660f1f4400004e8b14ca4e0314ce410f92c30fb6d84c01d30f92c04408d84a891ccf41ffc14181e1ff1f00004d39c172d55beb1a66900fb6d04a0314ce0f92c04a8914cf41ffc14181e1ff1f00004939c972e30fb6c0c3 {'0x6c': {'map': {'rax': 'k', 'r9': 'i'}, 'facts': ['i<=m']}, '0x90': {'map': {'rax': 'k', 'r9': 'i'}, 'facts': ['i<m']}, '0xd8': {'map': {'rax': 'k', 'r9': 'i', 'rdx': '_'}, 'facts': ['i>=m'], 'rank': 1}}
+
+build/transfer/R3/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	49 83 f8 04          	cmp    $0x4,%r8
+  405004:	72 79                	jb     40507f <step+0x7f>
+  405006:	45 31 d2             	xor    %r10d,%r10d
+  405009:	31 c0                	xor    %eax,%eax
+  40500b:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  405010:	4e 8b 0c d2          	mov    (%rdx,%r10,8),%r9
+  405014:	4e 03 0c d6          	add    (%rsi,%r10,8),%r9
+  405018:	41 0f 92 c3          	setb   %r11b
+  40501c:	0f b6 c0             	movzbl %al,%eax
+  40501f:	4c 01 c8             	add    %r9,%rax
+  405022:	41 0f 92 c1          	setb   %r9b
+  405026:	45 08 d9             	or     %r11b,%r9b
+  405029:	4a 89 04 d7          	mov    %rax,(%rdi,%r10,8)
+  40502d:	4a 8b 44 d2 08       	mov    0x8(%rdx,%r10,8),%rax
+  405032:	41 80 c1 ff          	add    $0xff,%r9b
+  405036:	4a 13 44 d6 08       	adc    0x8(%rsi,%r10,8),%rax
+  40503b:	4a 89 44 d7 08       	mov    %rax,0x8(%rdi,%r10,8)
+  405040:	4a 8b 44 d2 10       	mov    0x10(%rdx,%r10,8),%rax
+  405045:	4a 13 44 d6 10       	adc    0x10(%rsi,%r10,8),%rax
+  40504a:	4a 89 44 d7 10       	mov    %rax,0x10(%rdi,%r10,8)
+  40504f:	4e 8b 5c d2 18       	mov    0x18(%rdx,%r10,8),%r11
+  405054:	4e 13 5c d6 18       	adc    0x18(%rsi,%r10,8),%r11
+  405059:	45 8d 4a 04          	lea    0x4(%r10),%r9d
+  40505d:	0f 92 c0             	setb   %al
+  405060:	4e 89 5c d7 18       	mov    %r11,0x18(%rdi,%r10,8)
+  405065:	41 81 e1 ff 1f 00 00 	and    $0x1fff,%r9d
+  40506c:	4d 8d 59 03          	lea    0x3(%r9),%r11
+  405070:	4d 89 ca             	mov    %r9,%r10
+  405073:	4d 39 c3             	cmp    %r8,%r11
+  405076:	72 98                	jb     405010 <step+0x10>
+  405078:	4d 39 c1             	cmp    %r8,%r9
+  40507b:	73 5b                	jae    4050d8 <step+0xd8>
+  40507d:	eb 0a                	jmp    405089 <step+0x89>
+  40507f:	31 c0                	xor    %eax,%eax
+  405081:	45 31 c9             	xor    %r9d,%r9d
+  405084:	4d 39 c1             	cmp    %r8,%r9
+  405087:	73 4f                	jae    4050d8 <step+0xd8>
+  405089:	53                   	push   %rbx
+  40508a:	66 0f 1f 44 00 00    	nopw   0x0(%rax,%rax,1)
+  405090:	4e 8b 14 ca          	mov    (%rdx,%r9,8),%r10
+  405094:	4e 03 14 ce          	add    (%rsi,%r9,8),%r10
+  405098:	41 0f 92 c3          	setb   %r11b
+  40509c:	0f b6 d8             	movzbl %al,%ebx
+  40509f:	4c 01 d3             	add    %r10,%rbx
+  4050a2:	0f 92 c0             	setb   %al
+  4050a5:	44 08 d8             	or     %r11b,%al
+  4050a8:	4a 89 1c cf          	mov    %rbx,(%rdi,%r9,8)
+  4050ac:	41 ff c1             	inc    %r9d
+  4050af:	41 81 e1 ff 1f 00 00 	and    $0x1fff,%r9d
+  4050b6:	4d 39 c1             	cmp    %r8,%r9
+  4050b9:	72 d5                	jb     405090 <step+0x90>
+  4050bb:	5b                   	pop    %rbx
+  4050bc:	eb 1a                	jmp    4050d8 <step+0xd8>
+  4050be:	66 90                	xchg   %ax,%ax
+  4050c0:	0f b6 d0             	movzbl %al,%edx
+  4050c3:	4a 03 14 ce          	add    (%rsi,%r9,8),%rdx
+  4050c7:	0f 92 c0             	setb   %al
+  4050ca:	4a 89 14 cf          	mov    %rdx,(%rdi,%r9,8)
+  4050ce:	41 ff c1             	inc    %r9d
+  4050d1:	41 81 e1 ff 1f 00 00 	and    $0x1fff,%r9d
+  4050d8:	49 39 c9             	cmp    %rcx,%r9
+  4050db:	72 e3                	jb     4050c0 <step+0xc0>
+  4050dd:	0f b6 c0             	movzbl %al,%eax
+  4050e0:	c3                   	ret
+
+Disassembly of section .fini:
+
+ build/transfer/R4/x86_64/bench0 4d85c0740d4983f801750b4531c931c0eb6031c0eb79534d89c24983e2fe4531c931c0666666662e0f1f8400000000004e8b1cca4e031cce0f92c30fb6c04c01d8410f92c34108db4a8904cf4a8b5cca084180c3ff4a135cce080f92c04a895ccf084983c1024d39ca75c541f6c0015b741d4a8b14ca4a0314ce410f92c2440fb6d84901d30f92c04408d04e891ccf4c39c176514189c94529c1498d500141f6c1017412440fb6c84e030cc60f92c04e890cc74989d04839d1742a0f1f4400000fb6c04a0304c64a8904c74a8b54c6084883d2000f92c04a8954c7084983c0024c39c175db0fb6c0c3 {'0x30': {'map': {'r9': 'i', 'rax': 'k'}, 'facts': ['even', 'i<m', 'i+1<n']}, '0xc0': {'map': {'r8': 'i', 'rdx': '_', 'rax': 'k'}, 'facts': ['i>=m', 'i+1<n']}}
+
+build/transfer/R4/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405000 <step>:
+  405000:	4d 85 c0             	test   %r8,%r8
+  405003:	74 0d                	je     405012 <step+0x12>
+  405005:	49 83 f8 01          	cmp    $0x1,%r8
+  405009:	75 0b                	jne    405016 <step+0x16>
+  40500b:	45 31 c9             	xor    %r9d,%r9d
+  40500e:	31 c0                	xor    %eax,%eax
+  405010:	eb 60                	jmp    405072 <step+0x72>
+  405012:	31 c0                	xor    %eax,%eax
+  405014:	eb 79                	jmp    40508f <step+0x8f>
+  405016:	53                   	push   %rbx
+  405017:	4d 89 c2             	mov    %r8,%r10
+  40501a:	49 83 e2 fe          	and    $0xfffffffffffffffe,%r10
+  40501e:	45 31 c9             	xor    %r9d,%r9d
+  405021:	31 c0                	xor    %eax,%eax
+  405023:	66 66 66 66 2e 0f 1f 84 00 00 00 00 00 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+  405030:	4e 8b 1c ca          	mov    (%rdx,%r9,8),%r11
+  405034:	4e 03 1c ce          	add    (%rsi,%r9,8),%r11
+  405038:	0f 92 c3             	setb   %bl
+  40503b:	0f b6 c0             	movzbl %al,%eax
+  40503e:	4c 01 d8             	add    %r11,%rax
+  405041:	41 0f 92 c3          	setb   %r11b
+  405045:	41 08 db             	or     %bl,%r11b
+  405048:	4a 89 04 cf          	mov    %rax,(%rdi,%r9,8)
+  40504c:	4a 8b 5c ca 08       	mov    0x8(%rdx,%r9,8),%rbx
+  405051:	41 80 c3 ff          	add    $0xff,%r11b
+  405055:	4a 13 5c ce 08       	adc    0x8(%rsi,%r9,8),%rbx
+  40505a:	0f 92 c0             	setb   %al
+  40505d:	4a 89 5c cf 08       	mov    %rbx,0x8(%rdi,%r9,8)
+  405062:	49 83 c1 02          	add    $0x2,%r9
+  405066:	4d 39 ca             	cmp    %r9,%r10
+  405069:	75 c5                	jne    405030 <step+0x30>
+  40506b:	41 f6 c0 01          	test   $0x1,%r8b
+  40506f:	5b                   	pop    %rbx
+  405070:	74 1d                	je     40508f <step+0x8f>
+  405072:	4a 8b 14 ca          	mov    (%rdx,%r9,8),%rdx
+  405076:	4a 03 14 ce          	add    (%rsi,%r9,8),%rdx
+  40507a:	41 0f 92 c2          	setb   %r10b
+  40507e:	44 0f b6 d8          	movzbl %al,%r11d
+  405082:	49 01 d3             	add    %rdx,%r11
+  405085:	0f 92 c0             	setb   %al
+  405088:	44 08 d0             	or     %r10b,%al
+  40508b:	4e 89 1c cf          	mov    %r11,(%rdi,%r9,8)
+  40508f:	4c 39 c1             	cmp    %r8,%rcx
+  405092:	76 51                	jbe    4050e5 <step+0xe5>
+  405094:	41 89 c9             	mov    %ecx,%r9d
+  405097:	45 29 c1             	sub    %r8d,%r9d
+  40509a:	49 8d 50 01          	lea    0x1(%r8),%rdx
+  40509e:	41 f6 c1 01          	test   $0x1,%r9b
+  4050a2:	74 12                	je     4050b6 <step+0xb6>
+  4050a4:	44 0f b6 c8          	movzbl %al,%r9d
+  4050a8:	4e 03 0c c6          	add    (%rsi,%r8,8),%r9
+  4050ac:	0f 92 c0             	setb   %al
+  4050af:	4e 89 0c c7          	mov    %r9,(%rdi,%r8,8)
+  4050b3:	49 89 d0             	mov    %rdx,%r8
+  4050b6:	48 39 d1             	cmp    %rdx,%rcx
+  4050b9:	74 2a                	je     4050e5 <step+0xe5>
+  4050bb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+  4050c0:	0f b6 c0             	movzbl %al,%eax
+  4050c3:	4a 03 04 c6          	add    (%rsi,%r8,8),%rax
+  4050c7:	4a 89 04 c7          	mov    %rax,(%rdi,%r8,8)
+  4050cb:	4a 8b 54 c6 08       	mov    0x8(%rsi,%r8,8),%rdx
+  4050d0:	48 83 d2 00          	adc    $0x0,%rdx
+  4050d4:	0f 92 c0             	setb   %al
+  4050d7:	4a 89 54 c7 08       	mov    %rdx,0x8(%rdi,%r8,8)
+  4050dc:	49 83 c0 02          	add    $0x2,%r8
+  4050e0:	4c 39 c1             	cmp    %r8,%rcx
+  4050e3:	75 db                	jne    4050c0 <step+0xc0>
+  4050e5:	0f b6 c0             	movzbl %al,%eax
+  4050e8:	c3                   	ret
+
+Disassembly of section .fini:
