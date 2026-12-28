@@ -1,0 +1,9 @@
+bench0 ea16bc4ba84e749aceb1fb66b56d7c0c964af0cc873de4602b5a9c27df07fdfb
+covered 64 instructions, 214 bytes
+bench32 1a1fa8b38456872f9b44370fde3daca32cfd221c163dd3f5b6fa1f852230d326
+covered 64 instructions, 214 bytes
+bench0 579b4366a888514be6a241c250bf1c4ea73c4c03fae155e29e9e4e1752dad55f
+covered 61 instructions, 203 bytes
+bench32 0eb4ae26bb04bc38fadec557f824b39577ad839df019b41508bbb91567ff7afa
+covered 61 instructions, 203 bytes
+ error: unsupported or truncated encoding at 4202364 in [102, 72, 15, 110, 200, 102, 72, 15, 110, 210, 102, 15, 111, 193, 102]

@@ -1,9 +1,10 @@
-"""Instruction path check for the library's bounded leaf ABI. Requires assertions."""
+"""Instruction path check for the library's bounded SysV ABI."""
 from triton import TritonContext, Instruction, MemoryAccess, ARCH, MODE, SOLVER_STATE
 from elftools.elf.elffile import ELFFile
 import capstone as cs
-import hashlib, json, time, sys, io
+import time, sys, io
 from pathlib import Path
+if not __debug__: raise RuntimeError('assertions required')
 
 def extract(blob,name):
     elf=ELFFile(io.BytesIO(blob))
@@ -16,7 +17,7 @@ def extract(blob,name):
                for seg in elf.iter_segments())
     return start,blob[off:off+n]
 
-def path(name,start,code,bits,limit):
+def path(name,start,code,bits,limit,poly,alias):
     c=TritonContext(ARCH.X86_64)
     c.setMode(MODE.AST_OPTIMIZATIONS,True)
     c.setMode(MODE.CONSTANT_FOLDING,True)
@@ -35,12 +36,13 @@ def path(name,start,code,bits,limit):
         m=MemoryAccess(addr,8)
         c.symbolizeMemory(m,k)
         return c.getMemoryAst(m)
+    O=0x300000 if not alias else 0x100000
     D,S=0x100000,0x200008
     ret=var(S,'dest')
     saved={}
     for k in ('rax','rbx','rcx','rdx','rsi','rdi','rbp','r8','r9','r10','r11','r12','r13','r14','r15','rsp','cf','of','zf','sf','pf','af'):
         v=getattr(r,k)
-        c.setConcreteRegisterValue(v,D if k=='rdi' else S if k=='rsp' else 0)
+        c.setConcreteRegisterValue(v,D if k=='rdi' else O if k=='rsi' else S if k=='rsp' else 0)
         c.symbolizeRegister(v,k)
         if k in ('rbx','rbp','r12','r13','r14','r15'):
             saved[k]=reg(v)
@@ -61,14 +63,24 @@ def path(name,start,code,bits,limit):
         return pair(bot,top+term(lo(l),hi(h),False)[0]+term(hi(l),lo(h),False)[0])
     def assign(dst,v):
         c.assignSymbolicExpressionToRegister(c.newSymbolicExpression(v),dst)
+    dest=base if alias else reg(r.rsi)
+    if alias: assign(r.rsi,base)
+    cap=reg(r.rdx)
+    adapter=name in ('client','add_into')
+    payload=pair(var(0x600000,'reslo'),var(0x600008,'reshi')) if name=='client' else x+y
+    lens=a.ite(hi(payload)!=b(0),b(2),a.ite(lo(payload)!=b(0),b(1),b(0)))
+    status=a.ite(a.bvugt(cap,b(2)),b(255),a.ite(a.bvugt(lens,cap),b(254),lens))
+    wrote=set()
+    calls=0
     expected={
+      'client':lambda:status,'add_into':lambda:status,
       'vlen':lambda:a.ite(hi(x)!=b(0),b(2),a.ite(lo(x)!=b(0),b(1),b(0))),
       'vcmp':lambda:a.ite(a.bvult(x,y),b(0),a.ite(x==y,b(1),b(2))),
       'vadd':lambda:x+y,'vsub':lambda:x-y,'vmul':lambda:product(y,x),
       'poly':lambda:cut(cut(y,x)+z,x)+w,
       'vmadd':lambda:cut(x,y)+z
     }[name]()
-    size={'vlen':16,'poly':64,'vmadd':48}.get(name,32)
+    size={'client':0,'vlen':16,'poly':64,'vmadd':48}.get(name,32)
     pc=start
     checks=[]
     conditions=[]
@@ -77,12 +89,13 @@ def path(name,start,code,bits,limit):
     def entails(pred):
         if not pred.isSymbolized(): return bool(pred.evaluate())
         test=a.lnot(pred)
+        if conditions and c.getModel(test,True)[1]==SOLVER_STATE.UNSAT: return True
         if conditions: test=a.land(conditions+[test])
         return c.getModel(test,True)[1]==SOLVER_STATE.UNSAT
     for _ in range(256):
         ins=code[pc]
         op=ins.mnemonic
-        if op not in ('ret','push','pop','mov','movabs','movzx','movsxd','movsx','or','and','xor','neg','not','add','adc','sbb','sub','test','cmp','lea','mul','imul','inc','dec','nop','shl','shr','bswap','xchg') and not op.startswith(('j','set','cmov')):
+        if op not in ('call','movq','movdqa','movdqu','movups','punpcklqdq','ret','push','pop','mov','movabs','movzx','movsxd','movsx','or','and','xor','neg','not','add','adc','sbb','sub','test','cmp','lea','mul','imul','inc','dec','nop','shl','shr','bswap','xchg') and not op.startswith(('j','set','cmov')):
             raise ValueError(str(ins))
         oldsp=reg(r.rsp)
         replacement=None
@@ -119,9 +132,15 @@ def path(name,start,code,bits,limit):
                 addr=m.getAddress()
                 ea=m.getLeaAst()
                 if ea is None:
-                    assert op in ('push','pop','ret')
-                    ea=oldsp-b(8) if op=='push' else oldsp
-                if D<=addr and addr+m.getSize()<=D+size:
+                    assert op in ('push','pop','ret','call')
+                    ea=oldsp-b(8) if op in ('push','call') else oldsp
+                if adapter and write and O<=addr and addr+m.getSize()<=O+16:
+                    assert addr%8==0 and m.getSize() in (8,16)
+                    checks.append(ea==dest+b(addr-O))
+                    for idx in range((addr-O)//8,(addr-O+m.getSize())//8):
+                        assert idx not in wrote
+                        wrote.add(idx)
+                elif D<=addr and addr+m.getSize()<=D+size:
                     assert not write
                     checks.append(ea==base+b(addr-D))
                 else:
@@ -134,7 +153,32 @@ def path(name,start,code,bits,limit):
                         assert addr in stack or (addr==S and op=='ret')
         npc=reg(r.rip)
         fall=pc+ins.size
+        if op=='call':
+            assert name=='client' and calls==0 and ins.operands[0].type==cs.x86.X86_OP_IMM
+            calls+=1
+            checks.extend([npc==b(poly),reg(r.rdi)==base,reg(r.rsp)==sp-b(32),
+                           c.getMemoryAst(MemoryAccess(S-32,8))==b(fall)])
+            # Summary of the separately checked poly at this resolved address.
+            # Neither saved register slots nor data are writable by the worker.
+            stack={addr for addr in stack if addr>S-32}
+            for k in ('rcx','rsi','rdi','r8','r9','r10','r11','cf','of','zf','sf','pf','af','xmm0','xmm1','xmm2'):
+                c.symbolizeRegister(getattr(r,k),'clobber_'+k)
+            assign(r.rax,lo(payload))
+            assign(r.rdx,hi(payload))
+            assign(r.rsp,oldsp)
+            pc=fall
+            continue
         if op=='ret':
+            if adapter:
+                if name=='client':
+                    checks.append(a.bvule(cap,b(2)) if calls else a.bvugt(cap,b(2)))
+                for idx in (0,1):
+                    live=a.lor([status==b(1),status==b(2)]) if idx==0 else status==b(2)
+                    if idx in wrote:
+                        checks.extend([live,c.getMemoryAst(MemoryAccess(O+8*idx,8))==
+                                       (lo(payload) if idx==0 else hi(payload))])
+                    else:
+                        checks.append(a.lnot(live))
             checks.extend([npc==ret,reg(r.rsp)==sp+b(8)])
             checks.extend(reg(getattr(r,k))==v for k,v in saved.items())
             result=reg(r.rax) if expected.getBitvectorSize()==64 else pair(reg(r.rax),reg(r.rdx))
@@ -168,7 +212,8 @@ def path(name,start,code,bits,limit):
     if result!=SOLVER_STATE.UNSAT: raise ValueError((result,ms,str(model)[:160]))
     return ms
 
-def verify(blob,name,limit=1500):
+def verify(blob,name,limit=1500,alias=False):
+    poly=extract(blob,'poly')[0]
     start,text=extract(blob,name)
     dis=cs.Cs(cs.CS_ARCH_X86,cs.CS_MODE_64)
     dis.detail=True
@@ -179,7 +224,7 @@ def verify(blob,name,limit=1500):
     while todo:
         bits=todo.pop()
         assert len(bits)<16
-        ms=path(name,start,code,bits,limit)
+        ms=path(name,start,code,bits,limit,poly,alias)
         if ms==None:
             todo.extend((bits+'0',bits+'1'))
         else:
@@ -190,9 +235,17 @@ if __name__=='__main__':
     failed=False
     for file in sys.argv[1:]:
         blob=Path(file).read_bytes()
-        for name in ('vlen','vcmp','vadd','vsub','vmul','poly'):
+        symbols=ELFFile(io.BytesIO(blob)).get_section_by_name('.symtab')
+        names=['vlen','vcmp','vadd','vsub','vmul','poly','client']
+        for extra in ('vmadd','add_into'):
+            if any(x['st_size'] for x in symbols.get_symbol_by_name(extra) or []):
+                names.append(extra)
+        for name in names:
             t=time.monotonic()
-            try: verdict=verify(blob,name)
+            try:
+                verdict=verify(blob,name)
+                if name=='add_into':
+                    verdict=(verdict,verify(blob,name,alias=True))
             except Exception as e: failed=True; verdict=repr(e)
             print(file,name,verdict,round(time.monotonic()-t,4),flush=True)
     sys.exit(int(failed))
