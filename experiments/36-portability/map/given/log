@@ -1,0 +1,22 @@
+First submission
+date +%s.%N > start
+cat ../packet.md
+cat inherited.json ../../pilot/loop.py
+objdump -d ../base
+cp inherited.json first.json
+../../../../.lake/e35env/bin/python ../../pilot/loop.py ../base first.json >first.out && date +%s.%N > first.end
+cat start first.end first.out
+
+The back edge targets step+5. R9 counts words and RAX carries k through BT and SETB. The arguments stay unchanged. Used inherited map verbatim. Checker proved entry, return and both paths for one word on first attempt. No failures.
+Elapsed 11.465338991 seconds. Checker reported 0.107235 seconds.
+
+Second submission
+date +%s.%N >edit.start
+objdump -d --disassemble=step ../edit
+cat first.json
+sed 's/"5"/"6"/;s/r9/r11/' first.json > second.json
+../../../../.lake/e35env/bin/python ../../pilot/loop.py ../edit second.json >second.out && date +%s.%N >second.end
+cat edit.start second.end second.out
+
+NOP shifted loop header to step+6. R11 now counts words. RAX still holds carry. All four paths passed on first attempt. No failures.
+Elapsed 4.191905076 seconds. Checker reported 0.106082 seconds.

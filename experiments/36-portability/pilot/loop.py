@@ -111,6 +111,15 @@ def segment(arm,start,code,cuts,origin,bits):
         inst=code[pc]
         op=inst.mnemonic
         steps.append(pc-start)
+        if not arm:
+            if any(inst.prefix) and op!='nop':
+                raise ValueError("unsupported prefix "+str(inst))
+            if op=='ret' and bytes(inst.bytes)!=b'\xc3':
+                raise ValueError('ret form')
+            if any(o.type==cs.CS_OP_MEM and o.mem.segment for o in inst.operands):
+                raise ValueError('segment override')
+        elif op=='ret' and bytes(inst.bytes)!=bytes.fromhex('c0035fd6'):
+            raise ValueError('ret form')
         branch=op in ('cbnz','cbz','b','tbz','tbnz') or op.startswith('b.') if arm else op.startswith('j')
         if not branch and op not in ('mov','movz','movzx','movsx','and','ands','or','orr','eor','xor','test',
                 'cmp','cmn','bt','ret','nop','inc','dec','add','adds','sub','subs','adc','adcs','sbb','sbc',

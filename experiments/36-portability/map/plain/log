@@ -1,0 +1,22 @@
+Base, first attempt succeeded. No failures. Elapsed 11.3201 seconds.
+date +%s.%N > start
+cat ../packet.md
+cat ../../pilot/loop.py
+objdump -d ../base
+echo '{"5":{"map":{"r9":"i","rax":"k"}}}' > first.json
+../../../../.lake/e35env/bin/python ../../pilot/loop.py ../base first.json >first.out && date +%s.%N >first.end
+cat first.out
+awk 'NR==1{begin=$1} NR==2{print $1-begin}' start first.end
+
+At step+5 the loop compares r9 (completed words) against n. RAX holds the carry, initially zero, restored into CF by BT and updated by SETB after ADC. All five arguments are unchanged. Checker discharged entry, return, and both paths through a word with or without B.
+
+Edit, first attempt succeeded. No failures. Elapsed 4.96446 seconds.
+date +%s.%N >edit.start
+cat first.json
+objdump -d --disassemble=step ../edit
+sed 's/"5"/"6"/;s/"r9"/"r11"/' first.json >second.json
+../../../../.lake/e35env/bin/python ../../pilot/loop.py ../edit second.json >second.out && date +%s.%N >second.end
+cat second.out
+awk 'NR==1{begin=$1} NR==2{print $1-begin}' edit.start second.end
+
+A NOP moved the loop header to step+6. R11 now tracks completed words. RAX still holds carry. Reused the first map with these two substitutions. All four paths verified.

@@ -10,3 +10,4 @@ for b in x86-r x86-d arm-r arm-d; do
   "$p" loop.py build/$b $b.json > "$b.evidence"
 done
 "$p" faults.py >faults.log
+"$p" segment_control.py >after.log
