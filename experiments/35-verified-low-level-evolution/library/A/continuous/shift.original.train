@@ -1,0 +1,4 @@
+0 ../base.rs 2.910 ns/call 100.0% of first
+0 shift.rs 2.909 ns/call 100.1% of first
+32 ../base.rs 2.906 ns/call 100.0% of first
+32 shift.rs 2.916 ns/call 100.1% of first

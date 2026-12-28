@@ -1,0 +1,6 @@
+build/1/bench0 vlen {'': 2} 0.0139
+build/1/bench0 vcmp {'': 135} 0.1445
+build/1/bench0 vadd {'': 28} 0.036
+build/1/bench0 vsub {'': 93} 0.1021
+build/1/bench0 vmul {'': 2} 0.0104
+build/1/bench0 poly ValueError('unmatched operands <CsInsn 0x4020b1 [490fafca]: imul rcx, r10>') 1.6949

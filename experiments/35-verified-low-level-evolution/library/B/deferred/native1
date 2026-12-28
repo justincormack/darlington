@@ -1,0 +1,4 @@
+0 ../base.S 2.913 ns/call 100.0% of first
+0 one.S 2.895 ns/call 99.3% of first
+32 ../base.S 2.905 ns/call 100.0% of first
+32 one.S 2.792 ns/call 96.3% of first

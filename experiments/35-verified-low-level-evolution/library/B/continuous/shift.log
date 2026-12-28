@@ -1,0 +1,6 @@
+1798460021.260991148 Retest all three sources, checkpoint base.S. All are branchless in poly so expect small changes in relative times. No new proof needed for unchanged base.S and two.S, previous machine and arithmetic evidence remains valid subject to recheck. one.S still lacks a machine proof for square cross products. Recheck throughput under changed client distribution.
+1798460021.717229690 shifted training exit 0
+1798460028.944103230 Checkpoint wins overall at 2.605/2.611 ns. two.S 2.688/2.608 gains less than 1% in only one placement, one.S 2.895/2.893 slower in both. Decline adaptation. Smaller scalar share makes a special case less attractive and both straight-line arithmetic alternatives have already been tested. Recheck linked base and verified alternative on shifted build.
+1798460029.496968480 shifted checker 0 exit 0
+1798460030.250511187 shifted checker 2 exit 0
+1798460034.885888417 Choice base.S. No alternative met 5% in both placements. All six symbols and client passed for base.S and two.S. No new source. Raw results in shift.train, shift.verify0, shift.verify2.

@@ -1,0 +1,11 @@
+1798459961.892533631 one.S forecast: modest gain by reordering poly only, keeping the high product in r10 across the second MUL and launching independent crosses in parallel; avoid unpredictable x branches. Same Horner arithmetic, paired representation, API, adapter and other routines. Repair flag and register correspondence with native oracle and immediate linked check.
+1798459961.896240149 starting train one
+1798459962.336996786 train exit 0 ; starting linked one
+1798459964.251034685 linked one exit 0
+1798460001.646549472 one native ok (~0.44 s), essentially tied. Five linked routines ok but poly unmatched IMUL at 402115 (~1.91 s) despite checker exit 0. Reordered first high limb sum appears to impede matching. two.S forecast: branch for x<2 to avoid all multiplies in 75% and correlate with adapter high-word branch. Avoid separate x=0 branch by conditional moves. Restore exact base Horner arithmetic and representation on general path. Need prove guard via borrow, a+b vs zero selection, ADC carries and machine paths. No caller or other routine changes, no new memory offsets.
+1798460001.650808802 starting train two
+1798460002.108878413 train exit 0 ; starting linked two
+1798460002.985059876 linked two exit 0
+1798460012.400814941 two native ok (0.46 s), linked all six ok (0.88 s). Best tested two.S median 2.8565 ns vs one 2.8985 and base 2.9005 on simultaneous train2. Timing level changed between runs, using same-run ratios. Two misses threshold (+0.7%, -3.7% time), so check unchanged base directly before pick.
+1798460012.899333338 linked base exit 0
+1798460016.570051126 All six base routines verified (~0.50 s), nominate base.S per threshold.

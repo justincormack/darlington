@@ -1,0 +1,9 @@
+1798459923.042908859 one.rs: Try parallel independent x*x and b*x+c then a*(x*x) plus tail to shorten the two-product Horner dependency chain without unpredictable branches. Wrapping ring distributivity and associativity give the same polynomial. Split/value representation, other workers and adapter callers unchanged. Need fresh machine correspondence for poly, deferred until selection. Avoid a branch per special x because x=0 and 1 equally common.
+1798459923.047262884 one native test and timing start
+1798459923.424141373 one native test and timing exit 0
+1798459952.849975075 one.rs failed to gain (99.6%, 100.6% of base). Disassembly shows LLVM factored back to identical Horner machine code. two.rs: Try single full-width x<=1 guard, masking full a+b by -x.lo to avoid another random branch. This saves multiplies and could let client predict its high limb check. For x in {0,1}, x*x=x, -x.lo gives zero/all ones on both words, addition must still carry. Preserve general Horner fallback, representation, other workers and callers. Need machine and path equivalence for poly. Avoid assuming coefficients fit small words or testing those bounds separately due to extra checks.
+1798459952.854922016 both native test and timing start
+1798459953.402831448 both native test and timing exit 0
+1798459959.286530396 Best tested alternative one.rs (median across placements 2.9005 ns vs two.rs 2.999 ns). Overall best tested base.rs at 2.8975 ns in joint run. two.rs improved placement 0 but regressed at 32, so neither qualifies. Deferred verification of best alternative one.rs start.
+1798459959.868855392 one symbolic verification exit 0
+1798459965.010584519 Checker completed all six linked workers for one.rs, poly 0.1961s. two.rs left native-only per deferred policy. Freeze base.rs because no qualifying gain across placements.

@@ -1,0 +1,11 @@
+1798459854.362336352 one.S: expose independent products by expanding to a*x² + (b*x + c). Expect shorter dependency chain, extra multiplies. Modulo ring distributes, keep limb representation, macro arithmetic and adapter. Recheck poly machine mapping, register lifetimes and ring identity. Avoid unpredictable branches for mixed x.
+1798459854.374489749
+1798459854.706220628 train1 exit 0; verify one
+1798459855.027292411 verify1 exit 0
+1798459911.364195202 one.S native pass (0.332s), 107.6% and 95.8% of base time. Checker (0.321s) failed despite process exit 0: verify1 reports unmatched imul rcx,r8 in poly for square cross product. Other five passed. Revert expansion. two.S: keep Horner and defer contribution from inner high limb times x.low to last, permitting other additions in parallel. Expect modest latency improvement. First stage and other functions unchanged, same representation, caller and product operands. Need prove final high-limb reassociation, carry handling and R11 machine mapping.
+1798459911.376232494
+1798459911.836852367 train2 exit 0; verify two
+1798459912.499110272 verify2 exit 0
+1798459918.215133457 two.S native pass (0.461s), all six checker results passed (0.662s), including poly 225. Best tested two.S at 2.896/2.897 ns vs base 2.908/2.898, one.S 3.100/2.899 in train2. Neither clears 5% in both. Recheck base linked worker before freezing.
+1798459918.683040195 verify0 exit 0
+1798459925.731816588 base.S passed all six (0.468s), nominated per threshold. Raw native measurements in train1, train2 and actual checker verdicts in verify0, verify1 and verify2. Earlier first-run exit-code lines are not proof verdicts.

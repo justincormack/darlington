@@ -1,0 +1,10 @@
+1798460023.794318248 Forecast base.rs wins at 87.5% full width because branches and common masks are now overhead. Distribution only changes timings. No new proof obligations for unchanged arithmetic, ABI or code generation. Native retest for all. Previous poly checker failures for one and two still disqualify them.
+1798460024.320778788 shifted native retest status 0
+1798460040.766616312 one.rs loses both, two.rs reaches 102.0% and 97.8%, hence fails gate. Try shift.rs branchless Horner with early carry propagation, adding each constant directly to full low product before adding cross terms. Forecast small scheduling win if the compiler starts each second-stage low multiply sooner. New proof for splitting the product, adding the constant before folding cross terms and preserving carry through both stages. Recheck machine code against spec, particularly second high product. Representation, other workers and adapter contract unchanged. No additional x guards since full-width now dominates.
+1798460040.779528923 start candidate shifted retest
+1798460041.135541038 candidate shifted native exit 0, start symbolic
+1798460043.257243127 candidate symbolic exit 1, start original distribution
+1798460043.637521210 candidate original native exit 0
+1798460049.734743754 verify original-linked candidate
+1798460051.863451393 original symbolic exit 1
+1798460058.474125778 Choice base.rs (incumbent). Best tested shifted candidate shift.rs passed both native oracles. Shifted 2.558 and 2.576 ns/call (reported 96.7% and 96.8% of base) falls short of 5% improvement at each placement. Original distribution effectively tied (reported 100.1% at both). Both symbolic checks failed poly, unmatched imul rcx,r9 for t.hi*x.lo at 0x402083 despite all other symbols passing. Disassembly confirms direct branchless leaf with add/adc before high cross-term additions.

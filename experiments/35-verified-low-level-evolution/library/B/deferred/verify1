@@ -1,0 +1,6 @@
+build/1/bench0 vlen {'': 3} 0.0154
+build/1/bench0 vcmp {'': 27} 0.0374
+build/1/bench0 vadd {'': 26} 0.0347
+build/1/bench0 vsub {'': 91} 0.1002
+build/1/bench0 vmul {'': 2} 0.0108
+build/1/bench0 poly {'1': 30, '0': 214} 0.4837

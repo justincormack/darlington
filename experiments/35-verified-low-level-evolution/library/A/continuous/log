@@ -1,0 +1,11 @@
+1798459841.593397125 one.rs predicts less work for x < 2 if branch misses do not dominate. Preserve representation, ABI and callers. Add proof of masked low and high words for x=0 or 1, retain general Horner proof. New assembly and paths need checking.
+1798459841.603953131 native one
+1798459841.973387764 native one exit 0; begin verification
+1798459844.084455919 verification one exit 0
+1798459890.879622518 one native passed at 98.4% and 109.4% of base time, insufficient and placement-sensitive. Checker exit 0 but poly failed to match imul rcx,r10 for t.hi*x.lo on general path, others passed. Disassembly shows saved RBX, eager coefficient loads and a join jump.
+1798459890.881249484 two.rs keeps x in limbs, tests x.hi | (x.lo >> 1), uses a single shared mask and marks full path cold to encourage a direct, spill-free common return. Expect faster than one. Same arithmetic and representation as one, prove guard and per-word mask. Recheck emitted arithmetic, especially high product. Adapter and callers unchanged. Avoid x==0 and x==1 separate branches (random split), or coefficient bounds (extra guard work).
+1798459890.894317902 native two
+1798459891.454578714 native two exit 0; begin verification
+1798459893.570418127 verification two exit 0
+1798459905.606255902 Correction to exit fields above. Those zeroes are not proof outcomes. Reading raw *.check, BOTH verification attempts FAILED poly, despite passing vlen, vcmp, vadd, vsub and vmul. One unmatched imul rcx,r10 at 0x4020aa. Two unmatched imul rdx,rsi at 0x4020a8. Both at t.hi*x.lo. One native 0.369s, verification 2.111s. Two native 0.560s, verification 2.116s. Both passed native oracle. Two disassembly has a separate common return, no stack and no eager coefficient loads before branch.
+Best tested by median of two placements in final comparison is two.rs, 2.839 and 2.943 ns/call (median 2.891), versus one.rs 2.897 and 3.185 (3.041), base.rs 2.910 and 2.942 (2.926). Neither passes 5% threshold in both placements or verified poly. Freeze base.rs.

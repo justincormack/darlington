@@ -1,0 +1,9 @@
+1798459850.853579794 one.S forecast: detect x in {0,1} with one branch then select a+b or zero via cmov before adding c. Saves both multiplications on 75% but may pay mispredicts. Existing limb representation, 5 symbols, generic mul and adapter survive. Need arithmetic proof for guarded shortcut, instruction and ABI checks for new poly and native regression. Avoid separate branches for 0 and 1 due to unpredictability.
+1798459850.864476669 native one start
+1798459851.184569585 native one status 0
+1798459885.318308874 one passed, 99.3% and 96.3% of base, insufficient gain. two.S forecast: explicit hi!=0 and lo>1 fallback branches simplify proof and allow earlier branch on hi. Second branch predictable under training. Negate low into mask before addition then AND both limbs, avoiding CMOV dependencies. Representation, paired arithmetic and callers unchanged. Need mask identity under guards plus new machine correspondence and full tests. Avoid short coefficient bounds checks, extra branches and memory reads.
+1798459885.328812462 native one and two start
+1798459885.787443495 native one and two status 0
+1798459891.169375905 Best tested one.S at 2.891 and 2.792 ns/call (median 2.8415 vs base 2.921 vs two 2.947). two passed native but failed to improve. Deferred verification of best only, start
+1798459891.945921983 verification one status 0
+1798459896.138523495 one verified all six including both guarded paths, see verify1. Neither candidate meets the two-placement 5% threshold, so retain base.S.

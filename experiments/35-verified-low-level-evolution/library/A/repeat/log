@@ -1,0 +1,12 @@
+1798459933.942277575 one.rs forecast modest gain from skipping both multiplies on x <= 1, keeping zero versus one selection branchless to avoid random branches. For full-width x reuse original wrapping Horner. For small x select a+b or zero then add c with full modular carries. Pair layout, callers and other workers unchanged. Recheck linked branches, loads and arithmetic. Avoid branching separately on zero and one.
+1798459933.947924489 one train start
+1798459934.322601590 one train exit 0; linked check start
+1798459936.408415285 one check exit 0
+1798459960.030776849 one native pass (0.375 s) but 102.4% and 103.4% paired. Checker (2.086 s) accepted five helpers, failed poly at unmatched imul rcx, r10 (0x4020b1) despite checker exit zero. Assembly hoisted loads, checked x using carry and saved rbx on fallback.
+1798459960.032669646 two.rs forecast: improve common path by testing high OR shifted low for zero, choose c or a+b+c on low bit alone, use direct loads to reduce live registers. Guard equivalent to x in {0,1}. Original full-width Horner survives explicitly in fallback. Same wrapping sums, pair ABI and caller composition. Recheck changed lowering and mul operand matching. Avoid assuming 16-bit bounds and extra coefficient guards.
+1798459960.036450202 two train start (rerun base and one alongside)
+1798459960.577949401 two train exit 0; linked check start
+1798459963.403352863 two check exit 0
+1798459968.601753109 two native pass 0.542 s. Checker 2.825 s, five helpers accepted, poly unmatched imul rdx, r8 (0x40208c). Compiler added a second branch for x=0 vs x=1. Both attempts slower. Checking base for nomination.
+1798459969.188882274 base check exit 0
+1798459975.005180828 base check accepted all six (~0.59 s). Best tested overall base.rs 2.894 and 2.898 ns/call, best tested alternative one.rs 2.918 and 3.037 vs two.rs 3.123 and 3.205 (joint rerun). Neither passed poly verification or 5% threshold at either placement. Nominate base.rs.
