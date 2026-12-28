@@ -233,7 +233,7 @@ The initial experiments provide little evidence for a mandatory optimisation dat
 
 ## Research programme
 
-After Experiment 36, the next priority is application scale. See [Software improvement at scale](research-programme-scale.md) for the longitudinal research programme and provisional stages 37–43. [Experiment 37 — Establish and improve a substantial system](experiment-37-system-baseline.md) is the first proposed study; later stages will be revised as results arrive.
+[Software improvement at scale](research-programme-scale.md) follows one evolving application. [Experiment 37](experiments/37-system-baseline/report.md) established redb as the shared system. All four workers independently prioritised fixed-width search. None of their first checkpoints met the 5% saving target. The accepted implementation reduced weighted lifecycle CPU cost by 19.0% on fresh populations after further changes to page handling and range traversal. Providing profiles up front had mixed results across two matched pairs. See the [original plan](experiment-37-system-baseline.md) and [reproducible baseline](experiments/37-system-baseline/README.md).
 
 The earlier three research streams remain relevant; the scale-focused programme will investigate them principally within a shared, evolving application:
 

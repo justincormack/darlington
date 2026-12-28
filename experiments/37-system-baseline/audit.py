@@ -15,6 +15,13 @@ for phase in sys.argv[1:]:
     folder=Path('data')/phase
     seed,histories,expected={'evaluation':('137093',['32591','47521'],allids),
                              'confirmation':('820763',['70117','88069'],noms)}[phase]
+    activity=rows(folder/'activity.csv')
+    for ident in expected:
+        for h in histories:
+            block=[r for r in activity if r['id']==ident+'_'+h]
+            last=max(int(r['attempt']) for r in block)
+            samples=[r for r in block if int(r['attempt'])==last and r['stage']=='run']
+            assert samples and all(int(r['compilers'])==0 and float(r['sibling_busy'])<.25 for r in samples)
     scores=rows(folder/'scores.csv')
     assert {r['id'] for r in scores}==expected
     passing=[]

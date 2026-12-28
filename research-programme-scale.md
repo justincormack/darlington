@@ -50,7 +50,7 @@ Before choosing the system, check that it supports:
 - A route to larger scope without obscuring all results with integration overhead.
 - Reproducible licensing and tool access; pin the upstream revision and record any modifications.
 
-[Experiment 37](experiment-37-system-baseline.md) is the commissioned first stage. It chooses and establishes the shared system, then runs a first bounded system improvement campaign. Later stages are draft investigations, not a fixed schedule.
+[Experiment 37](experiment-37-system-baseline.md) established the shared system and ran the first bounded improvement campaign. Later stages remain provisional.
 
 During selection, identify a second, independent application for prospective validation in Experiment 43. Record the candidate revision, suitability and extent of initial inspection. After basic feasibility checks, leave it untouched until the policies and predictions to test have been frozen. Keep it out of workload design, tool development, profiling and optimisation for the shared system. If it becomes unusable, document the reason and choose a fresh case under the same criteria before testing transfer.
 
@@ -130,6 +130,12 @@ These should be selected when the longitudinal study exposes the relevant mechan
 - **Compiler role:** normal release vs explicit semantic operation and thin lowering, holding the major strategy fixed; measure both development overhead and end-to-end benefits for important regions only.
 
 The point of these contrasts is to learn mechanisms, not to rank representation choices across incomparable tasks.
+
+## Programme status after Experiment 37
+
+[The first campaign](experiments/37-system-baseline/report.md) established redb 5.0.1 and [accepted B1 CP3](experiments/37-system-baseline/workers/B1cp3.patch) with 19.0% lower weighted CPU cost on two fresh database populations. The first change in every trajectory targeted fixed-width search. All four made scans more expensive initially. Their later choices recovered that cost to different degrees. Neither initial profile access nor isolated search speed predicted delivery quality reliably in two pairs. Keep the original release, the accepted system and the independent application reserve.
+
+Prioritise **38, locality and composition**. Test whether lookup and range improvements compose when page guards and generic accessors are shared. Start with separate and joint patches and matched client measurements. Include a comparator or workload for which an early equality exit is valuable. Use a reserved measurement window if possible. Shared-host interference made the elapsed cost of the first campaign much larger than the duration of the scored work. Leave the workload-change reserve for 39 and the independent application for 43.
 
 ## Decisions and intended outcome
 

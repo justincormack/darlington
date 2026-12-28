@@ -2,6 +2,10 @@
 
 See the [report](report.md), [selection](selection.md), [scoring contract](registration.md) and [worker brief](client/TASK.md). Run from this directory on the [recorded Linux configuration](data/host.txt) or register a separate machine. The original dependency sources remain under their upstream licences. Each [patch](workers/) is cumulative against the pinned redb archive. Use one, never apply successive checkpoints on top of one another.
 
+## Reconstruct the accepted system
+
+From this experiment directory run `./accepted.sh /path/to/new-directory` with a destination outside any Git checkout. This downloads the pinned release, retains its executable as `ref`, applies [B1 CP3](workers/B1cp3.patch), and checks the release build against the [confirmed SHA-256](data/confirmation/B1cp3.sha256). A fresh reconstruction matched both recorded executable hashes. For just the unmodified source use prepare.sh.
+
 ## Rebuild
 
 First copy this directory to a disposable location outside the repository, preserving workers/ but starting with empty data/evaluation and data/confirmation directories. Use a new work directory outside the repository, a warm OS cache and an otherwise idle physical core. The client stores temporary populations under `~/.cache/darl37` on persistent storage. Source, target directories and unrelated upstream tests can live on tmpfs. Requires Cargo and rustc 1.99.1, GNU/Linux tools including time, git, curl, flock, taskset, Python 3, and perf and rustfilt for diagnostics. Use the recorded release compiler and standard allocator. Core 5 and its sibling 13 should be free. Avoid concurrent benchmarks.
