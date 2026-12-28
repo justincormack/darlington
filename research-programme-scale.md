@@ -28,6 +28,7 @@ These are hypotheses rather than assumptions that all earlier results will rever
 4. **Economics of representation and portability.** Which representations are useful for the small number of hot or resource-sensitive components, relative to ordinary source for the rest? Can shared Lean specifications and independent native implementations coexist economically in a large ecosystem? Can explicit portable IR capture useful decisions rather than requiring architecture-specific rewrites? How much work is needed to select or regenerate such components?
 5. **Cumulative improvement.** As behaviour, workloads, targets and code change, what should be retained? Are local source, tests and Git still sufficient, or is there a recurring cost that justifies an interface property, proof, model, transformation, measurement artifact or retrieval mechanism?
 6. **Reusable tools versus individual solutions.** When is it worth investing in an improved verifier, generator, analysis or transformation library rather than solving an immediate application problem? Can the environment learn where its own tooling is the constraint?
+7. **Cost of understanding the system.** How much of the budget goes into finding a useful intervention and understanding its correctness obligations? When does this exceed implementation or validation effort? Which interfaces, navigation aids or retained evidence would reduce repeated investigation?
 
 A central idea is that optimisation is an optional continuing activity, applied selectively to economically important code. The ordinary development workflow must remain possible. Routine development builds should not repeat expensive reasoning just because it was useful once.
 
@@ -44,11 +45,14 @@ Before choosing the system, check that it supports:
 - Several workloads with different bottlenecks and meaningful throughput, latency, memory or storage costs.
 - The ability to introduce new functionality and change caller/representation requirements while preserving or deliberately revising the public contract.
 - At least three interacting components that the workers can understand and modify, including cold or non-critical code as well as hot paths.
+- A real operation that can be measured in isolation, through its caller and in the complete system.
 - Reproducible native builds and operational measurement with an affordable repeated-test budget.
 - A route to larger scope without obscuring all results with integration overhead.
 - Reproducible licensing and tool access; pin the upstream revision and record any modifications.
 
 [Experiment 37](experiment-37-system-baseline.md) is the commissioned first stage. It chooses and establishes the shared system, then runs a first bounded system improvement campaign. Later stages are draft investigations, not a fixed schedule.
+
+During selection, identify a second, independent application for prospective validation in Experiment 43. Record the candidate revision, suitability and extent of initial inspection. After basic feasibility checks, leave it untouched until the policies and predictions to test have been frozen. Keep it out of workload design, tool development, profiling and optimisation for the shared system. If it becomes unusable, document the reason and choose a fresh case under the same criteria before testing transfer.
 
 ## Common longitudinal experiment structure
 
@@ -73,6 +77,22 @@ Use nested, meaningful working scopes where possible:
 
 For selected tasks compare the same requested change at two scopes (with identical component implementation and equivalent observable contract wherever possible). Measure context acquisition, dependency discovery, agreement with local predictions, global effects and work required to revalidate. Avoid adding irrelevant files or hiding economically relevant effects solely to make a context-window benchmark. A larger dataset stresses runtime scale but does not by itself establish a software-development scale effect. Long histories, dependency depth, number of components and actual code scope are separate factors. Record them.
 
+Record elapsed time from task release to the first promising intervention, identification of its correctness obligations, the first version that passes the relevant checks and the first credible evidence of system benefit. Record the components and dependency edges inspected along the way and what information resolved uncertainties. Use observable milestones in existing work logs, flag estimates and leave unreached milestones explicit. Distinguish time spent actively investigating from elapsed time to a milestone, which can include builds and other work.
+
+### Economics of an intervention
+
+For each consequential decision, choose a reference, a deployment horizon and a unit of completed work at the required service quality. Keep a small account in physical units.
+
+| Quantity | What to retain |
+| --- | --- |
+| Initial cost | Discovery including failed attempts, implementation, verification and integration. Record shared preparation once. |
+| Recurring cost | Incremental build, validation, deployment and maintenance costs against the reference, with event counts over the horizon. |
+| Operational saving | Reference cost less delivered cost per completed unit, by workload class, including deferred work. Record performance and capacity constraints alongside it. |
+
+For a resource such as CPU-seconds, let `s` be the workload-weighted saving per unit, `I` the initial cost and `R` the total additional recurring cost over that horizon. At volume `N`, the net saving is `N × s − I − R`. With positive savings and fixed non-negative overhead, break-even volume is `(I + R) / s`. If savings are non-positive, extra volume cannot repay positive overhead. If maintenance or workload mix varies with volume, evaluate the corresponding scenarios directly.
+
+Keep agent-seconds, CPU-seconds, storage consumption over time and peak capacity separate. A CPU break-even point alone says nothing about repayment of agent effort. Combine resources only under explicit conversion or price assumptions. Show sensitivity to deployment size, workload mix and change frequency, marking which inputs were measured and which were assumed. Update cumulative estimates on the accepted trajectory as later stages supply actual costs and savings. Measure combined changes against the retained reference to avoid adding overlapping benefits.
+
 ### Outcome measures and comparability
 
 - **Delivered behaviour:** exact task acceptance, independently checked errors and regressions; record proof scope and trusted boundaries separately from testing. Do not compare a partially verified client with a wholly verified client as if assurance were identical.
@@ -90,13 +110,13 @@ These form a research backlog on the shared system. They may merge, move, be dro
 
 | Stage | Main question | Draft intervention and result that would justify proceeding |
 | --- | --- | --- |
-| **37 — Establish and improve the system** | Can agents find and improve the important part of a larger application under a bounded budget? | Select, pin and instrument a substantial system; establish reference, workload portfolio and functional checks; run a first open improvement campaign with a matched comparison of profiling access where feasible. Record bottleneck shifts and actual code/effort distribution. |
+| **37 — Establish and improve the system** | How effectively do agents allocate a bounded improvement budget? | Establish a reusable system and reserve an independent application. Compare forecasts, effort, abandoned work and confirmed deliveries. Test whether supplying profiles up front changes priorities. Follow one intervention from component to caller to system. |
 | **38 — Locality and composition at scale** | Do individually good changes compose? | Use two or three real opportunities from 37 in interacting components. Compare isolated improvement, sequential local improvement and joint system-aware refinement at matched budget; use a small factorial control for valid independent combinations. Include deliberately cold regions or unchanged downstream costs as controls. Check context and boundary effects, and add a narrowly scoped interface property if it can resolve a specific interference. |
 | **39 — Continuing improvement and change** | Does improvement survive meaningful system evolution? | Follow the accepted system through several withheld workload, feature, caller/representation or upstream changes. Track bottleneck migrations, implementation and evidence reuse, regressions and proof repair. Compare ordinary source/Git/tests with selective evidence or a small reusable capability only if 37–38 identify repeated reconstruction/repair costs. Include sustained operation, not only batches. |
 | **40 — Composition of semantic and resource guarantees** | Can local correctness guarantees make substantial system edits safer or cheaper? | Select a real interface with meaningful memory/ownership, capacity, atomicity, ordering or persistence consequences. Establish an independent executable reference and a precise Lean contract; connect actual implementation to the model to a stated assurance boundary. Compare direct and compositional arguments on changes that cross that boundary and compare against ordinary testing. Assess proof locality, proof gaps, counterexamples, assumptions and costs. Do not require whole-system formal verification. |
 | **41 — Portable and specialised hot regions** | Which representation makes important regions economical to improve and maintain in the full system? | Choose critical regions from measured end-to-end profiles (or a size-sensitive cold region if indicated), retain ordinary source as reference. Compare explicit source, portable machine-oriented IR, and selected independent AMD64/Arm64 assembly with shared semantic properties; use native complete-system workloads and subsequent interface/workload changes. Test proof-driven implementation choices and verification coverage explicitly. Add portable LLVM/CLIF only where relevant; don't replace the whole application. |
 | **42 — Allocation of exploration effort and tool investment** | Is it better to search further, change strategy, improve a tool or stop? | Use multiple outstanding opportunities and a common budget. Compare an open agent allocation policy to a small, explicit strategy such as structural shortlist plus local automation, periodic full-system profiling, or prioritisation by expected remaining impact. If repeated verification/correspondence or applicability costs dominate, compare an application-specific fix with a reusable tool improvement across independent later tasks. Account for tool creation and maintenance, not only marginal calls. |
-| **43 — Scale transition and fresh validation** | Do conclusions generalise beyond this system and working scope? | Extend the established project to larger interacting scope or a second substantial application if warranted, repeat the most consequential matched comparisons, include multi-target maintenance and long-term state/workload changes where relevant. Freeze the resulting policy before testing on independent tasks. Don't scale solely to hit a line count. |
+| **43 — Scale transition and fresh validation** | Do conclusions generalise beyond this system and working scope? | Freeze the policy, predictions and most consequential matched comparisons before returning to the independent application reserved in 37. Test transfer on fresh tasks. Separately increase interacting scope in the original system where warranted. Include multi-target maintenance or long-term state changes where relevant. |
 
 ### Important experimental contrasts
 
