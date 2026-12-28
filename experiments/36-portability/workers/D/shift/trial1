@@ -1,0 +1,15 @@
+{"arch": "x86_64", "sources": ["a5264d8ffc7be09777dd06ca1790344a43820a01a3068f76eba4783ccc5a327e", "0deaa1707e27e4de76c5efeb2c39e1b9bd7ead956e059b0e15a978d2e47f9d8e"], "objects": ["dfd62e5bd011f6bfdc15a286220e8a14545f75a4a7ef6156088a04bfde2ab91a", "f2e21d273952510288451b32746a91698b142ec85580f950cca65f5dbfd4b6f0"], "costs": [["x86_64-linux-gnu-gcc", 0.00774, 0.00606], ["x86_64-linux-gnu-gcc", 0.00744, 0.00456], ["x86_64-linux-gnu-gcc", 0.31662, 0.30293], ["x86_64-linux-gnu-gcc", 0.00777, 0.00566], ["x86_64-linux-gnu-gcc", 0.01557, 0.01206], ["x86_64-linux-gnu-gcc", 0.0076, 0.00517], ["x86_64-linux-gnu-gcc", 0.01573, 0.01132]], "links": [{"hash": "c87882a34a418f612f39d68d798d12535901ff25d6cafad89cc336bd3a4eb919", "symbols": {"accumulate": [4216272, 112], "add36": [4216384, 368], "seed": [4217296, 40], "seeded": [4216752, 142], "step": [4217088, 206]}}, {"hash": "e244c427665f7a7d156a48fb2337e5ba9e1eb003b5b930bc96b6e7263b89fdef", "symbols": {"accumulate": [4216272, 112], "add36": [4216384, 368], "seed": [4217328, 40], "seeded": [4216752, 142], "step": [4217120, 206]}}]}
+0 PASS level=1 checks=3463301
+dense 766405
+sparse 1235091
+short 2524411
+carry 660720
+error 739756
+kernel 594537
+32 PASS level=1 checks=3463301
+dense 772477
+sparse 1232997
+short 2606714
+carry 664527
+error 745406
+kernel 588217

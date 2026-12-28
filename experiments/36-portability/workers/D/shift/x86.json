@@ -1,0 +1,14 @@
+{
+  "0x13": {
+    "map": {"rax":"0","r9":"i","rcx":"n-i","r8":"m-i","cf":"bit"},
+    "facts": ["i<m"], "rank": 1
+  },
+  "0x40": {
+    "map": {"rax":"0","r9":"i","rcx":"n-i","r8":"0","cf":"bit"},
+    "facts": ["i>=m","i<n"], "rank": 1
+  },
+  "0xad": {
+    "map": {"rax":"k","r9":"i","rcx":"n-i","r8":"m-i"},
+    "facts": ["i<=m"]
+  }
+}

@@ -1,0 +1,18 @@
+1798464030.337397171
+Forecast: use stable AMD64 _addcarry_u64 intrinsic for direct carry propagation in both loops. Expect most gain on long sums including sparse without adding data branches, with short susceptible to setup overhead. Carry may end up in a partial register and the compiler may unroll or spill outside checker support. AArch64 would need a separate lowering (e.g. portable carrying_add in the existing Arm implementation), no native timing available. Assume m <= n <= 4097, valid aligned initialized inputs, writable aligned d either identical to a or disjoint, b disjoint from d, nonwrapping single allocations, empty may be null. No workload-specific zero assumption.
+Process note: read trial.py and client.c and driver.c while examining the shift workload. Shift packet did not explicitly repeat the original baseline bench file restriction. Flag this exposure if it still applies.
+1798464049.950158492
+0 dense 1412168 803964 43.07% lower elapsed time
+0 sparse 1782632 1222458 31.42% lower elapsed time
+0 short 2979231 2685189 9.87% lower elapsed time
+0 carry 1242314 767507 38.22% lower elapsed time
+0 error 1386189 767738 44.62% lower elapsed time
+0 kernel 1009043 622540 38.30% lower elapsed time
+32 dense 1419000 805077 43.26% lower elapsed time
+32 sparse 1758737 1219592 30.66% lower elapsed time
+32 short 2977679 2710003 8.99% lower elapsed time
+32 carry 1225113 765063 37.55% lower elapsed time
+32 error 1384938 771715 44.28% lower elapsed time
+32 kernel 1006439 622710 38.13% lower elapsed time
+Select new AMD64 step.rs. At 190 repetitions on CPU 1 whole sparse request elapsed time fell by over 5% at both placements. All other measured classes improved. Single paired trial, so frequency and layout remain risks. Both versions passed 3463301 checks per placement, raw outputs old.trial and new.trial. No seed change.
+Inspection (new.dis) shows scalar four-limb adc chains and remainder loops, with AL carrying a zero/one from setb across groups, add $255 restores CF, movzbl returns the final bit. Memory reads for each limb precede its store. No calls. RBX and R14 are saved and restored via stack. Frozen checker rejected push r14 at entry (new.check), hence no proof. x86.json lists tentative loop cuts only, missing partial-register carry and remainder bounds. The AMD64 intrinsic does not transfer directly to Arm64. Retain previous Arm64 release absent a separately verified alternative. No native Arm timing.

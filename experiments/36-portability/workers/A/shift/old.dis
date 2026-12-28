@@ -1,0 +1,99 @@
+
+build/x86_64/bench0:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000405900 <step>:
+  405900:	41 56                	push   %r14
+  405902:	53                   	push   %rbx
+  405903:	49 39 c8             	cmp    %rcx,%r8
+  405906:	49 89 c9             	mov    %rcx,%r9
+  405909:	4d 0f 42 c8          	cmovb  %r8,%r9
+  40590d:	4d 85 c9             	test   %r9,%r9
+  405910:	74 0d                	je     40591f <step+0x1f>
+  405912:	49 83 f9 01          	cmp    $0x1,%r9
+  405916:	75 0f                	jne    405927 <step+0x27>
+  405918:	31 c0                	xor    %eax,%eax
+  40591a:	45 31 d2             	xor    %r10d,%r10d
+  40591d:	eb 64                	jmp    405983 <step+0x83>
+  40591f:	45 31 d2             	xor    %r10d,%r10d
+  405922:	45 31 db             	xor    %r11d,%r11d
+  405925:	eb 77                	jmp    40599e <step+0x9e>
+  405927:	4c 89 cb             	mov    %r9,%rbx
+  40592a:	48 83 e3 fe          	and    $0xfffffffffffffffe,%rbx
+  40592e:	45 31 db             	xor    %r11d,%r11d
+  405931:	31 c0                	xor    %eax,%eax
+  405933:	45 31 d2             	xor    %r10d,%r10d
+  405936:	45 31 f6             	xor    %r14d,%r14d
+  405939:	0f 1f 80 00 00 00 00 	nopl   0x0(%rax)
+  405940:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405944:	49 83 d6 00          	adc    $0x0,%r14
+  405948:	4c 03 14 c2          	add    (%rdx,%rax,8),%r10
+  40594c:	49 83 d6 00          	adc    $0x0,%r14
+  405950:	4c 89 14 c7          	mov    %r10,(%rdi,%rax,8)
+  405954:	45 31 d2             	xor    %r10d,%r10d
+  405957:	4c 03 74 c6 08       	add    0x8(%rsi,%rax,8),%r14
+  40595c:	41 0f 92 c2          	setb   %r10b
+  405960:	4c 03 74 c2 08       	add    0x8(%rdx,%rax,8),%r14
+  405965:	49 83 d2 00          	adc    $0x0,%r10
+  405969:	4c 89 74 c7 08       	mov    %r14,0x8(%rdi,%rax,8)
+  40596e:	48 83 c0 02          	add    $0x2,%rax
+  405972:	41 be 00 00 00 00    	mov    $0x0,%r14d
+  405978:	48 39 c3             	cmp    %rax,%rbx
+  40597b:	75 c3                	jne    405940 <step+0x40>
+  40597d:	41 f6 c1 01          	test   $0x1,%r9b
+  405981:	74 1b                	je     40599e <step+0x9e>
+  405983:	31 db                	xor    %ebx,%ebx
+  405985:	4c 03 14 c6          	add    (%rsi,%rax,8),%r10
+  405989:	0f 92 c3             	setb   %bl
+  40598c:	4c 03 14 c2          	add    (%rdx,%rax,8),%r10
+  405990:	48 83 d3 00          	adc    $0x0,%rbx
+  405994:	4c 89 14 c7          	mov    %r10,(%rdi,%rax,8)
+  405998:	45 31 db             	xor    %r11d,%r11d
+  40599b:	49 89 da             	mov    %rbx,%r10
+  40599e:	4c 89 d0             	mov    %r10,%rax
+  4059a1:	49 39 c8             	cmp    %rcx,%r8
+  4059a4:	73 12                	jae    4059b8 <step+0xb8>
+  4059a6:	89 c8                	mov    %ecx,%eax
+  4059a8:	44 29 c8             	sub    %r9d,%eax
+  4059ab:	49 8d 51 01          	lea    0x1(%r9),%rdx
+  4059af:	a8 01                	test   $0x1,%al
+  4059b1:	75 09                	jne    4059bc <step+0xbc>
+  4059b3:	48 39 d1             	cmp    %rdx,%rcx
+  4059b6:	75 28                	jne    4059e0 <step+0xe0>
+  4059b8:	5b                   	pop    %rbx
+  4059b9:	41 5e                	pop    %r14
+  4059bb:	c3                   	ret
+  4059bc:	31 c0                	xor    %eax,%eax
+  4059be:	4e 03 14 ce          	add    (%rsi,%r9,8),%r10
+  4059c2:	0f 92 c0             	setb   %al
+  4059c5:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  4059c9:	45 31 db             	xor    %r11d,%r11d
+  4059cc:	49 89 d1             	mov    %rdx,%r9
+  4059cf:	49 89 c2             	mov    %rax,%r10
+  4059d2:	48 39 d1             	cmp    %rdx,%rcx
+  4059d5:	74 e1                	je     4059b8 <step+0xb8>
+  4059d7:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  4059de:	00 00
+  4059e0:	4e 03 14 ce          	add    (%rsi,%r9,8),%r10
+  4059e4:	49 83 d3 00          	adc    $0x0,%r11
+  4059e8:	4e 89 14 cf          	mov    %r10,(%rdi,%r9,8)
+  4059ec:	45 31 d2             	xor    %r10d,%r10d
+  4059ef:	4e 03 5c ce 08       	add    0x8(%rsi,%r9,8),%r11
+  4059f4:	41 0f 92 c2          	setb   %r10b
+  4059f8:	4e 89 5c cf 08       	mov    %r11,0x8(%rdi,%r9,8)
+  4059fd:	49 83 c1 02          	add    $0x2,%r9
+  405a01:	41 bb 00 00 00 00    	mov    $0x0,%r11d
+  405a07:	4c 39 c9             	cmp    %r9,%rcx
+  405a0a:	75 d4                	jne    4059e0 <step+0xe0>
+  405a0c:	4c 89 d0             	mov    %r10,%rax
+  405a0f:	5b                   	pop    %rbx
+  405a10:	41 5e                	pop    %r14
+  405a12:	c3                   	ret
+
+Disassembly of section .fini:

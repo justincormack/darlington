@@ -1,0 +1,23 @@
+Forecast. Sparse usually has n=m after scratch zero extension. The shared prefix loop touches all logical words even when zero, and the client still scans high zeros. Unrolling may reduce overhead enough to improve sparse >5%, with similar gains on dense, but setup can hurt short and the unchanged scan limits gains. Assume no guaranteed zero suffix, full contract, 0<=m<=n<=4097, valid disjoint data or d=a with b disjoint, aligned nonwrapping ranges and normal SysV stack. Preserve carry and all n stores, including disjoint output and noncanonical zeros. Compare whole requests at shifts 0 and 32, each requiring >5% sparse improvement and <=5% loss in every class.
+1798464028.854420547
+1798464054.063052833
+1798464062.924956818
+Timestamps above for base, candidate and proof launches. CPU 2, reps 190, unchanged dual seed. Both placements pass 3,463,301 checks each in both trials. Raw times in ns with percent elapsed reduction.
+placement 0
+dense 910151 766405 15.79%
+sparse 1285264 1235091 3.90%
+short 2537326 2524411 0.51%
+carry 909960 660720 27.39%
+error 829351 739756 10.80%
+kernel 691878 594537 14.07%
+placement 32
+dense 951417 772477 18.81%
+sparse 1495722 1232997 17.57%
+short 2628365 2606714 0.82%
+carry 768128 664527 13.49%
+error 955855 745406 22.02%
+kernel 658135 588217 10.62%
+Decision. Retain ../base/x86.S with ../dual/x86.S. Sparse elapsed time at shift 0 misses the strict >5% threshold despite the improvement at shift 32 and no observed class losses. Single trials are subject to noise and code placement effects.
+Inspection of dis0 and dis1. Old step 71 bytes. Candidate 206 bytes. For m>=16, restore the saved carry from bit 0 of RAX, chain four ADCs, materialize CF into AL with upper bits still zero and update both remaining lengths before testing m-i>=4. Restore CF and zero RAX before scalar cleanup. INC/DEC preserves CF. The shared scalar and single-input tail loops keep their original semantics. Loads precede each matching store, no speculative overreads are required, and remaining lengths decrease. Empty inputs bypass reads. Larger code and branch placement affect costs. High zeros still require stores and the client rescans them.
+Frozen loop.py on bench0 failed with segment override (proof1). The alignment padding at +0x32 on the path to the tail contains a CS-prefixed NOP. No candidate proof or second edit. The x86.json block invariant was intended at the comparison, allowing either four words of progress or a transition to higher-ranked scalar cuts.
+Arm64 could unroll with ADCS and preserve carry across loop comparisons via CSET and CMP. Need native measurements for the threshold, layout, and extra instructions. No Arm timing available.
